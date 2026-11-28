@@ -391,6 +391,11 @@ document.getElementById('mats').innerHTML=MATERIALS.map(function(m){
 const TOP={title:'Mövzu Sınaq İmtahanı - 1',list:[['Cavid Abbasov','93.18'],['Uğur Həsənli','92.42'],['Ülvi Əsədli','90.91'],['İlqarə Nəbiyeva','87.88'],['Əsma Abaslı','87.88']]};
 document.getElementById('rtitle').textContent=TOP.title+' · Top 5';
 document.getElementById('top5').innerHTML=TOP.list.map(function(r,i){
+  
+const TOP2={title:'Mövzu Sınaq İmtahanı - 2',list:[['Cavid Abbasov','93.99'],['Uğur Həsənli','92.42'],['Ülvi Əsədli','90.91'],['İlqarə Nəbiyeva','87.88'],['Əsma Abaslı','87.88']]};
+document.getElementById('rtitle').textContent=TOP2.title+' · Top 5';
+document.getElementById('top5').innerHTML=TOP2.list.map(function(r,i){
+  
   return '<div class="g"><div><span class="rk">'+(i+1)+'</span><b>'+esc(r[0])+'</b></div><span class="bd sc">'+esc(r[1])+'/100</span></div>';
 }).join('');
 document.getElementById('prog').href=wa('Salam, proqramlaşdırma kursları barədə məlumat almaq istəyirəm.');
