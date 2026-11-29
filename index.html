@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>iboArt Club Tədris Mərkəzi</title>
 <link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap">
 <meta name="theme-color" content="#032d6c">
 <style>
 :root{--bg:#f4f7fc;--card:#fff;--ink:#0b1f44;--muted:#52627f;--line:#dbe4f3;--navy:#032d6c;--gold:#ffb900;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -95,12 +98,12 @@ a.card{display:block;text-decoration:none;color:inherit}
 [hidden]{display:none!important}
 :root{--tbh:59px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:30}
-.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--navy);color:#fff;border-bottom:3px solid var(--gold)}
+.topbar{font-family:"Montserrat","Segoe UI",Tahoma,Geneva,Verdana,sans-serif;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--navy);color:#fff;border-bottom:3px solid var(--gold)}
 .tb-in{max-width:1100px;margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between;min-height:56px}
-.brand{color:var(--gold);font-weight:800;letter-spacing:.5px;text-decoration:none;font-size:1.05rem;white-space:nowrap}
+.brand{color:var(--gold);font-weight:800;letter-spacing:.3px;text-decoration:none;font-size:1.05rem;white-space:nowrap}
 .menu ul{list-style:none;margin:0;padding:0}
 .menu>ul{display:flex;gap:2px}
-.menu a,.sub-btn{display:block;color:#fff;text-decoration:none;font-family:inherit;font-weight:600;font-size:.92rem;line-height:1.4;padding:8px 10px;border-radius:8px;background:none;border:0;cursor:pointer;white-space:nowrap}
+.menu a,.sub-btn{display:block;color:#fff;text-decoration:none;font-family:inherit;font-weight:600;font-size:.84rem;letter-spacing:.01em;line-height:1.4;padding:8px 9px;border-radius:8px;background:none;border:0;cursor:pointer;white-space:nowrap}
 .menu a:hover,.sub-btn:hover{background:rgba(255,255,255,.14)}
 .menu [aria-current="page"],.sub-btn.on{color:var(--gold)}
 .menu a:focus-visible,.sub-btn:focus-visible,.burger:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -138,7 +141,7 @@ dialog.tdlg::backdrop{background:rgba(3,20,45,.6)}
 .td dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;text-align:left;margin:14px 0 0}
 .td dt{color:var(--muted)}
 .td dd{margin:0;font-weight:600}
-@media(max-width:1000px){
+@media(max-width:1120px){
   .burger{display:flex}
   .menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--navy);border-bottom:3px solid var(--gold);max-height:calc(100vh - 80px);overflow:auto}
   .topbar.open .menu{display:block}
@@ -737,19 +740,51 @@ const TOPS=[
 const ALUMNI={
   2023:[],
   2024:[],
-  2025:[],
+  2025:[
+    {ad:'Səmra Mahmudova',mekteb:'Qəbələ rayonu Daşca kənd tam orta məktəb',inf:'30/30',qebul:'692.6',univ:'ADA Universiteti - Kompüter elmləri'},
+    {ad:'Eldar Hüseynov',mekteb:'Türkiyə Diyanət Vəqfi Bakı Türk Liseyi',inf:'28.5/30',qebul:'648.1',univ:'Bakı Ali Neft Məktəbi (BANM) - Proseslərin avtomatlaşdırılması mühəndisliyi'},
+    {ad:'İbrahim Əzizov',mekteb:'Akademik Zərifə Əliyeva adına lisey',inf:'28.5/30',qebul:'644',univ:'Azərbaycan Dövlət İqtisad Universiteti (UNEC) - Kompüter mühəndisliyi (tədris ingilis dilində)'},
+    {ad:'Ayxan Nəsirli',mekteb:'Türkiyə Diyanət Vəqfi Bakı Türk Liseyi',inf:'28/30',qebul:'679.4',univ:'Bakı Ali Neft Məktəbi (BANM) - İnformasiya təhlükəsizliyi'},
+    {ad:'Həcər Cəfərova',mekteb:'Bakı şəhəri Fizika, riyaziyyat və informatika təmayüllü respublika lisey',inf:'28/30',qebul:'621.3',univ:'Bakı Ali Neft Məktəbi (BANM) - Kompüter mühəndisliyi'},
+    {ad:'Musa Fəttahov',mekteb:'Akademik Zərifə Əliyeva adına lisey',inf:'27/30',qebul:'586.5',univ:'Azərbaycan Dövlət İqtisad Universiteti (UNEC) - Kompüter elmləri'},
+    {ad:'Ləman Pirişova',mekteb:'158 saylı tam orta məktəb',inf:'27/30',qebul:'575.6',univ:'Azərbaycan Dövlət İqtisad Universiteti (UNEC) - Kompüter mühəndisliyi'},
+    {ad:'Məhəmməd Cəfərov',mekteb:'Türkiyə Diyanət Vəqfi Bakı Türk Liseyi',inf:'26/30',qebul:'656.6',univ:'Eötvös Loránd Universiteti (ELTE), ADA Universiteti - Kompüter elmləri'},
+    {ad:'Zaur Quluzadə',mekteb:'Akademik Zərifə Əliyeva adına lisey',inf:'26/30',qebul:'596',univ:'ADA Universiteti - İnformasiya texnologiyaları'},
+    {ad:'Fatimə Mirzəyeva',mekteb:'Bakı şəhəri Fizika, riyaziyyat və informatika təmayüllü respublika lisey',inf:'25/30',qebul:'603.8',univ:'Azərbaycan Dövlət İqtisad Universiteti (UNEC) - İnformasiya texnologiyaları'},
+    {ad:'Sevinc Kərimli',mekteb:'Bakı şəhəri Fizika, riyaziyyat və informatika təmayüllü respublika lisey',inf:'25/30',qebul:'567.6',univ:'Bakı Mühəndislik Universiteti (BMU) - Data analitikası'},
+    {ad:'Aydan Alırzalı',mekteb:'Akademik Zərifə Əliyeva adına lisey',inf:'25/30',qebul:'557.4',univ:'Bakı Dövlət Universiteti (BDU) - Kompüter elmləri (tədris ingilis dilində)'},
+    {ad:'Nur Həmidova',mekteb:'Türkiyə Diyanət Vəqfi Bakı Türk Liseyi',inf:'24/30',qebul:'655.2',univ:'Türkiyə-Azərbaycan Universiteti - Kompüter mühəndisliyi'},
+    {ad:'Əsli Əliyeva',mekteb:'Türkiyə Diyanət Vəqfi Bakı Türk Liseyi',inf:'24/30',qebul:'625.3',univ:'Bakı Ali Neft Məktəbi (BANM) - Kompüter mühəndisliyi'},
+    {ad:'Nigar Nağızadə',mekteb:'236 saylı tam orta məktəb',inf:'24/30',qebul:'618',univ:'Bakı Mühəndislik Universiteti (BMU) - Kompüter elmləri / Süni intellekt mühəndisliyi'},
+    {ad:'Duyğu Xudadatova',mekteb:'283 saylı tam orta məktəb',inf:'24/30',qebul:'600',univ:'Fransa-Azərbaycan Universiteti (UFAZ) - Geofizika mühəndisliyi'},
+    {ad:'Yeganə Talıblı',mekteb:'283 saylı tam orta məktəb',inf:'24/30',qebul:'575',univ:'Fransa-Azərbaycan Universiteti (UFAZ) - Kimya mühəndisliyi'},
+    {ad:'Fatimə Hüseynova',mekteb:'Sabran rayonu 4 saylı məktəb',inf:'24/30',qebul:'512',univ:'Azərbaycan Texniki Universiteti (AzTU) - Kompüter mühəndisliyi (tədris ingilis dilində)'},
+    {ad:'Kərim Kərimov',mekteb:'Texniki Humanitar Lisey',inf:'23/30',qebul:'533',univ:'Azərbaycan Dövlət Neft və Sənaye Universiteti (ADNSU) - İnformasiya təhlükəsizliyi'},
+    {ad:'Fərhad Süleymanov',mekteb:'Bakı şəhəri Yasamal rayonu 286 saylı tam orta məktəb',inf:'22/30',qebul:'573.6',univ:'Azərbaycan Dövlət İqtisad Universiteti (UNEC) - Kompüter mühəndisliyi'},
+    {ad:'Yusif İsmayılov',mekteb:'Akademik Zərifə Əliyeva adına lisey',inf:'21/30',qebul:'420.8',univ:'Azərbaycan Texniki Universiteti (AzTU) - Kompüter mühəndisliyi'},
+    {ad:'İbrahim Kərimxanlı',mekteb:'Türkiyə Diyanət Vəqfi Bakı Türk Liseyi',inf:'20/30',qebul:'575',univ:'Fransa-Azərbaycan Universiteti (UFAZ) - Kompüter elmləri'},
+    {ad:'Səid Əli',mekteb:'Tahir Həsənov adına 23 saylı tam orta məktəb',inf:'20/30',qebul:'502',univ:'Azərbaycan Dövlət Neft və Sənaye Universiteti (ADNSU) - Mexatronika və robototexnika mühəndisliyi'},
+    {ad:'Reyhanə Ələkbərli',mekteb:'Bakı şəhəri Yasamal rayonu 158 saylı tam orta məktəb',inf:'20/30',qebul:'402',univ:'Milli Aviasiya Akademiyası - Mexatronika və robototexnika mühəndisliyi'},
+    {ad:'Nuran Nəzərli',mekteb:'53 saylı tam orta məktəb',inf:'20/30',qebul:'370',univ:'Azərbaycan Texniki Universiteti (AzTU) - Proseslərin avtomatlaşdırılması mühəndisliyi'},
+    {ad:'Vaqif Quliyev',mekteb:'167 saylı tam orta məktəb',inf:'20/30',qebul:'315',univ:'Sumqayıt Dövlət Universiteti (SDU) - Proseslərin avtomatlaşdırılması mühəndisliyi'},
+    {ad:'İmran Məcidli',mekteb:'Akademik Zərifə Əliyeva adına lisey',inf:'19/30',qebul:'560',univ:'Orta Doğu Texniki Universiteti (ODTÜ) - Kompüter mühəndisliyi'},
+    {ad:'Xədicə Kazımova',mekteb:'36 saylı tam orta məktəb',inf:'18/30',qebul:'512',univ:'Xəzər Universiteti - İnformasiya təhlükəsizliyi'},
+    {ad:'Fidan Qəzənfərli',mekteb:'Bakı şəhəri Fizika, riyaziyyat və informatika təmayüllü respublika lisey',inf:'18/30',qebul:'470.4',univ:'Fransa-Azərbaycan Universiteti (UFAZ) - Geofizika mühəndisliyi'},
+    {ad:'Səbuhi Cəlilov',mekteb:'207 saylı tam orta məktəb',inf:'16/30',qebul:'327',univ:'Qərbi Kaspi Universiteti - Kompüter elmləri (tədris ingilis dilində)'},
+    {ad:'Kifayət Əsədli',mekteb:'2 saylı Texniki Humanitar Lisey',inf:'14/30',qebul:'380.1',univ:'Azərbaycan Dövlət Neft və Sənaye Universiteti (ADNSU) - Proseslərin avtomatlaşdırılması mühəndisliyi'}
+  ],
   2026:[
     {ad:'Əhməd Xalıqzadə',mekteb:'Bakı şəhəri Akademik Zərifə Əliyeva adına lisey',inf:'27/30',qebul:'662.1',univ:'Bakı Ali Neft Məktəbi (BANM) - Data analitikası (tədris ingilis dilində)'},
-    {ad:'Məmmədov Kərim',mekteb:'Akademik Zərifə Əliyeva adına lisey',inf:'27/30',qebul:'650.1',univ:'Bakı Ali Neft Məktəbi (BANM) - Proseslərin avtomatlaşdırılması mühəndisliyi'},
-    {ad:'Xəzər Həsənli İlqar',mekteb:'Akademik Zərifə Əliyeva adına lisey',inf:'27/30',qebul:'637.2',univ:'Fransa-Azərbaycan Universiteti (UFAZ) - Kompüter elmləri (tədris ingilis dilində)'},
+    {ad:'Kərim Məmmədov',mekteb:'Akademik Zərifə Əliyeva adına lisey',inf:'27/30',qebul:'650.1',univ:'Bakı Ali Neft Məktəbi (BANM) - Proseslərin avtomatlaşdırılması mühəndisliyi'},
+    {ad:'Xəzər Həsənli',mekteb:'Akademik Zərifə Əliyeva adına lisey',inf:'27/30',qebul:'637.2',univ:'Fransa-Azərbaycan Universiteti (UFAZ) - Kompüter elmləri (tədris ingilis dilində)'},
     {ad:'Ömər Ələkbərli',mekteb:'Bakı şəhəri Fizika, riyaziyyat və informatika təmayüllü respublika lisey',inf:'27/30',qebul:'614',univ:'Bakı Ali Neft Məktəbi (BANM) - Proseslərin avtomatlaşdırılması mühəndisliyi (tədris ingilis dilində)'},
     {ad:'Minayə Rəsullu',mekteb:'Şəki şəhəri 10 saylı tam orta məktəb',inf:'27/30',qebul:'543',univ:'Azərbaycan Texniki Universiteti (AzTU) - Data analitikası (tədris ingilis dilində)'},
     {ad:'Zəhra Həsənova',mekteb:'13 saylı tam orta məktəb',inf:'27/30',qebul:'585.4',univ:'Fransa-Azərbaycan Universiteti (UFAZ) - Kompüter elmləri (tədris ingilis dilində)'},
-    {ad:'Xəlilova Səbinə',mekteb:'Akademik Zərifə Əliyeva adına lisey',inf:'26/30',qebul:'651.1',univ:'Bakı Ali Neft Məktəbi (BANM) - Data analitikası (tədris ingilis dilində)'},
+    {ad:'Səbinə Xəlilova',mekteb:'Akademik Zərifə Əliyeva adına lisey',inf:'26/30',qebul:'651.1',univ:'Bakı Ali Neft Məktəbi (BANM) - Data analitikası (tədris ingilis dilində)'},
     {ad:'Ruslan İslamov',mekteb:'240 saylı tam orta məktəb',inf:'26/30',qebul:'562.2',univ:'Azərbaycan Dövlət İqtisad Universiteti (UNEC) - Kompüter mühəndisliyi'},
-    {ad:'İsmayılzadə Xanım',mekteb:'Heydər Əliyev adına lisey',inf:'26/30',qebul:'493',univ:'Xəzər Universiteti - Kompüter mühəndisliyi (tədris ingilis dilində)'},
+    {ad:'Xanım İsmayılzadə',mekteb:'Heydər Əliyev adına lisey',inf:'26/30',qebul:'493',univ:'Xəzər Universiteti - Kompüter mühəndisliyi (tədris ingilis dilində)'},
     {ad:'Mehdi Qarayev',mekteb:'53 saylı tam orta məktəb',inf:'26/30',qebul:'318.5',univ:'Azərbaycan Texniki Universiteti (AzTU) - Proqram təminatı mühəndisliyi'},
-    {ad:'Əliyev İsmət',mekteb:'158 saylı tam orta məktəb',inf:'25/30',qebul:'475',univ:'Azərbaycan Texniki Universiteti (AzTU) - İnformasiya təhlükəsizliyi'},
+    {ad:'İsmət Əliyev',mekteb:'158 saylı tam orta məktəb',inf:'25/30',qebul:'475',univ:'Azərbaycan Texniki Universiteti (AzTU) - İnformasiya təhlükəsizliyi'},
     {ad:'Səbuhi Cabbarlı',mekteb:'Akademik Zərifə Əliyeva adına lisey',inf:'24/30',qebul:'491.5',univ:'Bakı Mühəndislik Universiteti (BMU) - İnformasiya təhlükəsizliyi'},
     {ad:'Ofelya Mənsumova',mekteb:'Bakı şəhəri Akif Abdullayev adına 211 saylı tam orta məktəb',inf:'23/30',qebul:'399.4',univ:'Bakı Mühəndislik Universiteti (BMU) - Kompüter mühəndisliyi'},
     {ad:'Nərgiz Qəmbərova',mekteb:'291 saylı ekologiya lisey',inf:'20/30',qebul:'476',univ:'Azərbaycan Dövlət Neft və Sənaye Universiteti (ADNSU) - İnformasiya texnologiyaları'},
@@ -758,7 +793,7 @@ const ALUMNI={
     {ad:'Səid Hüseyn',mekteb:'Fizika, riyaziyyat və informatika təmayüllü lisey',inf:'19/30',qebul:'545.8',univ:'Bakı Mühəndislik Universiteti (BMU)- Kompüter mühəndisliyi (tədris ingilis dilində)'},
     {ad:'Aylin Səfərova',mekteb:'83 saylı lisey',inf:'17/30',qebul:'401.5',univ:'Azərbaycan Memarlıq və İnşaat Universitetinin (AZMİU) - İnformasiya texnologiyaları'},
     {ad:'Ömər Mirzəzadə',mekteb:'Məktəb lisey kompleksi',inf:'14/30',qebul:'310',univ:'Sumqayıt Dövlət Universiteti (SDU)- Kompüter mühəndisliyi'},
-    {ad:'Əlizadə Bahadır',mekteb:'Akademik Zərifə Əliyeva adına lisey',inf:'',qebul:'604.9',univ:'Fransa-Azərbaycan Universiteti (UFAZ) - Kompüter elmləri (tədris ingilis dilində)'}
+    {ad:'Bahadır Əlizadə',mekteb:'Akademik Zərifə Əliyeva adına lisey',inf:'',qebul:'604.9',univ:'Fransa-Azərbaycan Universiteti (UFAZ) - Kompüter elmləri (tədris ingilis dilində)'}
   ],
   2027:[]
 };
