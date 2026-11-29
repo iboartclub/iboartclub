@@ -69,8 +69,8 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:26px 0 34px
 .call.alt{background:transparent;color:#fff;border:2px solid var(--gold)}
 .g{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:8px 0}
 .bd{font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:20px;white-space:nowrap}
-.bd.full{background:#a3a3a2;color:#363534}
-.bd.last{background:#56e8b2;color:#067d3e}
+.bd.full{background:#fde8e8;color:#b42318}
+.bd.last{background:#fff4cc;color:#8a5a00}
 .bd.open{background:#e3f6e8;color:#1a7f37}
 .calc{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .res{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}
@@ -83,6 +83,14 @@ summary{cursor:pointer;font-weight:700}
 a.card{display:block;text-decoration:none;color:inherit}
 .rk{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;background:var(--gold);color:var(--navy);border-radius:7px;font-weight:700;margin-right:12px}
 .bd.sc{background:var(--gold);color:var(--navy)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chips .tab-btn,.chips .tab-btn:first-child,.chips .tab-btn:last-child{border-radius:22px;padding:8px 16px}
+.nw{margin:12px 0}
+.nw img{display:block;width:100%;max-width:520px;border-radius:10px;margin-top:10px}
+.an{border-color:var(--gold)}
+.stp table{border-collapse:collapse;margin:8px 0;width:100%}
+.stp th,.stp td{border:1px solid var(--line);padding:4px 8px;text-align:center}
+.stp p{margin:6px 0;word-break:break-all}
 @media(max-width:560px){form{grid-template-columns:1fr}}
 </style>
 </head>
@@ -99,10 +107,11 @@ a.card{display:block;text-decoration:none;color:inherit}
   <nav class="nav">
     <a href="#hazirliq">Hazırlıq</a>
     <a href="#exam">İmtahan</a>
-    <a href="#calc">Kalkulyator</a>
+    <a href="#calc">Kalkulyatorlar</a>
     <a href="#results">Nəticələr</a>
+    <a href="#alumni">Məzunlar</a>
     <a href="#materials">Materiallar</a>
-    <a href="#news">Xəbərlər</a>
+    <a href="#announce">Elan və xəbər</a>
     <a href="#about">Haqqımızda</a>
   </nav>
 
@@ -188,10 +197,33 @@ a.card{display:block;text-decoration:none;color:inherit}
     </div>
   </section>
 
+  <section id="base">
+    <h2>Say sistemləri</h2>
+    <p class="muted">2-dən 40-a qədər say sistemləri arasında çevirmə. Mənfi və kəsr ədədlər də olur.</p>
+    <div class="form-section active">
+      <div class="calc">
+        <label class="full">Ədəd<input type="text" id="bn" placeholder="məsələn: 255" autocomplete="off" autocapitalize="off"></label>
+        <label>Hansı sistemdən<select id="bf"></select></label>
+        <label>Hansı sistemə<select id="bt"></select></label>
+      </div>
+      <button class="back" id="bs" type="button">⇅ Sistemləri dəyiş</button>
+      <p class="err" id="be"></p>
+      <div class="res"><div class="tot"><small>Nəticə</small><b id="br" style="word-break:break-all;font-size:1.4rem">—</b></div></div>
+      <details open><summary>Hesablama addımları</summary><div class="stp" id="bsteps"></div></details>
+      <p class="muted">Rəqəmlər: 0-9 və A-Z (10-35). 37-40 sistemlərində kiçik a, b, c, d hərfləri 36, 37, 38, 39 deməkdir.</p>
+    </div>
+  </section>
+
   <section id="results">
     <h2>Nəticələr</h2>
-    <p class="muted" id="rtitle"></p>
+    <div class="chips" id="rtabs"></div>
     <div id="top5"></div>
+  </section>
+
+  <section id="alumni">
+    <h2>Məzunlarımız</h2>
+    <div class="chips" id="ytabs"></div>
+    <div id="alist"></div>
   </section>
 
   <section id="materials">
@@ -200,9 +232,14 @@ a.card{display:block;text-decoration:none;color:inherit}
     <div class="cards" id="mats"></div>
   </section>
 
+  <section id="announce">
+    <h2>Elanlar</h2>
+    <div id="annlist"></div>
+  </section>
+
   <section id="news">
     <h2>Xəbərlər</h2>
-    <div class="cards" id="newslist"><p class="muted">Yüklənir...</p></div>
+    <div id="newslist"></div>
     <p class="muted gap">Yeni qruplar, elanlar və faydalı materiallar üçün sosial şəbəkə hesablarımızı izləyin.</p>
     <div class="social" id="social">
       <a href="https://instagram.com/iboartclub" target="_blank">Instagram</a>
@@ -351,17 +388,85 @@ async function handleSubmit(e,type){
     btn.textContent=err.message==='size'?'Fayl 3 MB-dan böyükdür':'Alınmadı, yenidən cəhd edin';
   }
 }
-async function loadNews(){
-  var box=document.getElementById('newslist');
-  if(!API){box.innerHTML='<p class="muted">Hələlik yeni xəbər yoxdur.</p>';return}
-  try{
-    var r=await (await fetch(API)).json();
-    box.innerHTML=r.news.length?r.news.map(function(n){
-      return '<div class="card"><small class="muted">'+esc(n.date)+'</small><h3>'+esc(n.title)+'</h3><p class="muted" style="white-space:pre-line">'+esc(n.text)+'</p></div>';
-    }).join(''):'<p class="muted">Hələlik yeni xəbər yoxdur.</p>';
-  }catch(err){box.innerHTML='<p class="muted">Xəbərləri yükləmək alınmadı.</p>'}
+const NEWS=[
+  {type:'xəbər',date:'',title:'Mövzu Sınaq İmtahanı - 1 keçirildi',text:'İmtahanın Top 5 nəticələri “Nəticələr” bölməsində paylaşılıb.',img:[]}
+];
+// Elan nümunəsi: {type:'elan',date:'15.12.2026',title:'Qəbul imtahanı',text:'Tarix və yer',img:[]},
+// Şəkil nümunəsi: img:['sinaq1.jpg','sinaq2.jpg'] (şəkli repo-ya yüklə, adı boşluqsuz və ingilis hərfləri ilə olsun)
+function loadNews(){
+  function card(n){
+    return '<div class="card nw'+(n.type==='elan'?' an':'')+'">'+(n.date?'<small class="muted">'+esc(n.date)+'</small>':'')+'<h3>'+esc(n.title)+'</h3><p class="muted" style="white-space:pre-line">'+esc(n.text)+'</p>'+(n.img||[]).map(function(s){return '<img src="'+esc(s)+'" alt="" loading="lazy">'}).join('')+'</div>';
+  }
+  function fill(id,isElan,empty){
+    var items=NEWS.filter(function(n){return (n.type==='elan')===isElan});
+    document.getElementById(id).innerHTML=items.map(card).join('')||'<p class="muted">'+empty+'</p>';
+  }
+  fill('annlist',true,'Hələlik elan yoxdur.');
+  fill('newslist',false,'Hələlik yeni xəbər yoxdur.');
 }
 loadNews();
+const DIG='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcd';
+function bParse(s,b){
+  s=s.replace(',','.');
+  var neg=s[0]==='-';
+  if(neg)s=s.slice(1);
+  if(b<=36)s=s.toUpperCase();
+  var p=s.split('.');
+  if(p.length>2||!(p[0]+(p[1]||'')))return null;
+  var a=p.map(function(x){return x.split('').map(function(ch){return DIG.indexOf(ch)})});
+  var bad=a.some(function(r){return r.some(function(v){return v<0||v>=b})});
+  return bad?null:{neg:neg,ip:a[0],fp:a[1]||[]};
+}
+function bBig(a,b){return a.reduce(function(n,v){return n*BigInt(b)+BigInt(v)},0n)}
+function bStr(n,c){
+  if(n===0n)return '0';
+  var s='',B=BigInt(c);
+  while(n>0n){s=DIG[Number(n%B)]+s;n=n/B}
+  return s;
+}
+function bFrac(num,den,c){
+  var s='',B=BigInt(c);
+  while(num>0n&&s.length<20){num*=B;s+=DIG[Number(num/den)];num%=den}
+  return {s:s,exact:num===0n};
+}
+function bTable(h,rows){
+  return '<table><tr>'+h.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr>'+rows.map(function(r){return '<tr>'+r.map(function(x){return '<td>'+x+'</td>'}).join('')+'</tr>'}).join('')+'</table>';
+}
+function bConvert(raw,b,c){
+  if(!raw)return {res:'—',steps:'',err:''};
+  if(raw.length>60)return {res:'—',steps:'',err:'Ədəd çox uzundur.'};
+  var p=bParse(raw,b);
+  if(!p)return {res:'—',steps:'',err:'Ədəd '+b+'-lıq sistemə uyğun deyil.'};
+  var I=bBig(p.ip,b),num=bBig(p.fp,b),den=BigInt(b)**BigInt(p.fp.length);
+  var d=bFrac(num,den,10),f=bFrac(num,den,c),neg=p.neg&&(I>0n||num>0n)?'-':'';
+  var dec=neg+bStr(I,10)+(d.s?'.'+d.s:'')+(d.exact?'':' ≈');
+  var res=neg+bStr(I,c)+(f.s?'.'+f.s:'')+(f.exact?'':' ≈');
+  var steps='',k=1;
+  if(b!==10){
+    var terms=p.ip.map(function(v,i){return DIG[v]+'×'+b+'<sup>'+(p.ip.length-1-i)+'</sup>'}).concat(p.fp.map(function(v,i){return DIG[v]+'×'+b+'<sup>−'+(i+1)+'</sup>'}));
+    steps+='<p><b>'+(k++)+') Onluq sistemə:</b><br>'+terms.join(' + ')+' = '+dec+'</p>';
+  }
+  if(c!==10){
+    var rows=[],n=I,B=BigInt(c);
+    while(n>0n){var r=Number(n%B);rows.push([n+' ÷ '+c,n/B,DIG[r]+(r>9?' ('+r+')':'')]);n=n/B}
+    steps+='<p><b>'+(k++)+') '+c+'-lıq sistemə:</b> tam hissə təkrar '+c+'-ə bölünür, qalıqlar sondan əvvələ oxunur.</p>'+(rows.length?bTable(['Bölmə','Qismət','Qalıq'],rows):'');
+    if(f.s)steps+='<p>Kəsr hissə təkrar '+c+'-ə vurulur, hər dəfə tam hissə rəqəm olur və yuxarıdan aşağı oxunur.</p>';
+  }
+  return {res:res,steps:steps,err:''};
+}
+(function(){
+  var bn=document.getElementById('bn'),bf=document.getElementById('bf'),bt=document.getElementById('bt');
+  for(var i=2;i<=40;i++){bf.add(new Option(i,i));bt.add(new Option(i,i))}
+  bf.value='10';bt.value='2';
+  function run(){
+    var r=bConvert(bn.value.trim(),+bf.value,+bt.value);
+    document.getElementById('be').textContent=r.err;
+    document.getElementById('br').textContent=r.res;
+    document.getElementById('bsteps').innerHTML=r.steps;
+  }
+  [bn,bf,bt].forEach(function(el){el.addEventListener('input',run)});
+  document.getElementById('bs').onclick=function(){var x=bf.value;bf.value=bt.value;bt.value=x;run()};
+})();
 function goBack(btn){
   var sec=btn.closest('.form-section');
   sec.querySelector('form').style.display='';
@@ -371,7 +476,7 @@ const FORM='https://forms.gle/LN59SDEWWbNEyKNP9';
 const STATUS={full:'Qrup tamamlanıb',last:'Son 1 yer',open:'Yer var'};
 const GROUPS=[
   {d:'I-IV günlər',t:'14:30-16:00',c:'XI siniflər',s:'full'},
-  {d:'I-IV günlər',t:'16:30-18:00',c:'X siniflər',s:'full'},
+  {d:'I-IV günlər',t:'16:30-18:00',c:'X siniflər',s:'last'},
   {d:'II-V günlər',t:'14:30-16:00',c:'XI siniflər',s:'full'},
   {d:'II-V günlər',t:'16:30-18:00',c:'X siniflər',s:'last'},
   {d:'II-IV günlər (onlayn)',t:'19:00-20:30',c:'X-XI siniflər',s:'full'}
@@ -388,12 +493,40 @@ document.getElementById('groups').innerHTML=GROUPS.map(function(g){
 document.getElementById('mats').innerHTML=MATERIALS.map(function(m){
   return '<a class="card" href="'+esc(m.u)+'" target="_blank"><h3>'+esc(m.t)+'</h3><p class="muted">'+esc(m.d)+'</p></a>';
 }).join('');
-const TOP={title:'Mövzu Sınaq İmtahanı - 1',list:[['Cavid Abbasov','93.18'],['Uğur Həsənli','92.42'],['Ülvi Əsədli','90.91'],['İlqarə Nəbiyeva','87.88'],['Əsma Abaslı','87.88']]};
-document.getElementById('rtitle').textContent=TOP.title+' · Top 5';
-document.getElementById('top5').innerHTML=TOP.list.map(function(r,i){  
-  return '<div class="g"><div><span class="rk">'+(i+1)+'</span><b>'+esc(r[0])+'</b></div><span class="bd sc">'+esc(r[1])+'/100</span></div>';
-}).join('');
-  
+const TOPS=[
+  {title:'MSİ-1',list:[['Cavid Abbasov','93.18'],['Uğur Həsənli','92.42'],['Ülvi Əsədli','90.91'],['İlqarə Nəbiyeva','87.88'],['Əsma Abaslı','87.88']]}
+];
+// Məzun nümunəsi: {ad:'Ad Soyad',mekteb:'Məktəb',inf:'95',qebul:'650',univ:'Universitet - İxtisas',format:'Əyani'},
+const ALUMNI={
+  2023:[],
+  2024:[],
+  2025:[],
+  2026:[],
+  2027:[]
+};
+function tabs(boxId,labels,onPick){
+  var box=document.getElementById(boxId);
+  box.innerHTML=labels.map(function(l,i){return '<button class="tab-btn" data-i="'+i+'">'+esc(l)+'</button>'}).join('');
+  var btns=Array.prototype.slice.call(box.querySelectorAll('.tab-btn'));
+  function pick(i){
+    btns.forEach(function(b,j){b.classList.toggle('active',i===j)});
+    onPick(i);
+  }
+  btns.forEach(function(b,i){b.onclick=function(){pick(i)}});
+  pick(0);
+}
+tabs('rtabs',TOPS.map(function(x){return x.title+' · Top 5'}),function(i){
+  document.getElementById('top5').innerHTML=TOPS[i].list.map(function(r,k){
+    return '<div class="g"><div><span class="rk">'+(k+1)+'</span><b>'+esc(r[0])+'</b></div><span class="bd sc">'+esc(r[1])+'/100</span></div>';
+  }).join('');
+});
+var years=Object.keys(ALUMNI);
+tabs('ytabs',years.map(function(y){return 'Məzun '+y}),function(i){
+  var list=ALUMNI[years[i]];
+  document.getElementById('alist').innerHTML=list.length?'<div class="cards">'+list.map(function(s){
+    return '<div class="card"><h3>'+esc(s.ad)+'</h3><p class="muted">'+esc(s.mekteb)+'</p><p>İnformatika balı: <b>'+esc(s.inf)+'</b> · Qəbul balı: <b>'+esc(s.qebul)+'</b></p><p>'+esc(s.univ)+'</p><p class="muted">Hazırlıq: '+esc(s.format)+'</p></div>';
+  }).join('')+'</div>':'<p class="muted">Bu il üçün məlumat tezliklə əlavə olunacaq.</p>';
+});
 document.getElementById('prog').href=wa('Salam, proqramlaşdırma kursları barədə məlumat almaq istəyirəm.');
 function num(id){var v=document.getElementById(id).value;return v===''?0:parseFloat(v)}
 function calc(){
