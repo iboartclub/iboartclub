@@ -532,7 +532,7 @@ loadNews();
    {ad:'Ad Soyad',ixtisas:'İnformatika müəllimi',sekil:'ad.jpg',haqqinda:'Qısa tanışlıq mətni',melumat:[['Təhsil','...'],['Təcrübə','...']]}
    sekil: şəkli repo-ya yüklə, adı boşluqsuz və ingilis hərfləri ilə olsun. Boş qalsa, adın baş hərfləri göstərilir. */
 const TEACHERS=[
-  {ad:'Zəka İbrahimov',ixtisas:'İnformatika müəllimi',sekil:'',haqqinda:'',melumat:[]}
+  {ad:'Zəka İbrahimov',ixtisas:'İnformatika müəllimi',sekil:'zeka.jpg',haqqinda:'',melumat:[]}
 ];
 function initials(n){return n.split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w.charAt(0)}).join('').toLocaleUpperCase('az')}
 function avatar(t,lg){return '<span class="av'+(lg?' lg':'')+'"><span>'+esc(initials(t.ad))+'</span>'+(t.sekil?'<img src="'+esc(t.sekil)+'" alt="" onerror="this.remove()">':'')+'</span>'}
