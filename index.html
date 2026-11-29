@@ -97,6 +97,21 @@ a.card{display:block;text-decoration:none;color:inherit}
 .stp th,.stp td{border:1px solid var(--line);padding:4px 8px;text-align:center}
 .stp p{margin:6px 0;word-break:break-all}
 @media(max-width:560px){form{grid-template-columns:1fr}}
+
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:12px}
+.gi{padding:0;border:0;border-radius:10px;overflow:hidden;aspect-ratio:1;cursor:zoom-in;background:var(--line)}
+.nw .gi img{margin:0;max-width:none;width:100%;height:100%;border-radius:0;object-fit:cover}
+.gi:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+dialog.ldlg{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:#fff}
+dialog.ldlg::backdrop{background:rgba(0,0,0,.9)}
+.lb{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.lb img{max-width:94vw;max-height:82vh;object-fit:contain;border-radius:8px}
+.lbtn{position:absolute;background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:50%;width:46px;height:46px;font-size:1.8rem;line-height:1;cursor:pointer;font-family:inherit}
+.lbtn:hover{background:rgba(255,255,255,.3)}
+#lprev{left:10px;top:50%;transform:translateY(-50%)}
+#lnext{right:10px;top:50%;transform:translateY(-50%)}
+#lclose{right:10px;top:calc(10px + env(safe-area-inset-top,0px))}
+#lcnt{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;font-size:.9rem;opacity:.85}
 [hidden]{display:none!important}
 :root{--tbh:59px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:30}
@@ -377,6 +392,7 @@ dialog.tdlg::backdrop{background:rgba(3,20,45,.6)}
     <details><summary>Əlaqə</summary><p class="muted">Telefon: <a href="tel:+994553181929">055 318 19 29</a><br>Məkan: Bakı şəhəri, Elmlər m/s yaxınlığı, Hüseyn Cavid prospekti 253-cü məhəllə</p></details>
   </section>
 </main>
+<dialog id="ldlg" class="ldlg" aria-label="Şəkil"><div class="lb"><img id="limg" alt=""><button type="button" class="lbtn" id="lprev" aria-label="Əvvəlki">‹</button><button type="button" class="lbtn" id="lnext" aria-label="Sonrakı">›</button><button type="button" class="lbtn" id="lclose" aria-label="Bağla">×</button><span id="lcnt"></span></div></dialog>
 <dialog id="tdlg" class="tdlg" aria-labelledby="tdn"><div class="td" id="tdbox"></div></dialog>
 
 
@@ -518,14 +534,19 @@ async function handleSubmit(e,type){
   }
 }
 const NEWS=[
-  {type:'xəbər',date:'',title:'Mövzu Sınaq İmtahanı - 1 keçirildi',text:'İmtahanın Top 5 nəticələri “Nəticələr” bölməsində paylaşılıb.',img:[]}
+  {type:'elan',date:'',title:'Mövzu Sınaq İmtahanı - 2 (MSİ-2)',text:'Dekabr ayının ilk yarısında 2-ci Mövzu Sınaq İmtahanı keçiriləcək (MSİ-2).',img:[]},
+  {type:'xəbər',date:'',title:'Şagirdlərimizlə səhər yeməyində görüşdük',text:'Şagirdlərimizlə səhər yeməyində görüşdük.',img:['seher-1.jpg', 'seher-2.jpg', 'seher-3.jpg', 'seher-4.jpg']},
+  {type:'xəbər',date:'',title:'Mövzu Sınaq İmtahanı - 1 keçirildi',text:'İmtahanın Top 5 nəticələri “Nəticələr” bölməsində paylaşılıb.',img:['msi1-1.jpg', 'msi1-2.jpg', 'msi1-3.jpg', 'msi1-4.jpg', 'msi1-5.jpg']}
 ];
-// Elan nümunəsi: {type:'elan',date:'15.12.2026',title:'Qəbul imtahanı',text:'Tarix və yer',img:[]},
-// Şəkil nümunəsi: img:['sinaq1.jpg','sinaq2.jpg'] (şəkli repo-ya yüklə, adı boşluqsuz və ingilis hərfləri ilə olsun)
+// Yeni elan/xəbər əlavə etmək üçün siyahının BAŞINA (ən yeni yuxarıda görünür) bir sətir yaz:
+// {type:'elan',date:'15.12.2026',title:'Başlıq',text:'Mətn',img:[]},   (type: 'elan' və ya 'xəbər')
+// Şəkillər: img:['msi1-1.jpg','msi1-2.jpg','msi1-3.jpg','msi1-4.jpg','msi1-5.jpg']
+// Şəkil sayı məhdud deyil (5, 10 və ya daha çox). Şəkilləri repo-ya yüklə, adları boşluqsuz və ingilis hərfləri ilə olsun.
+// Kiçik şəkillər kimi görünür, üzərinə basanda böyüyür, oxlarla və ya sürüşdürərək keçmək olur.
 function loadNews(){
   function card(n){
     var elan=n.type==='elan';
-    return '<div class="card nw'+(elan?' an':'')+'"><div class="nm"><span class="bd '+(elan?'sc':'nw-x')+'">'+(elan?'Elan':'Xəbər')+'</span>'+(n.date?'<small class="muted">'+esc(n.date)+'</small>':'')+'</div><h3>'+esc(n.title)+'</h3><p class="muted" style="white-space:pre-line">'+esc(n.text)+'</p>'+(n.img||[]).map(function(s){return '<img src="'+esc(s)+'" alt="" loading="lazy">'}).join('')+'</div>';
+    return '<div class="card nw'+(elan?' an':'')+'"><div class="nm"><span class="bd '+(elan?'sc':'nw-x')+'">'+(elan?'Elan':'Xəbər')+'</span>'+(n.date?'<small class="muted">'+esc(n.date)+'</small>':'')+'</div><h3>'+esc(n.title)+'</h3><p class="muted" style="white-space:pre-line">'+esc(n.text)+'</p>'+((n.img||[]).length?'<div class="gal">'+n.img.map(function(s,j){return '<button type="button" class="gi" data-n="'+NEWS.indexOf(n)+'" data-i="'+j+'" aria-label="Şəkil '+(j+1)+'"><img src="'+esc(s)+'" alt="" loading="lazy" onerror="this.parentNode.remove()"></button>'}).join('')+'</div>':'')+'</div>';
   }
   var EMPTY=['Hələlik elan və xəbər yoxdur.','Hələlik elan yoxdur.','Hələlik yeni xəbər yoxdur.'];
   tabs('ntabs',['Hamısı','Elanlar','Xəbərlər'],function(i){
@@ -534,6 +555,24 @@ function loadNews(){
   });
 }
 loadNews();
+(function(){
+  var dlg=document.getElementById('ldlg'),im=document.getElementById('limg'),ct=document.getElementById('lcnt'),cur=[],k=0,x0=null;
+  function show(){im.src=cur[k];ct.textContent=(k+1)+' / '+cur.length;document.getElementById('lprev').hidden=document.getElementById('lnext').hidden=cur.length<2}
+  function go(d){k=(k+d+cur.length)%cur.length;show()}
+  function close(){if(dlg.close)dlg.close();else dlg.removeAttribute('open')}
+  document.getElementById('newslist').addEventListener('click',function(e){
+    var b=e.target.closest('.gi');if(!b)return;
+    cur=NEWS[+b.dataset.n].img;k=+b.dataset.i;show();
+    if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+  });
+  document.getElementById('lprev').onclick=function(e){e.stopPropagation();go(-1)};
+  document.getElementById('lnext').onclick=function(e){e.stopPropagation();go(1)};
+  document.getElementById('lclose').onclick=close;
+  dlg.addEventListener('click',function(e){if(e.target===dlg||e.target.classList.contains('lb'))close()});
+  dlg.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')go(-1);else if(e.key==='ArrowRight')go(1)});
+  dlg.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  dlg.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>50&&cur.length>1)go(d<0?1:-1)});
+})();
 
 /* ===== Müəllimlər =====
    Yeni müəllim əlavə etmək üçün siyahıya bir sətir əlavə et:
