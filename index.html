@@ -54,7 +54,9 @@ input:focus,select:focus{outline:2px solid var(--gold);border-color:var(--gold)}
 .social{display:flex;flex-wrap:wrap;gap:10px}
 .social a{background:var(--navy);color:#fff;text-decoration:none;font-weight:700;padding:10px 20px;border-radius:25px}
 .social a:hover{background:#0a4aa8}
-footer{text-align:center;color:var(--muted);font-size:.85rem;padding:26px 0 34px}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:26px 16px 34px}
+footer .social{justify-content:center;margin:12px 0 18px}
+footer p{margin:0}
 .err{color:#e5484d;font-weight:600}
 .tk{border:2px dashed var(--gold);border-radius:14px;padding:18px;margin-top:16px;background:var(--bg)}
 .tk h3{margin:0 0 10px;letter-spacing:1px}
@@ -213,7 +215,7 @@ dialog.tdlg::backdrop{background:rgba(3,20,45,.6)}
     </div>
     <h3 class="gap">Qruplar</h3>
     <div id="groups"></div>
-    <p class="muted">Məkan: Bakı şəhəri, Elmlər metrosu yaxınlığı · <a href="https://www.google.com/maps/search/?api=1&query=Elml%C9%99r+metrosu+Bak%C4%B1" target="_blank">Xəritədə aç</a></p>
+    <p class="muted">Məkan: Bakı şəhəri, Elmlər m/s yaxınlığı, Hüseyn Cavid prospekti 253-cü məhəllə · <a href="https://www.google.com/maps/search/?api=1&query=Elml%C9%99r+metrosu%2C+H%C3%BCseyn+Cavid+prospekti%2C+253-c%C3%BC+m%C9%99h%C9%99ll%C9%99%2C+Bak%C4%B1" target="_blank">Xəritədə aç</a></p>
     <a class="wa-btn" href="https://forms.gle/LN59SDEWWbNEyKNP9" target="_blank">Hazırlığa yazıl</a>
     <p class="muted">Qeydiyyatı valideyn doldurur. Günlər, saatlar və məkan uyğundursa formada "Razıyam" seçimi ilə qeydiyyat tamamlanır.</p>
     <p class="muted">Proqramlaşdırma kursları (Python, C++, Veb) üçün <a id="prog" target="_blank">WhatsApp-a yazın</a>.</p>
@@ -363,15 +365,6 @@ dialog.tdlg::backdrop{background:rgba(3,20,45,.6)}
     <h2>Elan və xəbərlər</h2>
     <div class="chips" id="ntabs"></div>
     <div id="newslist"></div>
-    <p class="muted gap">Yeni qruplar, elanlar və faydalı materiallar üçün sosial şəbəkə hesablarımızı izləyin.</p>
-    <div class="social" id="social">
-      <a href="https://instagram.com/iboartclub" target="_blank">Instagram</a>
-      <a href="https://t.me/iboartclub" target="_blank">Telegram</a>
-      <a href="https://tiktok.com/@iboartclub" target="_blank">TikTok</a>
-      <a href="https://youtube.com/@iboartclub" target="_blank">YouTube</a>
-      <a href="https://facebook.com/iboartclub" target="_blank">Facebook</a>
-      <a href="https://whatsapp.com/channel/0029Va8Qy1pI7BeEq9hQKk0T" target="_blank">WhatsApp kanalı</a>
-    </div>
   </section>
   <section id="about" class="page">
     <h2>Haqqımızda</h2>
@@ -381,13 +374,24 @@ dialog.tdlg::backdrop{background:rgba(3,20,45,.6)}
     <details><summary>Ödəniş nə qədərdir?</summary><p class="muted">Ödəniş hər 8 dərsin əvvəlində edilir. Ənənəvi dərslər 120 AZN, onlayn dərslər 100 AZN-dir.</p></details>
     <details><summary>Qeydiyyatı kim edir?</summary><p class="muted">Valideyn Google Form vasitəsilə. Günlər, saatlar və məkan uyğundursa "Razıyam" seçimi ilə qeydiyyat tamamlanır.</p></details>
     <details><summary>Hazırlığa davam şərti varmı?</summary><p class="muted">Mərkəzin təşkil etdiyi ilk 2 sınaq imtahanının nəticəsinə əsasən ortalaması 40%-dən aşağı olan şagirdlərlə dərslərə davam edə bilməyəcəyimiz haqqında valideynlərə məlumat verilir və qərar valideynlərlə məsləhətləşərək qəbul edilir.</p></details>
-    <details><summary>Əlaqə</summary><p class="muted">Telefon: <a href="tel:+994553181929">055 318 19 29</a><br>Məkan: Bakı şəhəri, Elmlər metrosu yaxınlığı</p></details>
+    <details><summary>Əlaqə</summary><p class="muted">Telefon: <a href="tel:+994553181929">055 318 19 29</a><br>Məkan: Bakı şəhəri, Elmlər m/s yaxınlığı, Hüseyn Cavid prospekti 253-cü məhəllə</p></details>
   </section>
 </main>
 <dialog id="tdlg" class="tdlg" aria-labelledby="tdn"><div class="td" id="tdbox"></div></dialog>
 
 
-<footer>© iboArt Club Tədris Mərkəzi</footer>
+<footer>
+  <p class="muted">Yeni qruplar, elanlar və faydalı materiallar üçün sosial şəbəkə hesablarımızı izləyin.</p>
+  <div class="social" id="social">
+      <a href="https://instagram.com/iboartclub" target="_blank">Instagram</a>
+      <a href="https://t.me/iboartclub" target="_blank">Telegram</a>
+      <a href="https://tiktok.com/@iboartclub" target="_blank">TikTok</a>
+      <a href="https://youtube.com/@iboartclub" target="_blank">YouTube</a>
+      <a href="https://facebook.com/iboartclub" target="_blank">Facebook</a>
+      <a href="https://whatsapp.com/channel/0029Va8Qy1pI7BeEq9hQKk0T" target="_blank">WhatsApp kanalı</a>
+  </div>
+  <p class="copy">© iboArt Club Tədris Mərkəzi</p>
+</footer>
 
 <script>
 const PRICE='';
