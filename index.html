@@ -175,6 +175,7 @@ dialog.tdlg::backdrop{background:rgba(3,20,45,.6)}
 textarea{display:block;width:100%;min-height:230px;margin-top:5px;padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-family:monospace;font-size:.8rem}
 .yb{display:block;width:100%;text-align:left;margin:8px 0;padding:14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
 .yb:active{border-color:var(--gold)}
+#bk-box .card{margin:14px 0}
 </style>
 </head>
 <body>
@@ -304,11 +305,11 @@ textarea{display:block;width:100%;min-height:230px;margin-top:5px;padding:11px;b
     <h2>Blok imtahanı: bal hesablama</h2>
     <p class="muted">Qrupu seç, hər fənn üzrə nəticələrini yaz. Boş buraxılan xana 0 sayılır. Hər fəndə 30 tapşırıq var: 22 qapalı, 5 kodlaşdırılan, 3 yazılı. Qrupun ilk iki fənni 1,5, üçüncüsü 1 əmsalı ilə sayılır.</p>
     <div class="form-section active">
-      <label>Qrup<select id="bg"></select></label>
-      <div id="bsub"></div>
-      <p class="err" id="berr"></p>
-      <div class="res"><div class="tot"><small id="btl">Yekun bal</small><b id="bt">0.0</b></div></div>
-      <div class="stp" id="bdet"></div>
+      <label>Qrup<select id="bk-grp"></select></label>
+      <div id="bk-box"></div>
+      <p class="err" id="bk-err"></p>
+      <div class="res"><div class="tot"><small id="bk-lbl">Yekun bal</small><b id="bk-tot">0.0</b></div></div>
+      <div class="stp" id="bk-det"></div>
       <p class="muted">Nəticə təxminidir, rəsmi bal imtahan nəticəsində elan olunur.</p>
     </div>
   </section>
@@ -988,7 +989,7 @@ function bPart(d,y,b,a,w){
   return {q:q,o:o,bal:Math.round((q+o)*10)/10};
 }
 (function(){
-  var sel=document.getElementById('bg'),box=document.getElementById('bsub');
+  var sel=document.getElementById('bk-grp'),box=document.getElementById('bk-box');
   Object.keys(BG).forEach(function(k){sel.add(new Option(BG[k].n,k))});
   sel.value='ri';
   function field(k,l,mx,extra){return '<label'+(extra||'')+'>'+l+'<input type="number" data-k="'+k+'" min="0" max="'+mx+'" step="any" inputmode="decimal" placeholder="0"></label>'}
@@ -1008,10 +1009,10 @@ function bPart(d,y,b,a,w){
       tot+=r.bal*s[1];
       det+='<p>'+s[0]+': <b>'+r.bal.toFixed(1)+'</b>'+(g.s.length>1?' × '+String(s[1]).replace('.',',')+' = '+(r.bal*s[1]).toFixed(1):'')+' <span class="muted">(qapalı '+r.q.toFixed(1)+' + açıq '+r.o.toFixed(1)+')</span></p>';
     });
-    document.getElementById('berr').textContent=err;
-    document.getElementById('btl').textContent='Yekun bal ('+mx+' baldan)';
-    document.getElementById('bt').textContent=err?'—':tot.toFixed(1);
-    document.getElementById('bdet').innerHTML=err?'':det;
+    document.getElementById('bk-err').textContent=err;
+    document.getElementById('bk-lbl').textContent='Yekun bal ('+mx+' baldan)';
+    document.getElementById('bk-tot').textContent=err?'—':tot.toFixed(1);
+    document.getElementById('bk-det').innerHTML=err?'':det;
   }
   sel.addEventListener('change',build);
   box.addEventListener('input',run);
