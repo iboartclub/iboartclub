@@ -168,6 +168,13 @@ dialog.tdlg::backdrop{background:rgba(3,20,45,.6)}
   .menu .sub a{color:#fff}
   .menu .sub a:hover{background:rgba(255,255,255,.14)}
 }
+.ok{color:#1a7f37;font-weight:600}
+.ck{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.ck input{display:inline-block;width:auto;margin:4px 0 0;flex:none}
+#kb-user .card{max-width:460px}
+textarea{display:block;width:100%;min-height:230px;margin-top:5px;padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-family:monospace;font-size:.8rem}
+.yb{display:block;width:100%;text-align:left;margin:8px 0;padding:14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.yb:active{border-color:var(--gold)}
 </style>
 </head>
 <body>
@@ -179,19 +186,21 @@ dialog.tdlg::backdrop{background:rgba(3,20,45,.6)}
     <nav class="menu" id="menu" aria-label="Əsas menyu">
       <ul>
         <li><a href="#hazirliq">Hazırlıq</a></li>
-        <li><a href="#exam">İmtahan</a></li>
-        <li class="has-sub">
-          <button class="sub-btn" type="button" data-grp="calc" aria-expanded="false" aria-haspopup="true">Kalkulyatorlar</button>
-          <ul class="sub">
-            <li><a href="#calc-bal">İnformatika fənni üzrə balların hesablanması</a></li>
-            <li><a href="#calc-base">Say sistemləri: çevirmə və hesab əməlləri</a></li>
-          </ul>
-        </li>
+        <li><a href="#news">Elan və xəbərlər</a></li>
         <li><a href="#results">Sınaq imtahanı nəticələri</a></li>
         <li><a href="#alumni">Məzunlarımız</a></li>
         <li><a href="#teachers">Müəllimlərimiz</a></li>
+        <li><a href="#exam">İmtahan</a></li>
+        <li><a href="#yaris">Yarış</a></li>
+        <li><a href="#kabinet">Kabinet</a></li>
+        <li class="has-sub">
+          <button class="sub-btn" type="button" data-grp="calc" aria-expanded="false" aria-haspopup="true">Kalkulyatorlar</button>
+          <ul class="sub">
+            <li><a href="#calc-bal">Blok imtahanı: bal hesablama</a></li>
+            <li><a href="#calc-base">Say sistemləri: çevirmə və hesab əməlləri</a></li>
+          </ul>
+        </li>
         <li><a href="#materials">Materiallar</a></li>
-        <li><a href="#news">Elan və xəbərlər</a></li>
         <li><a href="#about">Haqqımızda</a></li>
       </ul>
     </nav>
@@ -208,13 +217,15 @@ dialog.tdlg::backdrop{background:rgba(3,20,45,.6)}
 
 <main class="wrap">
   <nav class="nav" data-home aria-label="Bölmələr">
-    <a href="#exam">İmtahan</a>
-    <a href="#calc">Kalkulyatorlar</a>
+    <a href="#news">Elan və xəbərlər</a>
     <a href="#results">Sınaq imtahan nəticələri</a>
     <a href="#alumni">Məzunlarımız</a>
     <a href="#teachers">Müəllimlərimiz</a>
+    <a href="#exam">İmtahan</a>
+    <a href="#yaris">Onlayn yarış</a>
+    <a href="#kabinet">Şagird kabineti</a>
+    <a href="#calc">Kalkulyatorlar</a>
     <a href="#materials">Materiallar</a>
-    <a href="#news">Elan və xəbərlər</a>
     <a href="#about">Haqqımızda</a>
   </nav>
 
@@ -283,30 +294,22 @@ dialog.tdlg::backdrop{background:rgba(3,20,45,.6)}
     <h2>Kalkulyatorlar</h2>
     <p class="muted">Lazım olan kalkulyatoru seçin.</p>
     <div class="cards">
-      <a class="card" href="#calc-bal"><h3>İnformatika fənni üzrə balların hesablanması</h3><p class="muted">Variantlı və açıq tapşırıqların nəticəsinə görə yekun bal.</p></a>
+      <a class="card" href="#calc-bal"><h3>Blok imtahanı: bal hesablama</h3><p class="muted">I (RK, Rİ), II, III (DT, TC) və IV qrup fənləri üzrə 400 ballıq blok balı.</p></a>
       <a class="card" href="#calc-base"><h3>Say sistemləri</h3><p class="muted">2-dən 40-a qədər sistemlər arasında çevirmə, toplama, çıxma, vurma və bölmə.</p></a>
     </div>
   </section>
 
   <section id="calc-bal" class="page">
     <a class="back-link" href="#calc">← Kalkulyatorlar</a>
-    <h2>İnformatika fənni üzrə balların hesablanması</h2>
-    <p class="muted">İmtahandakı nəticələrini yaz, yekun bal avtomatik hesablansın. Boş buraxılan xana 0 sayılır.</p>
+    <h2>Blok imtahanı: bal hesablama</h2>
+    <p class="muted">Qrupu seç, hər fənn üzrə nəticələrini yaz. Boş buraxılan xana 0 sayılır. Hər fəndə 30 tapşırıq var: 22 qapalı, 5 kodlaşdırılan, 3 yazılı. Qrupun ilk iki fənni 1,5, üçüncüsü 1 əmsalı ilə sayılır.</p>
     <div class="form-section active">
-      <div class="calc">
-        <label>Variantlı düz (0-22)<input type="number" id="cd" min="0" max="22" inputmode="numeric" placeholder="0"></label>
-        <label>Variantlı yanlış<input type="number" id="cy" min="0" max="22" inputmode="numeric" placeholder="0"></label>
-        <label>Variantlı boş<input type="number" id="cb" min="0" max="22" inputmode="numeric" placeholder="0"></label>
-        <label>Açıq düz (0-5)<input type="number" id="ca" min="0" max="5" inputmode="numeric" placeholder="0"></label>
-        <label class="full">Yazılı düz (0-3)<input type="number" id="cw" min="0" max="3" step="0.1" inputmode="decimal" placeholder="0"></label>
-      </div>
-      <p class="err" id="cerr"></p>
-      <div class="res">
-        <div><small class="muted">Qapalı bal</small><b id="rq">0.00</b></div>
-        <div><small class="muted">Açıq bal</small><b id="ro">0.00</b></div>
-        <div class="tot"><small>Yekun bal (100 baldan)</small><b id="rt">0.00</b></div>
-      </div>
-      <p class="muted" id="rb"></p>
+      <label>Qrup<select id="bg"></select></label>
+      <div id="bsub"></div>
+      <p class="err" id="berr"></p>
+      <div class="res"><div class="tot"><small id="btl">Yekun bal</small><b id="bt">0.0</b></div></div>
+      <div class="stp" id="bdet"></div>
+      <p class="muted">Nəticə təxminidir, rəsmi bal imtahan nəticəsində elan olunur.</p>
     </div>
   </section>
 
@@ -390,6 +393,74 @@ dialog.tdlg::backdrop{background:rgba(3,20,45,.6)}
     <details><summary>Qeydiyyatı kim edir?</summary><p class="muted">Valideyn Google Form vasitəsilə. Günlər, saatlar və məkan uyğundursa "Razıyam" seçimi ilə qeydiyyat tamamlanır.</p></details>
     <details><summary>Hazırlığa davam şərti varmı?</summary><p class="muted">Mərkəzin təşkil etdiyi ilk 2 sınaq imtahanının nəticəsinə əsasən ortalaması 40%-dən aşağı olan şagirdlərlə dərslərə davam edə bilməyəcəyimiz haqqında valideynlərə məlumat verilir və qərar valideynlərlə məsləhətləşərək qəbul edilir.</p></details>
     <details><summary>Əlaqə</summary><p class="muted">Telefon: <a href="tel:+994553181929">055 318 19 29</a><br>Məkan: Bakı şəhəri, Elmlər m/s yaxınlığı, Hüseyn Cavid prospekti 253-cü məhəllə</p></details>
+  </section>
+  <section id="kabinet" class="page">
+    <h2>Şagird kabineti</h2>
+    <p class="muted" id="kb-off" hidden>Kabinet tezliklə açılacaq.</p>
+    <div id="kb-main">
+      <div id="kb-guest">
+        <div class="tabs">
+          <button class="tab-btn active" id="tab-login" type="button">Giriş</button>
+          <button class="tab-btn" id="tab-reg" type="button">Qeydiyyat</button>
+        </div>
+        <div id="login-form" class="form-section active">
+          <form id="kb-login">
+            <div class="fg full"><label>Email<input type="email" id="li-email" autocomplete="email" required></label></div>
+            <div class="fg full"><label>Şifrə<input type="password" id="li-pass" autocomplete="current-password" required></label></div>
+            <button class="submit-btn full" type="submit">Daxil ol</button>
+          </form>
+          <button class="back" id="kb-reset" type="button">Şifrəni unutdum</button>
+          <p id="li-msg" class="err"></p>
+        </div>
+        <div id="reg-form" class="form-section">
+          <form id="kb-reg">
+            <div class="fg"><label>Ad<input type="text" id="rg-ad" autocomplete="given-name" required></label></div>
+            <div class="fg"><label>Soyad<input type="text" id="rg-soyad" autocomplete="family-name" required></label></div>
+            <div class="fg"><label>Sinif<select id="rg-sinif"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>Məzun</option></select></label></div>
+            <div class="fg"><label>İstifadəçi adı<input type="text" id="rg-un" autocomplete="username" autocapitalize="off" placeholder="məsələn: cavid_a" required></label></div>
+            <div class="fg full"><label>Email<input type="email" id="rg-email" autocomplete="email" required></label></div>
+            <div class="fg full"><label>Şifrə (ən azı 8 simvol)<input type="password" id="rg-pass" autocomplete="new-password" minlength="8" required></label></div>
+            <label class="ck full"><input type="checkbox" id="rg-ok" required><span>Məlumatlarımın bu platformada istifadəsinə razıyam. 18 yaşdan kiçiksə, valideynimin razılığı var.</span></label>
+            <button class="submit-btn full" type="submit">Qeydiyyatdan keç</button>
+          </form>
+          <p id="rg-msg" class="err"></p>
+        </div>
+      </div>
+      <div id="kb-user" hidden>
+        <div class="card">
+          <h3 id="kb-name"></h3>
+          <p class="muted" id="kb-meta"></p>
+          <p class="muted">Tapşırıqlar, aktivlik və digər şagirdlərlə tanışlıq bölmələri tezliklə əlavə olunacaq.</p>
+          <button class="submit-btn" id="kb-out" type="button">Çıxış</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="yaris" class="page">
+    <h2>Onlayn yarış</h2>
+    <p class="muted" id="yr-login">Yarışa qoşulmaq üçün əvvəlcə <a href="#kabinet">kabinetə daxil olun</a>.</p>
+    <div id="yr-join" class="form-section active" hidden>
+      <form id="yr-form">
+        <div class="fg full"><label>Yarışın PIN kodu<input type="text" id="yr-pin" inputmode="numeric" maxlength="6" autocomplete="off" required></label></div>
+        <button class="submit-btn full" type="submit">Qoşul</button>
+      </form>
+      <p id="yr-msg" class="err"></p>
+    </div>
+    <div id="yr-box"></div>
+    <div id="yr-admin" hidden>
+      <h3>Yarışı idarə et (admin)</h3>
+      <div class="form-section active" id="yh-setup">
+        <label>Suallar (JSON)<textarea id="yh-json">{"title":"İnformatika sınaq yarışı","questions":[
+{"type":"mcq","text":"1 baytda neçə bit var?","options":["4","8","16","32","64"],"answer":1,"time":15},
+{"type":"tf","text":"Python-da 7 // 2 ifadəsinin nəticəsi 3-dür.","answer":true,"time":10},
+{"type":"match","text":"Uyğunluğu tapın","left":["Blok sxemdə romb","Blok sxemdə oval"],"right":["Başlanğıc və son","Şərt"],"answer":[1,0],"time":30},
+{"type":"open","text":"İkilik 1111 ədədinin onluq ifadəsi nədir?","answer":["15"],"time":20}
+]}</textarea></label>
+        <button class="submit-btn gap" id="yh-create" type="button">Yarış yarat</button>
+        <p id="yh-msg" class="err"></p>
+      </div>
+      <div id="yh-box"></div>
+    </div>
   </section>
 </main>
 <dialog id="ldlg" class="ldlg" aria-label="Şəkil"><div class="lb"><img id="limg" alt=""><button type="button" class="lbtn" id="lprev" aria-label="Əvvəlki">‹</button><button type="button" class="lbtn" id="lnext" aria-label="Sonrakı">›</button><button type="button" class="lbtn" id="lclose" aria-label="Bağla">×</button><span id="lcnt"></span></div></dialog>
@@ -538,11 +609,13 @@ const NEWS=[
   {type:'xəbər',date:'',title:'Şagirdlərimizlə səhər yeməyində görüşdük',text:'Şagirdlərimizlə səhər yeməyində görüşdük.',img:['seher-1.jpg', 'seher-2.jpg', 'seher-3.jpg', 'seher-4.jpg']},
   {type:'xəbər',date:'',title:'Mövzu Sınaq İmtahanı - 1 keçirildi',text:'İmtahanın Top 5 nəticələri “Nəticələr” bölməsində paylaşılıb.',img:['msi1-1.jpg', 'msi1-2.jpg', 'msi1-3.jpg', 'msi1-4.jpg', 'msi1-5.jpg']}
 ];
+NEWS.forEach(function(n){var d=n.dir?n.dir.replace(/\/*$/,'/'):'';n.img=(n.img||[]).map(function(s){return d+s})});
 // Yeni elan/xəbər əlavə etmək üçün siyahının BAŞINA (ən yeni yuxarıda görünür) bir sətir yaz:
 // {type:'elan',date:'15.12.2026',title:'Başlıq',text:'Mətn',img:[]},   (type: 'elan' və ya 'xəbər')
-// Şəkillər: img:['msi1-1.jpg','msi1-2.jpg','msi1-3.jpg','msi1-4.jpg','msi1-5.jpg']
-// Şəkil sayı məhdud deyil (5, 10 və ya daha çox). Şəkilləri repo-ya yüklə, adları boşluqsuz və ingilis hərfləri ilə olsun.
-// Kiçik şəkillər kimi görünür, üzərinə basanda böyüyür, oxlarla və ya sürüşdürərək keçmək olur.
+// Şəkillər qovluqda olanda: dir:'images/xeber/2026-12-seher-yemeyi' yaz, img-də isə yalnız fayl adlarını: img:['1.jpg','2.jpg']
+// Nümunə: {type:'xəbər',date:'05.12.2026',title:'Başlıq',text:'Mətn',dir:'images/xeber/2026-12-seher-yemeyi',img:['1.jpg','2.jpg']},
+// Qovluqsuz köhnə şəkillər (kökdə olanlar) üçün dir yazma, img:['seher-1.jpg'] kimi qalsın.
+// Şəkil sayı məhdud deyil. Adlar boşluqsuz və ingilis hərfləri ilə olsun. Kiçik şəkillər kimi görünür, üzərinə basanda böyüyür.
 function loadNews(){
   function card(n){
     var elan=n.type==='elan';
@@ -603,7 +676,7 @@ function avatar(t,lg){return '<span class="av'+(lg?' lg':'')+'"><span>'+esc(init
 })();
 
 /* ===== Menyu və səhifələr ===== */
-var ROUTES=['hazirliq','exam','calc','calc-bal','calc-base','results','alumni','teachers','materials','news','about'];
+var ROUTES=['hazirliq','exam','calc','calc-bal','calc-base','results','alumni','teachers','materials','news','about','kabinet','yaris'];
 var PARENT={'calc-bal':'calc','calc-base':'calc'};
 var tb=document.getElementById('topbar'),burger=document.getElementById('burger');
 function closeMenus(){
@@ -762,7 +835,7 @@ const GROUPS=[
   {d:'I-IV günlər',t:'14:30-16:00',c:'XI siniflər',s:'full'},
   {d:'I-IV günlər',t:'16:30-18:00',c:'X siniflər',s:'last'},
   {d:'II-V günlər',t:'14:30-16:00',c:'XI siniflər',s:'full'},
-  {d:'II-V günlər',t:'16:30-18:00',c:'X siniflər',s:'last'},
+  {d:'II-V günlər',t:'16:30-18:00',c:'X siniflər',s:'full'},
   {d:'II-IV günlər (onlayn)',t:'19:00-20:30',c:'X-XI siniflər',s:'full'}
 ];
 const MATERIALS=[
@@ -896,27 +969,276 @@ tabs('ytabs',years.map(function(y){return 'Məzun '+y}),function(i){
   }).join('')+'</div>':'<p class="muted">Bu il üçün məlumat tezliklə əlavə olunacaq.</p>';
 },Math.max(0,years.indexOf('2026')));
 document.getElementById('prog').href=wa('Salam, proqramlaşdırma kursları barədə məlumat almaq istəyirəm.');
-function num(id){var v=document.getElementById(id).value;return v===''?0:parseFloat(v)}
-function calc(){
-  var d=num('cd'),y=num('cy'),a=num('ca'),w=num('cw'),b=document.getElementById('cb').value,err='';
-  if([d,y,a,w].some(isNaN)||d<0||y<0||a<0||w<0)err='Rəqəmləri düzgün yazın.';
-  else if(d>22||y>22||d+y>22)err='Variantlı düz və yanlışın cəmi 22-dən çox ola bilməz.';
-  else if(a>5)err='Açıq düz 5-dən çox ola bilməz.';
-  else if(w>3)err='Yazılı düz 3-dən çox ola bilməz.';
-  else if(b!==''&&d+y+parseFloat(b)!==22)err='Düz, yanlış və boşun cəmi 22 olmalıdır.';
-  var ok=!err,q=(d-y/4)*100/33,o=(a+2*w)*100/33;
-  document.getElementById('cerr').textContent=err;
-  document.getElementById('rq').textContent=ok?q.toFixed(2):'—';
-  document.getElementById('ro').textContent=ok?o.toFixed(2):'—';
-  document.getElementById('rt').textContent=ok?(q+o).toFixed(2):'—';
-  document.getElementById('rb').textContent=ok&&d+y>0?'Variantlı boş: '+(22-d-y):'';
+const BG={
+  one:{n:'Tək fənn (100 bal)',s:[['Fənn',1]]},
+  rk:{n:'I qrup (RK): Riyaziyyat, Fizika, Kimya',s:[['Riyaziyyat',1.5],['Fizika',1.5],['Kimya',1]]},
+  ri:{n:'I qrup (Rİ): Riyaziyyat, Fizika, İnformatika',s:[['Riyaziyyat',1.5],['Fizika',1.5],['İnformatika',1]]},
+  g2:{n:'II qrup: Riyaziyyat, Coğrafiya, Tarix',s:[['Riyaziyyat',1.5],['Coğrafiya',1.5],['Tarix',1]]},
+  dt:{n:'III qrup (DT): Azərbaycan dili, Tarix, Ədəbiyyat',s:[['Azərbaycan dili',1.5],['Tarix',1.5],['Ədəbiyyat',1]]},
+  tc:{n:'III qrup (TC): Azərbaycan dili, Tarix, Coğrafiya',s:[['Azərbaycan dili',1.5],['Tarix',1.5],['Coğrafiya',1]]},
+  g4:{n:'IV qrup: Biologiya, Kimya, Fizika',s:[['Biologiya',1.5],['Kimya',1.5],['Fizika',1]]}
+};
+function bPart(d,y,b,a,w){
+  if([d,y,a,w].some(isNaN)||d<0||y<0||a<0||w<0)return {err:'Rəqəmləri düzgün yazın.'};
+  if(d>22||y>22||d+y>22)return {err:'Qapalı düz və səhvin cəmi 22-dən çox ola bilməz.'};
+  if(a>5)return {err:'Kodlaşdırılan düz 5-dən çox ola bilməz.'};
+  if(w>3)return {err:'Yazılı bal 3-dən çox ola bilməz.'};
+  if(b!==''&&d+y+parseFloat(b)!==22)return {err:'Düz, səhv və boşun cəmi 22 olmalıdır.'};
+  var q=Math.max(0,d-y/4)*100/33,o=(a+2*w)*100/33;
+  return {q:q,o:o,bal:Math.round((q+o)*10)/10};
 }
-['cd','cy','cb','ca','cw'].forEach(function(i){document.getElementById(i).addEventListener('input',calc)});
-calc();
+(function(){
+  var sel=document.getElementById('bg'),box=document.getElementById('bsub');
+  Object.keys(BG).forEach(function(k){sel.add(new Option(BG[k].n,k))});
+  sel.value='ri';
+  function field(k,l,mx,extra){return '<label'+(extra||'')+'>'+l+'<input type="number" data-k="'+k+'" min="0" max="'+mx+'" step="any" inputmode="decimal" placeholder="0"></label>'}
+  function build(){
+    var g=BG[sel.value];
+    box.innerHTML=g.s.map(function(s){
+      return '<div class="card"><h3>'+s[0]+(g.s.length>1?' <small class="muted">× '+String(s[1]).replace('.',',')+'</small>':'')+'</h3><div class="calc">'+field('d','Qapalı düz (0-22)',22)+field('y','Qapalı səhv',22)+field('b','Qapalı boş',22)+field('a','Kodlaşdırılan düz (0-5)',5)+field('w','Yazılı (0-3)',3,' class="full"')+'</div></div>';
+    }).join('');
+    run();
+  }
+  function val(el,k){var x=el.querySelector('[data-k='+k+']').value;return x===''?0:parseFloat(x)}
+  function run(){
+    var g=BG[sel.value],tot=0,err='',det='',mx=g.s.reduce(function(a,s){return a+s[1]*100},0);
+    Array.prototype.forEach.call(box.children,function(el,i){
+      var s=g.s[i],r=bPart(val(el,'d'),val(el,'y'),el.querySelector('[data-k=b]').value,val(el,'a'),val(el,'w'));
+      if(r.err){err=err||s[0]+': '+r.err;return}
+      tot+=r.bal*s[1];
+      det+='<p>'+s[0]+': <b>'+r.bal.toFixed(1)+'</b>'+(g.s.length>1?' × '+String(s[1]).replace('.',',')+' = '+(r.bal*s[1]).toFixed(1):'')+' <span class="muted">(qapalı '+r.q.toFixed(1)+' + açıq '+r.o.toFixed(1)+')</span></p>';
+    });
+    document.getElementById('berr').textContent=err;
+    document.getElementById('btl').textContent='Yekun bal ('+mx+' baldan)';
+    document.getElementById('bt').textContent=err?'—':tot.toFixed(1);
+    document.getElementById('bdet').innerHTML=err?'':det;
+  }
+  sel.addEventListener('change',build);
+  box.addEventListener('input',run);
+  build();
+})();
 if('serviceWorker' in navigator){
   window.addEventListener('load',function(){
     navigator.serviceWorker.register('/sw.js').catch(function(){});
   });
+}
+</script>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,sendPasswordResetEmail,deleteUser} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {getFirestore,doc,getDoc,setDoc,updateDoc,onSnapshot,collection,query,where,writeBatch,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+const FB={apiKey:'',authDomain:'',projectId:'',appId:''};
+const $=id=>document.getElementById(id);
+const say=(id,m,ok)=>{const e=$(id);e.textContent=m;e.className=ok?'ok':'err'};
+const ERR={
+  'auth/email-already-in-use':'Bu email artıq qeydiyyatdan keçib.',
+  'auth/invalid-email':'Email düzgün deyil.',
+  'auth/weak-password':'Şifrə ən azı 8 simvol olmalıdır.',
+  'auth/invalid-credential':'Email və ya şifrə yanlışdır.',
+  'auth/too-many-requests':'Çox cəhd edildi, bir az sonra yenidən yoxlayın.',
+  'auth/network-request-failed':'İnternet bağlantısını yoxlayın.'
+};
+const msg=e=>ERR[e.code]||'Xəta baş verdi. Yenidən cəhd edin.';
+function tab(n){['login','reg'].forEach(x=>{$('tab-'+x).classList.toggle('active',x===n);$(x+'-form').classList.toggle('active',x===n)})}
+$('tab-login').onclick=()=>tab('login');
+$('tab-reg').onclick=()=>tab('reg');
+
+if(!FB.apiKey){
+  $('kb-off').hidden=false;
+  $('kb-main').hidden=true;
+}else{
+  const app=initializeApp(FB),auth=getAuth(app),db=getFirestore(app);
+  let busy=false;
+  async function showUser(u){
+    $('kb-guest').hidden=!!u;
+    $('kb-user').hidden=!u;
+    if(!u)return;
+    let d={};
+    try{const p=await getDoc(doc(db,'profiles',u.uid));if(p.exists())d=p.data()}catch(e){}
+    $('kb-name').textContent=((d.ad||'')+' '+(d.soyad||'')).trim()||'Şagird';
+    $('kb-meta').textContent=(d.username?'@'+d.username+' · ':'')+(d.sinif?d.sinif+' · ':'')+u.email;
+  }
+  onAuthStateChanged(auth,u=>{if(!busy)showUser(u)});
+
+  $('kb-login').onsubmit=async e=>{
+    e.preventDefault();
+    say('li-msg','');
+    try{await signInWithEmailAndPassword(auth,$('li-email').value.trim(),$('li-pass').value)}
+    catch(err){say('li-msg',msg(err))}
+  };
+  $('kb-reset').onclick=async()=>{
+    const m=$('li-email').value.trim();
+    if(!m)return say('li-msg','Əvvəlcə email yazın.');
+    try{await sendPasswordResetEmail(auth,m)}
+    catch(err){if(err.code==='auth/invalid-email')return say('li-msg',ERR[err.code])}
+    say('li-msg','Bu email qeydiyyatlıdırsa, şifrə sıfırlama linki göndərildi. Spam qovluğuna da baxın.',true);
+  };
+  $('kb-out').onclick=()=>signOut(auth);
+
+  $('kb-reg').onsubmit=async e=>{
+    e.preventDefault();
+    const v=id=>$(id).value.trim(),un=v('rg-un').toLowerCase();
+    if(!/^[a-z0-9_]{3,20}$/.test(un))return say('rg-msg','İstifadəçi adı 3-20 simvol olmalı, yalnız kiçik latın hərfləri, rəqəm və _ ola bilər.');
+    if($('rg-pass').value.length<8)return say('rg-msg',ERR['auth/weak-password']);
+    say('rg-msg','');
+    busy=true;
+    try{
+      if((await getDoc(doc(db,'usernames',un))).exists()){busy=false;return say('rg-msg','Bu istifadəçi adı tutulub.')}
+      const cred=await createUserWithEmailAndPassword(auth,v('rg-email'),$('rg-pass').value);
+      try{
+        const b=writeBatch(db),uid=cred.user.uid;
+        const base={username:un,ad:v('rg-ad'),soyad:v('rg-soyad'),sinif:$('rg-sinif').value,createdAt:serverTimestamp()};
+        b.set(doc(db,'usernames',un),{uid});
+        b.set(doc(db,'profiles',uid),base);
+        b.set(doc(db,'users',uid),{...base,email:cred.user.email,consent:true});
+        await b.commit();
+      }catch(err){await deleteUser(cred.user);throw err}
+      busy=false;
+      showUser(auth.currentUser);
+    }catch(err){busy=false;say('rg-msg',msg(err))}
+  };
+  const L=['A','B','C','D','E'],yr={pin:null,g:null,rec:0,ans:{},name:''},host={quiz:null,pin:null,players:{},g:null,ans:[],ansN:0};
+  const ansText=(q,a)=>q.type==='mcq'?L[a]+'. '+q.options[a]:q.type==='tf'?q.options[a]:q.type==='match'?q.left.map((l,i)=>l+' → '+q.right[a[i]]).join('; '):a[0];
+
+  onAuthStateChanged(auth,async u=>{
+    $('yr-login').hidden=!!u;
+    $('yr-join').hidden=!u||!!yr.pin;
+    $('yr-admin').hidden=true;
+    if(!u)return;
+    try{$('yr-admin').hidden=!(await getDoc(doc(db,'admins',u.uid))).exists()}catch(e){}
+  });
+
+  function draw(){
+    const g=yr.g,box=$('yr-box'),u=auth.currentUser,sc=g.scores||{},me=sc[u.uid]||{s:0,p:0};
+    const rank=Object.entries(sc).sort((a,b)=>b[1].s-a[1].s),pos=rank.findIndex(x=>x[0]===u.uid)+1;
+    const top=rank.slice(0,5).map((x,i)=>`<div class="g"><div><span class="rk">${i+1}</span><b>${esc(x[1].n)}</b></div><span class="bd sc">${x[1].s}</span></div>`).join('');
+    if(g.status==='lobby'){box.innerHTML=`<div class="card"><h3>Gözləyin…</h3><p class="muted">Yarış tezliklə başlayır. Siz: <b>${esc(yr.name)}</b></p></div>`;return}
+    if(g.status==='question'){
+      const q=g.q;let inp;
+      if(yr.ans[g.qIndex])inp='<p class="muted">Cavab göndərildi. Gözləyin…</p>';
+      else if(q.type==='mcq'||q.type==='tf')inp=q.options.map((o,i)=>`<button class="yb" data-a="${i}">${q.type==='tf'?'':L[i]+'. '}${esc(o)}</button>`).join('');
+      else if(q.type==='match')inp=q.left.map(l=>`<label>${esc(l)}<select class="ms">${q.right.map((r,j)=>`<option value="${j}">${esc(r)}</option>`).join('')}</select></label>`).join('')+'<button class="submit-btn gap" id="yr-send">Göndər</button>';
+      else inp='<input id="yr-open" type="text" autocomplete="off"><button class="submit-btn gap" id="yr-send">Göndər</button>';
+      box.innerHTML=`<div class="bar"><b>Sual ${g.qIndex+1}/${g.total}</b><b id="yr-t"></b></div><h3>${esc(q.text)}</h3><div id="yr-in">${inp}</div>`;
+      return;
+    }
+    if(g.status==='reveal'){
+      box.innerHTML=`<div class="card"><h3>${me.p>0?'Düzdür! +'+me.p+' bal':'Səhv və ya cavabsız'}</h3><p>Düzgün cavab: <b>${esc(ansText(g.q,g.reveal.ans))}</b></p><p class="muted">Cəmi: ${me.s} bal · ${pos}-ci yer</p></div><h3>Liderlər</h3>${top}`;
+      return;
+    }
+    box.innerHTML=`<div class="card"><h3>Yarış bitdi</h3><p>Sizin yeriniz: <b>${pos}</b> / ${rank.length} · ${me.s} bal</p></div><h3>Liderlər</h3>${top}`;
+  }
+  function tickP(){
+    const g=yr.g;
+    if(!g||g.status!=='question'){clearInterval(yr.iv);return}
+    const left=Math.max(0,Math.ceil(g.q.time-(Date.now()-yr.rec)/1000)),e=$('yr-t');
+    if(e)e.textContent=left+' s';
+    if(left===0&&$('yr-in'))$('yr-in').innerHTML='<p class="muted">Vaxt bitdi. Nəticəni gözləyin…</p>';
+  }
+  async function send(a){
+    const g=yr.g,u=auth.currentUser;
+    yr.ans[g.qIndex]=1;draw();
+    try{await setDoc(doc(db,'games',yr.pin,'answers',g.qIndex+'_'+u.uid),{uid:u.uid,q:g.qIndex,a,at:serverTimestamp()})}catch(e){}
+  }
+  $('yr-box').onclick=e=>{
+    const b=e.target.closest('.yb');
+    if(b)return send(+b.dataset.a);
+    if(e.target.id==='yr-send'){
+      const o=$('yr-open');
+      send(o?o.value.trim():[...document.querySelectorAll('.ms')].map(s=>+s.value));
+    }
+  };
+  $('yr-form').onsubmit=async e=>{
+    e.preventDefault();
+    const pin=$('yr-pin').value.trim(),u=auth.currentUser;
+    say('yr-msg','');
+    try{
+      if(!(await getDoc(doc(db,'games',pin))).exists())return say('yr-msg','Belə yarış tapılmadı.');
+      yr.name=(await getDoc(doc(db,'profiles',u.uid))).data().username;
+      const pd=doc(db,'games',pin,'players',u.uid);
+      if(!(await getDoc(pd)).exists())await setDoc(pd,{n:yr.name});
+    }catch(err){return say('yr-msg','Qoşulmaq alınmadı. Girişi yoxlayın.')}
+    yr.pin=pin;
+    $('yr-join').hidden=true;
+    onSnapshot(doc(db,'games',pin),s=>{
+      const g=s.data();
+      if(!g)return;
+      const k=g.status+g.qIndex;
+      if(k!==yr.key){yr.key=k;yr.rec=Date.now();clearInterval(yr.iv);if(g.status==='question')yr.iv=setInterval(tickP,500)}
+      yr.g=g;draw();
+    });
+  };
+
+  const norm=s=>String(s).trim().toLowerCase().replace(',','.');
+  function isOk(q,a){
+    if(q.type==='match')return Array.isArray(a)&&a.length===q.answer.length&&a.every((v,i)=>v===q.answer[i]);
+    if(q.type==='open')return typeof a==='string'&&q.answer.some(x=>{const m=norm(x),n=norm(a);return m===n||(m!==''&&n!==''&&isFinite(m)&&isFinite(n)&&+m===+n)});
+    return a===q.answer;
+  }
+  function prep(q){
+    const o={type:q.type,text:String(q.text),time:+q.time||20};
+    if(q.type==='mcq'){o.options=q.options.slice(0,5).map(String);o.answer=+q.answer}
+    else if(q.type==='tf'){o.options=['Doğru','Yanlış'];o.answer=q.answer?0:1}
+    else if(q.type==='match'){o.left=q.left.map(String);o.right=q.right.map(String);o.answer=q.answer.map(Number)}
+    else if(q.type==='open')o.answer=[].concat(q.answer).map(String);
+    else throw new Error('type');
+    return o;
+  }
+  const pub=q=>({type:q.type,text:q.text,time:q.time,...(q.options?{options:q.options}:{}),...(q.left?{left:q.left,right:q.right}:{})});
+  const gref=()=>doc(db,'games',host.pin);
+  function drawHost(){
+    const g=host.g,n=Object.keys(host.players).length;
+    let h=`<div class="card"><h3>PIN: <span style="font-size:2rem;letter-spacing:4px">${host.pin}</span></h3><p class="muted">Qoşulan: ${n} nəfər</p>`;
+    if(g.status==='lobby')h+='<button class="submit-btn" id="yh-go">Yarışı başlat</button>';
+    if(g.status==='question')h+=`<p><b>Sual ${g.qIndex+1}/${g.total}:</b> ${esc(g.q.text)}</p><p class="muted">Cavab verən: <b id="yh-n">${host.ansN}</b></p><button class="submit-btn" id="yh-rev">Cavabı göstər</button>`;
+    if(g.status==='reveal')h+=`<p class="muted">Cavablar göstərildi.</p><button class="submit-btn" id="yh-go">${g.qIndex+1>=g.total?'Yarışı bitir':'Növbəti sual'}</button>`;
+    if(g.status==='end')h+='<p>Yarış bitdi.</p>';
+    $('yh-box').innerHTML=h+'</div>';
+  }
+  async function nextQ(){
+    const i=host.g.qIndex+1;
+    if(i>=host.quiz.length)return updateDoc(gref(),{status:'end'});
+    host.ans=[];host.ansN=0;
+    if(host.ua)host.ua();
+    host.ua=onSnapshot(query(collection(gref(),'answers'),where('q','==',i)),s=>{host.ans=s.docs.map(d=>d.data());host.ansN=s.size;const e=$('yh-n');if(e)e.textContent=s.size});
+    await updateDoc(gref(),{status:'question',qIndex:i,q:pub(host.quiz[i]),startedAt:serverTimestamp(),reveal:null});
+    clearTimeout(host.timer);
+    host.timer=setTimeout(revealQ,host.quiz[i].time*1000+2000);
+  }
+  async function revealQ(){
+    clearTimeout(host.timer);
+    const g=(await getDoc(gref())).data();
+    if(g.status!=='question')return;
+    const Q=host.quiz[g.qIndex],st=g.startedAt.toMillis(),T=Q.time*1000,scores={};
+    Object.entries(host.players).forEach(([u,n])=>{const o=(g.scores||{})[u];scores[u]={n,s:o?o.s:0,p:0}});
+    host.ans.forEach(x=>{
+      const ms=x.at.toMillis()-st;
+      if(scores[x.uid]&&ms>-300&&ms<=T+1500&&isOk(Q,x.a)){
+        const p=Math.round(1000*(1-Math.min(Math.max(ms,0),T)/T/2));
+        scores[x.uid].p=p;scores[x.uid].s+=p;
+      }
+    });
+    await updateDoc(gref(),{status:'reveal',reveal:{ans:Q.answer},scores});
+  }
+  $('yh-create').onclick=async()=>{
+    try{
+      const j=JSON.parse($('yh-json').value);
+      host.quiz=j.questions.map(prep);
+      if(!host.quiz.length)throw new Error('empty');
+      host.pin=String(Math.floor(100000+Math.random()*900000));
+      await setDoc(gref(),{status:'lobby',qIndex:-1,title:String(j.title||'Yarış'),total:host.quiz.length,scores:{},createdAt:serverTimestamp()});
+    }catch(err){return say('yh-msg','Suallar düzgün deyil və ya yarış yaradılmadı. JSON-u yoxlayın.')}
+    say('yh-msg','');
+    $('yh-setup').hidden=true;
+    onSnapshot(collection(gref(),'players'),s=>{host.players={};s.forEach(d=>{host.players[d.id]=d.data().n});if(host.g)drawHost()});
+    onSnapshot(gref(),s=>{host.g=s.data();drawHost()});
+  };
+  $('yh-box').onclick=e=>{
+    if(e.target.id==='yh-go')nextQ();
+    if(e.target.id==='yh-rev')revealQ();
+  };
+
 }
 </script>
 </body>
