@@ -348,7 +348,7 @@ footer.ft{background:var(--navy);color:#dbe6fb;border-top:4px solid var(--gold);
           <button class="sub-btn" type="button" data-grp="nat" aria-expanded="false" aria-haspopup="true">Nəticələr</button>
           <ul class="sub">
             <li><a href="#results">Sınaq imtahanı nəticələri</a></li>
-            <li><a href="#alumni">Məzunlarımız</a></li>
+            <li><a href="#alumni">Qəbul imtahan nəticələrimiz</a></li>
           </ul>
         </li>
         <li><a href="#teachers">Müəllimlərimiz</a></li>
@@ -398,7 +398,7 @@ footer.ft{background:var(--navy);color:#dbe6fb;border-top:4px solid var(--gold);
     <nav class="hub" aria-label="Bölmələr">
       <a class="ht" href="#news"><span class="hi"><svg class="i"><use href="#i-news"/></svg></span><b>Elan və xəbərlər</b><small>Elanlar və mərkəzdən xəbərlər</small></a>
       <a class="ht" href="#results"><span class="hi"><svg class="i"><use href="#i-results"/></svg></span><b>Sınaq nəticələri</b><small>İmtahanların Top 5-i</small></a>
-      <a class="ht" href="#alumni"><span class="hi"><svg class="i"><use href="#i-alumni"/></svg></span><b>Məzunlarımız</b><small>İllər üzrə məzunlarımız</small></a>
+      <a class="ht" href="#alumni"><span class="hi"><svg class="i"><use href="#i-alumni"/></svg></span><b>Qəbul imtahan nəticələrimiz</b><small>İllər üzrə məzunlarımızın nəticələri</small></a>
       <a class="ht" href="#teachers"><span class="hi"><svg class="i"><use href="#i-teachers"/></svg></span><b>Müəllimlərimiz</b><small>Komandamızla tanış ol</small></a>
       <a class="ht" href="#exam"><span class="hi"><svg class="i"><use href="#i-exam"/></svg></span><b>Onlayn imtahan</b><small>Bilet al və imtahan ver</small></a>
       <a class="ht" href="#yaris"><span class="hi"><svg class="i"><use href="#i-yaris"/></svg></span><b>Onlayn yarış</b><small>Canlı quiz yarışı</small></a>
@@ -563,7 +563,7 @@ footer.ft{background:var(--navy);color:#dbe6fb;border-top:4px solid var(--gold);
   </section>
 
   <section id="alumni" class="page">
-    <h2>Məzunlarımız</h2>
+    <h2>Qəbul imtahan nəticələrimiz</h2>
     <div class="chips" id="ytabs"></div>
     <div id="alist"></div>
   </section>
@@ -688,7 +688,7 @@ footer.ft{background:var(--navy);color:#dbe6fb;border-top:4px solid var(--gold);
         <li><a href="#hazirliq">Hazırlıq</a></li>
         <li><a href="#news">Elan və xəbərlər</a></li>
         <li><a href="#results">Sınaq nəticələri</a></li>
-        <li><a href="#alumni">Məzunlarımız</a></li>
+        <li><a href="#alumni">Qəbul imtahan nəticələrimiz</a></li>
         <li><a href="#teachers">Müəllimlərimiz</a></li>
         <li><a href="#exam">Onlayn imtahan</a></li>
         <li><a href="#yaris">Onlayn yarış</a></li>
@@ -1286,11 +1286,11 @@ function calcSub(s,el){
   build();
 })();
 /* ===== Ana səhifə: statistika, sürüşən zolaq, son xəbərlər, tünd rejim ===== */
+// Ana səhifədəki məzun sayı. Dəyişmək üçün yalnız dırnaq içindəki yazını düzəlt (məs. '120+').
+const MEZUN_SAYI='100+';
 (function(){
   var g=function(id){return document.getElementById(id)};
-  var m=0;Object.keys(ALUMNI).forEach(function(y){m+=ALUMNI[y].length});
-  var open=GROUPS.filter(function(x){return x.s!=='full'}).length;
-  var st=[[m,'məzun'],[TEACHERS.length>1?TEACHERS.length:0,'müəllim'],[open,'qrupda yer var']].filter(function(x){return x[0]>0});
+  var st=[[MEZUN_SAYI,'məzun'],[TEACHERS.length>1?TEACHERS.length:0,'müəllim']].filter(function(x){return x[0]});
   g('hstats').innerHTML=st.map(function(x){return '<li><b>'+x[0]+'</b><span>'+esc(x[1])+'</span></li>'}).join('');
   g('cta-wa').href=wa('Salam, hazırlıq barədə məlumat almaq istəyirəm.');
 
