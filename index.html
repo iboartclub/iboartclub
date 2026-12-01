@@ -319,6 +319,29 @@ footer.ft{background:var(--navy);color:#dbe6fb;border-top:4px solid var(--gold);
 .res{margin-top:12px}
 .res div{padding:8px}
 .res .tot b{font-size:1.8rem}
+
+/* ===== sayt statistikası (yalnız admin görür) ===== */
+.st-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}
+.st-k{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.st-k b{display:block;font-size:1.5rem;line-height:1.2;font-family:"Montserrat","Segoe UI",sans-serif}
+.st-k small{color:var(--muted)}
+.st-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.st-ctl select,.st-ctl input{width:auto;min-width:0}
+.st-ctl input[type=search]{flex:1;min-width:180px}
+.st-btn{padding:6px 12px;font:inherit;font-size:.85rem;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+.st-btn:hover{border-color:var(--gold)}
+.st-chart{display:flex;align-items:flex-end;gap:4px;height:120px;margin:22px 0 4px;padding-top:14px}
+.st-chart div{flex:1;background:var(--gold);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.st-chart i{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:.66rem;font-style:normal;color:var(--muted);white-space:nowrap}
+.st-days{display:flex;gap:4px;font-size:.62rem;color:var(--muted)}
+.st-days span{flex:1;text-align:center}
+.st-top{display:flex;flex-wrap:wrap;gap:6px}
+.st-top span{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:3px 10px;font-size:.82rem}
+.st-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);max-height:420px;overflow-y:auto}
+table.st{border-collapse:collapse;width:100%;font-size:.84rem}
+.st th,.st td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+.st th{background:var(--navy);color:#fff;font-weight:600;position:sticky;top:0}
+.ft-note{max-width:1000px;margin:18px auto 0;font-size:.78rem;color:#9fb3d1;text-align:center}
 </style>
 </head>
 <body>
@@ -398,7 +421,7 @@ footer.ft{background:var(--navy);color:#dbe6fb;border-top:4px solid var(--gold);
     <nav class="hub" aria-label="Bölmələr">
       <a class="ht" href="#news"><span class="hi"><svg class="i"><use href="#i-news"/></svg></span><b>Elan və xəbərlər</b><small>Elanlar və mərkəzdən xəbərlər</small></a>
       <a class="ht" href="#results"><span class="hi"><svg class="i"><use href="#i-results"/></svg></span><b>Sınaq nəticələri</b><small>İmtahanların Top 5-i</small></a>
-      <a class="ht" href="#alumni"><span class="hi"><svg class="i"><use href="#i-alumni"/></svg></span><b>Qəbul imtahan nəticələrimiz</b><small>İllər üzrə məzunlarımızın nəticələri</small></a>
+      <a class="ht" href="#alumni"><span class="hi"><svg class="i"><use href="#i-alumni"/></svg></span><b>Qəbul imtahan nəticələri</b><small>İllər üzrə məzunlarımızın nəticələri</small></a>
       <a class="ht" href="#teachers"><span class="hi"><svg class="i"><use href="#i-teachers"/></svg></span><b>Müəllimlər</b><small>Komandamızla tanış ol</small></a>
       <a class="ht" href="#exam"><span class="hi"><svg class="i"><use href="#i-exam"/></svg></span><b>Onlayn imtahan</b><small>Bilet al və imtahan ver</small></a>
       <a class="ht" href="#yaris"><span class="hi"><svg class="i"><use href="#i-yaris"/></svg></span><b>Onlayn yarış</b><small>Canlı quiz yarışı</small></a>
@@ -632,9 +655,49 @@ footer.ft{background:var(--navy);color:#dbe6fb;border-top:4px solid var(--gold);
           <h3 id="kb-name"></h3>
           <p class="muted" id="kb-meta"></p>
           <p class="muted">Tapşırıqlar, aktivlik və digər şagirdlərlə tanışlıq bölmələri tezliklə əlavə olunacaq.</p>
+          <p><a id="kb-stat" href="#stat" hidden>Sayt statistikası (admin)</a></p>
           <button class="submit-btn" id="kb-out" type="button">Çıxış</button>
         </div>
       </div>
+    </div>
+  </section>
+  <section id="stat" class="page">
+    <h2>Sayt statistikası</h2>
+    <p class="muted" id="st-off" hidden>Statistika üçün Firebase qoşulmalıdır (Kabinet üçün istifadə olunan eyni qurğu). Qoşulandan sonra bu səhifə yalnız admin üçün açılır.</p>
+    <div class="card" id="st-gate" hidden><p>Bu səhifə yalnız admin üçündür. <a href="#kabinet">Kabinetdən</a> admin hesabı ilə daxil olun.</p></div>
+    <div id="st-main" hidden>
+      <div class="st-ctl">
+        <select id="st-per" aria-label="Dövr">
+          <option value="today">Bu gün</option>
+          <option value="7" selected>Son 7 gün</option>
+          <option value="30">Son 30 gün</option>
+          <option value="all">Hamısı (son 1000 ziyarət)</option>
+        </select>
+        <input id="st-q" type="search" placeholder="IP, cihaz və ya sayt üzrə axtar" autocomplete="off">
+        <button class="st-btn" id="st-refresh" type="button">Yenilə</button>
+        <button class="st-btn" id="st-csv" type="button">CSV yüklə</button>
+      </div>
+      <p class="muted" id="st-msg" role="status"></p>
+      <p class="muted" id="st-diag"></p>
+      <div class="st-kpi" id="st-kpi"></div>
+      <h3>Son 14 gün</h3>
+      <div class="st-chart" id="st-chart"></div>
+      <div class="st-days" id="st-dl"></div>
+      <h3>Ən çox baxılan bölmələr</h3>
+      <div class="st-top" id="st-top"></div>
+      <h3>IP ünvanları</h3>
+      <div class="st-wrap"><table class="st" id="st-ips"></table></div>
+      <h3>Son ziyarətlər</h3>
+      <div class="st-wrap"><table class="st" id="st-rows"></table></div>
+      <h3>Tənzimləmə</h3>
+      <div class="st-ctl">
+        <button class="st-btn" id="st-nostat" type="button"></button>
+        <span class="muted">Köhnə qeydlər:</span>
+        <select id="st-dsel" aria-label="Gün sayı"><option value="30">30</option><option value="90" selected>90</option><option value="180">180</option></select>
+        <span class="muted">gündən köhnələri</span>
+        <button class="st-btn" id="st-del" type="button">sil</button>
+      </div>
+      <p class="muted">Ziyarət: brauzerin saytı yenidən açması sayılır. Ziyarətçi cihaz (brauzer) üzrə sayılır, eyni IP-dən bir neçə nəfər daxil ola bilər (məktəb, mobil operator şəbəkəsi). IP ünvanını ziyarətçinin brauzeri göndərir, ona görə bu rəqəmlər statistikadır, təhlükəsizlik sübutu deyil.</p>
     </div>
   </section>
   <section id="yaris" class="page">
@@ -688,7 +751,7 @@ footer.ft{background:var(--navy);color:#dbe6fb;border-top:4px solid var(--gold);
         <li><a href="#hazirliq">Hazırlıq</a></li>
         <li><a href="#news">Elan və xəbərlər</a></li>
         <li><a href="#results">Sınaq nəticələri</a></li>
-        <li><a href="#alumni">Qəbul imtahan nəticələrimiz</a></li>
+        <li><a href="#alumni">Qəbul imtahan nəticələri</a></li>
         <li><a href="#teachers">Müəllimlər</a></li>
         <li><a href="#exam">Onlayn imtahan</a></li>
         <li><a href="#yaris">Onlayn yarış</a></li>
@@ -707,6 +770,7 @@ footer.ft{background:var(--navy);color:#dbe6fb;border-top:4px solid var(--gold);
       </ul>
     </div>
   </div>
+  <p class="ft-note" id="ft-stat" hidden>Sayt statistikası üçün ziyarət məlumatları (IP ünvanı, baxılan bölmə, cihaz növü) saxlanılır.</p>
   <p class="copy">© iboArt Club Tədris Mərkəzi</p>
 </footer>
 
@@ -906,7 +970,7 @@ function avatar(t,lg){return '<span class="av'+(lg?' lg':'')+'"><span>'+esc(init
 })();
 
 /* ===== Menyu və səhifələr ===== */
-var ROUTES=['hazirliq','exam','calc','calc-bal','calc-base','results','alumni','teachers','materials','news','about','kabinet','yaris'];
+var ROUTES=['hazirliq','exam','calc','calc-bal','calc-base','results','alumni','teachers','materials','news','about','kabinet','yaris','stat'];
 var PARENT={'calc-bal':'calc','calc-base':'calc','results':'nat','alumni':'nat','exam':'onl','yaris':'onl'};
 var tb=document.getElementById('topbar'),burger=document.getElementById('burger');
 function closeMenus(){
@@ -1324,9 +1388,9 @@ if('serviceWorker' in navigator){
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,sendPasswordResetEmail,deleteUser} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import {getFirestore,doc,getDoc,setDoc,updateDoc,onSnapshot,collection,query,where,writeBatch,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import {getFirestore,doc,getDoc,setDoc,updateDoc,onSnapshot,collection,query,where,writeBatch,serverTimestamp,getDocs,orderBy,limit} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
-const FB={apiKey:'',authDomain:'',projectId:'',appId:''};
+const FB={apiKey:'AIzaSyAKpSYmgekZmIgUhKN73mEjSWxnNe--gTo',authDomain:'iboartclub-dabd6.firebaseapp.com',projectId:'iboartclub-dabd6',appId:'1:557443322699:web:39ba904f87229bc0e14ece'};
 const $=id=>document.getElementById(id);
 const say=(id,m,ok)=>{const e=$(id);e.textContent=m;e.className=ok?'ok':'err'};
 const ERR={
@@ -1345,8 +1409,173 @@ $('tab-reg').onclick=()=>tab('reg');
 if(!FB.apiKey){
   $('kb-off').hidden=false;
   $('kb-main').hidden=true;
+  $('st-off').hidden=false;
 }else{
   const app=initializeApp(FB),auth=getAuth(app),db=getFirestore(app);
+
+  /* ===== Sayt statistikası: ziyarət qeydi + admin səhifəsi ===== */
+  $('ft-stat').hidden=false;
+  $('st-gate').hidden=false;
+  const NAMES={hazirliq:'Hazırlıq',news:'Elan və xəbərlər',results:'Sınaq nəticələri',alumni:'Qəbul imtahan nəticələri',teachers:'Müəllimlər',exam:'Onlayn imtahan',yaris:'Onlayn yarış',kabinet:'Kabinet',calc:'Kalkulyatorlar','calc-bal':'Bal hesablama','calc-base':'Say sistemləri',materials:'Materiallar',about:'Haqqımızda'};
+  const rid=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,x=>(x%36).toString(36)).join('')};
+  const here=()=>{const r=location.hash.slice(1).split('?')[0];return ROUTES.indexOf(r)<0?'hazirliq':r};
+  const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+  const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+  function devInfo(){
+    const u=navigator.userAgent;
+    const kind=/iPad|Tablet/i.test(u)||(/Android/i.test(u)&&!/Mobile/i.test(u))?'Planşet':/Mobi|iPhone|Android/i.test(u)?'Mobil':'Kompüter';
+    const br=/SamsungBrowser/i.test(u)?'Samsung':/Edg\//.test(u)?'Edge':/OPR\/|Opera/.test(u)?'Opera':/Firefox|FxiOS/.test(u)?'Firefox':/Chrome|CriOS/.test(u)?'Chrome':/Safari/.test(u)?'Safari':'Digər';
+    const os=/Android/i.test(u)?'Android':/iPhone|iPad|iPod/i.test(u)?'iOS':/Windows/i.test(u)?'Windows':/Mac OS X|Macintosh/i.test(u)?'macOS':/Linux/i.test(u)?'Linux':'Digər';
+    return (kind+' · '+br+' · '+os).slice(0,60);
+  }
+  async function getIp(){
+    for(const url of ['https://api64.ipify.org?format=json','https://api.ipify.org?format=json']){
+      try{
+        const c=new AbortController(),t=setTimeout(()=>c.abort(),4000);
+        const r=await fetch(url,{signal:c.signal,cache:'no-store'});
+        clearTimeout(t);
+        const j=await r.json();
+        if(/^[0-9a-fA-F:.]{3,45}$/.test(j.ip||''))return j.ip;
+      }catch(e){}
+    }
+    return '';
+  }
+  let logState='gözlənilir';
+  (async()=>{
+    try{
+      if(lsGet('nostat')==='1'){logState='bu cihaz sayılmır (söndürülüb)';return}
+      if(/bot|crawl|spider|headless|lighthouse/i.test(navigator.userAgent)){logState='bot kimi tanındı, sayılmır';return}
+      let vid=lsGet('iboVid');
+      if(!vid){vid=rid(16);lsSet('iboVid',vid)}
+      let sid=null,pg=[];
+      try{sid=sessionStorage.getItem('iboSid');pg=JSON.parse(sessionStorage.getItem('iboPg')||'[]')}catch(e){}
+      const keep=()=>{try{sessionStorage.setItem('iboPg',JSON.stringify(pg))}catch(e){}};
+      if(!sid){
+        const first=here();
+        let rf='';
+        try{const h=new URL(document.referrer).hostname;if(h&&h!==location.hostname)rf=h.slice(0,100)}catch(e){}
+        const ip=await getIp();
+        const id=rid(20);
+        pg=first==='stat'?[]:[first];
+        await setDoc(doc(db,'visits',id),{t:serverTimestamp(),vid,ip,p:first,ref:rf,ua:devInfo(),lg:(navigator.language||'').slice(0,12),pg:pg.join(',')});
+        sid=id;
+        try{sessionStorage.setItem('iboSid',sid)}catch(e){}
+        keep();
+        logState='yazıldı (işləyir)';
+      }else logState='bu sessiyada artıq yazılıb (işləyir)';
+      let timer;
+      addEventListener('hashchange',()=>{
+        const r=here();
+        if(r==='stat'||pg[pg.length-1]===r||pg.length>=20)return;
+        pg.push(r);keep();
+        clearTimeout(timer);
+        timer=setTimeout(()=>updateDoc(doc(db,'visits',sid),{pg:pg.join(',')}).catch(()=>{}),1500);
+      });
+    }catch(e){logState='XƏTA: '+(e&&(e.code||e.message)||'naməlum')+' (Firestore qaydalarını yoxla)'}
+  })();
+
+  let isAdm=false,rows=[],loaded=false;
+  const dFmt=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Baku'});
+  const tFmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Baku',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  const dayKey=d=>dFmt.format(d);
+  const when=d=>tFmt.format(d).replace(/\//g,'.').replace(',','');
+  const pname=p=>NAMES[p]||p;
+  const uniq=a=>new Set(a.filter(Boolean)).size;
+  const qmatch=(r,q)=>!q||(r.ip+' '+r.vid+' '+r.ua+' '+r.ref).toLowerCase().includes(q);
+
+  function paintNostat(){$('st-nostat').textContent=lsGet('nostat')==='1'?'Bu cihaz sayılmır — yenidən saymağa başla':'Bu cihazı (məni) saymasın'}
+  paintNostat();
+
+  async function load(){
+    $('st-msg').textContent='Yüklənir…';
+    try{
+      const s=await getDocs(query(collection(db,'visits'),orderBy('t','desc'),limit(1000)));
+      rows=s.docs.map(d=>{const x=d.data();return {t:x.t&&x.t.toDate?x.t.toDate():new Date(0),vid:String(x.vid||''),ip:String(x.ip||''),ref:String(x.ref||''),ua:String(x.ua||''),pg:Array.isArray(x.pg)?x.pg.map(String):String(x.pg||'').split(',').filter(Boolean)}});
+      loaded=true;
+      $('st-msg').textContent=rows.length?'':'Hələ ziyarət qeydi yoxdur.';
+      stDraw();
+    }catch(e){$('st-msg').textContent='Məlumat oxunmadı. Firestore qaydalarına "visits" əlavə olunub və hesabınız "admins" siyahısındadır?'}
+  }
+
+  function stList(){
+    const per=$('st-per').value,q=$('st-q').value.trim().toLowerCase(),now=Date.now(),today=dayKey(new Date());
+    return rows.filter(r=>(per==='today'?dayKey(r.t)===today:per==='all'?true:r.t.getTime()>=now-(+per)*864e5)&&qmatch(r,q));
+  }
+
+  function stDraw(){
+    $('st-diag').textContent='Bu cihazın ziyarət qeydi: '+logState;
+    const list=stList(),q=$('st-q').value.trim().toLowerCase(),now=Date.now();
+    const mob=list.length?Math.round(100*list.filter(r=>r.ua.startsWith('Mobil')).length/list.length):0;
+    const avg=list.length?(list.reduce((s,r)=>s+r.pg.length,0)/list.length).toFixed(1):'0';
+    $('st-kpi').innerHTML=[[list.length,'ziyarət'],[uniq(list.map(r=>r.vid)),'unikal ziyarətçi (cihaz)'],[uniq(list.map(r=>r.ip)),'unikal IP'],[mob+'%','mobil'],[avg,'orta baxılan bölmə']].map(k=>'<div class="st-k"><b>'+esc(String(k[0]))+'</b><small>'+k[1]+'</small></div>').join('');
+
+    const by={};
+    rows.filter(r=>qmatch(r,q)).forEach(r=>{(by[dayKey(r.t)]=by[dayKey(r.t)]||[]).push(r)});
+    const days=[];
+    for(let i=13;i>=0;i--)days.push(dayKey(new Date(now-i*864e5)));
+    const cnt=days.map(k=>(by[k]||[]).length),mx=Math.max(1,...cnt);
+    $('st-chart').innerHTML=days.map((k,i)=>'<div style="height:'+Math.round(cnt[i]/mx*100)+'%" title="'+k+': '+cnt[i]+' ziyarət, '+uniq((by[k]||[]).map(r=>r.vid))+' unikal"><i>'+cnt[i]+'</i></div>').join('');
+    $('st-dl').innerHTML=days.map(k=>'<span>'+k.slice(8)+'.'+k.slice(5,7)+'</span>').join('');
+
+    const pc={};
+    list.forEach(r=>r.pg.forEach(p=>{pc[p]=(pc[p]||0)+1}));
+    const top=Object.entries(pc).sort((a,b)=>b[1]-a[1]).slice(0,10);
+    $('st-top').innerHTML=top.length?top.map(x=>'<span>'+esc(pname(x[0]))+' · <b>'+x[1]+'</b></span>').join(''):'<span class="muted">Məlumat yoxdur</span>';
+
+    const g={};
+    list.forEach(r=>{const k=r.ip||'—',o=g[k]=g[k]||{n:0,v:new Set(),last:r.t,ua:r.ua};o.n++;o.v.add(r.vid);if(r.t>o.last){o.last=r.t;o.ua=r.ua}});
+    const ips=Object.entries(g).sort((a,b)=>b[1].last-a[1].last).slice(0,100);
+    $('st-ips').innerHTML='<tr><th>IP ünvanı</th><th>Ziyarət</th><th>Cihaz sayı</th><th>Son ziyarət</th><th>Son cihaz</th></tr>'+ips.map(x=>'<tr><td>'+esc(x[0])+'</td><td>'+x[1].n+'</td><td>'+x[1].v.size+'</td><td>'+when(x[1].last)+'</td><td>'+esc(x[1].ua)+'</td></tr>').join('');
+
+    $('st-rows').innerHTML='<tr><th>Vaxt</th><th>IP ünvanı</th><th>Cihaz</th><th>Haradan</th><th>Baxdığı bölmələr</th><th>Cihaz ID</th></tr>'+list.slice(0,200).map(r=>'<tr><td>'+when(r.t)+'</td><td>'+esc(r.ip||'—')+'</td><td>'+esc(r.ua)+'</td><td>'+esc(r.ref||'birbaşa')+'</td><td>'+esc(r.pg.map(pname).join(' › '))+'</td><td>'+esc(r.vid.slice(0,6))+'</td></tr>').join('');
+  }
+
+  const csvCell=v=>{v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+  $('st-csv').onclick=()=>{
+    const head=['Vaxt','IP','Cihaz','Haradan','Bölmələr','Cihaz ID'];
+    const lines=[head].concat(stList().map(r=>[when(r.t),r.ip,r.ua,r.ref,r.pg.map(pname).join(' > '),r.vid]));
+    const blob=new Blob(['﻿'+lines.map(l=>l.map(csvCell).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);a.download='ziyaretler-'+dayKey(new Date())+'.csv';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  };
+  $('st-per').onchange=stDraw;
+  $('st-q').oninput=stDraw;
+  $('st-refresh').onclick=load;
+  $('st-nostat').onclick=()=>{lsSet('nostat',lsGet('nostat')==='1'?'0':'1');paintNostat()};
+  $('st-del').onclick=async()=>{
+    const days=+$('st-dsel').value;
+    if(!confirm(days+' gündən köhnə ziyarət qeydləri silinsin? Bu geri qaytarılmır.'))return;
+    $('st-msg').textContent='Silinir…';
+    try{
+      const cut=new Date(Date.now()-days*864e5);
+      let n=0;
+      for(let i=0;i<20;i++){
+        const s=await getDocs(query(collection(db,'visits'),where('t','<',cut),limit(400)));
+        if(s.empty)break;
+        const b=writeBatch(db);
+        s.docs.forEach(d=>b.delete(d.ref));
+        await b.commit();
+        n+=s.size;
+      }
+      await load();
+      $('st-msg').textContent=n+' qeyd silindi.';
+    }catch(e){$('st-msg').textContent='Silmək alınmadı.'}
+  };
+
+  function stGate(){
+    $('st-gate').hidden=isAdm;
+    $('st-main').hidden=!isAdm;
+    if(isAdm&&location.hash==='#stat'&&!loaded)load();
+  }
+  addEventListener('hashchange',()=>{if(isAdm&&location.hash==='#stat')load()});
+  onAuthStateChanged(auth,async u=>{
+    isAdm=false;
+    if(u){try{isAdm=(await getDoc(doc(db,'admins',u.uid))).exists()}catch(e){}}
+    $('kb-stat').hidden=!isAdm;
+    stGate();
+  });
   let busy=false;
   async function showUser(u){
     $('kb-guest').hidden=!!u;
