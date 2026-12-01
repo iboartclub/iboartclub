@@ -640,7 +640,7 @@ table.st{border-collapse:collapse;width:100%;font-size:.84rem}
           <form id="kb-reg">
             <div class="fg"><label>Ad<input type="text" id="rg-ad" autocomplete="given-name" required></label></div>
             <div class="fg"><label>Soyad<input type="text" id="rg-soyad" autocomplete="family-name" required></label></div>
-            <div class="fg"><label>Sinif<select id="rg-sinif"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>Məzun</option></select></label></div>
+            <div class="fg"><label>Sinif<select id="rg-sinif"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>Məzun</option><option>Müəllim</option></select></label></div>
             <div class="fg"><label>İstifadəçi adı<input type="text" id="rg-un" autocomplete="username" autocapitalize="off" placeholder="məsələn: cavid_a" required></label></div>
             <div class="fg full"><label>Email<input type="email" id="rg-email" autocomplete="email" required></label></div>
             <div class="fg full"><label>Şifrə (ən azı 8 simvol)<input type="password" id="rg-pass" autocomplete="new-password" minlength="8" required></label></div>
@@ -770,7 +770,6 @@ table.st{border-collapse:collapse;width:100%;font-size:.84rem}
       </ul>
     </div>
   </div>
-  <p class="ft-note" id="ft-stat" hidden>Sayt statistikası üçün ziyarət məlumatları (IP ünvanı, baxılan bölmə, cihaz növü) saxlanılır.</p>
   <p class="copy">© iboArt Club Tədris Mərkəzi</p>
 </footer>
 
@@ -1414,7 +1413,6 @@ if(!FB.apiKey){
   const app=initializeApp(FB),auth=getAuth(app),db=getFirestore(app);
 
   /* ===== Sayt statistikası: ziyarət qeydi + admin səhifəsi ===== */
-  $('ft-stat').hidden=false;
   $('st-gate').hidden=false;
   const NAMES={hazirliq:'Hazırlıq',news:'Elan və xəbərlər',results:'Sınaq nəticələri',alumni:'Qəbul imtahan nəticələri',teachers:'Müəllimlər',exam:'Onlayn imtahan',yaris:'Onlayn yarış',kabinet:'Kabinet',calc:'Kalkulyatorlar','calc-bal':'Bal hesablama','calc-base':'Say sistemləri',materials:'Materiallar',about:'Haqqımızda'};
   const rid=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,x=>(x%36).toString(36)).join('')};
