@@ -365,6 +365,30 @@ table.st{border-collapse:collapse;width:100%;font-size:.84rem}
 .yq-json{margin-top:16px}
 .yq-json summary{cursor:pointer;color:var(--muted);font-weight:600}
 .yq-json textarea{min-height:160px}
+.acct[hidden],.acct-m[hidden]{display:none}
+.acct-b{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px 0 3px;border:0;border-radius:20px;background:rgba(255,255,255,.12);color:#fff;font:inherit;font-weight:700;font-size:.82rem;cursor:pointer}
+.acct-b:hover{background:rgba(255,255,255,.24)}
+.acct-b:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.acct-b::after{content:"";border:4px solid transparent;border-top-color:currentColor;border-bottom:0;margin-left:-2px}
+.av{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:800;font-size:.9rem;flex:none}
+.av.big{width:44px;height:44px;font-size:1.2rem}
+.acct-n{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct-m{position:absolute;top:100%;right:max(12px,calc((100% - 1240px)/2 + 16px));margin-top:8px;width:min(310px,calc(100% - 24px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(3,20,45,.28);padding:8px;z-index:30}
+.acct-h{display:flex;gap:12px;align-items:center;padding:10px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.acct-h div{min-width:0}
+.acct-h b{display:block;font-size:.95rem}
+.acct-h small{display:block;color:var(--muted);font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct-i{display:block;width:100%;text-align:left;padding:10px 12px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;font-weight:600;font-size:.9rem;text-decoration:none;cursor:pointer}
+.acct-i:hover,.acct-i:focus-visible{background:var(--bg);outline:none}
+.acct-i.out{color:#e5484d}
+.acct-i[hidden]{display:none}
+@media(max-width:600px){.acct-n{display:none}.acct-b{padding:0 10px 0 3px}}
+.pe{padding:22px;display:flex;flex-direction:column;gap:10px}
+.pe h3{margin:0 0 4px;color:var(--ink)}
+.pe input:disabled{opacity:.65}
+.pe-act{display:flex;gap:10px;align-items:center}
+.pe-act .submit-btn{flex:1}
+.pe-note{margin:0;font-size:.8rem}
 .pw{position:relative;display:block;margin-top:5px}
 .pw input{margin-top:0;padding-right:44px}
 .pw-t{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:38px;height:34px;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:none;color:var(--muted);border-radius:8px;cursor:pointer}
@@ -424,7 +448,17 @@ table.st{border-collapse:collapse;width:100%;font-size:.84rem}
       </ul>
     </nav>
     <div class="tb-act">
-      <a class="tb-cta" href="#kabinet">Kabinet</a>
+      <a class="tb-cta" id="tb-kab" href="#kabinet">Kabinet</a>
+      <div class="acct" id="acct" hidden>
+        <button class="acct-b" id="acct-b" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="acct-m" aria-label="Hesab menyusu"><span class="av" id="acct-av">?</span><span class="acct-n" id="acct-n"></span></button>
+        <div class="acct-m" id="acct-m" hidden>
+          <div class="acct-h"><span class="av big" id="acct-av2">?</span><div><b id="acct-name"></b><small id="acct-un"></small><small id="acct-mail"></small></div></div>
+          <a class="acct-i" href="#kabinet">Kabinetim</a>
+          <button class="acct-i" id="acct-edit" type="button">Profili redaktə et</button>
+          <a class="acct-i" id="acct-stat" href="#stat" hidden>Sayt statistikası (admin)</a>
+          <button class="acct-i out" id="acct-out" type="button">Çıxış</button>
+        </div>
+      </div>
       <button class="tb-ic" id="theme" type="button" aria-label="Tünd rejim"><svg class="i"><use href="#i-moon"/></svg></button>
     </div>
     <button class="burger" id="burger" type="button" aria-label="Menyu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
@@ -687,6 +721,7 @@ table.st{border-collapse:collapse;width:100%;font-size:.84rem}
           <p class="muted" id="kb-meta"></p>
           <p class="muted">Tapşırıqlar, aktivlik və digər şagirdlərlə tanışlıq bölmələri tezliklə əlavə olunacaq.</p>
           <p><a id="kb-stat" href="#stat" hidden>Sayt statistikası (admin)</a></p>
+          <p><button class="st-btn" id="kb-edit" type="button">Profili redaktə et</button></p>
           <button class="submit-btn" id="kb-out" type="button">Çıxış</button>
         </div>
       </div>
@@ -775,6 +810,19 @@ table.st{border-collapse:collapse;width:100%;font-size:.84rem}
 </main>
 <dialog id="ldlg" class="ldlg" aria-label="Şəkil"><div class="lb"><img id="limg" alt=""><button type="button" class="lbtn" id="lprev" aria-label="Əvvəlki">‹</button><button type="button" class="lbtn" id="lnext" aria-label="Sonrakı">›</button><button type="button" class="lbtn" id="lclose" aria-label="Bağla">×</button><span id="lcnt"></span></div></dialog>
 <dialog id="tdlg" class="tdlg" aria-labelledby="tdn"><div class="td" id="tdbox"></div></dialog>
+<dialog id="pdlg" class="tdlg" aria-labelledby="pe-h">
+  <form id="pe-form" class="pe">
+    <h3 id="pe-h">Profili redaktə et</h3>
+    <label>İstifadəçi adı<input type="text" id="pe-un" disabled></label>
+    <label>Email<input type="text" id="pe-mail" disabled></label>
+    <label>Ad<input type="text" id="pe-ad" maxlength="40" autocomplete="given-name" required></label>
+    <label>Soyad<input type="text" id="pe-soyad" maxlength="40" autocomplete="family-name" required></label>
+    <label>Sinif<select id="pe-sinif"></select></label>
+    <p id="pe-msg" class="err"></p>
+    <div class="pe-act"><button class="submit-btn" type="submit">Yadda saxla</button><button class="st-btn" id="pe-cancel" type="button">Bağla</button></div>
+    <p class="muted pe-note">İstifadəçi adı və email dəyişdirilmir.</p>
+  </form>
+</dialog>
 
 
 <footer class="ft">
@@ -1625,17 +1673,40 @@ if(!FB.apiKey){
     isAdm=false;
     if(u){try{isAdm=(await getDoc(doc(db,'admins',u.uid))).exists()}catch(e){}}
     $('kb-stat').hidden=!isAdm;
+    $('acct-stat').hidden=!isAdm;
     stGate();
   });
   let busy=false;
+  const me={u:null,d:{}};
+  function acctOpen(o){
+    $('acct-m').hidden=!o;
+    $('acct-b').setAttribute('aria-expanded',o?'true':'false');
+    if(o)$('topbar').classList.remove('open');
+  }
+  function paintAcct(){
+    const u=me.u,d=me.d,on=!!u;
+    $('tb-kab').hidden=on;
+    $('acct').hidden=!on;
+    if(!on){acctOpen(false);return}
+    const nm=((d.ad||'')+' '+(d.soyad||'')).trim(),ini=((d.username||d.ad||u.email||'?').trim()[0]||'?').toUpperCase();
+    $('acct-av').textContent=ini;
+    $('acct-av2').textContent=ini;
+    $('acct-n').textContent=d.username||nm||u.email;
+    $('acct-name').textContent=nm||d.username||'İstifadəçi';
+    $('acct-un').textContent=[d.username?'@'+d.username:'',d.sinif||''].filter(Boolean).join(' · ');
+    $('acct-mail').textContent=u.email||'';
+  }
   async function showUser(u){
     $('kb-guest').hidden=!!u;
     $('kb-user').hidden=!u;
-    if(!u)return;
-    let d={};
-    try{const p=await getDoc(doc(db,'profiles',u.uid));if(p.exists())d=p.data()}catch(e){}
+    me.u=u;
+    me.d={};
+    if(!u)return paintAcct();
+    try{const p=await getDoc(doc(db,'profiles',u.uid));if(p.exists())me.d=p.data()}catch(e){}
+    const d=me.d;
     $('kb-name').textContent=((d.ad||'')+' '+(d.soyad||'')).trim()||'Şagird';
     $('kb-meta').textContent=(d.username?'@'+d.username+' · ':'')+(d.sinif?d.sinif+' · ':'')+u.email;
+    paintAcct();
   }
   onAuthStateChanged(auth,u=>{if(!busy)showUser(u)});
 
@@ -1653,6 +1724,46 @@ if(!FB.apiKey){
     say('li-msg','Bu email qeydiyyatlıdırsa, şifrə sıfırlama linki göndərildi. Spam qovluğuna da baxın.',true);
   };
   $('kb-out').onclick=()=>signOut(auth);
+
+  $('acct-b').onclick=e=>{e.stopPropagation();acctOpen($('acct-m').hidden)};
+  $('acct-m').onclick=e=>{if(e.target.closest('a,button'))acctOpen(false)};
+  document.addEventListener('click',e=>{if(!$('acct-m').hidden&&!e.target.closest('#acct'))acctOpen(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('acct-m').hidden){acctOpen(false);$('acct-b').focus()}});
+  addEventListener('hashchange',()=>acctOpen(false));
+  $('acct-out').onclick=()=>signOut(auth);
+
+  const pd=$('pdlg');
+  $('pe-sinif').innerHTML=$('rg-sinif').innerHTML;
+  const openEdit=()=>{
+    if(!me.u)return;
+    const d=me.d;
+    $('pe-un').value=d.username?'@'+d.username:'';
+    $('pe-mail').value=me.u.email||'';
+    $('pe-ad').value=d.ad||'';
+    $('pe-soyad').value=d.soyad||'';
+    $('pe-sinif').value=d.sinif||'1';
+    say('pe-msg','');
+    if(pd.showModal)pd.showModal();else pd.setAttribute('open','');
+  };
+  const closeEdit=()=>{if(pd.close)pd.close();else pd.removeAttribute('open')};
+  $('acct-edit').onclick=openEdit;
+  $('kb-edit').onclick=openEdit;
+  $('pe-cancel').onclick=closeEdit;
+  $('pe-form').onsubmit=async e=>{
+    e.preventDefault();
+    const u=me.u,f={ad:$('pe-ad').value.trim(),soyad:$('pe-soyad').value.trim(),sinif:$('pe-sinif').value};
+    if(!u)return;
+    if(!f.ad||!f.soyad)return say('pe-msg','Ad və soyad boş ola bilməz.');
+    say('pe-msg','Saxlanılır…',true);
+    try{
+      const b=writeBatch(db);
+      b.update(doc(db,'profiles',u.uid),f);
+      b.update(doc(db,'users',u.uid),f);
+      await b.commit();
+    }catch(err){return say('pe-msg',err&&err.code==='permission-denied'?'Dəyişikliyə icazə yoxdur. Sayt sahibi Firebase qaydalarını yeniləməlidir.':'Saxlanmadı. İnterneti yoxlayıb yenidən cəhd edin.')}
+    closeEdit();
+    await showUser(u);
+  };
 
   $('rg-pass2').onchange=()=>{const a=$('rg-pass').value,b=$('rg-pass2').value;say('rg-msg',b&&a!==b?'Şifrələr üst-üstə düşmür.':'')};
   $('kb-reg').onsubmit=async e=>{
