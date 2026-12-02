@@ -3096,12 +3096,26 @@ if(!FB.apiKey){
     }
     fn();
   };
+  const saClean=v=>Array.isArray(v)?v.map(saClean):(v&&Object.getPrototypeOf(v)===Object.prototype)?Object.fromEntries(Object.entries(v).filter(([,x])=>x!==undefined).map(([k,x])=>[k,saClean(x)])):v;
+  function saWhy(err){
+    const c=String((err&&err.code)||'').replace('firestore/','');
+    const h={
+      'permission-denied':'Firestore icazə vermir. firestore.rules faylını Firebase-də yenidən "Publish" edin və admin hesabı ilə daxil olduğunuzu yoxlayın.',
+      'unauthenticated':'Giriş vaxtı bitib. Kabinetdən çıxıb yenidən admin kimi daxil olun.',
+      'unavailable':'Firebase ilə əlaqə qurulmadı. İnterneti yoxlayın.',
+      'resource-exhausted':'Firebase limiti dolub (gündəlik yazma kvotası və ya sorğu həcmi).',
+      'invalid-argument':'Göndərilən məlumat Firebase üçün yararsızdır (çox böyük ola bilər).',
+      'deadline-exceeded':'Cavab gecikdi. İnterneti yoxlayıb yenidən cəhd edin.',
+      'failed-precondition':'Firebase şərti pozuldu. Səhifəni yeniləyib yenidən cəhd edin.'
+    }[c];
+    return 'Saxlanmadı'+(c?' ('+c+')':'')+'. '+(h||'Xətanın mətni: '+String((err&&err.message)||err).slice(0,160));
+  }
   async function saCommit(ops){
     let b=writeBatch(db),n=0,sz=0;
     for(const o of ops){
       const w=o[2]?JSON.stringify(o[2]).length:0;
       if(n&&(n>=400||sz+w>4500000)){await b.commit();b=writeBatch(db);n=0;sz=0}
-      if(o[0]==='set')b.set(o[1],o[2]);else b.delete(o[1]);
+      if(o[0]==='set')b.set(o[1],saClean(o[2]));else b.delete(o[1]);
       n++;
       sz+=w;
     }
@@ -3488,15 +3502,24 @@ if(!FB.apiKey){
     (E.orig||[]).forEach(id=>{if(!keep.has(id))ops.push(['del',doc(db,'exams',eid,'qs',id)])});
     $('se-save').disabled=true;
     say('se-msg','Saxlanılır…',true);
+    let done=false;
     try{
       await saCommit(ops);
+      done=true;
+    }catch(err){
+      console.error('sınaq saxlanmadı',err);
+      say('se-msg',saWhy(err));
+    }
+    if(done){
       lsSet('sqd:new','');
       SA.E=null;
-      await sqLoad();
-      sqList();
-      saList();
+      try{await sqLoad()}catch(err){console.error(err)}
+      try{
+        sqList();
+        saList();
+      }catch(err){console.error(err)}
       say('sa-msg','Sınaq saxlanıldı.',true);
-    }catch(err){say('se-msg','Saxlanmadı. İnterneti və admin girişini yoxlayın.')}
+    }
     $('se-save').disabled=false;
   };
 
