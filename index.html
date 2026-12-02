@@ -2200,8 +2200,9 @@ if(!FB.apiKey){
     $('yr-join').hidden=!u||!!yr.pin;
     $('yr-admin').hidden=true;
     if(!u)return;
+    yrAuto(u);
     try{$('yr-admin').hidden=!(await getDoc(doc(db,'admins',u.uid))).exists()}catch(e){}
-    if(!$('yr-admin').hidden&&!host.pin){await ylLoad();ylView('lib')}
+    if(!$('yr-admin').hidden&&!host.pin&&!(await hrResume(u))){await ylLoad();ylView('lib')}
   });
 
   function draw(){
@@ -2236,7 +2237,18 @@ if(!FB.apiKey){
     yr.ans[g.qIndex]=1;draw();
     try{await setDoc(doc(db,'games',yr.pin,'answers',g.qIndex+'_'+u.uid),{uid:u.uid,q:g.qIndex,a,at:serverTimestamp()})}catch(e){}
   }
+  async function yrMine(pin,qi,k){
+    const u=auth.currentUser;
+    if(!u)return;
+    try{
+      if((await getDoc(doc(db,'games',pin,'answers',qi+'_'+u.uid))).exists()){
+        yr.ans[qi]=1;
+        if(yr.pin===pin&&yr.key===k&&yr.g){draw();tickP()}
+      }
+    }catch(e){}
+  }
   function leave(){
+    yrForget();
     if(yr.un)yr.un();
     clearInterval(yr.iv);
     Object.assign(yr,{pin:null,g:null,rec:0,ans:{},key:null,un:null});
@@ -2254,27 +2266,69 @@ if(!FB.apiKey){
       send(o?o.value.trim():[...document.querySelectorAll('.ms')].map(s=>+s.value));
     }
   };
-  $('yr-form').onsubmit=async e=>{
-    e.preventDefault();
-    const pin=$('yr-pin').value.trim(),u=auth.currentUser;
+  const lsDel=k=>{try{localStorage.removeItem(k)}catch(e){}};
+  const YRK='yrp',HRK='yhrun';
+  const yrForget=()=>lsDel(YRK);
+  const hrDrop=()=>{lsDel(HRK);try{sessionStorage.removeItem('yhtab')}catch(e){}};
+  const yrSave=()=>{const u=auth.currentUser;if(u&&yr.pin)lsSet(YRK,JSON.stringify({u:u.uid,p:yr.pin,t:Date.now()}))};
+  function yrAuto(u){
+    if(yr.pin||yr.busy)return;
+    let s=null;
+    try{s=JSON.parse(lsGet(YRK)||'null')}catch(e){}
+    if(!s||s.u!==u.uid||!/^\d{6}$/.test(String(s.p))||Date.now()-s.t>10800000){if(s)yrForget();return}
+    $('yr-join').hidden=true;
+    $('yr-box').innerHTML='<div class="card"><p class="muted">Yarışa qayıdılır…</p></div>';
+    yrJoin(s.p,true);
+  }
+  async function yrJoin(pin,auto){
+    const u=auth.currentUser;
+    if(!u||yr.pin||yr.busy)return;
+    yr.busy=true;
     say('yr-msg','');
+    let ok=false;
     try{
       const gs=await getDoc(doc(db,'games',pin));
-      if(!gs.exists())return say('yr-msg','Belə yarış tapılmadı.');
-      if(gs.data().status==='end')return say('yr-msg','Bu yarış artıq bitib.');
-      yr.name=(await getDoc(doc(db,'profiles',u.uid))).data().username;
-      const pd=doc(db,'games',pin,'players',u.uid);
-      if(!(await getDoc(pd)).exists())await setDoc(pd,{n:yr.name});
-    }catch(err){return say('yr-msg','Qoşulmaq alınmadı. Girişi yoxlayın.')}
+      if(!gs.exists()){if(auto)yrForget();else say('yr-msg','Belə yarış tapılmadı.')}
+      else if(gs.data().status==='end'&&!auto)say('yr-msg','Bu yarış artıq bitib.');
+      else{
+        yr.name=(await getDoc(doc(db,'profiles',u.uid))).data().username;
+        const pd=doc(db,'games',pin,'players',u.uid);
+        if((await getDoc(pd)).exists())ok=true;
+        else if(auto)yrForget();
+        else{await setDoc(pd,{n:yr.name});ok=true}
+      }
+    }catch(err){
+      if(auto)$('yr-pin').value=pin;
+      say('yr-msg','Qoşulmaq alınmadı. Girişi yoxlayın.');
+    }
+    yr.busy=false;
+    if(!ok){$('yr-box').innerHTML='';$('yr-join').hidden=false;return}
     yr.pin=pin;
     $('yr-join').hidden=true;
+    $('yr-box').innerHTML='';
+    yrSave();
     yr.un=onSnapshot(doc(db,'games',pin),s=>{
       const g=s.data();
       if(!g)return;
-      const k=g.status+g.qIndex;
-      if(k!==yr.key){yr.key=k;yr.rec=Date.now();clearInterval(yr.iv);if(g.status==='question')yr.iv=setInterval(tickP,500)}
-      yr.g=g;draw();
+      const k=g.status+g.qIndex,first=!yr.key;
+      if(k!==yr.key){
+        yr.key=k;yr.rec=Date.now();clearInterval(yr.iv);
+        if(g.status==='question'){
+          if(first&&g.startedAt&&g.startedAt.toMillis){
+            const el=Date.now()-g.startedAt.toMillis();
+            if(el>0&&el<=g.q.time*1000+10000)yr.rec-=el;
+          }
+          yr.iv=setInterval(tickP,500);
+          if(first)yrMine(pin,g.qIndex,k);
+        }
+        yrSave();
+      }
+      yr.g=g;draw();tickP();
     });
+  }
+  $('yr-form').onsubmit=e=>{
+    e.preventDefault();
+    yrJoin($('yr-pin').value.trim(),false);
   };
 
   /* ===== ONLAYN YARIŞ: admin tərəfi =====
@@ -2305,12 +2359,15 @@ if(!FB.apiKey){
     if(g.status==='end'){const rk=rankList(g.scores);h+=`<h3>Yarış bitdi</h3>${rk.length?podium(rk.slice(0,3)):'<p class="muted">İştirakçı olmayıb.</p>'}${rk.length>3?`<h3 class="yq-h">Digər iştirakçılar (${rk.length-3})</h3>${rkRows(rk,3,rk.length)}`:''}<div class="yq-act"><button class="submit-btn" id="yh-again" type="button">Eyni suallarla yenidən keçir (yeni PIN)</button><button class="st-btn" id="yh-res" type="button">Ad-soyadla nəticələr</button></div><button class="back" id="yh-edit" type="button">Sualları dəyiş</button><button class="back" id="yh-lib" type="button">← Yarışlar siyahısı</button>`}
     $('yh-box').innerHTML=h+'</div>';
   }
-  async function nextQ(){
-    const i=host.g.qIndex+1;
-    if(i>=host.quiz.length)return updateDoc(gref(),{status:'end'});
+  function hostAns(i){
     host.ans=[];host.ansN=0;
     if(host.ua)host.ua();
     host.ua=onSnapshot(query(collection(gref(),'answers'),where('q','==',i)),s=>{host.ans=s.docs.map(d=>d.data());host.ansN=s.size;const e=$('yh-n');if(e)e.textContent=s.size});
+  }
+  async function nextQ(){
+    const i=host.g.qIndex+1;
+    if(i>=host.quiz.length)return updateDoc(gref(),{status:'end'});
+    hostAns(i);
     await updateDoc(gref(),{status:'question',qIndex:i,q:pub(host.quiz[i]),startedAt:serverTimestamp(),reveal:null});
     clearTimeout(host.timer);
     host.timer=setTimeout(revealQ,host.quiz[i].time*1000+2000);
@@ -2332,6 +2389,7 @@ if(!FB.apiKey){
   }
   const stopHost=()=>{
     clearTimeout(host.timer);
+    clearInterval(host.hb);
     if(host.ua)host.ua();
     host.ua=null;
     (host.us||[]).forEach(f=>f());
@@ -2348,6 +2406,55 @@ if(!FB.apiKey){
   }
   const rkRows=(rk,from,to)=>rk.slice(from,to).map(x=>`<div class="g"><div><span class="rk">${x.r}</span><b>${esc(x.n)}</b></div><span class="bd sc">${x.s}</span></div>`).join('');
   const board=(sc,n)=>rkRows(rankList(sc),0,n);
+  function hrSave(){
+    const u=auth.currentUser;
+    if(u&&host.pin){
+      lsSet(HRK,JSON.stringify({u:u.uid,pin:host.pin,quiz:host.quiz,title:host.title,qid:host.qid,pts:host.pts,sp:host.sp,t:Date.now()}));
+      try{sessionStorage.setItem('yhtab','1')}catch(e){}
+    }
+  }
+  async function hrResume(u){
+    if(host.pin||host.rs)return false;
+    host.rs=1;
+    try{
+      let s=null;
+      try{s=JSON.parse(lsGet(HRK)||'null')}catch(e){}
+      if(!s||s.u!==u.uid||!/^\d{6}$/.test(String(s.pin))||!Array.isArray(s.quiz)||Date.now()-s.t>43200000){if(s)lsDel(HRK);return false}
+      let mine=false;
+      try{mine=sessionStorage.getItem('yhtab')==='1'}catch(e){}
+      if(!mine&&Date.now()-s.t<30000)return false;
+      try{
+        if(!(await getDoc(doc(db,'games',s.pin))).exists()){lsDel(HRK);return false}
+      }catch(e){return false}
+      stopHost();
+      Object.assign(host,{quiz:s.quiz,pin:s.pin,title:s.title,qid:s.qid||'',pts:s.pts,sp:s.sp,players:{},g:null,ans:[],ansN:0});
+      hrSave();
+      clearInterval(host.hb);
+      host.hb=setInterval(hrSave,10000);
+      ylView('host');
+      $('yh-err').textContent='';
+      const gr=gref();
+      let first=true;
+      host.us=[
+        onSnapshot(collection(gr,'players'),x=>{host.players={};x.forEach(d=>{host.players[d.id]=d.data().n});if(host.g)drawHost()}),
+        onSnapshot(gr,x=>{
+          host.g=x.data();
+          if(first&&host.g){
+            first=false;
+            const Q=host.g.status==='question'&&host.quiz[host.g.qIndex];
+            if(Q){
+              hostAns(host.g.qIndex);
+              const T=Q.time*1000,st=host.g.startedAt&&host.g.startedAt.toMillis?host.g.startedAt.toMillis():Date.now();
+              clearTimeout(host.timer);
+              host.timer=setTimeout(revealQ,Math.min(Math.max(st+T+2000-Date.now(),2500),T+2000));
+            }
+          }
+          if(host.g)drawHost();
+        })
+      ];
+      return true;
+    }finally{host.rs=0}
+  }
   async function launch(quiz,title,qid,pts,sp){
     let pin;
     do{pin=String(Math.floor(100000+Math.random()*900000))}while((await getDoc(doc(db,'games',pin))).exists());
@@ -2356,6 +2463,9 @@ if(!FB.apiKey){
     await setDoc(doc(db,'games',pin),{status:'lobby',qIndex:-1,title,total:quiz.length,scores:{},createdAt:serverTimestamp(),quizId:qid||'',pts,sp});
     stopHost();
     Object.assign(host,{quiz,pin,title,qid:qid||'',pts,sp,players:{},g:null,ans:[],ansN:0});
+    hrSave();
+    clearInterval(host.hb);
+    host.hb=setInterval(hrSave,10000);
     ylView('host');
     $('yh-err').textContent='';
     const gr=gref();
@@ -2369,9 +2479,9 @@ if(!FB.apiKey){
     if(id==='yh-go')nextQ();
     if(id==='yh-rev')revealQ();
     if(id==='yh-again')launch(host.quiz,host.title,host.qid,host.pts,host.sp).catch(()=>say('yh-err','Yeni yarış yaradılmadı. İnterneti yoxlayın.'));
-    if(id==='yh-edit'){const q=host.qid;stopHost();host.g=null;host.pin=null;$('yh-box').innerHTML='';ylEdit(q||null)}
-    if(id==='yh-lib'){stopHost();host.g=null;host.pin=null;$('yh-box').innerHTML='';ylLoad();ylView('lib')}
-    if(id==='yh-res'){const p=host.pin;stopHost();host.g=null;host.pin=null;$('yh-box').innerHTML='';ylRun(p)}
+    if(id==='yh-edit'){const q=host.qid;hrDrop();stopHost();host.g=null;host.pin=null;$('yh-box').innerHTML='';ylEdit(q||null)}
+    if(id==='yh-lib'){hrDrop();stopHost();host.g=null;host.pin=null;$('yh-box').innerHTML='';ylLoad();ylView('lib')}
+    if(id==='yh-res'){const p=host.pin;hrDrop();stopHost();host.g=null;host.pin=null;$('yh-box').innerHTML='';ylRun(p)}
   };
 
   const TY={mcq:'Test',tf:'Doğru / Yanlış',open:'Açıq cavab',match:'Uyğunluq'},DT={mcq:20,tf:10,open:20,match:30};
