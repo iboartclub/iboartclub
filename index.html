@@ -20,6 +20,8 @@
     QƏBUL İMTAHAN NƏTİCƏLƏRİ       #alumni (ALUMNI)
     MÜƏLLİMLƏR                     #teachers (TEACHERS)
     MATERİALLAR                    #materials (MATERIALS)
+    QRUP MATERİALLARI              #materials: kodla açılan PDF kitabxanası (şagird kodu yazır, admin qrup və PDF idarə edir)
+    ADMİN BİLDİRİŞİ                avatarın üstündə qırmızı say: gözləyən sınaq giriş sorğuları
     ELAN VƏ XƏBƏRLƏR               #news (NEWS) və şəkil qalereyası
     HAQQIMIZDA                     #about
     QEYDİYYATDAN KEÇƏNLƏR          #users (yalnız admin)
@@ -37,7 +39,7 @@
     const TOPS=        sınaq imtahanı Top 5 nəticələri
     const ALUMNI=      qəbul imtahan nəticələri (məzunlar)
     const MATERIALS=   materiallar
-    const VIDEOS=      YouTube videoları
+    const VIDEOS=      YouTube videoları (admin saytdan da əlavə edə bilər)
     const MEZUN_SAYI=  ana səhifədəki məzun sayı
   ====================================================================================
 -->
@@ -515,6 +517,9 @@ table.st{border-collapse:collapse;width:100%;font-size:.84rem}
 .sq-pw{color:#b86e00;font-weight:600}
 .sq-zoom{cursor:zoom-in}
 .sq-zoom.z{max-height:none;cursor:zoom-out}
+.sq-sub{margin:22px 0 6px;padding:8px 12px;border-radius:10px;background:var(--navy);color:#fff;font-size:.95rem}
+.sq-subs{margin:8px 0}
+.sq-subs p{margin:4px 0}
 
 /* ===== ONLAYN YARIŞ: podium (ilk 3-lük) ===== */
 .pd{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:22px 0 14px;min-height:240px}
@@ -536,6 +541,24 @@ table.st{border-collapse:collapse;width:100%;font-size:.84rem}
 /* ===== QEYDİYYATDAN KEÇƏNLƏR ===== */
 #us-kpi{margin:10px 0}
 #users{max-width:1000px;margin-left:auto;margin-right:auto}
+.acct-b{position:relative}
+.acct-rq{position:absolute;top:-6px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#d32f2f;color:#fff;font-size:.7rem;font-weight:800;line-height:18px;text-align:center;box-shadow:0 0 0 2px var(--navy)}
+.vd-adm{margin-top:16px;border:1px dashed var(--line);border-radius:14px;padding:14px;background:var(--card)}
+.gp-h{margin:28px 0 10px}
+.gp-join{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.gp-join input{flex:1;min-width:180px;margin-top:0}
+.gp-join .submit-btn{width:auto;padding:10px 20px}
+.gp-c{margin:12px 0}
+.gp-c h4{margin:0;color:var(--ink)}
+.gp-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.card .gp-f{list-style:none;margin:8px 0;padding:0}
+.gp-f li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.gp-n{min-width:0;overflow-wrap:anywhere}
+.gp-b{display:flex;gap:6px;flex:none}
+.gp-ed{display:flex;gap:8px;margin-top:10px;align-items:center}
+.gp-ed input{margin-top:0;flex:1}
+.gp-mem{margin-top:10px}
+#materials{max-width:900px;margin-left:auto;margin-right:auto}
 </style>
 </head>
 <body>
@@ -605,11 +628,12 @@ table.st{border-collapse:collapse;width:100%;font-size:.84rem}
       <a class="tb-cta" id="tb-kab" href="#kabinet">Kabinet</a>
       <!-- ===== KABİNET VƏ HESAB MENYUSU: avatar menyusu ===== yalnız daxil olmuş istifadəçi görür -->
       <div class="acct" id="acct" hidden>
-        <button class="acct-b" id="acct-b" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="acct-m" aria-label="Hesab menyusu"><span class="av" id="acct-av">?</span><span class="acct-n" id="acct-n"></span></button>
+        <button class="acct-b" id="acct-b" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="acct-m" aria-label="Hesab menyusu"><span class="av" id="acct-av">?</span><span class="acct-n" id="acct-n"></span><span class="acct-rq" id="acct-rq" hidden></span></button>
         <div class="acct-m" id="acct-m" hidden>
           <div class="acct-h"><span class="av big" id="acct-av2">?</span><div><b id="acct-name"></b><small id="acct-un"></small><small id="acct-mail"></small></div></div>
           <a class="acct-i" href="#kabinet">Kabinetim</a>
           <button class="acct-i" id="acct-edit" type="button">Profili redaktə et</button>
+          <a class="acct-i" id="acct-rqm" href="#sinaq" hidden>Giriş sorğuları (admin)</a>
           <a class="acct-i" id="acct-stat" href="#stat" hidden>Sayt statistikası (admin)</a>
           <a class="acct-i" id="acct-users" href="#users" hidden>Qeydiyyatdan keçənlər (admin)</a>
           <button class="acct-i out" id="acct-out" type="button">Çıxış</button>
@@ -667,6 +691,17 @@ table.st{border-collapse:collapse;width:100%;font-size:.84rem}
   <div class="vd" data-home id="vd-box">
     <div class="sec-row"><h2>Videolar</h2></div>
     <div class="vd-grid" id="vd-grid"></div>
+    <div class="vd-adm" id="vd-adm" hidden>
+      <h4 class="yq-h">Video əlavə et (admin)</h4>
+      <p class="muted sq-h">Link yapışdırın, video bütün ziyarətçilərə ana səhifədə görünsün. Index.html-i yenidən yükləmək lazım deyil.</p>
+      <div class="yq-row eq">
+        <label>YouTube linki<input type="text" id="vd-u" placeholder="https://youtube.com/watch?v=..." autocomplete="off" autocapitalize="off"></label>
+        <label>Başlıq (istəyə görə)<input type="text" id="vd-t" maxlength="100" autocomplete="off"></label>
+      </div>
+      <div class="yq-act"><button class="submit-btn" id="vd-add" type="button">Videonu əlavə et</button></div>
+      <p id="vd-msg" class="err" role="status"></p>
+      <div id="vd-list"></div>
+    </div>
   </div>
 
 
@@ -744,6 +779,8 @@ table.st{border-collapse:collapse;width:100%;font-size:.84rem}
           <div class="fg full"><label>Qısa izah (istəyə görə)<textarea id="se-desc" rows="2" maxlength="300"></textarea></label></div>
           <div class="fg full"><label>Fənn (məs. İnformatika, Riyaziyyat, Fizika)<input type="text" id="se-subj" list="se-subjs" maxlength="40" autocomplete="off"></label><datalist id="se-subjs"><option value="İnformatika"><option value="Riyaziyyat"><option value="Fizika"><option value="Kimya"><option value="Biologiya"><option value="Azərbaycan dili"><option value="İngilis dili"><option value="Tarix"><option value="Coğrafiya"></datalist></div>
           <div class="fg full"><label>Forma<select id="se-fmt"><option value="online">Onlayn sınaq (suallar saytda)</option><option value="pdf">Yalnız PDF (şagird yükləyir)</option><option value="both">PDF + onlayn cavab vərəqi</option></select></label></div>
+          <div class="fg full"><label>Bal hesablama<select id="se-sc"><option value="">Sadə: 100 bal (çəkiləri özünüz yazırsınız)</option><option value="ri">I qrup (Rİ): Riyaziyyat, Fizika, İnformatika</option><option value="rk">I qrup (RK): Riyaziyyat, Fizika, Kimya</option><option value="g2">II qrup: Riyaziyyat, Coğrafiya, Tarix</option><option value="dt">III qrup (DT): Azərbaycan dili, Tarix, Ədəbiyyat</option><option value="tc">III qrup (TC): Azərbaycan dili, Tarix, Coğrafiya</option><option value="g4">IV qrup: Biologiya, Kimya, Fizika</option><option value="one">Tək fənn (100 bal)</option></select></label></div>
+          <p class="muted sq-h" id="se-scnote" hidden>Bal kalkulyatordakı Blok imtahanı ilə eyni hesablanır: qapalıda 4 səhv 1 düzü aparır, kodlaşdırılan (açıq və uyğunluq) hər biri 1, yazılı tapşırıq 0–1 bal və iki dəfə sayılır. Fənn balı 100-lük şkaladadır, qrupun ilk iki fənni ×1,5, üçüncüsü ×1 ilə toplanır (cəmi 400). Hər sualın fənnini aşağıda seçin.</p>
           <div class="yq-row eq">
             <label>Növ<select id="se-kind"><option value="free">Pulsuz</option><option value="paid">Ödənişli</option></select></label>
             <label>Qiymət (yazı ilə)<input type="text" id="se-price" maxlength="30" placeholder="məs. 5 AZN" disabled></label>
@@ -788,6 +825,7 @@ table.st{border-collapse:collapse;width:100%;font-size:.84rem}
           <div class="yq-form" id="se-form">
             <h4 class="yq-h" id="sf-ft">Yeni sual</h4>
             <label>Sual növü<select id="sf-type"><option value="mcq">Test (A, B, C, D, E)</option><option value="open">Açıq cavab</option><option value="match">Uyğunluq (1a2bc3e)</option><option value="written">Yazılı məsələ</option></select></label>
+            <div id="sf-subbox" hidden><label>Fənn<select id="sf-sub"></select></label></div>
             <label>Sualın mətni<textarea id="sf-text" rows="3" maxlength="2000"></textarea></label>
             <label>Şəkil (istəyə görə)<input type="file" id="sf-file" accept="image/*"></label>
             <div id="sf-imgbox"></div>
@@ -897,6 +935,34 @@ table.st{border-collapse:collapse;width:100%;font-size:.84rem}
     <h2>Materiallar</h2>
     <p class="muted">Suallar, həllər və izahlar sosial şəbəkə səhifələrimizdə paylaşılır.</p>
     <div class="cards" id="mats"></div>
+    <!-- ===== QRUP MATERİALLARI ===== #materials səhifəsində kodla açılan PDF kitabxanası · şagird kodu yazır, admin qrup və PDF idarə edir -->
+    <div id="gp" hidden>
+      <h3 class="gp-h">Qrup materialları (PDF)</h3>
+      <p class="muted" id="gp-login">Qrup materiallarını görmək üçün <a href="#kabinet">kabinetə daxil olun</a>.</p>
+      <div id="gp-user" hidden>
+        <p class="muted">Müəllimin verdiyi qrup kodunu bir dəfə yazın, qrupun PDF materialları burada görünəcək.</p>
+        <div class="gp-join">
+          <input type="text" id="gp-code" placeholder="Qrup kodu" autocomplete="off" autocapitalize="off" maxlength="24" aria-label="Qrup kodu">
+          <button class="submit-btn" id="gp-go" type="button">Qoşul</button>
+        </div>
+        <p id="gp-msg" class="err" role="status"></p>
+        <div id="gp-list"></div>
+      </div>
+      <div id="gp-admin" hidden>
+        <h4 class="yq-h">Qrupları idarə et (admin)</h4>
+        <p id="gp-amsg" class="err" role="status"></p>
+        <div id="gp-alist"></div>
+        <div class="yq-form" id="gp-new">
+          <h4 class="yq-h">Yeni qrup</h4>
+          <div class="yq-row eq">
+            <label>Qrupun adı<input type="text" id="gp-nn" maxlength="60" placeholder="məs. Hazırlıq qrupu 2026"></label>
+            <label>Giriş kodu (latın hərfləri, rəqəm, tire)<input type="text" id="gp-nc" maxlength="24" placeholder="məs. haz-4827" autocomplete="off" autocapitalize="off"></label>
+          </div>
+          <div class="yq-act"><button class="submit-btn" id="gp-mk" type="button">Qrup yarat</button><button class="st-btn" id="gp-rnd" type="button">Kod təklif et</button></div>
+          <p id="gp-nmsg" class="err" role="status"></p>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- ===== ELAN VƏ XƏBƏRLƏR ===== menyu: Elan və xəbərlər · bölmə #news · məlumat NEWS siyahısındadır -->
@@ -1697,28 +1763,35 @@ function calcSub(s,el){
 /* ===== ANA SƏHİFƏ: VİDEOLAR =====
    YouTube videoları */
 // YouTube videoları: ana səhifədə "Videolar" bölməsi. Link və ya video kodu yaz, başlıq istəyə bağlıdır.
+// Admin kimi daxil olanda ana səhifədəki "Video əlavə et" xanasından da video əlavə etmək olar (kod dəyişmir).
 // Nümunə: {u:'https://www.youtube.com/watch?v=XXXXXXXXXXX',t:'Dərs 1: Say sistemləri'},
 const VIDEOS=[
+  {u:'https://youtube.com/shorts/Hw99XCux3SU',t:''},
 ];
 (function(){
-  var box=document.getElementById('vd-box'),grid=document.getElementById('vd-grid');
+  var box=document.getElementById('vd-box'),grid=document.getElementById('vd-grid'),list=[];
   function ytId(s){
     s=String(s||'').trim();
     if(/^[\w-]{11}$/.test(s))return s;
     var m=s.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/);
     return m?m[1]:'';
   }
-  var list=VIDEOS.map(function(v){return {id:ytId(v.u||v.id),t:v.t||''}}).filter(function(v){return v.id});
-  if(!list.length){box.dataset.empty='1';return}
-  grid.innerHTML=list.map(function(v,i){
-    return '<div class="vd-c"><div class="vd-p" data-i="'+i+'"><button type="button" aria-label="Videonu oynat'+(v.t?': '+esc(v.t):'')+'" style="background-image:url(https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg)"><span></span></button></div>'+(v.t?'<p class="vd-t">'+esc(v.t)+'</p>':'')+'</div>';
-  }).join('');
+  function draw(items){
+    list=items.map(function(v){return {id:ytId(v.u||v.id),t:v.t||''}}).filter(function(v){return v.id});
+    if(!list.length){box.dataset.empty='1';grid.innerHTML='';return}
+    delete box.dataset.empty;
+    grid.innerHTML=list.map(function(v,i){
+      return '<div class="vd-c"><div class="vd-p" data-i="'+i+'"><button type="button" aria-label="Videonu oynat'+(v.t?': '+esc(v.t):'')+'" style="background-image:url(https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg)"><span></span></button></div>'+(v.t?'<p class="vd-t">'+esc(v.t)+'</p>':'')+'</div>';
+    }).join('');
+  }
   grid.addEventListener('click',function(e){
     var b=e.target.closest('.vd-p button');
     if(!b)return;
     var p=b.parentNode,v=list[+p.dataset.i];
     p.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&rel=0" title="'+esc(v.t||'Video')+'" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
   });
+  window.vdDraw=draw;
+  draw(VIDEOS);
 })();
 /* ===== ANA SƏHİFƏ =====
    statistika, SÜRÜŞƏN ZOLAQ, SON XƏBƏRLƏR, tünd rejim düyməsi */
@@ -1824,19 +1897,29 @@ if(!FB.apiKey){
     return '';
   }
   async function getCountry(){
-    for(const url of ['https://api.country.is/','https://get.geojs.io/v1/ip/country.json','https://ipwho.is/','https://ipapi.co/country/']){
+    const one=async url=>{
+      const c=new AbortController(),t=setTimeout(()=>c.abort(),5000);
       try{
-        const c=new AbortController(),t=setTimeout(()=>c.abort(),4000);
         const r=await fetch(url,{signal:c.signal,cache:'no-store'});
-        clearTimeout(t);
         const x=await r.text();
-        let j=null;
-        try{j=JSON.parse(x)}catch(e){}
-        const o=Array.isArray(j)?j[0]:j,v=o&&typeof o==='object'?[o.country,o.country_code,o.countryCode].find(a=>/^[A-Za-z]{2}$/.test(a||'')):x.trim();
-        if(/^[A-Za-z]{2}$/.test(v||''))return v.toUpperCase();
-      }catch(e){}
-    }
-    return '';
+        let v='';
+        const m=x.match(/(?:^|\n)loc=([A-Za-z]{2})(?:\r?\n|$)/);
+        if(m)v=m[1];
+        else{
+          let j=null;
+          try{j=JSON.parse(x)}catch(e){}
+          const o=Array.isArray(j)?j[0]:j;
+          v=o&&typeof o==='object'?([o.country,o.country_code,o.countryCode,o.loc].find(a=>/^[A-Za-z]{2}$/.test(a||''))||''):x.trim();
+        }
+        if(/^[A-Za-z]{2}$/.test(v))return v.toUpperCase();
+      }catch(e){}finally{clearTimeout(t)}
+      throw new Error('yox');
+    };
+    const urls=['https://www.cloudflare.com/cdn-cgi/trace','https://api.country.is/','https://get.geojs.io/v1/ip/country.json','https://ipwho.is/','https://ipapi.co/country/','https://ipinfo.io/country','https://api.ip.sb/geoip'];
+    return new Promise(res=>{
+      let n=urls.length;
+      urls.forEach(u=>one(u).then(res,()=>{if(--n===0)res('')}));
+    });
   }
   let logState='gözlənilir';
   (async()=>{
@@ -1857,6 +1940,7 @@ if(!FB.apiKey){
         pg=first==='stat'||first==='users'?[]:[first];
         await setDoc(doc(db,'visits',id),{t:serverTimestamp(),vid,ip,cc,p:first,ref:rf,ua:devInfo(),lg:(navigator.language||'').slice(0,12),pg:pg.join(',')});
         sid=id;
+        if(!cc)setTimeout(async()=>{const c2=await getCountry();if(c2)updateDoc(doc(db,'visits',id),{cc:c2}).catch(()=>{})},15000);
         try{sessionStorage.setItem('iboSid',sid)}catch(e){}
         keep();
         logState='yazıldı (işləyir)';
@@ -2691,13 +2775,43 @@ if(!FB.apiKey){
     r.bal=max?Math.round(1000*(net+r.wrPts)/max)/10:0;
     return r;
   }
+  function sqScoreG(qs,keys,ans,gr,g){
+    const n=g.s.length,subs=g.s.map(()=>[]);
+    qs.forEach(q=>{subs[Math.min(n-1,Math.max(0,+q.sub||0))].push(q)});
+    const r={mcqOk:0,mcqBad:0,mcqN:0,codOk:0,codBad:0,codN:0,blank:0,wr:0,wrSent:0,wrPts:0,res:{},subs:[]};
+    let tot=0,mx=0;
+    g.s.forEach((s,i)=>{
+      const z=sqScore(subs[i],keys,ans,{m:1,o:1,u:1,w:1},gr),empty=!subs[i].length;
+      const num=Math.max(0,z.mcqOk-z.mcqBad/4)+z.codOk+2*z.wrPts,den=z.mcqN+z.codN+2*z.wr,b=den?Math.round(1000*num/den)/10:0;
+      if(!empty){tot+=b*s.c;mx+=100*s.c}
+      Object.assign(r.res,z.res);
+      ['mcqOk','mcqBad','mcqN','codOk','codBad','codN','blank','wr','wrSent','wrPts'].forEach(k=>{r[k]+=z[k]});
+      r.subs.push({n:s.n,c:s.c,bal:b,empty,pend:z.pend});
+    });
+    r.ok=r.mcqOk+r.codOk;
+    r.bad=r.mcqBad+r.codBad;
+    r.wrMax=r.wr;
+    r.pend=r.wrSent>0&&!gr;
+    r.bal=Math.round(tot*10)/10;
+    r.top=Math.round(mx*10)/10;
+    return r;
+  }
   /*/G*/
 
   /* ===== SINAQ ƏLDƏ ET (#sinaq): şagird tərəfi =====
    sınaq siyahısı, PDF yükləmə, imtahan, nəticə */
   const ODENIS_MELUMAT='Ödəniş məlumatlarını almaq üçün WhatsApp-a yazın. Ödənişi etdikdən sonra "Ödəniş etdim, giriş istə" düyməsini basın. Təsdiqdən sonra sınaq açılacaq.';
   const SQ={u:null,adm:false,exams:[],gr:{},rq:{},at:{},tab:'free',subj:'',run:null};
-  const sqW=x=>({m:x&&x.wm,o:x&&x.wo,w:x&&x.ww,u:x&&x.wu});
+  const sqGrp=x=>x&&x.sc&&typeof BG!=='undefined'&&BG[x.sc]?BG[x.sc]:null;
+  const sqW=x=>sqGrp(x)?{m:1,o:1,u:1,w:1}:({m:x&&x.wm,o:x&&x.wo,w:x&&x.ww,u:x&&x.wu});
+  const sqCalc=(x,qs,key,ans,gr)=>sqGrp(x)?sqScoreG(qs,key,ans,gr,sqGrp(x)):sqScore(qs,key,ans,sqW(x),gr);
+  const sqHead=(x,qs,i)=>{
+    const g=sqGrp(x);
+    if(!g)return '';
+    const k=Math.min(g.s.length-1,Math.max(0,+qs[i].sub||0));
+    return i===0||k!==Math.min(g.s.length-1,Math.max(0,+qs[i-1].sub||0))?`<h4 class="sq-sub">${esc(g.s[k].n)}</h4>`:'';
+  };
+  const sqSubs=r=>r.subs&&r.subs.length>1?'<div class="sq-subs">'+r.subs.filter(z=>!z.empty).map(z=>`<p>${esc(z.n)}: <b>${z.bal}</b> / 100 × ${String(z.c).replace('.',',')} = <b>${Math.round(z.bal*z.c*10)/10}</b></p>`).join('')+'</div>':'';
   const sqMb=n=>{const m=(+n||0)/1048576;return Math.max(0.1,Math.round(m*10)/10)+' MB'};
   const sqId=e=>SQ.u.uid+'_'+e;
   const sqEx=id=>SQ.exams.find(x=>x.id===id);
@@ -2741,7 +2855,7 @@ if(!FB.apiKey){
       else msg=pay();
     }
     const act=(btn?'<div class="yq-act">'+btn+'</div>':'')+msg;
-    const meta=fm==='pdf'?'PDF'+(x.pdfSize?' · '+sqMb(x.pdfSize):''):(x.qn||0)+' sual'+(fm==='both'?' · PDF':'')+(x.dur?' · '+x.dur+' dəq':'');
+    const meta=fm==='pdf'?'PDF'+(x.pdfSize?' · '+sqMb(x.pdfSize):''):(x.qn||0)+' sual'+(sqGrp(x)?' · '+sqGrp(x).n.split(':')[0]:'')+(fm==='both'?' · PDF':'')+(x.dur?' · '+x.dur+' dəq':'');
     const fb=fm==='pdf'?'<span class="bd nw-x">PDF</span>':fm==='both'?'<span class="bd nw-x">PDF + onlayn</span>':'';
     return `<div class="card sq-card"><h3>${esc(x.title)}</h3><div class="sq-meta">${x.subj?`<span class="bd sq-sj">${esc(x.subj)}</span>`:''}${fb}<span class="bd ${paid?'sc':'nw-x'}">${paid?'Ödənişli'+(x.price?' · '+esc(x.price):''):'Pulsuz'}</span><small class="muted">${meta}</small></div>${x.desc?`<p class="muted">${esc(x.desc)}</p>`:''}${act}</div>`;
   }
@@ -2884,7 +2998,7 @@ if(!FB.apiKey){
     const R=SQ.run={on:true,eid,x,qs,ans:d.ans||{},wr:wr0,t0:d.t0||Date.now(),timer:null};
     sqSaveDraft();
     sqView('run');
-    $('sq-run').innerHTML=`<div class="bar"><b id="sq-tl">${x.dur?'':'∞'}</b><span>${esc(x.title)}</span><span id="sq-cnt"></span></div>`+qs.map(sqQHtml).join('')+'<button class="submit-btn" id="sq-fin" type="button">Bitir və nəticəni göstər</button><p id="sq-fm" class="err"></p>';
+    $('sq-run').innerHTML=`<div class="bar"><b id="sq-tl">${x.dur?'':'∞'}</b><span>${esc(x.title)}</span><span id="sq-cnt"></span></div>`+qs.map((q,i)=>sqHead(x,qs,i)+sqQHtml(q,i)).join('')+'<button class="submit-btn" id="sq-fin" type="button">Bitir və nəticəni göstər</button><p id="sq-fm" class="err"></p>';
     qs.forEach(q=>{
       const v=R.ans[q.id];
       if(v==null)return;
@@ -3034,7 +3148,7 @@ if(!FB.apiKey){
       $('sq-run').innerHTML=`<div class="card"><h3>${esc(x.title)}</h3><p>Cavablarınız qəbul olundu. Düzgün cavablar hələ əlavə olunmayıb.</p></div><button class="back" type="button" id="sq-back">← Sınaq siyahısına qayıt</button>`;
       return;
     }
-    const W=sqW(x),r=sqScore(qs,key,ans,W,gd?(gd.g||{}):null),wOn=+W.w>0;
+    const W=sqW(x),r=sqCalc(x,qs,key,ans,gd?(gd.g||{}):null),wOn=+W.w>0;
     const cards=qs.map((q,i)=>{
       const s=r.res[q.id],mine=ans[q.id];
       const cls=s==='ok'?'rv-ok':s==='bad'?'rv-bad':'rv-bl';
@@ -3052,7 +3166,7 @@ if(!FB.apiKey){
       if(sol)h+=`<p class="sq-qt muted"><b>Həll:</b> ${esc(sol)}</p>`;
       return h+'</div>';
     }).join('');
-    $('sq-run').innerHTML=`<div class="card sq-res"><h3>${esc(x.title)}</h3><div class="sq-big">${r.bal}<small> / 100</small></div><p>Düz: <b>${r.ok}</b> · Səhv: <b>${r.bad}</b> · Boş: <b>${r.blank}</b></p>${r.pend?'<p class="sq-pend"><b>Yazılı hissə hələ yoxlanılmayıb.</b> Bu bal yazılı tapşırıqlar nəzərə alınmadan hesablanıb. Müəllim yoxladıqdan sonra bal yenilənəcək. Bir azdan bu səhifəyə yenidən baxın.</p>':''}${wOn&&r.wr&&!r.pend?`<p>Yazılı hissə: <b>${Math.round(10*r.wrPts)/10}</b> / ${Math.round(10*r.wrMax)/10} bal</p>`:''}<p class="muted">Test sualında hər səhv cavab 1/4 düz cavabı aparır.${wOn?'':' Yazılı məsələlər bala daxil deyil, həlləri aşağıda göstərilir.'}</p></div>${cards}<button class="back" type="button" id="sq-back">← Sınaq siyahısına qayıt</button>`;
+    $('sq-run').innerHTML=`<div class="card sq-res"><h3>${esc(x.title)}</h3><div class="sq-big">${r.bal}<small> / ${r.top||100}</small></div>${sqSubs(r)}<p>Düz: <b>${r.ok}</b> · Səhv: <b>${r.bad}</b> · Boş: <b>${r.blank}</b></p>${r.pend?'<p class="sq-pend"><b>Yazılı hissə hələ yoxlanılmayıb.</b> Bu bal yazılı tapşırıqlar nəzərə alınmadan hesablanıb. Müəllim yoxladıqdan sonra bal yenilənəcək. Bir azdan bu səhifəyə yenidən baxın.</p>':''}${wOn&&r.wr&&!r.pend?`<p>Yazılı hissə: <b>${Math.round(10*r.wrPts)/10}</b> / ${Math.round(10*r.wrMax)/10} bal</p>`:''}<p class="muted">Test sualında hər səhv cavab 1/4 düz cavabı aparır.${wOn?'':' Yazılı məsələlər bala daxil deyil, həlləri aşağıda göstərilir.'}</p></div>${cards}<button class="back" type="button" id="sq-back">← Sınaq siyahısına qayıt</button>`;
     scrollTo(0,0);
   }
 
@@ -3075,7 +3189,7 @@ if(!FB.apiKey){
   const SA={tab:'ex',users:null,E:null};
   const SQT={mcq:'Test',open:'Açıq cavab',match:'Uyğunluq',written:'Yazılı'};
   const SQCH=700000;
-  const saMeta=x=>{const fm=x.fmt||'online';return fm==='pdf'?'PDF'+(x.pdfSize?' · '+sqMb(x.pdfSize):''):(x.qn||0)+' sual'+(fm==='both'?' · PDF':'')+(x.dur?' · '+x.dur+' dəq':'')};
+  const saMeta=x=>{const fm=x.fmt||'online';return fm==='pdf'?'PDF'+(x.pdfSize?' · '+sqMb(x.pdfSize):''):(x.qn||0)+' sual'+(sqGrp(x)?' · '+sqGrp(x).n.split(':')[0]:'')+(fm==='both'?' · PDF':'')+(x.dur?' · '+x.dur+' dəq':'')};
   const SF={edit:null,img:''};
   const saUsers=async()=>{
     if(SA.users)return SA.users;
@@ -3138,6 +3252,7 @@ if(!FB.apiKey){
     try{
       const r=await getDocs(collection(db,'requests'));
       $('sa-t-ac').textContent='Giriş sorğuları'+(r.size?' ('+r.size+')':'');
+      rqBadge(r.size);
     }catch(e){}
   }
 
@@ -3197,12 +3312,12 @@ if(!FB.apiKey){
       try{
         const [qs,k]=await Promise.all([getDocs(collection(db,'exams',id,'qs')),getDoc(doc(db,'keys',id))]);
         const key=k.exists()?k.data():{a:{},s:{}};
-        E={id,ord:x.ord,title:x.title||'',desc:x.desc||'',subj:x.subj||'',kind:x.kind||'free',price:x.price||'',dur:x.dur||0,open:!!x.open,wm:x.wm==null?1:x.wm,wo:x.wo==null?1:x.wo,ww:x.ww==null?0:x.ww,wu:x.wu==null?(x.wo==null?1:x.wo):x.wu,fmt:x.fmt||'online',pdfName:x.pdfName||'',pdfSize:x.pdfSize||0,pdfN:x.pdfN||0,pdfN0:x.pdfN||0,pdfNew:null,pdfRm:false,
+        E={id,ord:x.ord,sc:x.sc||'',title:x.title||'',desc:x.desc||'',subj:x.subj||'',kind:x.kind||'free',price:x.price||'',dur:x.dur||0,open:!!x.open,wm:x.wm==null?1:x.wm,wo:x.wo==null?1:x.wo,ww:x.ww==null?0:x.ww,wu:x.wu==null?(x.wo==null?1:x.wo):x.wu,fmt:x.fmt||'online',pdfName:x.pdfName||'',pdfSize:x.pdfSize||0,pdfN:x.pdfN||0,pdfN0:x.pdfN||0,pdfNew:null,pdfRm:false,
           qs:qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.n||0)-(b.n||0)).map(q=>({
             id:q.id,type:q.type,text:q.text||'',img:q.img||'',
             opts:[0,1,2,3,4].map(i=>(q.opts||[])[i]||''),
             ans:q.type==='written'?'':(key.a&&key.a[q.id]!=null?key.a[q.id]:(q.type==='open'?[]:'')),
-            sol:(key.s&&key.s[q.id])||''
+            sol:(key.s&&key.s[q.id])||'',sub:+q.sub||0
           }))};
       }catch(err){return say('sa-msg','Sınaq yüklənmədi.')}
       E.orig=E.qs.map(q=>q.id);
@@ -3213,6 +3328,7 @@ if(!FB.apiKey){
       if(E.wm==null){E.wm=1;E.wo=1;E.ww=1}
       if(E.wu==null)E.wu=E.wo;
       E.fmt=E.fmt||'online';
+      E.sc=E.sc||'';
       E.pdfName='';E.pdfSize=0;E.pdfN=0;E.pdfN0=0;E.pdfNew=null;E.pdfRm=false;
       E.id=null;
       E.orig=[];
@@ -3230,6 +3346,7 @@ if(!FB.apiKey){
     $('se-ww').value=E.ww;
     $('se-wu').value=E.wu;
     $('se-fmt').value=E.fmt;
+    $('se-sc').value=E.sc||'';
     $('se-kind').value=E.kind;
     $('se-price').value=E.price;
     $('se-dur').value=E.dur;
@@ -3240,6 +3357,7 @@ if(!FB.apiKey){
     $('ss-k').value='';
     sfReset();
     seFmtUi();
+    seScUi();
     seDraw();
   }
 
@@ -3253,6 +3371,7 @@ if(!FB.apiKey){
     E.ww=$('se-ww').value;
     E.wu=$('se-wu').value;
     E.fmt=$('se-fmt').value;
+    E.sc=$('se-sc').value;
     E.kind=$('se-kind').value;
     E.price=$('se-price').value;
     E.dur=+$('se-dur').value||0;
@@ -3276,6 +3395,16 @@ if(!FB.apiKey){
     $('se-sheet').hidden=f!=='both';
     sePdfDraw();
   }
+  function seScUi(){
+    const g=sqGrp({sc:$('se-sc').value});
+    $('se-wbox').hidden=!!g;
+    $('se-scnote').hidden=!g;
+    $('sf-subbox').hidden=!g;
+    const cur=$('sf-sub').value;
+    $('sf-sub').innerHTML=g?g.s.map((z,i)=>`<option value="${i}">${esc(z.n)} (× ${String(z.c).replace('.',',')})</option>`).join(''):'';
+    if(g)$('sf-sub').value=+cur<g.s.length?cur:'0';
+  }
+  $('se-sc').onchange=()=>{seScUi();if(SA.E){SA.E.sc=$('se-sc').value;seDraw()}seDraft()};
   $('se-fmt').onchange=()=>{seFmtUi();seDraft()};
   $('se-pdfinfo').onclick=e=>{
     if(e.target.id!=='se-pdfrm'||!SA.E)return;
@@ -3308,27 +3437,30 @@ if(!FB.apiKey){
     const n=id=>Math.max(0,Math.min(150,parseInt($(id).value,10)||0));
     const m=n('ss-m'),o=n('ss-o'),u=n('ss-u'),w=n('ss-w'),need=m+o+u;
     if(m+o+u+w===0)return say('ss-msg','Sual sayını yazın.');
-    if(m+o+u+w>150)return say('ss-msg','Bir sınaqda ən çox 150 sual ola bilər.');
+    const gs=sqGrp({sc:$('se-sc').value}),ns=gs?gs.s.length:1;
+    if((m+o+u+w)*ns>150)return say('ss-msg','Bir sınaqda ən çox 150 sual ola bilər.');
     const lines=$('ss-k').value.split('\n').map(x=>x.trim()).filter(Boolean);
-    if(lines.length!==need)return say('ss-msg','Düzgün cavab sətirlərinin sayı '+need+' olmalıdır (indi '+lines.length+').');
-    const qs=[],mk=(type,ans)=>({id:rid(8),type,text:'',img:'',opts:['','','','',''],ans,sol:''});
+    if(lines.length!==need*ns)return say('ss-msg','Düzgün cavab sətirlərinin sayı '+(need*ns)+' olmalıdır (indi '+lines.length+').'+(ns>1?' Hər fənn üçün '+need+' sətir, fənlər sıra ilə.':''));
+    const qs=[],mk=(type,ans,sub)=>({id:rid(8),type,text:'',img:'',opts:['','','','',''],ans,sol:'',sub});
     let k=0;
-    for(let i=0;i<m;i++,k++){
-      const v=lines[k].toUpperCase();
-      if(!/^[A-E]$/.test(v))return say('ss-msg',(k+1)+'-ci sətir: test cavabı A–E hərfi olmalıdır.');
-      qs.push(mk('mcq',v));
+    for(let sb=0;sb<ns;sb++){
+      for(let i=0;i<m;i++,k++){
+        const v=lines[k].toUpperCase();
+        if(!/^[A-E]$/.test(v))return say('ss-msg',(k+1)+'-ci sətir: test cavabı A–E hərfi olmalıdır.');
+        qs.push(mk('mcq',v,sb));
+      }
+      for(let i=0;i<o;i++,k++){
+        const aa=lines[k].split('|').map(x=>x.trim()).filter(Boolean);
+        if(!aa.length)return say('ss-msg',(k+1)+'-ci sətir: açıq sualın cavabını yazın.');
+        qs.push(mk('open',aa,sb));
+      }
+      for(let i=0;i<u;i++,k++){
+        const t=sqMatchMap(lines[k]),ks=Object.keys(t);
+        if(!ks.length||ks.some(x=>!t[x].length))return say('ss-msg',(k+1)+'-ci sətir: uyğunluq kodunu 1a2bc3e kimi yazın.');
+        qs.push(mk('match',lines[k],sb));
+      }
+      for(let i=0;i<w;i++)qs.push(mk('written','',sb));
     }
-    for(let i=0;i<o;i++,k++){
-      const a=lines[k].split('|').map(x=>x.trim()).filter(Boolean);
-      if(!a.length)return say('ss-msg',(k+1)+'-ci sətir: açıq sualın cavabını yazın.');
-      qs.push(mk('open',a));
-    }
-    for(let i=0;i<u;i++,k++){
-      const t=sqMatchMap(lines[k]),ks=Object.keys(t);
-      if(!ks.length||ks.some(x=>!t[x].length))return say('ss-msg',(k+1)+'-ci sətir: uyğunluq kodunu 1a2bc3e kimi yazın.');
-      qs.push(mk('match',lines[k]));
-    }
-    for(let i=0;i<w;i++)qs.push(mk('written',''));
     const apply=()=>{E.qs=qs;sfReset();seDraw();say('ss-msg','Cavab vərəqi quruldu: '+qs.length+' sual.',true)};
     if(E.qs.length)saSure(b,'Mövcud '+E.qs.length+' sual əvəz olunacaq. Əminsiniz?',apply);else apply();
   };
@@ -3337,7 +3469,7 @@ if(!FB.apiKey){
   function seDraw(){
     const E=SA.E;
     $('se-count').textContent=E.qs.length;
-    $('se-list').innerHTML=E.qs.map((q,i)=>`<div class="yq-it${SF.edit===i?' on':''}"><span class="rk">${i+1}</span><div class="yq-b"><span class="bd nw-x">${SQT[q.type]}</span>${q.img?' <small class="muted">şəkil</small>':''}<div class="yq-t">${esc(q.text||(q.img?'(şəkilli sual)':'(cavab vərəqi)'))}</div></div><div class="yq-a"><button type="button" class="st-btn" data-a="up" data-i="${i}" aria-label="Yuxarı">↑</button><button type="button" class="st-btn" data-a="dn" data-i="${i}" aria-label="Aşağı">↓</button><button type="button" class="st-btn" data-a="ed" data-i="${i}" aria-label="Dəyiş">✎</button><button type="button" class="st-btn" data-a="rm" data-i="${i}" aria-label="Sil">✕</button></div></div>`).join('')||'<p class="muted">Hələ sual yoxdur. Aşağıdan sual əlavə edin.</p>';
+    $('se-list').innerHTML=E.qs.map((q,i)=>`<div class="yq-it${SF.edit===i?' on':''}"><span class="rk">${i+1}</span><div class="yq-b"><span class="bd nw-x">${SQT[q.type]}</span>${sqGrp(E)?' <small class="muted">'+esc(sqGrp(E).s[Math.min(sqGrp(E).s.length-1,q.sub||0)].n)+'</small>':''}${q.img?' <small class="muted">şəkil</small>':''}<div class="yq-t">${esc(q.text||(q.img?'(şəkilli sual)':'(cavab vərəqi)'))}</div></div><div class="yq-a"><button type="button" class="st-btn" data-a="up" data-i="${i}" aria-label="Yuxarı">↑</button><button type="button" class="st-btn" data-a="dn" data-i="${i}" aria-label="Aşağı">↓</button><button type="button" class="st-btn" data-a="ed" data-i="${i}" aria-label="Dəyiş">✎</button><button type="button" class="st-btn" data-a="rm" data-i="${i}" aria-label="Sil">✕</button></div></div>`).join('')||'<p class="muted">Hələ sual yoxdur. Aşağıdan sual əlavə edin.</p>';
     seDraft();
   }
 
@@ -3370,7 +3502,7 @@ if(!FB.apiKey){
   }
   function sfRead(){
     const type=$('sf-type').value,text=$('sf-text').value.trim();
-    const q={id:SF.edit!==null?SA.E.qs[SF.edit].id:rid(8),type,text,img:SF.img||'',opts:['','','','',''],ans:'',sol:$('sf-sol').value.trim()};
+    const q={id:SF.edit!==null?SA.E.qs[SF.edit].id:rid(8),type,text,img:SF.img||'',opts:['','','','',''],ans:'',sol:$('sf-sol').value.trim(),sub:sqGrp({sc:$('se-sc').value})?(+$('sf-sub').value||0):0};
     if(!text&&!q.img&&$('se-fmt').value!=='both')throw new Error('Sualın mətnini yazın və ya şəkil əlavə edin.');
     if(type==='mcq'){
       document.querySelectorAll('#sf-fields .yq-o').forEach((r,i)=>{q.opts[i]=r.querySelector('.yq-ot').value.trim()});
@@ -3446,6 +3578,7 @@ if(!FB.apiKey){
       $('sf-type').value=q.type;
       $('sf-text').value=q.text;
       $('sf-sol').value=q.sol||'';
+      if(sqGrp({sc:$('se-sc').value}))$('sf-sub').value=String(q.sub||0);
       sfType(q);
       sfImgDraw();
       $('sf-save').textContent='Sualı yenilə';
@@ -3475,14 +3608,15 @@ if(!FB.apiKey){
     if(E.qs.length>150)return say('se-msg','Bir sınaqda ən çox 150 sual ola bilər.');
     const dur=Math.max(0,Math.min(300,Math.round(E.dur||0))),eid=E.id||rid(12),ord=E.ord||Date.now();
     const wt=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?Math.max(0,Math.min(100,Math.round(n*100)/100)):null};
-    const wm=wt(E.wm),wo=wt(E.wo),ww=wt(E.ww),wu=wt(E.wu);
+    const blk=!!sqGrp({sc:E.sc}),wm=blk?1:wt(E.wm),wo=blk?1:wt(E.wo),ww=blk?1:wt(E.ww),wu=blk?1:wt(E.wu);
     if(wm===null||wo===null||ww===null||wu===null)return say('se-msg','Bal çəkilərini rəqəmlə yazın.');
     if(fm!=='pdf'&&wm+wo+wu===0)return say('se-msg','Test və açıq sualların balı eyni vaxtda 0 ola bilməz.');
+    if(blk)E.qs.sort((p,q)=>(+p.sub||0)-(+q.sub||0));
     const a={},s={},ops=[];
     E.qs.forEach((q,i)=>{
       if(q.type!=='written')a[q.id]=q.ans;
       if(q.sol)s[q.id]=q.sol;
-      ops.push(['set',doc(db,'exams',eid,'qs',q.id),{n:i,type:q.type,text:q.text,img:q.img||'',opts:q.type==='mcq'?q.opts:[]}]);
+      ops.push(['set',doc(db,'exams',eid,'qs',q.id),{n:i,type:q.type,text:q.text,img:q.img||'',opts:q.type==='mcq'?q.opts:[],sub:blk?(+q.sub||0):0}]);
     });
     ops.push(['set',doc(db,'keys',eid),{a,s}]);
     let pm={},pn=0;
@@ -3497,7 +3631,7 @@ if(!FB.apiKey){
       }
     }
     for(let i=pn;i<(E.pdfN0||0);i++)ops.push(['del',doc(db,'pdfs',eid+'_'+i)]);
-    ops.push(['set',doc(db,'exams',eid),{...pm,fmt:fm,wu,title,desc:E.desc.trim(),subj:(E.subj||'').trim().slice(0,40),wm,wo,ww,kind:E.kind,price:E.kind==='paid'?E.price.trim():'',dur,open:!!E.open,qn:E.qs.length,ord}]);
+    ops.push(['set',doc(db,'exams',eid),{...pm,fmt:fm,sc:blk?E.sc:'',wu,title,desc:E.desc.trim(),subj:(E.subj||'').trim().slice(0,40),wm,wo,ww,kind:E.kind,price:E.kind==='paid'?E.price.trim():'',dur,open:!!E.open,qn:E.qs.length,ord}]);
     const keep=new Set(E.qs.map(q=>q.id));
     (E.orig||[]).forEach(id=>{if(!keep.has(id))ops.push(['del',doc(db,'exams',eid,'qs',id)])});
     $('se-save').disabled=true;
@@ -3543,7 +3677,7 @@ if(!FB.apiKey){
     grS.docs.forEach(d=>{gm[d.data().uid]=d.data()});
     const rows=atS.docs.map(d=>{
       const a=d.data(),u=us[a.uid],g=gm[a.uid];
-      return {aid:d.id,uid:a.uid,name:sqName(u),un:(u&&u.username)||'',sinif:(u&&u.sinif)||'',r:sqScore(qs,key,a.ans||{},W,g?(g.g||{}):null),g:!!g,ms:a.ms||0,t:saMs(a.t)};
+      return {aid:d.id,uid:a.uid,name:sqName(u),un:(u&&u.username)||'',sinif:(u&&u.sinif)||'',r:sqCalc(sqEx(id),qs,key,a.ans||{},g?(g.g||{}):null),g:!!g,ms:a.ms||0,t:saMs(a.t)};
     }).sort((a,b)=>b.r.bal-a.r.bal||a.ms-b.ms);
     const avg=rows.length?Math.round(10*rows.reduce((s,r)=>s+r.r.bal,0)/rows.length)/10:0;
     const pendN=rows.filter(r=>r.r.pend).length;
@@ -3553,11 +3687,13 @@ if(!FB.apiKey){
       return `<span class="chip">${i+1}: ${rows.length?Math.round(100*ok/rows.length):0}%</span>`;
     }).join('');
     const wcell=r=>!hasW?'':'<td>'+(r.r.wrSent?(r.g?(Math.round(10*r.r.wrPts)/10)+' / '+(Math.round(10*r.r.wrMax)/10):'<span class="sq-pw">gözləyir</span>'):'-')+'</td>';
+    const bg=sqGrp(sqEx(id));
+    SA.blk=bg;
     SA.rows=rows;
     SA.hasW=hasW;
     SA.cur={id,qs,key,W,us};
     SA.rid=id;
-    $('sa-res').innerHTML=`<button class="back" type="button" data-a="back">← Sınaqlara qayıt</button><h3>${esc(saTitle(id))}</h3><p class="muted">İştirakçı: <b>${rows.length}</b> · Orta bal: <b>${avg}</b>${hasW?` · Yazılısı yoxlanılmalı: <b>${pendN}</b>`:''}</p><div class="yq-act"><button class="st-btn" type="button" data-a="csv">CSV yüklə</button></div>${rows.length?`<div class="sq-tw"><table class="sq-tbl"><thead><tr><th>№</th><th>Ad Soyad</th><th>İstifadəçi</th><th>Sinif</th><th>Düz</th><th>Səhv</th><th>Boş</th>${hasW?'<th>Yazılı</th>':''}<th>Bal</th><th>Vaxt</th><th></th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.name)}</td><td>${r.un?'@'+esc(r.un):''}</td><td>${esc(r.sinif)}</td><td>${r.r.ok}</td><td>${r.r.bad}</td><td>${r.r.blank}</td>${wcell(r)}<td><b>${r.r.bal}</b></td><td>${sqFmt(Math.round(r.ms/1000))}</td><td>${hasW&&r.r.wrSent?`<button class="st-btn" type="button" data-a="gr" data-u="${ea(r.uid)}">Yoxla</button> `:''}<button class="st-btn" type="button" data-a="rst" data-id="${r.aid}">Sıfırla</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">Hələ heç kim sınağı verməyib.</p>'}${pq?`<h4 class="yq-h">Sual üzrə düz cavab faizi</h4><div class="chips">${pq}</div>`:''}`;
+    $('sa-res').innerHTML=`<button class="back" type="button" data-a="back">← Sınaqlara qayıt</button><h3>${esc(saTitle(id))}</h3><p class="muted">İştirakçı: <b>${rows.length}</b> · Orta bal: <b>${avg}</b>${hasW?` · Yazılısı yoxlanılmalı: <b>${pendN}</b>`:''}</p><div class="yq-act"><button class="st-btn" type="button" data-a="csv">CSV yüklə</button></div>${rows.length?`<div class="sq-tw"><table class="sq-tbl"><thead><tr><th>№</th><th>Ad Soyad</th><th>İstifadəçi</th><th>Sinif</th><th>Düz</th><th>Səhv</th><th>Boş</th>${hasW?'<th>Yazılı</th>':''}<th>Bal</th>${bg?bg.s.map(z=>'<th>'+esc(z.n)+'</th>').join(''):''}<th>Vaxt</th><th></th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.name)}</td><td>${r.un?'@'+esc(r.un):''}</td><td>${esc(r.sinif)}</td><td>${r.r.ok}</td><td>${r.r.bad}</td><td>${r.r.blank}</td>${wcell(r)}<td><b>${r.r.bal}</b></td>${bg?r.r.subs.map(z=>'<td>'+(z.empty?'-':z.bal)+'</td>').join(''):''}<td>${sqFmt(Math.round(r.ms/1000))}</td><td>${hasW&&r.r.wrSent?`<button class="st-btn" type="button" data-a="gr" data-u="${ea(r.uid)}">Yoxla</button> `:''}<button class="st-btn" type="button" data-a="rst" data-id="${r.aid}">Sıfırla</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">Hələ heç kim sınağı verməyib.</p>'}${pq?`<h4 class="yq-h">Sual üzrə düz cavab faizi</h4><div class="chips">${pq}</div>`:''}`;
   }
 
   async function saGrade(uid){
@@ -3602,8 +3738,8 @@ if(!FB.apiKey){
     }
     if(a==='csv'){
       const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
-      const head=['№','Ad Soyad','İstifadəçi adı','Sinif','Düz','Səhv','Boş'].concat(SA.hasW?['Yazılı bal','Yazılı status']:[]).concat(['Bal','Vaxt (san)']);
-      const body=(SA.rows||[]).map((r,i)=>[i+1,r.name,r.un,r.sinif,r.r.ok,r.r.bad,r.r.blank].concat(SA.hasW?[r.g?r.r.wrPts:'',r.r.wrSent?(r.g?'yoxlanılıb':'gözləyir'):'göndərilməyib']:[]).concat([r.r.bal,Math.round(r.ms/1000)]).map(q).join(';'));
+      const head=['№','Ad Soyad','İstifadəçi adı','Sinif','Düz','Səhv','Boş'].concat(SA.hasW?['Yazılı bal','Yazılı status']:[]).concat(['Bal'],SA.blk?SA.blk.s.map(z=>z.n):[],['Vaxt (san)']);
+      const body=(SA.rows||[]).map((r,i)=>[i+1,r.name,r.un,r.sinif,r.r.ok,r.r.bad,r.r.blank].concat(SA.hasW?[r.g?r.r.wrPts:'',r.r.wrSent?(r.g?'yoxlanılıb':'gözləyir'):'göndərilməyib']:[]).concat([r.r.bal],SA.blk?r.r.subs.map(z=>z.empty?'':z.bal):[],[Math.round(r.ms/1000)]).map(q).join(';'));
       const blob=new Blob(['\ufeff'+head.map(q).join(';')+'\n'+body.join('\n')],{type:'text/csv;charset=utf-8'});
       const u=URL.createObjectURL(blob),l=document.createElement('a');
       l.href=u;
@@ -3629,6 +3765,7 @@ if(!FB.apiKey){
     const reqs=rq.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>saMs(a.t)-saMs(b.t));
     const grs=gr.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>saMs(b.t)-saMs(a.t)).slice(0,200);
     $('sa-t-ac').textContent='Giriş sorğuları'+(reqs.length?' ('+reqs.length+')':'');
+    rqBadge(reqs.length);
     const paid=SQ.exams.filter(x=>x.kind==='paid');
     $('sa-ac').innerHTML=`<h4 class="yq-h">Gözləyən sorğular (${reqs.length})</h4>${reqs.length?reqs.map(r=>`<div class="yq-it"><div class="yq-b"><div class="yq-t">${who(r.uid)}</div><small class="muted">${esc(saTitle(r.eid))}</small></div><div class="yq-a"><button class="st-btn" type="button" data-a="ok" data-u="${ea(r.uid)}" data-e="${ea(r.eid)}">Təsdiq et</button><button class="st-btn" type="button" data-a="no" data-id="${ea(r.id)}">Rədd et</button></div></div>`).join(''):'<p class="muted">Gözləyən sorğu yoxdur.</p>'}<h4 class="yq-h">Əl ilə giriş ver</h4><div class="yq-row eq"><label>Sınaq<select id="sa-gx">${paid.map(x=>`<option value="${ea(x.id)}">${esc(x.title)}</option>`).join('')}</select></label><label>İstifadəçi adı<input type="text" id="sa-gu" maxlength="20" placeholder="məs. ali_123" autocapitalize="none"></label></div><div class="yq-act"><button class="submit-btn" type="button" data-a="gv">Giriş ver</button></div><p id="sa-gm" class="err"></p><h4 class="yq-h">Verilmiş girişlər (${grs.length})</h4>${grs.length?grs.map(g=>`<div class="yq-it"><div class="yq-b"><div class="yq-t">${who(g.uid)}</div><small class="muted">${esc(saTitle(g.eid))}</small></div><div class="yq-a"><button class="st-btn" type="button" data-a="rv" data-id="${ea(g.id)}">Ləğv et</button></div></div>`).join(''):'<p class="muted">Hələ giriş verilməyib.</p>'}`;
   }
@@ -3722,6 +3859,344 @@ if(!FB.apiKey){
   });
   addEventListener('hashchange',()=>{if(US.adm&&here()==='users')usLoad()});
 
+  /* ===== ADMİN BİLDİRİŞİ: gözləyən giriş sorğuları =====
+   admin daxil olanda avatarın üstündə qırmızı say, hesab menyusunda keçid görünür */
+  const RQ={adm:false,n:0,timer:0};
+  function rqBadge(n){
+    RQ.n=n||0;
+    $('acct-rq').hidden=!RQ.n;
+    $('acct-rq').textContent=RQ.n>99?'99+':String(RQ.n);
+    $('acct-rqm').textContent='Giriş sorğuları'+(RQ.n?' ('+RQ.n+')':'')+' (admin)';
+  }
+  async function rqLoad(){
+    if(!RQ.adm)return;
+    try{const s=await getDocs(collection(db,'requests'));rqBadge(s.size)}catch(e){}
+  }
+  onAuthStateChanged(auth,async u=>{
+    clearInterval(RQ.timer);
+    RQ.adm=false;
+    rqBadge(0);
+    if(u){try{RQ.adm=(await getDoc(doc(db,'admins',u.uid))).exists()}catch(e){}}
+    $('acct-rqm').hidden=!RQ.adm;
+    if(RQ.adm){
+      rqLoad();
+      RQ.timer=setInterval(()=>{if(!document.hidden)rqLoad()},60000);
+    }
+  });
+  addEventListener('focus',rqLoad);
+  $('acct-rqm').addEventListener('click',()=>{
+    SA.tab='ac';
+    if(here()==='sinaq'&&SQ.adm)saTab('ac');
+  });
+
+  /* ===== ANA SƏHİFƏ: VİDEOLAR (admin saytdan əlavə edir) =====
+   VIDEOS siyahısındakılar və admin əlavə etdikləri (videos kolleksiyası) birlikdə göstərilir */
+  const VD={adm:false,remote:[]};
+  const vdId=s=>{
+    s=String(s||'').trim();
+    if(/^[\w-]{11}$/.test(s))return s;
+    const m=s.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/);
+    return m?m[1]:'';
+  };
+  function vdShow(){
+    const all=VIDEOS.map(v=>({u:v.u||v.id,t:v.t||''})).concat(VD.remote.map(v=>({u:v.u,t:v.t||''})));
+    window.vdDraw(all);
+    const box=$('vd-box');
+    $('vd-adm').hidden=!VD.adm;
+    if(VD.adm)box.removeAttribute('data-empty');
+    $('vd-list').innerHTML=VD.remote.map(v=>`<div class="yq-it"><div class="yq-b"><div class="yq-t">${esc(v.t||v.u)}</div><small class="muted">${esc(v.u)}</small></div><div class="yq-a"><button class="st-btn" type="button" data-a="vdel" data-id="${ea(v.id)}">Sil</button></div></div>`).join('');
+  }
+  async function vdLoad(){
+    try{
+      const s=await getDocs(collection(db,'videos'));
+      VD.remote=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.o||0)-(a.o||0));
+    }catch(e){VD.remote=[]}
+    vdShow();
+  }
+  $('vd-add').onclick=async()=>{
+    const id=vdId($('vd-u').value),t=$('vd-t').value.trim().slice(0,100);
+    if(!id)return say('vd-msg','YouTube linkini düzgün yazın.');
+    const b=$('vd-add');
+    b.disabled=true;
+    try{
+      await setDoc(doc(db,'videos',rid(10)),{u:id,t,o:Date.now()});
+      $('vd-u').value='';
+      $('vd-t').value='';
+      say('vd-msg','Video əlavə olundu.',true);
+      await vdLoad();
+    }catch(e){say('vd-msg','Əlavə olunmadı. Admin girişini və firestore.rules faylının yenilənməsini yoxlayın.')}
+    b.disabled=false;
+  };
+  $('vd-list').onclick=e=>{
+    const b=e.target.closest('button[data-a="vdel"]');
+    if(!b)return;
+    saSure(b,'Əminsiniz?',async()=>{
+      try{await saCommit([['del',doc(db,'videos',b.dataset.id)]]);say('vd-msg','');await vdLoad()}
+      catch(err){say('vd-msg','Silinmədi. Yenidən cəhd edin.')}
+    });
+  };
+  onAuthStateChanged(auth,async u=>{
+    VD.adm=false;
+    if(u){try{VD.adm=(await getDoc(doc(db,'admins',u.uid))).exists()}catch(e){}}
+    vdShow();
+  });
+  vdLoad();
+
+  /* ===== QRUP MATERİALLARI (#materials): kodla açılan PDF kitabxanası =====
+   admin qrup yaradır, kod təyin edir, PDF yükləyir; şagird kodu yazıb qoşulur və PDF-ləri endirir */
+  const GP={u:null,adm:false,my:[],joined:new Set(),groups:[],open:''};
+  const GP_RE=/^[a-z0-9][a-z0-9-]{3,23}$/;
+  const gpNorm=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,'');
+  const gpRnd=()=>'haz-'+String(Math.floor(1000+Math.random()*9000));
+  const gpSave=(t,name)=>{
+    const bin=atob(t),u=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([u],{type:'application/pdf'})),l=document.createElement('a');
+    l.href=url;
+    l.download=(String(name||'material').replace(/\.pdf$/i,'').replace(/[\\/:*?"<>|]/g,'_')||'material')+'.pdf';
+    document.body.appendChild(l);
+    l.click();
+    l.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);
+  };
+  async function gpDownload(g,f,b,msgId){
+    b.disabled=true;
+    say(msgId,'PDF hazırlanır…',true);
+    try{
+      const ps=await Promise.all(Array.from({length:f.n},(_,i)=>getDoc(doc(db,'gchunks',f.id+'_'+i))));
+      let t='';
+      ps.forEach(p=>{if(!p.exists())throw new Error('yox');t+=p.data().b});
+      gpSave(t,f.t);
+      say(msgId,'');
+    }catch(e){say(msgId,'PDF yüklənmədi. İcazənizi və interneti yoxlayın.')}
+    b.disabled=false;
+  }
+  const gpFiles=(g,adm)=>{
+    const fs=g.files||[];
+    if(!fs.length)return '<p class="muted">Hələ fayl əlavə olunmayıb.</p>';
+    return '<ul class="gp-f">'+fs.map(f=>`<li><span class="gp-n">${esc(f.t)} <small class="muted">${sqMb(f.s)}</small></span><span class="gp-b"><button class="st-btn" type="button" data-a="dl" data-g="${ea(g.id)}" data-f="${ea(f.id)}">Yüklə</button>${adm?`<button class="st-btn" type="button" data-a="fdel" data-g="${ea(g.id)}" data-f="${ea(f.id)}">Sil</button>`:''}</span></li>`).join('')+'</ul>';
+  };
+  function gpDraw(){
+    $('gp-login').hidden=!!GP.u;
+    $('gp-user').hidden=!GP.u;
+    $('gp-list').innerHTML=GP.my.length?GP.my.map(g=>`<div class="card gp-c"><h4>${esc(g.name)}</h4>${gpFiles(g,false)}</div>`).join(''):(GP.u&&!GP.adm?'<p class="muted">Hələ heç bir qrupa qoşulmamısınız. Müəllimin verdiyi kodu yazın.</p>':'');
+    $('gp-admin').hidden=!GP.adm;
+    if(GP.adm)gpAdminDraw();
+  }
+  async function gpLoad(){
+    GP.my=[];
+    GP.joined=new Set();
+    if(GP.u){
+      try{
+        const s=await getDocs(query(collection(db,'gmembers'),where('uid','==',GP.u.uid)));
+        const ids=s.docs.map(d=>d.data().g);
+        ids.forEach(x=>GP.joined.add(x));
+        const gs=await Promise.all(ids.map(async x=>{try{const r=await getDoc(doc(db,'groups',x));return r.exists()?{id:x,...r.data()}:null}catch(e){return null}}));
+        GP.my=gs.filter(Boolean).sort((a,b)=>(b.ord||0)-(a.ord||0));
+        say('gp-msg','');
+      }catch(e){say('gp-msg','Qruplar yüklənmədi. İnterneti yoxlayın.')}
+    }
+    if(GP.adm){
+      try{
+        const s=await getDocs(collection(db,'groups'));
+        GP.groups=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ord||0)-(a.ord||0));
+      }catch(e){GP.groups=[];say('gp-amsg','Qruplar yüklənmədi. firestore.rules faylının yenilənməsini yoxlayın.')}
+    }
+    gpDraw();
+  }
+  function gpOpen(){
+    $('gp').hidden=false;
+    gpLoad();
+  }
+  onAuthStateChanged(auth,async u=>{
+    GP.u=u;
+    GP.adm=false;
+    if(u){try{GP.adm=(await getDoc(doc(db,'admins',u.uid))).exists()}catch(e){}}
+    $('gp').hidden=false;
+    if(here()==='materials')gpLoad();else gpDraw();
+  });
+  addEventListener('hashchange',()=>{if(here()==='materials')gpOpen()});
+  if(here()==='materials')gpOpen();
+
+  $('gp-go').onclick=async()=>{
+    const c=gpNorm($('gp-code').value),b=$('gp-go');
+    if(!c)return say('gp-msg','Qrup kodunu yazın.');
+    if(!GP_RE.test(c))return say('gp-msg','Kod yanlışdır.');
+    b.disabled=true;
+    try{
+      const s=await getDoc(doc(db,'codes',c));
+      if(!s.exists())say('gp-msg','Kod yanlışdır.');
+      else{
+        const g=s.data().g;
+        if(GP.joined.has(g))say('gp-msg','Siz artıq bu qrupdasınız.',true);
+        else{
+          await setDoc(doc(db,'gmembers',GP.u.uid+'_'+g),{uid:GP.u.uid,g,c,t:serverTimestamp()});
+          $('gp-code').value='';
+          await gpLoad();
+          say('gp-msg','Qrupa qoşuldunuz.',true);
+        }
+      }
+    }catch(e){say('gp-msg','Alınmadı. İnterneti yoxlayın və kodu düzgün yazdığınızdan əmin olun.')}
+    b.disabled=false;
+  };
+  $('gp-code').onkeydown=e=>{if(e.key==='Enter')$('gp-go').click()};
+  $('gp-list').onclick=e=>{
+    const b=e.target.closest('button[data-a="dl"]');
+    if(!b)return;
+    const g=GP.my.find(x=>x.id===b.dataset.g),f=g&&(g.files||[]).find(x=>x.id===b.dataset.f);
+    if(f)gpDownload(g,f,b,'gp-msg');
+  };
+
+  function gpAdminDraw(){
+    $('gp-alist').innerHTML=GP.groups.length?GP.groups.map(g=>`<div class="card gp-c" data-g="${ea(g.id)}">
+      <div class="gp-top"><h4>${esc(g.name)}</h4><span class="muted">Kod: <b>${esc(g.code)}</b> · ${(g.files||[]).length} fayl</span></div>
+      ${gpFiles(g,true)}
+      <label class="sq-up">PDF əlavə et (6 MB-a qədər)<input type="file" class="gp-pdf" accept="application/pdf,.pdf" data-g="${ea(g.id)}"></label>
+      <label>Faylın adı (istəyə görə, boş qalsa fayl adı yazılır)<input type="text" class="gp-ft" maxlength="80"></label>
+      <div class="yq-act">
+        <button class="st-btn" type="button" data-a="mem" data-g="${ea(g.id)}">Qoşulanlar</button>
+        <button class="st-btn" type="button" data-a="ren" data-g="${ea(g.id)}">Adı dəyiş</button>
+        <button class="st-btn" type="button" data-a="cod" data-g="${ea(g.id)}">Kodu dəyiş</button>
+        <button class="st-btn" type="button" data-a="gdel" data-g="${ea(g.id)}">Qrupu sil</button>
+      </div>
+      <div class="gp-ed" hidden><input type="text" class="gp-ei" maxlength="60"><button class="st-btn" type="button" data-a="ed-ok" data-g="${ea(g.id)}">Saxla</button></div>
+      <div class="gp-mem" hidden></div>
+    </div>`).join(''):'<p class="muted">Hələ qrup yoxdur. Aşağıdan yeni qrup yaradın.</p>';
+  }
+  const gpWhy=e=>{
+    const c=String((e&&e.code)||'').replace('firestore/','');
+    return 'Alınmadı'+(c?' ('+c+')':'')+(c==='permission-denied'?'. firestore.rules faylını Firebase-də yenidən Publish edin və admin hesabı ilə daxil olun.':'. İnterneti yoxlayıb yenidən cəhd edin.');
+  };
+  async function gpUpload(gid,file,title){
+    const g=GP.groups.find(x=>x.id===gid);
+    if(!g||!file)return;
+    if((g.files||[]).length>=40)return say('gp-amsg','Bir qrupda ən çox 40 fayl ola bilər.');
+    if(!/\.pdf$/i.test(file.name)&&file.type!=='application/pdf')return say('gp-amsg','Yalnız PDF faylı seçin.');
+    if(file.size>6000000)return say('gp-amsg','PDF 6 MB-dan böyük ola bilməz. Faylı sıxın və ya hissələrə bölün.');
+    say('gp-amsg','Fayl oxunur…',true);
+    const b=await new Promise(res=>{
+      const fr=new FileReader();
+      fr.onerror=()=>res('');
+      fr.onload=()=>{const r=String(fr.result);res(r.slice(r.indexOf(',')+1))};
+      fr.readAsDataURL(file);
+    });
+    let head='';
+    try{head=atob(b.slice(0,8))}catch(e){head=''}
+    if(head.indexOf('%PDF')!==0)return say('gp-amsg',b?'Bu fayl PDF deyil.':'Fayl oxunmadı. Yenidən seçin.');
+    const fid=rid(10),n=Math.ceil(b.length/SQCH),ops=[];
+    for(let i=0;i<n;i++)ops.push(['set',doc(db,'gchunks',fid+'_'+i),{g:gid,f:fid,i,b:b.slice(i*SQCH,(i+1)*SQCH)}]);
+    const name=(title||file.name.replace(/\.pdf$/i,'')).slice(0,80);
+    const files=(g.files||[]).concat([{id:fid,t:name,n,s:file.size,a:Date.now()}]);
+    ops.push(['set',doc(db,'groups',gid),{name:g.name,code:g.code,ord:g.ord||0,files}]);
+    say('gp-amsg','Yüklənir…',true);
+    try{
+      await saCommit(ops);
+      say('gp-amsg','"'+name+'" əlavə olundu.',true);
+      await gpLoad();
+    }catch(e){say('gp-amsg',gpWhy(e))}
+  }
+  const gpMembers=async(gid,box)=>{
+    box.hidden=false;
+    box.innerHTML='<p class="muted">Yüklənir…</p>';
+    try{
+      const [s,us]=await Promise.all([getDocs(query(collection(db,'gmembers'),where('g','==',gid))),saUsers()]);
+      const ms=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>saMs(b.t)-saMs(a.t));
+      box.innerHTML=ms.length?`<p class="muted">Qoşulanlar: <b>${ms.length}</b></p>`+ms.map(m=>{const u=us[m.uid];return `<div class="yq-it"><div class="yq-b"><div class="yq-t">${esc(sqName(u))}</div><small class="muted">${u&&u.username?'@'+esc(u.username):''}${u&&u.sinif?' · '+esc(u.sinif):''}</small></div><div class="yq-a"><button class="st-btn" type="button" data-a="mdel" data-id="${ea(m.id)}" data-g="${ea(gid)}">Çıxar</button></div></div>`}).join(''):'<p class="muted">Hələ heç kim qoşulmayıb.</p>';
+    }catch(e){box.innerHTML='<p class="err">Yüklənmədi.</p>'}
+  };
+  $('gp-alist').addEventListener('change',e=>{
+    const i=e.target.closest('input.gp-pdf');
+    if(!i)return;
+    const card=i.closest('.gp-c'),f=i.files[0],t=card.querySelector('.gp-ft').value.trim();
+    i.value='';
+    if(f)gpUpload(i.dataset.g,f,t);
+  });
+  $('gp-alist').addEventListener('click',async e=>{
+    const b=e.target.closest('button[data-a]');
+    if(!b)return;
+    const a=b.dataset.a,card=b.closest('.gp-c'),gid=b.dataset.g,g=GP.groups.find(x=>x.id===gid);
+    if(a==='dl'){
+      const f=g&&(g.files||[]).find(x=>x.id===b.dataset.f);
+      if(f)gpDownload(g,f,b,'gp-amsg');
+      return;
+    }
+    if(a==='mem')return gpMembers(gid,card.querySelector('.gp-mem'));
+    if(a==='ren'||a==='cod'){
+      const ed=card.querySelector('.gp-ed'),i=card.querySelector('.gp-ei');
+      ed.hidden=false;
+      ed.dataset.m=a;
+      i.value=a==='ren'?g.name:g.code;
+      i.placeholder=a==='ren'?'Qrupun yeni adı':'Yeni kod (latın hərfləri, rəqəm, tire)';
+      i.focus();
+      return;
+    }
+    try{
+      if(a==='ed-ok'){
+        const ed=card.querySelector('.gp-ed'),v=card.querySelector('.gp-ei').value.trim();
+        if(ed.dataset.m==='ren'){
+          if(!v)return say('gp-amsg','Ad boş ola bilməz.');
+          await saCommit([['set',doc(db,'groups',gid),{name:v.slice(0,60),code:g.code,ord:g.ord||0,files:g.files||[]}]]);
+        }else{
+          const c=gpNorm(v);
+          if(!GP_RE.test(c))return say('gp-amsg','Kodda yalnız latın hərfləri, rəqəm və tire ola bilər (4–24 simvol).');
+          if(c===g.code)return say('gp-amsg','Bu kod artıq təyin olunub.');
+          if((await getDoc(doc(db,'codes',c))).exists())return say('gp-amsg','Bu kod başqa qrupda istifadə olunur.');
+          await saCommit([['del',doc(db,'codes',g.code)],['set',doc(db,'codes',c),{g:gid}],['set',doc(db,'groups',gid),{name:g.name,code:c,ord:g.ord||0,files:g.files||[]}]]);
+        }
+        say('gp-amsg','Yadda saxlanıldı.',true);
+        return gpLoad();
+      }
+      if(a==='fdel'){
+        const f=(g.files||[]).find(x=>x.id===b.dataset.f);
+        if(!f)return;
+        return saSure(b,'Əminsiniz?',async()=>{
+          try{
+            const ops=[['set',doc(db,'groups',gid),{name:g.name,code:g.code,ord:g.ord||0,files:g.files.filter(x=>x.id!==f.id)}]];
+            for(let i=0;i<f.n;i++)ops.push(['del',doc(db,'gchunks',f.id+'_'+i)]);
+            await saCommit(ops);
+            say('gp-amsg','Fayl silindi.',true);
+            gpLoad();
+          }catch(err){say('gp-amsg',gpWhy(err))}
+        });
+      }
+      if(a==='mdel')return saSure(b,'Əminsiniz?',async()=>{
+        try{await saCommit([['del',doc(db,'gmembers',b.dataset.id)]]);gpMembers(gid,card.querySelector('.gp-mem'))}
+        catch(err){say('gp-amsg',gpWhy(err))}
+      });
+      if(a==='gdel')return saSure(b,'Qrup və bütün PDF-lər silinsin?',async()=>{
+        try{
+          const s=await getDocs(query(collection(db,'gmembers'),where('g','==',gid)));
+          const ops=[];
+          s.docs.forEach(d=>ops.push(['del',doc(db,'gmembers',d.id)]));
+          (g.files||[]).forEach(f=>{for(let i=0;i<f.n;i++)ops.push(['del',doc(db,'gchunks',f.id+'_'+i)])});
+          ops.push(['del',doc(db,'codes',g.code)]);
+          ops.push(['del',doc(db,'groups',gid)]);
+          await saCommit(ops);
+          say('gp-amsg','Qrup silindi.',true);
+          gpLoad();
+        }catch(err){say('gp-amsg',gpWhy(err))}
+      });
+    }catch(err){say('gp-amsg',gpWhy(err))}
+  });
+  $('gp-rnd').onclick=()=>{$('gp-nc').value=gpRnd()};
+  $('gp-mk').onclick=async()=>{
+    const name=$('gp-nn').value.trim().slice(0,60),code=gpNorm($('gp-nc').value||gpRnd()),b=$('gp-mk');
+    if(!name)return say('gp-nmsg','Qrupun adını yazın.');
+    if(!GP_RE.test(code))return say('gp-nmsg','Kodda yalnız latın hərfləri, rəqəm və tire ola bilər (4–24 simvol).');
+    b.disabled=true;
+    try{
+      if((await getDoc(doc(db,'codes',code))).exists())say('gp-nmsg','Bu kod artıq istifadə olunur. Başqa kod yazın.');
+      else{
+        const gid=rid(10);
+        await saCommit([['set',doc(db,'groups',gid),{name,code,ord:Date.now(),files:[]}],['set',doc(db,'codes',code),{g:gid}]]);
+        $('gp-nn').value='';
+        $('gp-nc').value='';
+        say('gp-nmsg','Qrup yaradıldı. Kod: '+code,true);
+        await gpLoad();
+      }
+    }catch(e){say('gp-nmsg',gpWhy(e))}
+    b.disabled=false;
+  };
 }
 </script>
 </body>
