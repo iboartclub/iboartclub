@@ -2618,7 +2618,7 @@ if(!FB.apiKey){
     }
     if(a==='rm')saSure(b,'Əminsiniz?',async()=>{
       try{await saCommit([['del',doc(db,'quizzes',id)]]);ylLoad();say('yl-msg','Yarış silindi. Keçirilmiş yarışların nəticələri saxlanılır.',true)}
-      catch(err){say('yl-msg','Silinmədi.')}
+      catch(err){say('yl-msg',saWhy(err,'Silinmədi'))}
     });
   };
 
@@ -2688,15 +2688,16 @@ if(!FB.apiKey){
     }
     if(a==='rdel'&&YL.run)saSure(b,'Əminsiniz?',async()=>{
       const pin=YL.run.pin;
+      say('yh-err','');
       try{
         const [pl,an]=await Promise.all([getDocs(collection(db,'games',pin,'players')),getDocs(collection(db,'games',pin,'answers'))]);
         const ops=[];
-        pl.docs.forEach(d=>ops.push(['del',doc(db,'games',pin,'players',d.id)]));
         an.docs.forEach(d=>ops.push(['del',doc(db,'games',pin,'answers',d.id)]));
+        pl.docs.forEach(d=>ops.push(['del',doc(db,'games',pin,'players',d.id)]));
         ops.push(['del',doc(db,'games',pin)]);
         await saCommit(ops);
         ylRuns(YL.qid);
-      }catch(err){say('yh-err','Silinmədi.')}
+      }catch(err){say('yh-err',saWhy(err,'Silinmədi'))}
     });
   };
 
@@ -3211,7 +3212,7 @@ if(!FB.apiKey){
     fn();
   };
   const saClean=v=>Array.isArray(v)?v.map(saClean):(v&&Object.getPrototypeOf(v)===Object.prototype)?Object.fromEntries(Object.entries(v).filter(([,x])=>x!==undefined).map(([k,x])=>[k,saClean(x)])):v;
-  function saWhy(err){
+  function saWhy(err,w){
     const c=String((err&&err.code)||'').replace('firestore/','');
     const h={
       'permission-denied':'Firestore icazə vermir. firestore.rules faylını Firebase-də yenidən "Publish" edin və admin hesabı ilə daxil olduğunuzu yoxlayın.',
@@ -3222,7 +3223,7 @@ if(!FB.apiKey){
       'deadline-exceeded':'Cavab gecikdi. İnterneti yoxlayıb yenidən cəhd edin.',
       'failed-precondition':'Firebase şərti pozuldu. Səhifəni yeniləyib yenidən cəhd edin.'
     }[c];
-    return 'Saxlanmadı'+(c?' ('+c+')':'')+'. '+(h||'Xətanın mətni: '+String((err&&err.message)||err).slice(0,160));
+    return (w||'Saxlanmadı')+(c?' ('+c+')':'')+'. '+(h||'Xətanın mətni: '+String((err&&err.message)||err).slice(0,160));
   }
   async function saCommit(ops){
     let b=writeBatch(db),n=0,sz=0;
@@ -3285,7 +3286,7 @@ if(!FB.apiKey){
       sqList();
       saList();
       say('sa-msg','Sınaq silindi.',true);
-    }catch(e){say('sa-msg','Silinmədi. Yenidən cəhd edin.')}
+    }catch(e){say('sa-msg',saWhy(e,'Silinmədi'))}
   }
 
   $('sa-list').onclick=async e=>{
@@ -3932,7 +3933,7 @@ if(!FB.apiKey){
     if(!b)return;
     saSure(b,'Əminsiniz?',async()=>{
       try{await saCommit([['del',doc(db,'videos',b.dataset.id)]]);say('vd-msg','');await vdLoad()}
-      catch(err){say('vd-msg','Silinmədi. Yenidən cəhd edin.')}
+      catch(err){say('vd-msg',saWhy(err,'Silinmədi'))}
     });
   };
   onAuthStateChanged(auth,async u=>{
