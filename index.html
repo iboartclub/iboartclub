@@ -615,6 +615,20 @@ table.st{border-collapse:collapse;width:100%;font-size:.84rem}
 .ms-ok{color:#2e7d32}
 .ms-no{color:#c62828}
 .ms-dc{margin-top:14px}
+.kg{margin:14px 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.kg h4{margin:0 0 6px}
+.ms-ck{display:flex;gap:8px;align-items:center;justify-content:flex-start;text-align:left;margin-top:8px;width:100%}
+.ms-ck input{width:auto;flex:none;margin:0}
+.ms-lock{color:var(--muted)}
+.ms-lock.me{color:var(--ink);font-weight:700}
+.ms-mine{margin:6px 0;font-weight:600}
+.ms-res{margin-top:10px}
+.ms-r{margin:6px 0}
+.ms-rt{display:flex;justify-content:space-between;gap:10px;font-size:.92rem}
+.ms-bar{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:3px}
+.ms-bar i{display:block;height:100%;background:var(--gold);border-radius:6px}
+.us-g{display:inline-flex;align-items:center;gap:2px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:1px 3px 1px 9px;margin:2px;font-size:.78rem;white-space:nowrap}
+.us-g button{border:0;background:transparent;color:#c62828;cursor:pointer;font:inherit;padding:0 5px}
 </style>
 </head>
 <body>
@@ -1094,6 +1108,17 @@ table.st{border-collapse:collapse;width:100%;font-size:.84rem}
         <div class="card">
           <h3 id="kb-name"></h3>
           <p class="muted" id="kb-meta"></p>
+          <div class="kg" id="kg">
+            <h4>iboArt Club 2026–2027 qrupu</h4>
+            <p class="muted" id="kg-st"></p>
+            <div id="kg-list"></div>
+            <p class="muted">Müəllimin verdiyi kodu yazıb qrupa üzv olun. Üzv olduqdan sonra qrupun PDF materialları Materiallar bölməsində açılır.</p>
+            <div class="gp-join">
+              <input type="text" id="kg-code" placeholder="Qrup kodu" autocomplete="off" autocapitalize="off" maxlength="24" aria-label="Qrup kodu">
+              <button class="submit-btn" id="kg-go" type="button">Üzv ol</button>
+            </div>
+            <p id="kg-msg" class="err" role="status"></p>
+          </div>
           <p class="muted">Tapşırıqlar, aktivlik və digər şagirdlərlə tanışlıq bölmələri tezliklə əlavə olunacaq.</p>
           <p><a id="kb-msg" href="#mesajlar">Mesajlar</a></p>
           <p><a id="kb-stat" href="#stat" hidden>Sayt statistikası (admin)</a></p>
@@ -1127,9 +1152,11 @@ table.st{border-collapse:collapse;width:100%;font-size:.84rem}
             <label>Link (istəyə görə)<input type="text" id="ms-lk" autocomplete="off" autocapitalize="off" placeholder="məs. https://t.me/kanal"></label>
             <label>Linkin yazısı (istəyə görə)<input type="text" id="ms-lt" maxlength="40" autocomplete="off" placeholder="məs. Qoşul"></label>
           </div>
-          <label class="ms-fl">Sual (istəyə görə)<input type="text" id="ms-q" maxlength="200" autocomplete="off" placeholder="məs. Cümə günü dərsə gələ bilərsiniz?"></label>
-          <label class="ms-fl">Cavab variantları (hər sətirdə bir variant; boş buraxsanız şagird cavabı öz sözləri ilə yazır)<textarea id="ms-qo" rows="3" maxlength="600" placeholder="Bəli&#10;Xeyr"></textarea></label>
-          <div class="yq-act"><button class="submit-btn" id="ms-send" type="button">Göndər</button></div>
+          <label class="ms-fl">Sual və ya sorğu (istəyə görə)<input type="text" id="ms-q" maxlength="200" autocomplete="off" placeholder="məs. Cümə günü dərsə gələ bilərsiniz?"></label>
+          <label class="ms-fl">Sorğu variantları (hər sətirdə bir variant, 2-dən 10-a qədər; boş buraxsanız şagird sualı öz sözləri ilə cavablayır)<textarea id="ms-qo" rows="3" maxlength="800" placeholder="Bəli&#10;Xeyr"></textarea></label>
+          <label class="ms-ck"><input type="checkbox" id="ms-mc"> Bir neçə variant seçmək olar</label>
+          <p class="muted" id="ms-ed" hidden></p>
+          <div class="yq-act"><button class="submit-btn" id="ms-send" type="button">Göndər</button><button class="st-btn" id="ms-cancel" type="button" hidden>Düzəlişi ləğv et</button></div>
           <p id="ms-smsg" class="err" role="status"></p>
         </div>
         <h3 class="gp-h">Göndərilənlər</h3>
@@ -2016,7 +2043,7 @@ if('serviceWorker' in navigator){
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,sendPasswordResetEmail,deleteUser} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import {getFirestore,doc,getDoc,setDoc,updateDoc,onSnapshot,collection,query,where,writeBatch,serverTimestamp,getDocs,orderBy,limit} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import {getFirestore,doc,getDoc,setDoc,updateDoc,onSnapshot,collection,query,where,writeBatch,serverTimestamp,getDocs,orderBy,limit,deleteField} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 /* ===== FIREBASE: ayarlar (FB) =====
    Firebase konsolundan götürülmüş açarlar. Boş buraxılsa Kabinet, Yarış, Sınaq, Statistika və Qeydiyyatdan keçənlər söndürülür. */
@@ -3576,7 +3603,7 @@ if(!FB.apiKey){
     for(const o of ops){
       const w=o[2]?JSON.stringify(o[2]).length:0;
       if(n&&(n>=400||sz+w>4500000)){await b.commit();b=writeBatch(db);n=0;sz=0}
-      if(o[0]==='set')b.set(o[1],saClean(o[2]));else b.delete(o[1]);
+      if(o[0]==='set')b.set(o[1],saClean(o[2]));else if(o[0]==='upd')b.update(o[1],saClean(o[2]));else b.delete(o[1]);
       n++;
       sz+=w;
     }
@@ -4143,7 +4170,7 @@ if(!FB.apiKey){
   };
 
   /* ===== QEYDİYYATDAN KEÇƏNLƏR (#users): admin siyahısı ===== */
-  const US={adm:false,list:[],loaded:false,bans:{}};
+  const US={adm:false,list:[],loaded:false,bans:{},gm:{},gn:{}};
   const usDate=t=>t&&t.toMillis?ylDate(t):'';
   async function usLoad(){
     $('us-msg').textContent='Yüklənir…';
@@ -4152,6 +4179,13 @@ if(!FB.apiKey){
       US.list=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>ylMs(b.createdAt)-ylMs(a.createdAt));
       US.bans={};
       try{(await getDocs(collection(db,'bans'))).docs.forEach(d=>{US.bans[d.id]=d.data()})}catch(e2){}
+      US.gm={};
+      US.gn={};
+      try{
+        const [g1,g2]=await Promise.all([getDocs(collection(db,'gmembers')),getDocs(collection(db,'groups'))]);
+        g2.docs.forEach(d=>{US.gn[d.id]=d.data().name||d.id});
+        g1.docs.forEach(d=>{const x=d.data();(US.gm[x.uid]=US.gm[x.uid]||[]).push({id:d.id,g:x.g})});
+      }catch(e2){}
       US.loaded=true;
     }catch(e){
       US.list=[];
@@ -4170,6 +4204,9 @@ if(!FB.apiKey){
     return US.list.filter(u=>(!sn||u.sinif===sn)&&(!q||[u.ad,u.soyad,u.username,u.email].some(v=>String(v||'').toLowerCase().indexOf(q)>=0)));
   }
   const USC={a:'ümumi blok',y:'yarışlar',s:'sınaqlar',m:'materiallar'};
+  function usGrpCell(u){
+    return (US.gm[u.id]||[]).map(function(x){return '<span class="us-g">'+esc(US.gn[x.g]||'qrup')+'<button type="button" data-gx="'+ea(x.id)+'" data-u="'+ea(u.id)+'" title="Üzvlükdən çıxar">✕</button></span>'}).join('')||'<span class="muted">-</span>';
+  }
   function usBanCell(u){
     const b=banNorm(US.bans[u.id]);
     return '<div class="us-bn">'+[['a','Hamısı'],['y','Yarış'],['s','Sınaq'],['m','Material']].map(function(x){
@@ -4183,7 +4220,7 @@ if(!FB.apiKey){
     US.list.forEach(u=>{const k=u.sinif||'-';by[k]=(by[k]||0)+1});
     $('us-kpi').innerHTML=`<b>Cəmi: ${US.list.length}</b> · Son 7 gündə: <b>${wk}</b>${Object.keys(by).length?' · '+Object.keys(by).sort((a,b)=>a.localeCompare(b,'az',{numeric:true})).map(k=>esc(k)+': <b>'+by[k]+'</b>').join(' · '):''}`;
     if(US.loaded)$('us-msg').textContent=(l.length===US.list.length?'':'Süzgəcə uyğun: '+l.length+' nəfər');
-    $('us-tbl').innerHTML=l.length?`<thead><tr><th>№</th><th>Ad Soyad</th><th>İstifadəçi</th><th>Email</th><th>Sinif</th><th>Qeydiyyat</th><th>Qadağa</th></tr></thead><tbody>${l.map((u,i)=>`<tr${banAny(banNorm(US.bans[u.id]))?' class="us-ban"':''}><td>${i+1}</td><td>${esc(sqName(u))}</td><td>@${esc(u.username||'')}</td><td>${esc(u.email||'')}</td><td>${esc(u.sinif||'')}</td><td>${usDate(u.createdAt)}</td><td>${usBanCell(u)}</td></tr>`).join('')}</tbody>`:'<tbody><tr><td>Heç kim tapılmadı.</td></tr></tbody>';
+    $('us-tbl').innerHTML=l.length?`<thead><tr><th>№</th><th>Ad Soyad</th><th>İstifadəçi</th><th>Email</th><th>Sinif</th><th>Qeydiyyat</th><th>Qrup</th><th>Qadağa</th></tr></thead><tbody>${l.map((u,i)=>`<tr${banAny(banNorm(US.bans[u.id]))?' class="us-ban"':''}><td>${i+1}</td><td>${esc(sqName(u))}</td><td>@${esc(u.username||'')}</td><td>${esc(u.email||'')}</td><td>${esc(u.sinif||'')}</td><td>${usDate(u.createdAt)}</td><td>${usGrpCell(u)}</td><td>${usBanCell(u)}</td></tr>`).join('')}</tbody>`:'<tbody><tr><td>Heç kim tapılmadı.</td></tr></tbody>';
   }
   function usGate(){
     $('us-gate').hidden=US.adm;
@@ -4768,10 +4805,11 @@ if(!FB.apiKey){
   });
 
   /* ===== MESAJLAR (#mesajlar) =====
-     admin qrupa, hamıya və ya seçilmişlərə mesaj, link və sual göndərir; kimin oxuduğunu görür.
-     msgs/{id} mesajın özü · inbox/{uid_id} hər alıcı üçün bir sənəd (oxundu, cavab) */
-  const MS={u:null,adm:false,groups:[],pick:{},sent:[],items:[],cache:{},det:null,unread:0,last:0,loaded:false};
+     admin qrupa, hamıya və ya seçilmişlərə mesaj, link və sorğu (poll) göndərir; kimin oxuduğunu və cavabını görür.
+     msgs/{id} mesajın özü (admin düzəldə bilər) · inbox/{uid_id} hər alıcı üçün bir sənəd (oxundu, cavab; cavab bir dəfə verilir) */
+  const MS={u:null,adm:false,groups:[],pick:{},sent:[],items:[],cache:{},det:null,edit:null,unread:0,last:0};
   const msId=()=>Date.now().toString(36)+rid(4);
+  const msAns=a=>a?String(a).split('\n').filter(Boolean):[];
   function msBadge(n){
     MS.unread=n;
     const a=$('acct-msg');
@@ -4819,17 +4857,35 @@ if(!FB.apiKey){
     msInboxDraw();
     msBadge(MS.items.filter(x=>!x.r).length);
   }
+  /* alıcı: mesajın görünüşü, sorğu və nəticələr */
+  function msResults(m){
+    const ops=Array.isArray(m.qo)?m.qo:[],res=Array.isArray(m.res)?m.res:null;
+    if(!res||!ops.length)return '';
+    const n=+m.rn||0;
+    return '<div class="ms-res">'+ops.map((o,i)=>{const c=+res[i]||0,p=n?Math.round(c*100/n):0;return '<div class="ms-r"><div class="ms-rt"><span>'+esc(o)+'</span><b>'+c+' · '+p+'%</b></div><div class="ms-bar"><i style="width:'+p+'%"></i></div></div>'}).join('')+'<small class="muted">Cəmi səs verən: '+n+'</small></div>';
+  }
   function msHtml(m,it){
-    let h='<p class="ms-tx">'+rich(m.tx||'')+'</p>';
+    let h=m.tx?'<p class="ms-tx">'+rich(m.tx)+'</p>':'';
     const u=lkUrl(m.lk);
     if(u)h+='<p><a class="submit-btn ms-lk" href="'+ea(u)+'" target="_blank" rel="noopener noreferrer">'+esc(m.lt||'Linkə keç')+'</a></p>';
     if(m.q){
-      const ops=Array.isArray(m.qo)?m.qo:[];
+      const ops=Array.isArray(m.qo)?m.qo:[],mc=!!m.mc,mine=msAns(it.a);
       h+='<div class="ms-q"><b>'+esc(m.q)+'</b>';
-      if(ops.length)h+=ops.map(o=>'<label class="ms-o"><input type="radio" name="q_'+ea(it.id)+'" value="'+ea(o)+'"'+(it.a===o?' checked':'')+'> '+esc(o)+'</label>').join('');
-      else h+='<textarea maxlength="300" rows="2" placeholder="Cavabınızı yazın">'+esc(it.a||'')+'</textarea>';
-      h+='<button class="st-btn" type="button" data-ans="'+ea(it.id)+'">'+(it.a?'Cavabı yenilə':'Cavabı göndər')+'</button> <small class="muted" data-qm></small></div>';
+      if(ops.length&&!it.a&&!m.cl)h+=' <small class="muted">('+(mc?'bir neçə variant seçə bilərsiniz':'bir variant seçin')+')</small>';
+      if(it.a){
+        if(ops.length)h+=ops.map(o=>'<div class="ms-o ms-lock'+(mine.indexOf(o)>=0?' me':'')+'">'+(mine.indexOf(o)>=0?'✓':'○')+' '+esc(o)+'</div>').join('');
+        else h+='<p class="ms-mine">'+esc(it.a)+'</p>';
+        h+='<small class="muted">Cavabınız qəbul olundu. Dəyişmək olmur.</small>';
+      }else if(m.cl){
+        h+='<p class="muted">Bu sorğu bağlanıb, cavab qəbul olunmur.</p>';
+      }else{
+        if(ops.length)h+=ops.map(o=>'<label class="ms-o"><input type="'+(mc?'checkbox':'radio')+'" name="q_'+ea(it.id)+'" value="'+ea(o)+'"> '+esc(o)+'</label>').join('');
+        else h+='<textarea maxlength="300" rows="2" placeholder="Cavabınızı yazın"></textarea>';
+        h+='<button class="st-btn" type="button" data-ans="'+ea(it.id)+'">'+(ops.length?'Səs ver':'Cavabı göndər')+'</button> <small class="muted" data-qm>Cavab yalnız bir dəfə verilir.</small>';
+      }
+      h+=msResults(m)+'</div>';
     }
+    if(m.ed)h+='<small class="muted">Düzəliş edilib: '+ylDate(m.ed)+'</small>';
     return h;
   }
   async function msRead(d){
@@ -4869,19 +4925,21 @@ if(!FB.apiKey){
     const b=e.target.closest('button[data-ans]');
     if(!b)return;
     const it=MS.items.find(x=>x.id===b.dataset.ans),box=b.closest('.ms-q'),note=box.querySelector('[data-qm]');
-    const r=box.querySelector('input[type=radio]:checked'),t=box.querySelector('textarea');
-    const v=(r?r.value:t?t.value.trim():'').slice(0,300);
-    if(!it)return;
+    if(!it||it.a)return;
+    const t=box.querySelector('textarea'),ch=[...box.querySelectorAll('input:checked')];
+    const v=(t?t.value.trim():ch.map(x=>x.value).join('\n')).slice(0,700);
     if(!v){note.textContent='Cavabı seçin və ya yazın.';return}
     b.disabled=true;
     try{
       await updateDoc(doc(db,'inbox',it.id),{r:true,a:v,at:serverTimestamp()});
       it.a=v;
       it.r=true;
-      note.textContent='Cavabınız göndərildi.';
-      b.textContent='Cavabı yenilə';
-    }catch(err){note.textContent='Göndərilmədi. İnterneti yoxlayın.'}
-    b.disabled=false;
+      const m=MS.cache[it.m];
+      if(m)box.parentNode.innerHTML=msHtml(m,it);
+    }catch(err){
+      b.disabled=false;
+      note.textContent='Göndərilmədi. Sorğu bağlanmış ola bilər və ya internet yoxdur.';
+    }
   });
 
   /* admin: alıcılar */
@@ -4897,8 +4955,7 @@ if(!FB.apiKey){
     const c=e.target.closest('input[data-u]');
     if(!c)return;
     MS.pick[c.dataset.u]=c.checked;
-    const n=Object.keys(MS.pick).filter(k=>MS.pick[k]).length;
-    $('ms-pn').textContent='Seçilib: '+n;
+    $('ms-pn').textContent='Seçilib: '+Object.keys(MS.pick).filter(k=>MS.pick[k]).length;
   });
   $('ms-pall').onclick=()=>{
     $('ms-pick').querySelectorAll('input[data-u]').forEach(c=>{c.checked=true;MS.pick[c.dataset.u]=true});
@@ -4921,16 +4978,81 @@ if(!FB.apiKey){
     }
     return [...new Set(ids)].map(id=>({id,...us[id]}));
   }
+
+  /* admin: göndərmək və düzəltmək */
+  function msEditEnd(){
+    MS.edit=null;
+    ['ms-ti','ms-tx','ms-lk','ms-lt','ms-q','ms-qo'].forEach(k=>{$(k).value=''});
+    $('ms-mc').checked=false;
+    ['ms-q','ms-qo','ms-mc','ms-to'].forEach(k=>{$(k).disabled=false});
+    $('ms-send').textContent='Göndər';
+    $('ms-cancel').hidden=true;
+    $('ms-ed').hidden=true;
+    $('ms-pickbox').hidden=$('ms-to').value!=='#';
+  }
+  async function msEditStart(id){
+    const m=MS.sent.find(x=>x.id===id);
+    if(!m)return;
+    let had=false;
+    try{const s=await getDocs(query(collection(db,'inbox'),where('m','==',id)));had=s.docs.some(d=>d.data().a)}catch(e){}
+    MS.edit={id,had};
+    $('ms-ti').value=m.ti||'';
+    $('ms-tx').value=m.tx||'';
+    $('ms-lk').value=m.lk||'';
+    $('ms-lt').value=m.lt||'';
+    $('ms-q').value=m.q||'';
+    $('ms-qo').value=(m.qo||[]).join('\n');
+    $('ms-mc').checked=!!m.mc;
+    ['ms-q','ms-qo','ms-mc'].forEach(k=>{$(k).disabled=had});
+    $('ms-to').disabled=true;
+    $('ms-pickbox').hidden=true;
+    $('ms-send').textContent='Dəyişiklikləri saxla';
+    $('ms-cancel').hidden=false;
+    $('ms-ed').hidden=false;
+    $('ms-ed').textContent='Düzəliş rejimi: «'+(m.ti||'')+'». Alıcılar dəyişmir, onlar mesajın yeni halını görəcək.'+(had?' Cavab gəldiyi üçün sual və variantlar dəyişdirilə bilməz.':'');
+    say('ms-smsg','');
+    $('ms-ti').scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  $('ms-cancel').onclick=msEditEnd;
   $('ms-send').onclick=()=>{
     const ti=$('ms-ti').value.trim(),tx=$('ms-tx').value.trim(),lkRaw=$('ms-lk').value.trim(),lk=lkUrl(lkRaw),lt=$('ms-lt').value.trim().slice(0,40),q=$('ms-q').value.trim().slice(0,200);
-    const qo=$('ms-qo').value.split('\n').map(x=>x.trim().slice(0,60)).filter(Boolean).slice(0,8);
+    const qo=$('ms-qo').value.split('\n').map(x=>x.trim().slice(0,60)).filter(Boolean).slice(0,10),mc=$('ms-mc').checked&&qo.length>1;
     if(!ti)return say('ms-smsg','Başlığı yazın.');
     if(!tx&&!lk&&!q)return say('ms-smsg','Mətn, link və ya sual yazın.');
     if(lkRaw&&!lk)return say('ms-smsg','Linki düzgün yazın (məs. https://t.me/kanal).');
     if(qo.length&&!q)return say('ms-smsg','Cavab variantları üçün sualı da yazın.');
-    if($('ms-to').value==='#'&&!Object.keys(MS.pick).some(k=>MS.pick[k]))return say('ms-smsg','Heç kim seçilməyib.');
+    if(qo.length===1)return say('ms-smsg','Sorğu üçün ən azı 2 variant yazın (və ya variantları boş buraxın).');
+    if(!MS.edit&&$('ms-to').value==='#'&&!Object.keys(MS.pick).some(k=>MS.pick[k]))return say('ms-smsg','Heç kim seçilməyib.');
     say('ms-smsg','');
     const b=$('ms-send');
+    if(MS.edit){
+      const E=MS.edit,old=MS.sent.find(x=>x.id===E.id);
+      saSure(b,'Əminsiniz? Saxla',async()=>{
+        b.disabled=true;
+        say('ms-smsg','Saxlanılır…',true);
+        try{
+          const D=deleteField,f={ti,tx,lk:lk?lk:D(),lt:lk&&lt?lt:D(),ed:serverTimestamp()};
+          if(!E.had){
+            f.q=q?q:D();
+            f.qo=q&&qo.length?qo:D();
+            f.mc=q&&mc?true:D();
+            f.res=D();
+            f.rn=D();
+          }
+          const ops=[['upd',doc(db,'msgs',E.id),f]];
+          if(old&&old.ti!==ti){
+            const s=await getDocs(query(collection(db,'inbox'),where('m','==',E.id)));
+            s.docs.forEach(d=>ops.push(['upd',doc(db,'inbox',d.id),{ti}]));
+          }
+          await saCommit(ops);
+          msEditEnd();
+          say('ms-smsg','Mesaj yeniləndi. Alıcılar yeni halını görəcək.',true);
+          await msSentLoad();
+        }catch(err){say('ms-smsg',saWhy(err,'Saxlanmadı'))}
+        b.disabled=false;
+      });
+      return;
+    }
     saSure(b,'Əminsiniz? Göndər',async()=>{
       b.disabled=true;
       say('ms-smsg','Göndərilir…',true);
@@ -4942,11 +5064,12 @@ if(!FB.apiKey){
         const label=to==='*'?'Bütün istifadəçilər':to==='#'?'Seçilmiş istifadəçilər':(g?g.name:'Qrup');
         const id=msId(),m={t:serverTimestamp(),ti,tx,to:label,n:rc.length};
         if(lk){m.lk=lk;if(lt)m.lt=lt}
-        if(q){m.q=q;if(qo.length)m.qo=qo}
+        if(q){m.q=q;if(qo.length){m.qo=qo;if(mc)m.mc=true}}
         const ops=[['set',doc(db,'msgs',id),m]];
         rc.forEach(u=>ops.push(['set',doc(db,'inbox',u.id+'_'+id),{uid:u.id,m:id,t:serverTimestamp(),ti,r:false,n:sqName(u),u:u.username||''}]));
         await saCommit(ops);
         ['ms-ti','ms-tx','ms-lk','ms-lt','ms-q','ms-qo'].forEach(k=>{$(k).value=''});
+        $('ms-mc').checked=false;
         say('ms-smsg','Göndərildi: '+rc.length+' nəfər.',true);
         await msSentLoad();
       }catch(err){say('ms-smsg',saWhy(err,'Göndərilmədi'))}
@@ -4954,9 +5077,9 @@ if(!FB.apiKey){
     });
   };
 
-  /* admin: göndərilənlər və oxunma statusu */
+  /* admin: göndərilənlər, oxunma statusu, sorğu nəticələri */
   function msSentDraw(){
-    $('ms-sent').innerHTML=MS.sent.length?MS.sent.map(m=>`<div class="yq-it"><div class="yq-b"><div class="yq-t">${esc(m.ti||'')}</div><small class="muted">${ylDate(m.t)} · ${esc(m.to||'')} · ${m.n||0} nəfər${m.q?' · sual var':''}</small></div><div class="yq-a"><button class="st-btn" type="button" data-a="view" data-id="${ea(m.id)}">Kim oxuyub</button><button class="st-btn" type="button" data-a="del" data-id="${ea(m.id)}">Sil</button></div></div>`).join(''):'<p class="muted">Hələ mesaj göndərilməyib.</p>';
+    $('ms-sent').innerHTML=MS.sent.length?MS.sent.map(m=>`<div class="yq-it"><div class="yq-b"><div class="yq-t">${esc(m.ti||'')}</div><small class="muted">${ylDate(m.t)} · ${esc(m.to||'')} · ${m.n||0} nəfər${m.q?(m.qo&&m.qo.length?' · sorğu'+(m.mc?' (çox seçimli)':''):' · sual'):''}${m.cl?' · bağlıdır':''}${m.ed?' · düzəliş edilib':''}</small></div><div class="yq-a"><button class="st-btn" type="button" data-a="view" data-id="${ea(m.id)}">Kim oxuyub</button><button class="st-btn" type="button" data-a="edit" data-id="${ea(m.id)}">Düzəlt</button><button class="st-btn" type="button" data-a="del" data-id="${ea(m.id)}">Sil</button></div></div>`).join(''):'<p class="muted">Hələ mesaj göndərilməyib.</p>';
   }
   async function msSentLoad(){
     try{
@@ -4977,13 +5100,17 @@ if(!FB.apiKey){
     let us={};
     try{us=await saUsers()}catch(e){}
     MS.det={id,rows,us};
-    const rd=rows.filter(x=>x.r).length;
-    let sum='';
-    if(m.q&&Array.isArray(m.qo)&&m.qo.length){
-      sum='<p class="muted">Cavablar: '+m.qo.map(o=>esc(o)+' — <b>'+rows.filter(x=>x.a===o).length+'</b>').join(' · ')+' · cavab verməyən: <b>'+rows.filter(x=>!x.a).length+'</b></p>';
+    const rd=rows.filter(x=>x.r).length,voters=rows.filter(x=>x.a).length,ops=Array.isArray(m.qo)?m.qo:[];
+    let sum='',btn='';
+    if(m.q&&ops.length){
+      sum='<p class="muted">Cavablar: '+ops.map(o=>esc(o)+' — <b>'+rows.filter(x=>msAns(x.a).indexOf(o)>=0).length+'</b>').join(' · ')+' · səs verməyən: <b>'+(rows.length-voters)+'</b></p>';
+      btn='<button class="st-btn" type="button" data-a="share" data-id="'+ea(id)+'">Nəticələri şagirdlərlə paylaş</button><button class="st-btn" type="button" data-a="close" data-id="'+ea(id)+'">'+(m.cl?'Sorğunu yenidən aç':'Sorğunu bağla')+'</button>';
+    }else if(m.q){
+      sum='<p class="muted">Sərbəst cavab verənlər: <b>'+voters+'</b> / '+rows.length+'</p>';
+      btn='<button class="st-btn" type="button" data-a="close" data-id="'+ea(id)+'">'+(m.cl?'Sualı yenidən aç':'Sualı bağla')+'</button>';
     }
     const cls=u=>u&&u.sinif?esc(u.sinif):'';
-    $('ms-det').innerHTML=`<div class="card ms-dc"><h4>${esc(m.ti||'')}</h4><p class="muted">Oxuyub: <b>${rd}</b> / ${rows.length} · Oxumayıb: <b>${rows.length-rd}</b></p>${sum}${m.q?'<p class="muted">Sual: '+esc(m.q)+'</p>':''}<div class="yq-act"><button class="st-btn" type="button" data-a="cpun">Oxumayanların emaillərini kopyala</button><button class="st-btn" type="button" data-a="cpall">Hamısının emaillərini kopyala</button><button class="st-btn" type="button" data-a="rf" data-id="${ea(id)}">Yenilə</button></div><p class="muted" id="ms-cpm" role="status"></p><div class="sq-tw"><table class="sq-tbl"><thead><tr><th>№</th><th>Ad Soyad</th><th>İstifadəçi</th><th>Sinif</th><th>Status</th>${m.q?'<th>Cavab</th>':''}</tr></thead><tbody>${rows.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.n||'')}</td><td>@${esc(x.u||'')}</td><td>${cls(us[x.uid])}</td><td>${x.r?'<b class="ms-ok">Oxuyub</b> '+ylDate(x.rt):'<span class="ms-no">Oxumayıb</span>'}</td>${m.q?'<td>'+esc(x.a||'')+'</td>':''}</tr>`).join('')}</tbody></table></div></div>`;
+    $('ms-det').innerHTML=`<div class="card ms-dc"><h4>${esc(m.ti||'')}</h4><p class="muted">Oxuyub: <b>${rd}</b> / ${rows.length} · Oxumayıb: <b>${rows.length-rd}</b></p>${sum}${m.q?'<p class="muted">Sual: '+esc(m.q)+(m.cl?' <b>(bağlıdır)</b>':'')+(m.res?' · nəticələr paylaşılıb':'')+'</p>':''}<div class="yq-act">${btn}<button class="st-btn" type="button" data-a="cpun">Oxumayanların emaillərini kopyala</button><button class="st-btn" type="button" data-a="cpall">Hamısının emaillərini kopyala</button><button class="st-btn" type="button" data-a="rf" data-id="${ea(id)}">Yenilə</button></div><p class="muted" id="ms-cpm" role="status"></p><div class="sq-tw"><table class="sq-tbl"><thead><tr><th>№</th><th>Ad Soyad</th><th>İstifadəçi</th><th>Sinif</th><th>Status</th>${m.q?'<th>Cavab</th>':''}</tr></thead><tbody>${rows.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.n||'')}</td><td>@${esc(x.u||'')}</td><td>${cls(us[x.uid])}</td><td>${x.r?'<b class="ms-ok">Oxuyub</b> '+ylDate(x.rt):'<span class="ms-no">Oxumayıb</span>'}</td>${m.q?'<td>'+esc(msAns(x.a).join(' · '))+'</td>':''}</tr>`).join('')}</tbody></table></div></div>`;
   }
   function msCopy(list,okTxt){
     const txt=list.join(', '),note=$('ms-cpm');
@@ -5004,6 +5131,7 @@ if(!FB.apiKey){
     if(!b)return;
     const id=b.dataset.id;
     if(b.dataset.a==='view')return msDetail(id);
+    if(b.dataset.a==='edit')return msEditStart(id);
     if(b.dataset.a==='del')saSure(b,'Əminsiniz?',async()=>{
       try{
         const s=await getDocs(query(collection(db,'inbox'),where('m','==',id)));
@@ -5011,19 +5139,42 @@ if(!FB.apiKey){
         ops.push(['del',doc(db,'msgs',id)]);
         await saCommit(ops);
         MS.sent=MS.sent.filter(x=>x.id!==id);
+        if(MS.edit&&MS.edit.id===id)msEditEnd();
         if(MS.det&&MS.det.id===id){MS.det=null;$('ms-det').innerHTML=''}
         msSentDraw();
-        say('ms-smsg','Mesaj silindi.',true);
+        say('ms-smsg','Mesaj silindi (alıcılardan da yox oldu).',true);
       }catch(err){say('ms-smsg',saWhy(err,'Silinmədi'))}
     });
   });
-  $('ms-det').addEventListener('click',e=>{
+  $('ms-det').addEventListener('click',async e=>{
     const b=e.target.closest('button[data-a]');
     if(!b||!MS.det)return;
-    const a=b.dataset.a,D=MS.det,em=x=>(D.us[x.uid]&&D.us[x.uid].email)||'';
+    const a=b.dataset.a,D=MS.det,em=x=>(D.us[x.uid]&&D.us[x.uid].email)||'',m=MS.sent.find(x=>x.id===D.id);
     if(a==='rf')return msDetail(b.dataset.id);
     if(a==='cpun')return msCopy(D.rows.filter(x=>!x.r).map(em).filter(Boolean),'Oxumayanların emailləri kopyalandı');
     if(a==='cpall')return msCopy(D.rows.map(em).filter(Boolean),'Emaillər kopyalandı');
+    if(!m)return;
+    if(a==='share'){
+      const ops=Array.isArray(m.qo)?m.qo:[],res=ops.map(o=>D.rows.filter(x=>msAns(x.a).indexOf(o)>=0).length),rn=D.rows.filter(x=>x.a).length;
+      b.disabled=true;
+      try{
+        await saCommit([['upd',doc(db,'msgs',m.id),{res,rn,rs:serverTimestamp()}]]);
+        m.res=res;
+        m.rn=rn;
+        $('ms-cpm').textContent='Nəticələr paylaşıldı: şagirdlər açanda faizləri görəcək (səs verən: '+rn+'). Yeni səslər gəlsə, yenidən paylaşın.';
+      }catch(err){$('ms-cpm').textContent=saWhy(err,'Paylaşılmadı')}
+      b.disabled=false;
+    }
+    if(a==='close'){
+      b.disabled=true;
+      try{
+        const cl=!m.cl;
+        await saCommit([['upd',doc(db,'msgs',m.id),{cl:cl?true:deleteField()}]]);
+        m.cl=cl;
+        msSentDraw();
+        msDetail(m.id);
+      }catch(err){$('ms-cpm').textContent=saWhy(err,'Alınmadı');b.disabled=false}
+    }
   });
 
   async function msOpen(){
@@ -5039,8 +5190,8 @@ if(!FB.apiKey){
     const cur=$('ms-to').value;
     $('ms-to').innerHTML='<option value="*">Hamıya (bütün qeydiyyatdan keçənlər)</option>'+MS.groups.map(g=>'<option value="g:'+ea(g.id)+'">Qrup: '+esc(g.name||g.id)+'</option>').join('')+'<option value="#">Seçilmiş istifadəçilər…</option>';
     if([...$('ms-to').options].some(o=>o.value===cur))$('ms-to').value=cur;
-    $('ms-pickbox').hidden=$('ms-to').value!=='#';
-    if($('ms-to').value==='#')msPickDraw();
+    if(!MS.edit)$('ms-pickbox').hidden=$('ms-to').value!=='#';
+    if($('ms-to').value==='#'&&!MS.edit)msPickDraw();
     msSentLoad();
   }
   function msGate(){
@@ -5057,6 +5208,7 @@ if(!FB.apiKey){
     MS.cache={};
     MS.sent=[];
     MS.det=null;
+    MS.edit=null;
     $('ms-inbox').innerHTML='';
     $('ms-det').innerHTML='';
     msBadge(0);
@@ -5066,6 +5218,82 @@ if(!FB.apiKey){
   });
   addEventListener('focus',()=>msUnread());
   addEventListener('hashchange',()=>{if(here()==='mesajlar')msOpen();else msBadge(MS.unread)});
+
+  /* ===== PROFİL: iboArt Club 2026–2027 qrupuna üzv olmaq =====
+     şagird müəllimin verdiyi kodu Kabinetdə yazıb qrupa üzv olur, istəsə qrupdan çıxır;
+     admin Qeydiyyatdan keçənlər səhifəsində üzvlükdən çıxarır */
+  const KG={u:null,my:[]};
+  function kgDraw(){
+    $('kg-list').innerHTML=KG.my.map(x=>`<div class="yq-it"><div class="yq-b"><div class="yq-t">✓ ${esc(x.name)}</div><small class="muted">Üzvsünüz. Qrupun materialları <a href="#materials">Materiallar</a> bölməsindədir.</small></div><div class="yq-a"><button class="st-btn" type="button" data-kg="${ea(x.id)}">Qrupdan çıx</button></div></div>`).join('');
+    $('kg-st').textContent=KG.my.length?'':'Hələ qrupa üzv deyilsiniz.';
+  }
+  async function kgLoad(){
+    if(!KG.u){KG.my=[];kgDraw();return}
+    try{
+      const s=await getDocs(query(collection(db,'gmembers'),where('uid','==',KG.u.uid)));
+      KG.my=await Promise.all(s.docs.map(async d=>{
+        const g=d.data().g;
+        let name='';
+        try{const r=await getDoc(doc(db,'groups',g));if(r.exists())name=r.data().name||''}catch(e){}
+        return {id:d.id,g,name:name||'iboArt Club qrupu'};
+      }));
+    }catch(e){KG.my=[]}
+    kgDraw();
+  }
+  $('kg-go').onclick=async()=>{
+    const c=gpNorm($('kg-code').value),b=$('kg-go');
+    if(!KG.u)return;
+    if(!c)return say('kg-msg','Qrup kodunu yazın.');
+    if(!GP_RE.test(c))return say('kg-msg','Kod yanlışdır.');
+    b.disabled=true;
+    try{
+      const s=await getDoc(doc(db,'codes',c));
+      if(!s.exists())say('kg-msg','Kod yanlışdır.');
+      else{
+        const g=s.data().g;
+        if(KG.my.some(x=>x.g===g))say('kg-msg','Siz artıq bu qrupdasınız.',true);
+        else{
+          await setDoc(doc(db,'gmembers',KG.u.uid+'_'+g),{uid:KG.u.uid,g,c,t:serverTimestamp()});
+          $('kg-code').value='';
+          await kgLoad();
+          say('kg-msg','Qrupa üzv oldunuz.',true);
+        }
+      }
+    }catch(e){say('kg-msg',await banWhy(KG.u,'m','Alınmadı. İnterneti yoxlayın və kodu düzgün yazdığınızdan əmin olun.'))}
+    b.disabled=false;
+  };
+  $('kg-code').onkeydown=e=>{if(e.key==='Enter')$('kg-go').click()};
+  $('kg-list').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-kg]');
+    if(!b)return;
+    saSure(b,'Əminsiniz?',async()=>{
+      try{
+        await saCommit([['del',doc(db,'gmembers',b.dataset.kg)]]);
+        await kgLoad();
+        say('kg-msg','Qrupdan çıxdınız. Yenidən üzv olmaq üçün kodu yazın.',true);
+      }catch(err){say('kg-msg','Alınmadı. İnterneti yoxlayın.')}
+    });
+  });
+  onAuthStateChanged(auth,u=>{
+    KG.u=u;
+    KG.my=[];
+    say('kg-msg','');
+    kgLoad();
+  });
+
+  $('us-tbl').addEventListener('click',e=>{
+    const x=e.target.closest('button[data-gx]');
+    if(!x)return;
+    const id=x.dataset.gx,u=x.dataset.u;
+    saSure(x,'Çıxar?',async()=>{
+      try{
+        await saCommit([['del',doc(db,'gmembers',id)]]);
+        US.gm[u]=(US.gm[u]||[]).filter(y=>y.id!==id);
+        usDraw();
+        $('us-msg').textContent='Üzvlükdən çıxarıldı.';
+      }catch(err){$('us-msg').textContent=saWhy(err,'Alınmadı')}
+    });
+  });
 
 }
 </script>
