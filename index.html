@@ -577,6 +577,16 @@ table.st{border-collapse:collapse;width:100%;font-size:.84rem}
 .ban-note{background:#b71c1c;color:#fff;padding:9px 16px;text-align:center;font-weight:600;font-size:.92rem}
 .us-bl{color:#c62828;margin-right:6px}
 .sq-tbl tr.us-ban td{background:rgba(198,40,40,.07)}
+.nw-more{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.nw-more summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.nw-mb{margin-top:10px;column-width:340px;column-gap:32px}
+.nw-s{break-inside:avoid;margin-bottom:14px}
+.nw-mb h4{margin:0 0 4px;font-size:1rem;color:var(--ink)}
+.nw-mb p{margin:4px 0;color:var(--muted)}
+.nw-ul{margin:0;padding-left:1.2em}
+.nw-ul li{margin:3px 0;color:var(--muted);line-height:1.4}
+.nw-ul li.l2{list-style:circle;margin-left:1.2em}
+.nw-mb code{font-size:.9em;padding:1px 5px;border-radius:5px;background:var(--line);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -1312,21 +1322,92 @@ async function handleSubmit(e,type){
    Yeni sətir: {type:'elan' və ya 'xəbər',date:'tarix',title:'başlıq',text:'mətn',img:['sekil1.jpg']}
    img boş ola bilər: []. Şəkilləri GitHub-a yükləyin, adı burada yazın. Yeni xəbər üstə yazılmalıdır. */
 const NEWS=[
+  {type:'elan',date:'',title:'İnformatika üzrə mövzuların siyahısı',text:'7 bölmə və 32 mövzudan ibarət siyahı. Mövzuların hamısı aşağıda göstərilib.',moreTitle:'Mövzuların siyahısını göstər',more:[
+    '# 1. İnformasiya və informasiya prosesləri',
+    '- 1.1. İnformatika və informasiya',
+    '- 1.2. İnformasiyanın əsas xassələri, növləri və təqdimedilmə formaları',
+    '- 1.3. İnformasiyanın ölçü vahidləri',
+    '- 1.4. İnformasiya prosesləri:',
+    '-- İnformasiyanın qəbulu',
+    '-- İnformasiyanın ötürülməsi',
+    '-- İnformasiyanın emalı',
+    '-- İnformasiyanın saxlanması',
+    '# 2. İnformasiya təhlükəsizliyi',
+    '- 2.1. İnformasiyanın qorunması. Kriptoqrafiya',
+    '- 2.2. Kompüter cinayətkarlığı. Ziyanverici proqramlar (kompüter virusları)',
+    '# 3. İnformasiyanın kodlaşdırılması və kompüter qrafikası',
+    '- 3.1. Kod və kodlaşdırma',
+    '- 3.2. İnformasiyanın miqdarının ölçülməsi',
+    '- 3.3. Mətn informasiyasının kodlaşdırılması',
+    '- 3.4. Kompüter qrafikası. Əsas anlayışları və növləri (rastr, vektor və üçölçülü qrafika)',
+    '- 3.5. Rastr qrafikası. Rəng modelləri (RGB, CMYK)',
+    '- 3.6. Vektor qrafikası',
+    '- 3.7. Üçölçülü qrafika',
+    '- 3.8. Qrafik informasiyanın kodlaşdırılması',
+    '- 3.9. Video informasiyanın kodlaşdırılması',
+    '- 3.10. Səs informasiyasının kodlaşdırılması',
+    '# 4. Say sistemləri',
+    '- 4.1. Mövqesiz say sistemləri. Mövqeli say sistemləri',
+    '- 4.2. İkilik say sistemi. Səkkizlik say sistemi. Onaltılıq say sistemi',
+    '- 4.3. Bir say sistemindən başqasına keçid',
+    '- 4.4. Müxtəlif say sistemlərində hesab əməlləri',
+    '# 5. Modelləşdirmə',
+    '- 5.1. Modellər və onların təsnifatı. İnformasiya modellərinin növləri',
+    '- 5.2. Cədvəl informasiya modeli',
+    '- 5.3. Qraf informasiya modeli. Ağac informasiya modeli',
+    '- 5.4. Kompüter modelləşdirməsi',
+    '# 6. Alqoritmlər və blok-sxemlər',
+    '- 6.1. Alqoritm anlayışı. Alqoritmin xassələri və növləri',
+    '- 6.2. Blok-sxemlərin qurulması və əsas elementləri',
+    '- 6.3. Blok-sxemlərlə məsələ həlli:',
+    '-- Ədədlər üzərində əməllər',
+    '-- Şərt operatorları (`if`, `elif`, `else` məntiqi ilə budaqlanma)',
+    '-- Dövr strukturları (`while` və `for` tipli dövrlər və digər tipik alqoritmik nümunələr)',
+    '# 7. Python proqramlaşdırma dili',
+    '- 7.1. Dəyişənlər və verilən tipləri',
+    '- 7.2. Ədədlər üzərində əməllər və riyazi ifadələr',
+    '- 7.3. Şərt operatorları (`if`, `elif`, `else`)',
+    '- 7.4. Dövr operatorları (`while`, `for` və idarəetmə əmrləri)',
+    '- 7.5. Sətirlər (`str`) üzərində əməllər, indeksləmə və metodlar'
+  ].join('\n'),img:[]},
   {type:'elan',date:'',title:'Mövzu Sınaq İmtahanı - 2 (MSİ-2)',text:'Dekabr ayının ilk yarısında 2-ci Mövzu Sınaq İmtahanı keçiriləcək (MSİ-2).',img:[]},
   {type:'xəbər',date:'',title:'Şagirdlərimizlə səhər yeməyində görüşdük',text:'Şagirdlərimizlə səhər yeməyində görüşdük.',img:['seher-1.jpg', 'seher-2.jpg', 'seher-3.jpg', 'seher-4.jpg']},
-  {type:'xəbər',date:'',title:'Mövzu Sınaq İmtahanı - 1 keçirildi',text:'İmtahanın Top 5 nəticələri “Nəticələr” bölməsində paylaşılıb.',img:['msi1-4.jpg', 'msi1-2.jpg', 'msi1-3.jpg', 'msi1-1.jpg', 'msi1-5.jpg']}
+  {type:'xəbər',date:'',title:'Mövzu Sınaq İmtahanı - 1 keçirildi',text:'İnformatika fənni üzrə keçirilən mövzu sınaq imtahanı şagirdlərə Dövlət İmtahan Mərkəzinin qəbul imtahanlarına hazırlaşmaqla yanaşı, öz bilik və bacarıqlarını qiymətləndirmək üçün əla fürsət yaradır. Bir saat davam edən sınaqdan sonra müəllimlər şagirdlərlə birlikdə sualları təhlil edərək, yol verilən səhvləri və düzgün cavabları müzakirə edirlər. Bu proses şagirdlərə imtahan stressinin idarə edilməsi və bilik boşluqlarının aradan qaldırılması üçün mühüm təcrübə qazandırır.\n\nİmtahanın Top 5 nəticələri “Nəticələr” bölməsində paylaşılıb.',img:['msi1-4.jpg', 'msi1-2.jpg', 'msi1-3.jpg', 'msi1-1.jpg', 'msi1-5.jpg']}
 ];
 NEWS.forEach(function(n){var d=n.dir?n.dir.replace(/\/*$/,'/'):'';n.img=(n.img||[]).map(function(s){return d+s})});
+// Uzun mətn (mövzu siyahısı və s.) üçün: text-ə 1-2 cümləlik xülasə yaz (ana səhifədə o görünür), uzun hissəni more:'...' ilə ver,
+// başlıq üçün moreTitle:'Düyməyə yazılacaq söz'. more daxilində sətir başlanğıcı: '# ' başlıq, '- ' bənd, '-- ' alt bənd, `kod` sözü.
 // Yeni elan/xəbər əlavə etmək üçün siyahının BAŞINA (ən yeni yuxarıda görünür) bir sətir yaz:
 // {type:'elan',date:'15.12.2026',title:'Başlıq',text:'Mətn',img:[]},   (type: 'elan' və ya 'xəbər')
 // Şəkillər qovluqda olanda: dir:'images/xeber/2026-12-seher-yemeyi' yaz, img-də isə yalnız fayl adlarını: img:['1.jpg','2.jpg']
 // Nümunə: {type:'xəbər',date:'05.12.2026',title:'Başlıq',text:'Mətn',dir:'images/xeber/2026-12-seher-yemeyi',img:['1.jpg','2.jpg']},
 // Qovluqsuz köhnə şəkillər (kökdə olanlar) üçün dir yazma, img:['seher-1.jpg'] kimi qalsın.
 // Şəkil sayı məhdud deyil. Adlar boşluqsuz və ingilis hərfləri ilə olsun. Kiçik şəkillər kimi görünür, üzərinə basanda böyüyür.
+function fmt(s){
+  function code(t){return esc(t).replace(/`([^`]+)`/g,'<code>$1</code>')}
+  var h='',ul=false,sec=false;
+  String(s).split('\n').forEach(function(l){
+    l=l.replace(/\s+$/,'');
+    if(!l)return;
+    var m=l.match(/^(-{1,2})\s+(.*)$/);
+    if(m){
+      if(!ul){h+='<ul class="nw-ul">';ul=true}
+      h+='<li'+(m[1].length>1?' class="l2"':'')+'>'+code(m[2])+'</li>';
+      return;
+    }
+    if(ul){h+='</ul>';ul=false}
+    m=l.match(/^#\s+(.*)$/);
+    if(m){if(sec)h+='</div>';h+='<div class="nw-s"><h4>'+code(m[1])+'</h4>';sec=true}
+    else h+='<p>'+code(l)+'</p>';
+  });
+  if(ul)h+='</ul>';
+  if(sec)h+='</div>';
+  return h;
+}
 function loadNews(){
   function card(n){
     var elan=n.type==='elan';
-    return '<div class="card nw'+(elan?' an':'')+'"><div class="nm"><span class="bd '+(elan?'sc':'nw-x')+'">'+(elan?'Elan':'Xəbər')+'</span>'+(n.date?'<small class="muted">'+esc(n.date)+'</small>':'')+'</div><h3>'+esc(n.title)+'</h3><p class="muted" style="white-space:pre-line">'+esc(n.text)+'</p>'+((n.img||[]).length?'<div class="gal">'+n.img.map(function(s,j){return '<button type="button" class="gi" data-n="'+NEWS.indexOf(n)+'" data-i="'+j+'" aria-label="Şəkil '+(j+1)+'"><img src="'+esc(s)+'" alt="" loading="lazy" onerror="this.parentNode.remove()"></button>'}).join('')+'</div>':'')+'</div>';
+    return '<div class="card nw'+(elan?' an':'')+'"><div class="nm"><span class="bd '+(elan?'sc':'nw-x')+'">'+(elan?'Elan':'Xəbər')+'</span>'+(n.date?'<small class="muted">'+esc(n.date)+'</small>':'')+'</div><h3>'+esc(n.title)+'</h3><p class="muted" style="white-space:pre-line">'+esc(n.text)+'</p>'+(n.more?'<details class="nw-more"><summary>'+esc(n.moreTitle||'Ətraflı')+'</summary><div class="nw-mb">'+fmt(n.more)+'</div></details>':'')+((n.img||[]).length?'<div class="gal">'+n.img.map(function(s,j){return '<button type="button" class="gi" data-n="'+NEWS.indexOf(n)+'" data-i="'+j+'" aria-label="Şəkil '+(j+1)+'"><img src="'+esc(s)+'" alt="" loading="lazy" onerror="this.parentNode.remove()"></button>'}).join('')+'</div>':'')+'</div>';
   }
   var EMPTY=['Hələlik elan və xəbər yoxdur.','Hələlik elan yoxdur.','Hələlik yeni xəbər yoxdur.'];
   tabs('ntabs',['Hamısı','Elanlar','Xəbərlər'],function(i){
