@@ -587,6 +587,34 @@ table.st{border-collapse:collapse;width:100%;font-size:.84rem}
 .nw-ul li{margin:3px 0;color:var(--muted);line-height:1.4}
 .nw-ul li.l2{list-style:circle;margin-left:1.2em}
 .nw-mb code{font-size:.9em;padding:1px 5px;border-radius:5px;background:var(--line);color:var(--ink)}
+.us-bn{display:flex;flex-wrap:wrap;gap:4px;min-width:210px}
+.us-bb{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:8px;padding:3px 8px;font:inherit;font-size:.78rem;cursor:pointer;white-space:nowrap}
+.us-bb:hover:not(:disabled){border-color:#c62828;color:#c62828}
+.us-bb.on{background:#c62828;border-color:#c62828;color:#fff;font-weight:700}
+.us-bb:disabled{opacity:.55;cursor:not-allowed}
+.us-lg{margin:6px 0 10px;font-size:.88rem}
+.msg-note{background:var(--gold);color:#1b1b1b;padding:9px 16px;text-align:center;font-weight:600;font-size:.92rem}
+.msg-note a{color:inherit;text-decoration:underline}
+.ms-fl{display:block;margin-top:10px}
+.ms-fl textarea,.ms-fl input{width:100%;box-sizing:border-box;margin-top:4px}
+.ms-pick{max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:8px 0}
+.ms-pi{display:flex;gap:8px;align-items:center;justify-content:flex-start;text-align:left;padding:3px 0;font-size:.92rem;width:100%}
+.ms-pi input,.ms-o input{width:auto;flex:none;margin:0}
+.ms-it{margin:10px 0;padding:0}
+.ms-it summary{cursor:pointer;display:flex;gap:10px;align-items:center;padding:12px 14px;list-style:none;flex-wrap:wrap}
+.ms-it summary::-webkit-details-marker{display:none}
+.ms-ti{font-weight:700;flex:1;min-width:140px}
+.ms-new{border-color:var(--gold)}
+.ms-dot{background:var(--gold);color:#1b1b1b;border-radius:10px;padding:1px 8px;font-size:.75rem;font-weight:800}
+.ms-body{padding:0 14px 14px}
+.ms-tx{white-space:pre-line;margin:0 0 10px}
+.ms-q{margin-top:12px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px}
+.ms-o{display:flex;gap:8px;align-items:center;justify-content:flex-start;text-align:left;margin:6px 0;width:100%}
+.ms-q textarea{width:100%;box-sizing:border-box;margin:6px 0}
+.ms-lk{display:inline-block;width:auto;text-decoration:none;padding-left:22px;padding-right:22px}
+.ms-ok{color:#2e7d32}
+.ms-no{color:#c62828}
+.ms-dc{margin-top:14px}
 </style>
 </head>
 <body>
@@ -660,6 +688,7 @@ table.st{border-collapse:collapse;width:100%;font-size:.84rem}
         <div class="acct-m" id="acct-m" hidden>
           <div class="acct-h"><span class="av big" id="acct-av2">?</span><div><b id="acct-name"></b><small id="acct-un"></small><small id="acct-mail"></small></div></div>
           <a class="acct-i" href="#kabinet">Kabinetim</a>
+          <a class="acct-i" id="acct-msg" href="#mesajlar">Mesajlar</a>
           <button class="acct-i" id="acct-edit" type="button">Profili redaktə et</button>
           <a class="acct-i" id="acct-rqm" href="#sinaq" hidden>Giriş sorğuları (admin)</a>
           <a class="acct-i" id="acct-stat" href="#stat" hidden>Sayt statistikası (admin)</a>
@@ -1066,6 +1095,7 @@ table.st{border-collapse:collapse;width:100%;font-size:.84rem}
           <h3 id="kb-name"></h3>
           <p class="muted" id="kb-meta"></p>
           <p class="muted">Tapşırıqlar, aktivlik və digər şagirdlərlə tanışlıq bölmələri tezliklə əlavə olunacaq.</p>
+          <p><a id="kb-msg" href="#mesajlar">Mesajlar</a></p>
           <p><a id="kb-stat" href="#stat" hidden>Sayt statistikası (admin)</a></p>
           <p><a id="kb-users" href="#users" hidden>Qeydiyyatdan keçənlər (admin)</a></p>
           <p><button class="st-btn" id="kb-edit" type="button">Profili redaktə et</button></p>
@@ -1075,6 +1105,42 @@ table.st{border-collapse:collapse;width:100%;font-size:.84rem}
     </div>
   </section>
   <!-- ===== QEYDİYYATDAN KEÇƏNLƏR ===== hesab menyusunda və kabinetdə admin üçün link · bölmə #users -->
+  <!-- ===== MESAJLAR ===== bölmə #mesajlar · admin qrupa/hamıya mesaj, link və sual göndərir, oxunmanı izləyir; şagird gələn qutusunu görür -->
+  <section id="mesajlar" class="page">
+    <h2>Mesajlar</h2>
+    <div class="card" id="ms-gate"><p>Mesajları görmək üçün <a href="#kabinet">kabinetə daxil olun</a>.</p></div>
+    <div id="ms-main" hidden>
+      <div id="ms-adm" hidden>
+        <h3 class="gp-h">Mesaj göndər (admin)</h3>
+        <p class="muted sq-h">Qrupa, hamıya və ya seçdiyiniz istifadəçilərə mesaj, link və sual göndərə bilərsiniz. Hər kəsin mesajı oxuyub-oxumadığı və cavabı aşağıda görünür.</p>
+        <div class="yq-form">
+          <div class="yq-row eq">
+            <label>Kimə<select id="ms-to"></select></label>
+            <label>Başlıq<input type="text" id="ms-ti" maxlength="100" autocomplete="off" placeholder="məs. Sabahkı dərs haqqında"></label>
+          </div>
+          <div id="ms-pickbox" hidden>
+            <div class="st-ctl"><input id="ms-pq" type="search" placeholder="Ad və ya istifadəçi adı üzrə axtar" autocomplete="off"><button class="st-btn" id="ms-pall" type="button">Görünənləri seç</button><button class="st-btn" id="ms-pclr" type="button">Seçimi təmizlə</button><span class="muted" id="ms-pn"></span></div>
+            <div class="ms-pick" id="ms-pick"></div>
+          </div>
+          <label class="ms-fl">Mətn<textarea id="ms-tx" rows="5" maxlength="2000" placeholder="Mesajın mətni"></textarea></label>
+          <div class="yq-row eq">
+            <label>Link (istəyə görə)<input type="text" id="ms-lk" autocomplete="off" autocapitalize="off" placeholder="məs. https://t.me/kanal"></label>
+            <label>Linkin yazısı (istəyə görə)<input type="text" id="ms-lt" maxlength="40" autocomplete="off" placeholder="məs. Qoşul"></label>
+          </div>
+          <label class="ms-fl">Sual (istəyə görə)<input type="text" id="ms-q" maxlength="200" autocomplete="off" placeholder="məs. Cümə günü dərsə gələ bilərsiniz?"></label>
+          <label class="ms-fl">Cavab variantları (hər sətirdə bir variant; boş buraxsanız şagird cavabı öz sözləri ilə yazır)<textarea id="ms-qo" rows="3" maxlength="600" placeholder="Bəli&#10;Xeyr"></textarea></label>
+          <div class="yq-act"><button class="submit-btn" id="ms-send" type="button">Göndər</button></div>
+          <p id="ms-smsg" class="err" role="status"></p>
+        </div>
+        <h3 class="gp-h">Göndərilənlər</h3>
+        <div id="ms-sent"></div>
+        <div id="ms-det"></div>
+      </div>
+      <h3 class="gp-h">Gələn qutu</h3>
+      <p id="ms-msg" class="muted" role="status"></p>
+      <div id="ms-inbox"></div>
+    </div>
+  </section>
   <section id="users" class="page">
     <h2>Qeydiyyatdan keçənlər</h2>
     <p class="muted" id="us-off" hidden>Bu siyahı üçün Firebase qoşulmalıdır. Qoşulandan sonra bu səhifə yalnız admin üçün açılır.</p>
@@ -1086,6 +1152,7 @@ table.st{border-collapse:collapse;width:100%;font-size:.84rem}
         <button class="st-btn" id="us-refresh" type="button">Yenilə</button>
         <button class="st-btn" id="us-csv" type="button">CSV yüklə</button>
       </div>
+      <p class="muted us-lg">Qadağa: <b>Hamısı</b> hər şeyi dayandırır. <b>Yarış</b>, <b>Sınaq</b> və <b>Material</b> (qrup PDF-ləri) ayrıca bloklanır. Qırmızı düymə = bloklanıb, ona basıb qaldırırsınız.</p>
       <p class="muted" id="us-msg" role="status"></p>
       <p id="us-kpi"></p>
       <div class="sq-tw"><table class="sq-tbl" id="us-tbl"></table></div>
@@ -1469,7 +1536,7 @@ function avatar(t,lg){return '<span class="av'+(lg?' lg':'')+'"><span>'+esc(init
 /* ===== YUXARI ZOLAQ VƏ MENYU: səhifə marşrutları =====
    Yeni səhifə əlavə etmək üçün: 1) <section id="ad" class="page"> yarat,
    2) aşağıdakı ROUTES siyahısına "ad" yaz, 3) menyuya <a href="#ad"> əlavə et. */
-var ROUTES=['hazirliq','sinaq','calc','calc-bal','calc-base','results','alumni','teachers','materials','news','about','kabinet','yaris','stat','users'];
+var ROUTES=['hazirliq','sinaq','calc','calc-bal','calc-base','results','alumni','teachers','materials','news','about','kabinet','yaris','stat','users','mesajlar'];
 var PARENT={'calc-bal':'calc','calc-base':'calc','results':'nat','alumni':'nat','sinaq':'onl','yaris':'onl'};
 var tb=document.getElementById('topbar'),burger=document.getElementById('burger');
 function closeMenus(){
@@ -1991,6 +2058,20 @@ if(!FB.apiKey){
   const NAMES={hazirliq:'Hazırlıq',news:'Elan və xəbərlər',results:'Sınaq nəticələri',alumni:'Qəbul imtahan nəticələri',teachers:'Müəllimlər',sinaq:'Sınaq əldə et',yaris:'Onlayn yarış',kabinet:'Kabinet',calc:'Kalkulyatorlar','calc-bal':'Bal hesablama','calc-base':'Say sistemləri',materials:'Materiallar',about:'Haqqımızda'};
   const rid=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,x=>(x%36).toString(36)).join('')};
   const here=()=>{const r=location.hash.slice(1).split('?')[0];return ROUTES.indexOf(r)<0?'hazirliq':r};
+  /* QADAĞA: bans/{uid} sənədində a = ümumi, y = yarış, s = sınaq, m = qrup materialları (köhnə sənədlərdə a yoxdursa ümumi sayılır) */
+  const banNorm=d=>d?{a:d.a===undefined?true:!!d.a,y:!!d.y,s:!!d.s,m:!!d.m}:{a:false,y:false,s:false,m:false};
+  const banHit=(b,c)=>!!(b&&(b.a||b[c]));
+  const banAny=b=>!!(b&&(b.a||b.y||b.s||b.m));
+  const BAN={a:false,y:false,s:false,m:false};
+  const BANW={y:'onlayn yarışlara',s:'sınaqlara',m:'qrup materiallarına'};
+  async function banLoad(u){
+    let b=banNorm(null);
+    if(u){try{const x=await getDoc(doc(db,'bans',u.uid));if(x.exists())b=banNorm(x.data())}catch(e){}}
+    Object.assign(BAN,b);
+    return BAN;
+  }
+  const banMsg=c=>BAN.a?'Hesabınıza ümumi qadağa qoyulub. Məlumat üçün müəllimlə əlaqə saxlayın.':'Hesabınıza '+(BANW[c]||'bu bölməyə')+' giriş qadağası qoyulub. Məlumat üçün müəllimlə əlaqə saxlayın.';
+  async function banWhy(u,c,def){await banLoad(u);return banHit(BAN,c)?banMsg(c):def}
   const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
   const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
   function devInfo(){
@@ -2428,7 +2509,7 @@ if(!FB.apiKey){
       let m='Qoşulmaq alınmadı. Girişi yoxlayın.';
       try{
         if(err&&err.code==='permission-denied'){
-          if((await getDoc(doc(db,'bans',u.uid))).exists())m='Hesabınıza qadağa qoyulub. Məlumat üçün müəllimlə əlaqə saxlayın.';
+          if(banHit(await banLoad(u),'y'))m=banMsg('y');
           else if((await getDoc(doc(db,'games',pin,'kicked',u.uid))).exists())m='Müəllim sizi bu yarışdan çıxarıb.';
         }
       }catch(e2){}
@@ -3174,7 +3255,7 @@ if(!FB.apiKey){
         await setDoc(doc(db,'requests',sqId(id)),{eid:id,uid:SQ.u.uid,t:serverTimestamp()});
         SQ.rq[id]=1;
         sqList();
-      }catch(err){b.disabled=false;say('sq-msg','Sorğu göndərilmədi. Bir az sonra yenidən cəhd edin.')}
+      }catch(err){b.disabled=false;say('sq-msg',await banWhy(SQ.u,'s','Sorğu göndərilmədi. Bir az sonra yenidən cəhd edin.'))}
     }
   };
 
@@ -3197,7 +3278,7 @@ if(!FB.apiKey){
       l.remove();
       setTimeout(()=>URL.revokeObjectURL(url),4000);
       say('sq-msg','');
-    }catch(e){say('sq-msg','PDF yüklənmədi. İcazənizi və interneti yoxlayın.')}
+    }catch(e){say('sq-msg',await banWhy(SQ.u,'s','PDF yüklənmədi. İcazənizi və interneti yoxlayın.'))}
     b.disabled=false;
   }
 
@@ -3247,7 +3328,7 @@ if(!FB.apiKey){
     try{
       const s=await getDocs(collection(db,'exams',eid,'qs'));
       qs=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.n||0)-(b.n||0));
-    }catch(e){return say('sq-msg','Bu sınağa giriş icazəniz yoxdur.')}
+    }catch(e){return say('sq-msg',await banWhy(SQ.u,'s','Bu sınağa giriş icazəniz yoxdur.'))}
     if(!qs.length)return say('sq-msg','Bu sınaqda hələ sual yoxdur.');
     say('sq-msg','');
     let d={};
@@ -3378,7 +3459,7 @@ if(!FB.apiKey){
       await setDoc(doc(db,'attempts',sqId(R.eid)),{eid:R.eid,uid:SQ.u.uid,ans,t:serverTimestamp(),ms:Math.max(0,Math.round(Date.now()-R.t0))});
     }catch(err){
       R.busy=false;
-      if(!auto&&$('sq-fm'))say('sq-fm','Cavablar göndərilmədi. İnterneti yoxlayıb yenidən basın.');
+      if(!auto&&$('sq-fm'))say('sq-fm',await banWhy(SQ.u,'s','Cavablar göndərilmədi. İnterneti yoxlayıb yenidən basın.'));
       return;
     }
     SQ.at[R.eid]={eid:R.eid,uid:SQ.u.uid,ans};
@@ -3405,7 +3486,8 @@ if(!FB.apiKey){
       key=k.exists()?k.data():null;
       gd=g&&g.exists()?g.data():null;
     }catch(e){
-      $('sq-run').innerHTML='<p class="err">Nəticə yüklənmədi.</p><button class="back" type="button" id="sq-back">← Sınaq siyahısına qayıt</button>';
+      const bw=await banWhy(SQ.u,'s','Nəticə yüklənmədi.');
+      $('sq-run').innerHTML='<p class="err">'+esc(bw)+'</p><button class="back" type="button" id="sq-back">← Sınaq siyahısına qayıt</button>';
       return;
     }
     const ans=(SQ.at[eid]&&SQ.at[eid].ans)||{};
@@ -4087,13 +4169,21 @@ if(!FB.apiKey){
     const q=$('us-q').value.trim().toLowerCase(),sn=$('us-sn').value;
     return US.list.filter(u=>(!sn||u.sinif===sn)&&(!q||[u.ad,u.soyad,u.username,u.email].some(v=>String(v||'').toLowerCase().indexOf(q)>=0)));
   }
+  const USC={a:'ümumi blok',y:'yarışlar',s:'sınaqlar',m:'materiallar'};
+  function usBanCell(u){
+    const b=banNorm(US.bans[u.id]);
+    return '<div class="us-bn">'+[['a','Hamısı'],['y','Yarış'],['s','Sınaq'],['m','Material']].map(function(x){
+      const c=x[0],on=c==='a'?b.a:(b[c]||b.a),dis=c!=='a'&&b.a;
+      return '<button type="button" class="us-bb'+(on?' on':'')+'" data-ban="'+ea(u.id)+'" data-c="'+c+'" data-n="'+ea(u.username||'')+'"'+(dis?' disabled':'')+' title="'+ea(x[1]+(on?': bloklanıb, qaldırmaq üçün bas':': blokla'))+'">'+(on?'✕ ':'')+x[1]+'</button>';
+    }).join('')+'</div>';
+  }
   function usDraw(){
     const l=usFiltered(),now=Date.now(),wk=US.list.filter(u=>now-ylMs(u.createdAt)<7*864e5&&ylMs(u.createdAt)).length;
     const by={};
     US.list.forEach(u=>{const k=u.sinif||'-';by[k]=(by[k]||0)+1});
     $('us-kpi').innerHTML=`<b>Cəmi: ${US.list.length}</b> · Son 7 gündə: <b>${wk}</b>${Object.keys(by).length?' · '+Object.keys(by).sort((a,b)=>a.localeCompare(b,'az',{numeric:true})).map(k=>esc(k)+': <b>'+by[k]+'</b>').join(' · '):''}`;
     if(US.loaded)$('us-msg').textContent=(l.length===US.list.length?'':'Süzgəcə uyğun: '+l.length+' nəfər');
-    $('us-tbl').innerHTML=l.length?`<thead><tr><th>№</th><th>Ad Soyad</th><th>İstifadəçi</th><th>Email</th><th>Sinif</th><th>Qeydiyyat</th><th>Qadağa</th></tr></thead><tbody>${l.map((u,i)=>`<tr${US.bans[u.id]?' class="us-ban"':''}><td>${i+1}</td><td>${esc(sqName(u))}</td><td>@${esc(u.username||'')}</td><td>${esc(u.email||'')}</td><td>${esc(u.sinif||'')}</td><td>${usDate(u.createdAt)}</td><td>${US.bans[u.id]?'<b class="us-bl">Bloklanıb</b> ':''}<button class="st-btn" type="button" data-ban="${ea(u.id)}" data-n="${ea(u.username||'')}">${US.bans[u.id]?'Qadağanı qaldır':'Blokla'}</button></td></tr>`).join('')}</tbody>`:'<tbody><tr><td>Heç kim tapılmadı.</td></tr></tbody>';
+    $('us-tbl').innerHTML=l.length?`<thead><tr><th>№</th><th>Ad Soyad</th><th>İstifadəçi</th><th>Email</th><th>Sinif</th><th>Qeydiyyat</th><th>Qadağa</th></tr></thead><tbody>${l.map((u,i)=>`<tr${banAny(banNorm(US.bans[u.id]))?' class="us-ban"':''}><td>${i+1}</td><td>${esc(sqName(u))}</td><td>@${esc(u.username||'')}</td><td>${esc(u.email||'')}</td><td>${esc(u.sinif||'')}</td><td>${usDate(u.createdAt)}</td><td>${usBanCell(u)}</td></tr>`).join('')}</tbody>`:'<tbody><tr><td>Heç kim tapılmadı.</td></tr></tbody>';
   }
   function usGate(){
     $('us-gate').hidden=US.adm;
@@ -4299,20 +4389,23 @@ if(!FB.apiKey){
     $('gp-login').hidden=!!GP.u;
     $('gp-user').hidden=!GP.u;
     $('gp-list').innerHTML=GP.my.length?GP.my.map(g=>`<div class="card gp-c"><h4>${esc(g.name)}</h4>${gpFiles(g,false)}</div>`).join(''):(GP.u&&!GP.adm?'<p class="muted">Hələ heç bir qrupa qoşulmamısınız. Müəllimin verdiyi kodu yazın.</p>':'');
+    if(GP.ban)$('gp-list').innerHTML='';
     $('gp-admin').hidden=!GP.adm;
     if(GP.adm)gpAdminDraw();
   }
   async function gpLoad(){
     GP.my=[];
     GP.joined=new Set();
+    GP.ban=false;
     if(GP.u){
       try{
+        if(!GP.adm){await banLoad(GP.u);GP.ban=banHit(BAN,'m')}
         const s=await getDocs(query(collection(db,'gmembers'),where('uid','==',GP.u.uid)));
         const ids=s.docs.map(d=>d.data().g);
         ids.forEach(x=>GP.joined.add(x));
         const gs=await Promise.all(ids.map(async x=>{try{const r=await getDoc(doc(db,'groups',x));return r.exists()?{id:x,...r.data()}:null}catch(e){return null}}));
-        GP.my=gs.filter(Boolean).sort((a,b)=>(b.ord||0)-(a.ord||0));
-        say('gp-msg','');
+        GP.my=GP.ban?[]:gs.filter(Boolean).sort((a,b)=>(b.ord||0)-(a.ord||0));
+        say('gp-msg',GP.ban?banMsg('m'):'');
       }catch(e){say('gp-msg','Qruplar yüklənmədi. İnterneti yoxlayın.')}
     }
     if(GP.adm){
@@ -4355,7 +4448,7 @@ if(!FB.apiKey){
           say('gp-msg','Qrupa qoşuldunuz.',true);
         }
       }
-    }catch(e){say('gp-msg','Alınmadı. İnterneti yoxlayın və kodu düzgün yazdığınızdan əmin olun.')}
+    }catch(e){say('gp-msg',await banWhy(GP.u,'m','Alınmadı. İnterneti yoxlayın və kodu düzgün yazdığınızdan əmin olun.'))}
     b.disabled=false;
   };
   $('gp-code').onkeydown=e=>{if(e.key==='Enter')$('gp-go').click()};
@@ -4625,42 +4718,355 @@ if(!FB.apiKey){
       if(!host.pin||!u)return;
       try{
         const ops=[['set',doc(db,'games',host.pin,'kicked',u),{n,t:Date.now()}],['del',doc(db,'games',host.pin,'players',u)]];
-        if(k==='ban')ops.push(['set',doc(db,'bans',u),{n,t:Date.now(),g:host.pin}]);
+        if(k==='ban'){
+          let cur=banNorm(null);
+          try{const x=await getDoc(doc(db,'bans',u));if(x.exists())cur=banNorm(x.data())}catch(e2){}
+          ops.push(['set',doc(db,'bans',u),{n,t:Date.now(),g:host.pin,a:true,y:cur.y,s:cur.s,m:cur.m}]);
+        }
         await saCommit(ops);
         say('yh-err','');
-        if(US.bans)US.bans[u]=k==='ban'?{n}:US.bans[u];
+        if(US.bans&&k==='ban')US.bans[u]={...US.bans[u],n,a:true};
       }catch(err){say('yh-err',saWhy(err,'Alınmadı'))}
     });
   }
   $('us-tbl').addEventListener('click',e=>{
     const b=e.target.closest('button[data-ban]');
-    if(!b)return;
-    const id=b.dataset.ban,on=!!US.bans[id];
-    saSure(b,'Əminsiniz?',async()=>{
+    if(!b||b.disabled)return;
+    const id=b.dataset.ban,c=b.dataset.c||'a',n=b.dataset.n||'',cur=banNorm(US.bans[id]),on=!!cur[c],nx={...cur};
+    nx[c]=!on;
+    const run=async()=>{
       try{
-        if(on)await saCommit([['del',doc(db,'bans',id)]]);
-        else await saCommit([['set',doc(db,'bans',id),{n:b.dataset.n||'',t:Date.now()}]]);
-        if(on)delete US.bans[id];else US.bans[id]={n:b.dataset.n||''};
+        if(banAny(nx)){
+          await saCommit([['set',doc(db,'bans',id),{n,t:Date.now(),a:nx.a,y:nx.y,s:nx.s,m:nx.m}]]);
+          US.bans[id]={n,a:nx.a,y:nx.y,s:nx.s,m:nx.m};
+        }else{
+          await saCommit([['del',doc(db,'bans',id)]]);
+          delete US.bans[id];
+        }
         usDraw();
-        $('us-msg').textContent=on?'Qadağa qaldırıldı.':'Hesaba qadağa qoyuldu.';
+        $('us-msg').textContent=(on?'Qadağa qaldırıldı: ':'Qadağa qoyuldu: ')+USC[c]+' (@'+n+')';
       }catch(err){$('us-msg').textContent=saWhy(err,'Alınmadı')}
-    });
+    };
+    if(on)run();else saSure(b,'Əminsiniz?',run);
   });
   onAuthStateChanged(auth,async u=>{
     const old=document.getElementById('ban-note');
     if(old)old.remove();
+    Object.assign(BAN,banNorm(null));
     if(!u)return;
     try{
-      if((await getDoc(doc(db,'bans',u.uid))).exists()){
+      await banLoad(u);
+      if(banAny(BAN)){
         const d=document.createElement('div');
         d.id='ban-note';
         d.className='ban-note';
         d.setAttribute('role','alert');
-        d.textContent='Hesabınıza qadağa qoyulub: onlayn yarışlarda və sınaqlarda iştirak edə bilməzsiniz. Məlumat üçün müəllimlə əlaqə saxlayın.';
+        d.textContent=(BAN.a?'Hesabınıza ümumi qadağa qoyulub: yarışlarda, sınaqlarda və qrup materiallarında iştirak edə bilməzsiniz.':'Hesabınıza məhdudiyyət qoyulub: '+['y','s','m'].filter(c=>BAN[c]).map(c=>BANW[c]).join(', ')+' giriş qadağandır.')+' Məlumat üçün müəllimlə əlaqə saxlayın.';
         document.body.insertBefore(d,document.body.firstChild);
       }
     }catch(e){}
   });
+
+  /* ===== MESAJLAR (#mesajlar) =====
+     admin qrupa, hamıya və ya seçilmişlərə mesaj, link və sual göndərir; kimin oxuduğunu görür.
+     msgs/{id} mesajın özü · inbox/{uid_id} hər alıcı üçün bir sənəd (oxundu, cavab) */
+  const MS={u:null,adm:false,groups:[],pick:{},sent:[],items:[],cache:{},det:null,unread:0,last:0,loaded:false};
+  const msId=()=>Date.now().toString(36)+rid(4);
+  function msBadge(n){
+    MS.unread=n;
+    const a=$('acct-msg');
+    if(a)a.textContent='Mesajlar'+(n?' ('+(n>=20?'20+':n)+')':'');
+    let d=document.getElementById('msg-note');
+    if(n&&here()!=='mesajlar'){
+      if(!d){
+        d=document.createElement('div');
+        d.id='msg-note';
+        d.className='msg-note';
+        d.setAttribute('role','status');
+        d.innerHTML='<a href="#mesajlar"></a>';
+        document.body.insertBefore(d,document.body.firstChild);
+      }
+      d.firstChild.textContent='Sizin '+(n>=20?'20-dən çox':n)+' oxunmamış mesajınız var. Oxumaq üçün buraya basın.';
+    }else if(d)d.remove();
+  }
+  async function msUnread(force){
+    if(!MS.u)return;
+    if(!force&&Date.now()-MS.last<120000)return;
+    MS.last=Date.now();
+    try{
+      const s=await getDocs(query(collection(db,'inbox'),where('uid','==',MS.u.uid),where('r','==',false),limit(20)));
+      msBadge(s.size);
+    }catch(e){}
+  }
+  function msInboxDraw(){
+    const l=MS.items;
+    $('ms-msg').className='muted';
+    $('ms-msg').textContent=l.length?'':'Hələ mesajınız yoxdur.';
+    $('ms-inbox').innerHTML=l.map(x=>`<details class="card ms-it${x.r?'':' ms-new'}" data-id="${ea(x.id)}"><summary><span class="ms-ti">${esc(x.ti||'(başlıqsız)')}</span><small class="muted">${ylDate(x.t)}</small>${x.r?'':'<span class="ms-dot">Yeni</span>'}</summary><div class="ms-body"><p class="muted">Yüklənir…</p></div></details>`).join('');
+  }
+  async function msInbox(){
+    if(!MS.u)return;
+    $('ms-msg').className='muted';
+    $('ms-msg').textContent='Yüklənir…';
+    try{
+      const s=await getDocs(query(collection(db,'inbox'),where('uid','==',MS.u.uid)));
+      MS.items=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>ylMs(b.t)-ylMs(a.t));
+    }catch(e){
+      MS.items=[];
+      $('ms-inbox').innerHTML='';
+      return say('ms-msg','Mesajlar yüklənmədi. İnterneti yoxlayın və firestore.rules faylının yenilənməsini yoxlayın.');
+    }
+    msInboxDraw();
+    msBadge(MS.items.filter(x=>!x.r).length);
+  }
+  function msHtml(m,it){
+    let h='<p class="ms-tx">'+rich(m.tx||'')+'</p>';
+    const u=lkUrl(m.lk);
+    if(u)h+='<p><a class="submit-btn ms-lk" href="'+ea(u)+'" target="_blank" rel="noopener noreferrer">'+esc(m.lt||'Linkə keç')+'</a></p>';
+    if(m.q){
+      const ops=Array.isArray(m.qo)?m.qo:[];
+      h+='<div class="ms-q"><b>'+esc(m.q)+'</b>';
+      if(ops.length)h+=ops.map(o=>'<label class="ms-o"><input type="radio" name="q_'+ea(it.id)+'" value="'+ea(o)+'"'+(it.a===o?' checked':'')+'> '+esc(o)+'</label>').join('');
+      else h+='<textarea maxlength="300" rows="2" placeholder="Cavabınızı yazın">'+esc(it.a||'')+'</textarea>';
+      h+='<button class="st-btn" type="button" data-ans="'+ea(it.id)+'">'+(it.a?'Cavabı yenilə':'Cavabı göndər')+'</button> <small class="muted" data-qm></small></div>';
+    }
+    return h;
+  }
+  async function msRead(d){
+    const it=MS.items.find(x=>x.id===d.dataset.id),box=d.querySelector('.ms-body');
+    if(!it)return;
+    let m=MS.cache[it.m];
+    try{
+      if(!m){
+        const s=await getDoc(doc(db,'msgs',it.m));
+        if(!s.exists())throw new Error('yox');
+        m=MS.cache[it.m]=s.data();
+      }
+    }catch(e){
+      box.innerHTML='<p class="err">Mesaj açılmadı. İnterneti yoxlayıb yenidən açın.</p>';
+      d.dataset.done='';
+      return;
+    }
+    box.innerHTML=msHtml(m,it);
+    if(!it.r){
+      try{
+        await updateDoc(doc(db,'inbox',it.id),{r:true,rt:serverTimestamp()});
+        it.r=true;
+        d.classList.remove('ms-new');
+        const dot=d.querySelector('.ms-dot');
+        if(dot)dot.remove();
+        msBadge(MS.items.filter(x=>!x.r).length);
+      }catch(e){}
+    }
+  }
+  $('ms-inbox').addEventListener('toggle',e=>{
+    const d=e.target;
+    if(!d.matches||!d.matches('details.ms-it')||!d.open||d.dataset.done)return;
+    d.dataset.done='1';
+    msRead(d);
+  },true);
+  $('ms-inbox').addEventListener('click',async e=>{
+    const b=e.target.closest('button[data-ans]');
+    if(!b)return;
+    const it=MS.items.find(x=>x.id===b.dataset.ans),box=b.closest('.ms-q'),note=box.querySelector('[data-qm]');
+    const r=box.querySelector('input[type=radio]:checked'),t=box.querySelector('textarea');
+    const v=(r?r.value:t?t.value.trim():'').slice(0,300);
+    if(!it)return;
+    if(!v){note.textContent='Cavabı seçin və ya yazın.';return}
+    b.disabled=true;
+    try{
+      await updateDoc(doc(db,'inbox',it.id),{r:true,a:v,at:serverTimestamp()});
+      it.a=v;
+      it.r=true;
+      note.textContent='Cavabınız göndərildi.';
+      b.textContent='Cavabı yenilə';
+    }catch(err){note.textContent='Göndərilmədi. İnterneti yoxlayın.'}
+    b.disabled=false;
+  });
+
+  /* admin: alıcılar */
+  async function msPickDraw(){
+    const us=await saUsers(),q=$('ms-pq').value.trim().toLowerCase();
+    const l=Object.keys(us).map(id=>({id,...us[id]})).sort((a,b)=>sqName(a).localeCompare(sqName(b),'az')).filter(u=>!q||[u.ad,u.soyad,u.username].some(v=>String(v||'').toLowerCase().indexOf(q)>=0));
+    const n=Object.keys(MS.pick).filter(k=>MS.pick[k]).length;
+    $('ms-pn').textContent='Seçilib: '+n;
+    $('ms-pick').innerHTML=l.map(u=>`<label class="ms-pi"><input type="checkbox" data-u="${ea(u.id)}"${MS.pick[u.id]?' checked':''}> ${esc(sqName(u))} <small class="muted">@${esc(u.username||'')}${u.sinif?' · '+esc(/^\d+$/.test(u.sinif)?u.sinif+'-ci sinif':u.sinif):''}</small></label>`).join('')||'<p class="muted">Heç kim tapılmadı.</p>';
+  }
+  $('ms-pq').oninput=msPickDraw;
+  $('ms-pick').addEventListener('change',e=>{
+    const c=e.target.closest('input[data-u]');
+    if(!c)return;
+    MS.pick[c.dataset.u]=c.checked;
+    const n=Object.keys(MS.pick).filter(k=>MS.pick[k]).length;
+    $('ms-pn').textContent='Seçilib: '+n;
+  });
+  $('ms-pall').onclick=()=>{
+    $('ms-pick').querySelectorAll('input[data-u]').forEach(c=>{c.checked=true;MS.pick[c.dataset.u]=true});
+    $('ms-pn').textContent='Seçilib: '+Object.keys(MS.pick).filter(k=>MS.pick[k]).length;
+  };
+  $('ms-pclr').onclick=()=>{MS.pick={};msPickDraw()};
+  $('ms-to').onchange=()=>{
+    const p=$('ms-to').value==='#';
+    $('ms-pickbox').hidden=!p;
+    if(p)msPickDraw();
+  };
+  async function msRecipients(){
+    const us=await saUsers(),to=$('ms-to').value;
+    let ids;
+    if(to==='*')ids=Object.keys(us);
+    else if(to==='#')ids=Object.keys(MS.pick).filter(k=>MS.pick[k]&&us[k]);
+    else{
+      const s=await getDocs(query(collection(db,'gmembers'),where('g','==',to.slice(2))));
+      ids=s.docs.map(d=>d.data().uid).filter(x=>us[x]);
+    }
+    return [...new Set(ids)].map(id=>({id,...us[id]}));
+  }
+  $('ms-send').onclick=()=>{
+    const ti=$('ms-ti').value.trim(),tx=$('ms-tx').value.trim(),lkRaw=$('ms-lk').value.trim(),lk=lkUrl(lkRaw),lt=$('ms-lt').value.trim().slice(0,40),q=$('ms-q').value.trim().slice(0,200);
+    const qo=$('ms-qo').value.split('\n').map(x=>x.trim().slice(0,60)).filter(Boolean).slice(0,8);
+    if(!ti)return say('ms-smsg','Başlığı yazın.');
+    if(!tx&&!lk&&!q)return say('ms-smsg','Mətn, link və ya sual yazın.');
+    if(lkRaw&&!lk)return say('ms-smsg','Linki düzgün yazın (məs. https://t.me/kanal).');
+    if(qo.length&&!q)return say('ms-smsg','Cavab variantları üçün sualı da yazın.');
+    if($('ms-to').value==='#'&&!Object.keys(MS.pick).some(k=>MS.pick[k]))return say('ms-smsg','Heç kim seçilməyib.');
+    say('ms-smsg','');
+    const b=$('ms-send');
+    saSure(b,'Əminsiniz? Göndər',async()=>{
+      b.disabled=true;
+      say('ms-smsg','Göndərilir…',true);
+      try{
+        SA.users=null;
+        const rc=await msRecipients();
+        if(!rc.length){b.disabled=false;return say('ms-smsg','Bu seçim üzrə alıcı tapılmadı.')}
+        const to=$('ms-to').value,g=MS.groups.find(x=>'g:'+x.id===to);
+        const label=to==='*'?'Bütün istifadəçilər':to==='#'?'Seçilmiş istifadəçilər':(g?g.name:'Qrup');
+        const id=msId(),m={t:serverTimestamp(),ti,tx,to:label,n:rc.length};
+        if(lk){m.lk=lk;if(lt)m.lt=lt}
+        if(q){m.q=q;if(qo.length)m.qo=qo}
+        const ops=[['set',doc(db,'msgs',id),m]];
+        rc.forEach(u=>ops.push(['set',doc(db,'inbox',u.id+'_'+id),{uid:u.id,m:id,t:serverTimestamp(),ti,r:false,n:sqName(u),u:u.username||''}]));
+        await saCommit(ops);
+        ['ms-ti','ms-tx','ms-lk','ms-lt','ms-q','ms-qo'].forEach(k=>{$(k).value=''});
+        say('ms-smsg','Göndərildi: '+rc.length+' nəfər.',true);
+        await msSentLoad();
+      }catch(err){say('ms-smsg',saWhy(err,'Göndərilmədi'))}
+      b.disabled=false;
+    });
+  };
+
+  /* admin: göndərilənlər və oxunma statusu */
+  function msSentDraw(){
+    $('ms-sent').innerHTML=MS.sent.length?MS.sent.map(m=>`<div class="yq-it"><div class="yq-b"><div class="yq-t">${esc(m.ti||'')}</div><small class="muted">${ylDate(m.t)} · ${esc(m.to||'')} · ${m.n||0} nəfər${m.q?' · sual var':''}</small></div><div class="yq-a"><button class="st-btn" type="button" data-a="view" data-id="${ea(m.id)}">Kim oxuyub</button><button class="st-btn" type="button" data-a="del" data-id="${ea(m.id)}">Sil</button></div></div>`).join(''):'<p class="muted">Hələ mesaj göndərilməyib.</p>';
+  }
+  async function msSentLoad(){
+    try{
+      const s=await getDocs(collection(db,'msgs'));
+      MS.sent=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(ylMs(b.t)-ylMs(a.t))||(b.id<a.id?-1:1));
+    }catch(e){MS.sent=[];say('ms-smsg',saWhy(e,'Göndərilənlər yüklənmədi'))}
+    msSentDraw();
+  }
+  async function msDetail(id){
+    const m=MS.sent.find(x=>x.id===id);
+    if(!m)return;
+    $('ms-det').innerHTML='<p class="muted">Yüklənir…</p>';
+    let rows;
+    try{
+      const s=await getDocs(query(collection(db,'inbox'),where('m','==',id)));
+      rows=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.r?1:0)-(b.r?1:0)||String(a.n||'').localeCompare(String(b.n||''),'az'));
+    }catch(e){$('ms-det').innerHTML='<p class="err">'+esc(saWhy(e,'Yüklənmədi'))+'</p>';return}
+    let us={};
+    try{us=await saUsers()}catch(e){}
+    MS.det={id,rows,us};
+    const rd=rows.filter(x=>x.r).length;
+    let sum='';
+    if(m.q&&Array.isArray(m.qo)&&m.qo.length){
+      sum='<p class="muted">Cavablar: '+m.qo.map(o=>esc(o)+' — <b>'+rows.filter(x=>x.a===o).length+'</b>').join(' · ')+' · cavab verməyən: <b>'+rows.filter(x=>!x.a).length+'</b></p>';
+    }
+    const cls=u=>u&&u.sinif?esc(u.sinif):'';
+    $('ms-det').innerHTML=`<div class="card ms-dc"><h4>${esc(m.ti||'')}</h4><p class="muted">Oxuyub: <b>${rd}</b> / ${rows.length} · Oxumayıb: <b>${rows.length-rd}</b></p>${sum}${m.q?'<p class="muted">Sual: '+esc(m.q)+'</p>':''}<div class="yq-act"><button class="st-btn" type="button" data-a="cpun">Oxumayanların emaillərini kopyala</button><button class="st-btn" type="button" data-a="cpall">Hamısının emaillərini kopyala</button><button class="st-btn" type="button" data-a="rf" data-id="${ea(id)}">Yenilə</button></div><p class="muted" id="ms-cpm" role="status"></p><div class="sq-tw"><table class="sq-tbl"><thead><tr><th>№</th><th>Ad Soyad</th><th>İstifadəçi</th><th>Sinif</th><th>Status</th>${m.q?'<th>Cavab</th>':''}</tr></thead><tbody>${rows.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.n||'')}</td><td>@${esc(x.u||'')}</td><td>${cls(us[x.uid])}</td><td>${x.r?'<b class="ms-ok">Oxuyub</b> '+ylDate(x.rt):'<span class="ms-no">Oxumayıb</span>'}</td>${m.q?'<td>'+esc(x.a||'')+'</td>':''}</tr>`).join('')}</tbody></table></div></div>`;
+  }
+  function msCopy(list,okTxt){
+    const txt=list.join(', '),note=$('ms-cpm');
+    if(!list.length){note.textContent='Email tapılmadı.';return}
+    const done=()=>{note.textContent=okTxt+' ('+list.length+' email). Gmail-də "Gizli (BCC)" xanasına yapışdırın.'};
+    const fb=()=>{
+      const t=document.createElement('textarea');
+      t.value=txt;
+      document.body.appendChild(t);
+      t.select();
+      try{document.execCommand('copy');done()}catch(e){note.textContent='Kopyalanmadı. Emaillər: '+txt}
+      t.remove();
+    };
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,fb);else fb();
+  }
+  $('ms-sent').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-a]');
+    if(!b)return;
+    const id=b.dataset.id;
+    if(b.dataset.a==='view')return msDetail(id);
+    if(b.dataset.a==='del')saSure(b,'Əminsiniz?',async()=>{
+      try{
+        const s=await getDocs(query(collection(db,'inbox'),where('m','==',id)));
+        const ops=s.docs.map(d=>['del',doc(db,'inbox',d.id)]);
+        ops.push(['del',doc(db,'msgs',id)]);
+        await saCommit(ops);
+        MS.sent=MS.sent.filter(x=>x.id!==id);
+        if(MS.det&&MS.det.id===id){MS.det=null;$('ms-det').innerHTML=''}
+        msSentDraw();
+        say('ms-smsg','Mesaj silindi.',true);
+      }catch(err){say('ms-smsg',saWhy(err,'Silinmədi'))}
+    });
+  });
+  $('ms-det').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-a]');
+    if(!b||!MS.det)return;
+    const a=b.dataset.a,D=MS.det,em=x=>(D.us[x.uid]&&D.us[x.uid].email)||'';
+    if(a==='rf')return msDetail(b.dataset.id);
+    if(a==='cpun')return msCopy(D.rows.filter(x=>!x.r).map(em).filter(Boolean),'Oxumayanların emailləri kopyalandı');
+    if(a==='cpall')return msCopy(D.rows.map(em).filter(Boolean),'Emaillər kopyalandı');
+  });
+
+  async function msOpen(){
+    msBadge(MS.unread);
+    if(!MS.u)return;
+    msInbox();
+    if(!MS.adm)return;
+    SA.users=null;
+    try{
+      const s=await getDocs(collection(db,'groups'));
+      MS.groups=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ord||0)-(a.ord||0));
+    }catch(e){MS.groups=[]}
+    const cur=$('ms-to').value;
+    $('ms-to').innerHTML='<option value="*">Hamıya (bütün qeydiyyatdan keçənlər)</option>'+MS.groups.map(g=>'<option value="g:'+ea(g.id)+'">Qrup: '+esc(g.name||g.id)+'</option>').join('')+'<option value="#">Seçilmiş istifadəçilər…</option>';
+    if([...$('ms-to').options].some(o=>o.value===cur))$('ms-to').value=cur;
+    $('ms-pickbox').hidden=$('ms-to').value!=='#';
+    if($('ms-to').value==='#')msPickDraw();
+    msSentLoad();
+  }
+  function msGate(){
+    $('ms-gate').hidden=!!MS.u;
+    $('ms-main').hidden=!MS.u;
+    $('ms-adm').hidden=!MS.adm;
+    if(MS.u&&here()==='mesajlar')msOpen();
+  }
+  onAuthStateChanged(auth,async u=>{
+    MS.u=u;
+    MS.adm=false;
+    MS.last=0;
+    MS.items=[];
+    MS.cache={};
+    MS.sent=[];
+    MS.det=null;
+    $('ms-inbox').innerHTML='';
+    $('ms-det').innerHTML='';
+    msBadge(0);
+    if(u){try{MS.adm=(await getDoc(doc(db,'admins',u.uid))).exists()}catch(e){}}
+    msGate();
+    msUnread(true);
+  });
+  addEventListener('focus',()=>msUnread());
+  addEventListener('hashchange',()=>{if(here()==='mesajlar')msOpen();else msBadge(MS.unread)});
+
 }
 </script>
 </body>
