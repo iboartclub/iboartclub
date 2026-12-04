@@ -559,6 +559,24 @@ table.st{border-collapse:collapse;width:100%;font-size:.84rem}
 .gp-ed input{margin-top:0;flex:1}
 .gp-mem{margin-top:10px}
 #materials{max-width:900px;margin-left:auto;margin-right:auto}
+.yh-pl{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.yh-pl span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.92rem;overflow-wrap:anywhere}
+.yh-det{margin:8px 0}
+.yh-det summary{cursor:pointer;font-weight:700}
+.vd-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.vd-t{padding:8px 12px 10px;font-size:.88rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vd-p button span{width:52px;height:36px;border-radius:10px}
+@media(max-width:760px){.vd-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.vd-c{scroll-snap-align:start}}
+.lk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.lk-a{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);box-shadow:var(--sh);text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s}
+.lk-a:hover{transform:translateY(-2px);border-color:var(--navy)}
+.lk-a b{font-size:1rem;overflow-wrap:anywhere}
+.lk-a small{color:var(--muted);overflow-wrap:anywhere}
+.yh-k{margin-left:8px;border:0;background:transparent;color:var(--muted);cursor:pointer;font:inherit;font-size:.8rem;text-decoration:underline;padding:0}
+.yh-kb{color:#c62828}
+.ban-note{background:#b71c1c;color:#fff;padding:9px 16px;text-align:center;font-weight:600;font-size:.92rem}
+.us-bl{color:#c62828;margin-right:6px}
+.sq-tbl tr.us-ban td{background:rgba(198,40,40,.07)}
 </style>
 </head>
 <body>
@@ -693,12 +711,12 @@ table.st{border-collapse:collapse;width:100%;font-size:.84rem}
     <div class="vd-grid" id="vd-grid"></div>
     <div class="vd-adm" id="vd-adm" hidden>
       <h4 class="yq-h">Video əlavə et (admin)</h4>
-      <p class="muted sq-h">Link yapışdırın, video bütün ziyarətçilərə ana səhifədə görünsün. Index.html-i yenidən yükləmək lazım deyil.</p>
+      <p class="muted sq-h">Link yapışdırın, video bütün ziyarətçilərə ana səhifədə görünsün. Index.html-i yenidən yükləmək lazım deyil. Videolar bir sətirdə 3-ü yan-yana göstərilir, sıranı aşağıdakı siyahıda ↑ ↓ ilə dəyişə bilərsiniz.</p>
       <div class="yq-row eq">
         <label>YouTube linki<input type="text" id="vd-u" placeholder="https://youtube.com/watch?v=..." autocomplete="off" autocapitalize="off"></label>
-        <label>Başlıq (istəyə görə)<input type="text" id="vd-t" maxlength="100" autocomplete="off"></label>
+        <label>Başlıq (özünüz yazın, məs. Reklam, Ən çox baxılan, Bu günün videosu)<input type="text" id="vd-t" maxlength="100" autocomplete="off"></label>
       </div>
-      <div class="yq-act"><button class="submit-btn" id="vd-add" type="button">Videonu əlavə et</button></div>
+      <div class="yq-act"><button class="submit-btn" id="vd-add" type="button">Videonu əlavə et</button><button class="st-btn" id="vd-cancel" type="button" hidden>Ləğv et</button></div>
       <p id="vd-msg" class="err" role="status"></p>
       <div id="vd-list"></div>
     </div>
@@ -935,6 +953,22 @@ table.st{border-collapse:collapse;width:100%;font-size:.84rem}
     <h2>Materiallar</h2>
     <p class="muted">Suallar, həllər və izahlar sosial şəbəkə səhifələrimizdə paylaşılır.</p>
     <div class="cards" id="mats"></div>
+    <!-- ===== MATERİAL LİNKLƏRİ ===== #materials səhifəsində admin başlıq + link əlavə edir (links kolleksiyası) -->
+    <div id="lk" data-empty="1">
+      <h3 class="gp-h">Linklər</h3>
+      <div class="lk-grid" id="lk-grid"></div>
+      <div class="vd-adm" id="lk-adm" hidden>
+        <h4 class="yq-h">Link əlavə et (admin)</h4>
+        <p class="muted sq-h">Başlığı yazın, linki yapışdırın. Link bütün ziyarətçilərə bu səhifədə görünəcək. Sıranı ↑ ↓ ilə dəyişə bilərsiniz.</p>
+        <div class="yq-row eq">
+          <label>Başlıq<input type="text" id="lk-t" maxlength="80" placeholder="məs. Instagram səhifəmiz" autocomplete="off"></label>
+          <label>Link<input type="text" id="lk-u" placeholder="məs. instagram.com/səhifə və ya https://t.me/kanal" autocomplete="off" autocapitalize="off"></label>
+        </div>
+        <div class="yq-act"><button class="submit-btn" id="lk-add" type="button">Linki əlavə et</button><button class="st-btn" id="lk-cancel" type="button" hidden>Ləğv et</button></div>
+        <p id="lk-msg" class="err" role="status"></p>
+        <div id="lk-list"></div>
+      </div>
+    </div>
     <!-- ===== QRUP MATERİALLARI ===== #materials səhifəsində kodla açılan PDF kitabxanası · şagird kodu yazır, admin qrup və PDF idarə edir -->
     <div id="gp" hidden>
       <h3 class="gp-h">Qrup materialları (PDF)</h3>
@@ -1278,7 +1312,7 @@ async function handleSubmit(e,type){
    Yeni sətir: {type:'elan' və ya 'xəbər',date:'tarix',title:'başlıq',text:'mətn',img:['sekil1.jpg']}
    img boş ola bilər: []. Şəkilləri GitHub-a yükləyin, adı burada yazın. Yeni xəbər üstə yazılmalıdır. */
 const NEWS=[
-  {type:'elan',date:'',title:'Mövzu Sınaq İmtahanı - 2 (MSİ-2)',text:'Dekabr ayının ilk yarısında 2-ci Mövzu Sınaq İmtahanı keçiriləcək (MSİ-2). MSİ-2 mövzuları: 1. İnformasiya və informasiya prosesləri1.1. İnformatika və informasiya   1.2. İnformasiyanın əsas xassələri, növləri və təqdimedilmə formaları   1.3. İnformasiyanın ölçü vahidləri   1.4. İnformasiya prosesləri:İnformasiyanın qəbulu   İnformasiyanın ötürülməsi   İnformasiyanın emalı   İnformasiyanın saxlanması   2. İnformasiya təhlükəsizliyi2.1. İnformasiyanın qorunması. Kriptoqrafiya2.2. Kompüter cinayətkarlığı. Ziyanverici proqramlar (kompüter virusları)   3. İnformasiyanın kodlaşdırılması və kompüter qrafikası   3.1. Kod və kodlaşdırma   3.2. İnformasiyanın miqdarının ölçülməsi   3.3. Mətn informasiyasının kodlaşdırılması   3.4. Kompüter qrafikası. Əsas anlayışları və növləri (rastr, vektor və üçölçülü qrafika)   3.5. Rastr qrafikası. Rəng modelləri (RGB, CMYK)   3.6. Vektor qrafikası   3.7. Üçölçülü qrafika   3.8. Qrafik informasiyanın kodlaşdırılması   3.9. Video informasiyanın kodlaşdırılması   3.10. Səs informasiyasının kodlaşdırılması   4. Say sistemləri4.1. Mövqesiz say sistemləri. Mövqeli say sistemləri4.2. İkilik say sistemi. Səkkizlik say sistemi. Onaltılıq say sistemi4.3. Bir say sistemindən başqasına keçid4.4. Müxtəlif say sistemlərində hesab əməlləri   5. Modelləşdirmə5.1. Modellər və onların təsnifatı. İnformasiya modellərinin növləri5.2. Cədvəl informasiya modeli5.3. Qraf informasiya modeli. Ağac informasiya modeli5.4. Kompüter modelləşdirməsi   6. Alqoritmlər və blok-sxemlər6.1. Alqoritm anlayışı. Alqoritmin xassələri və növləri6.2. Blok-sxemlərin qurulması və əsas elementləri6.3. Blok-sxemlərlə məsələ həlli:Ədədlər üzərində əməllərŞərt operatorları (if, elif, else məntiqi ilə budaqlanma)Dövr strukturları (while və for tipli dövrlər və digər tipik alqoritmik nümunələr)7. Python proqramlaşdırma dili7.1. Dəyişənlər və verilən tipləri7.2. Ədədlər üzərində əməllər və riyazi ifadələr7.3. Şərt operatorları (if, elif, else)7.4. Dövr operatorları (while, for və idarəetmə əmrləri)7.5. Sətirlər (str) üzərində əməllər, indeksləmə, dilimləmə və metodlar',img:[]},
+  {type:'elan',date:'',title:'Mövzu Sınaq İmtahanı - 2 (MSİ-2)',text:'Dekabr ayının ilk yarısında 2-ci Mövzu Sınaq İmtahanı keçiriləcək (MSİ-2).',img:[]},
   {type:'xəbər',date:'',title:'Şagirdlərimizlə səhər yeməyində görüşdük',text:'Şagirdlərimizlə səhər yeməyində görüşdük.',img:['seher-1.jpg', 'seher-2.jpg', 'seher-3.jpg', 'seher-4.jpg']},
   {type:'xəbər',date:'',title:'Mövzu Sınaq İmtahanı - 1 keçirildi',text:'İmtahanın Top 5 nəticələri “Nəticələr” bölməsində paylaşılıb.',img:['msi1-4.jpg', 'msi1-2.jpg', 'msi1-3.jpg', 'msi1-1.jpg', 'msi1-5.jpg']}
 ];
@@ -2247,11 +2281,22 @@ if(!FB.apiKey){
       }
     }catch(e){}
   }
+  function yrKicked(){
+    if(yr.g&&yr.g.status==='end')return;
+    if(yr.un)yr.un();
+    if(yr.up)yr.up();
+    clearInterval(yr.iv);
+    yrForget();
+    Object.assign(yr,{pin:null,g:null,rec:0,ans:{},key:null,un:null,up:null,had:false});
+    $('yr-join').hidden=true;
+    $('yr-box').innerHTML='<div class="card"><h3>Yarışdan çıxarıldınız</h3><p class="muted">Müəllim sizi bu yarışdan çıxarıb.</p><button class="submit-btn gap" id="yr-again" type="button">Yeni yarışa qoşul</button></div>';
+  }
   function leave(){
     yrForget();
     if(yr.un)yr.un();
+    if(yr.up)yr.up();
     clearInterval(yr.iv);
-    Object.assign(yr,{pin:null,g:null,rec:0,ans:{},key:null,un:null});
+    Object.assign(yr,{pin:null,g:null,rec:0,ans:{},key:null,un:null,up:null,had:false});
     $('yr-box').innerHTML='';
     $('yr-pin').value='';
     say('yr-msg','');
@@ -2298,8 +2343,15 @@ if(!FB.apiKey){
         else{await setDoc(pd,{n:yr.name});ok=true}
       }
     }catch(err){
+      let m='Qoşulmaq alınmadı. Girişi yoxlayın.';
+      try{
+        if(err&&err.code==='permission-denied'){
+          if((await getDoc(doc(db,'bans',u.uid))).exists())m='Hesabınıza qadağa qoyulub. Məlumat üçün müəllimlə əlaqə saxlayın.';
+          else if((await getDoc(doc(db,'games',pin,'kicked',u.uid))).exists())m='Müəllim sizi bu yarışdan çıxarıb.';
+        }
+      }catch(e2){}
       if(auto)$('yr-pin').value=pin;
-      say('yr-msg','Qoşulmaq alınmadı. Girişi yoxlayın.');
+      say('yr-msg',m);
     }
     yr.busy=false;
     if(!ok){$('yr-box').innerHTML='';$('yr-join').hidden=false;return}
@@ -2307,6 +2359,11 @@ if(!FB.apiKey){
     $('yr-join').hidden=true;
     $('yr-box').innerHTML='';
     yrSave();
+    yr.had=false;
+    yr.up=onSnapshot(doc(db,'games',pin,'players',u.uid),s=>{
+      if(s.exists())yr.had=true;
+      else if(yr.had)yrKicked();
+    });
     yr.un=onSnapshot(doc(db,'games',pin),s=>{
       const g=s.data();
       if(!g)return;
@@ -2350,14 +2407,27 @@ if(!FB.apiKey){
   }
   const pub=q=>({type:q.type,text:q.text,time:q.time,...(q.options?{options:q.options}:{}),...(q.left?{left:q.left,right:q.right}:{})});
   const gref=()=>doc(db,'games',host.pin);
+  function hostList(){
+    return Object.entries(host.players).map(([u,n])=>({u,n:String(n||''),f:ylNm(u,'')})).sort((x,y)=>x.n.localeCompare(y.n)).map(x=>`<span>${x.f&&x.f!==x.n?'<b>'+esc(x.f)+'</b> ':''}@${esc(x.n)}<button type="button" class="yh-k" data-k="kick" data-u="${ea(x.u)}" title="Bu yarışdan çıxar">Çıxar</button><button type="button" class="yh-k yh-kb" data-k="ban" data-u="${ea(x.u)}" title="Hesaba qadağa qoy">Blokla</button></span>`).join('');
+  }
+  function hostNames(){
+    const miss=Object.keys(host.players).filter(u=>!(YL.users||{})[u]).sort().join();
+    if(!miss||miss===host.um||host.ul)return;
+    host.ul=1;
+    host.um=miss;
+    ylUsers().then(()=>{host.ul=0;if(host.g)drawHost()},()=>{host.ul=0});
+  }
   function drawHost(){
-    const g=host.g,n=Object.keys(host.players).length;
+    const g=host.g,n=Object.keys(host.players).length,was=!!document.querySelector('#yh-box .yh-det[open]');
     let h=`<div class="card"><h3>PIN: <span style="font-size:2rem;letter-spacing:4px">${host.pin}</span></h3><p class="muted">Qoşulan: ${n} nəfər</p>`;
+    if(g.status==='lobby')h+=n?`<div class="yh-pl">${hostList()}</div>`:'<p class="muted">Hələ heç kim qoşulmayıb. Şagirdlər PIN-i yazdıqca adları burada görünəcək.</p>';
+    else if(g.status!=='end'&&n)h+=`<details class="yh-det"><summary>Qoşulanlar (${n})</summary><div class="yh-pl">${hostList()}</div></details>`;
     if(g.status==='lobby')h+='<button class="submit-btn" id="yh-go">Yarışı başlat</button><button class="back" id="yh-edit" type="button">Ləğv et və sualları dəyiş</button><button class="back" id="yh-lib" type="button">← Yarışlar siyahısı</button>';
     if(g.status==='question')h+=`<p><b>Sual ${g.qIndex+1}/${g.total}:</b> ${esc(g.q.text)}</p><p class="muted">Cavab verən: <b id="yh-n">${host.ansN}</b></p><button class="submit-btn" id="yh-rev">Cavabı göstər</button>`;
     if(g.status==='reveal')h+=`<p class="muted">Cavablar göstərildi.</p><button class="submit-btn" id="yh-go">${g.qIndex+1>=g.total?'Yarışı bitir':'Növbəti sual'}</button><h3 class="yq-h">Liderlər</h3>${board(g.scores,10)}`;
     if(g.status==='end'){const rk=rankList(g.scores);h+=`<h3>Yarış bitdi</h3>${rk.length?podium(rk.slice(0,3)):'<p class="muted">İştirakçı olmayıb.</p>'}${rk.length>3?`<h3 class="yq-h">Digər iştirakçılar (${rk.length-3})</h3>${rkRows(rk,3,rk.length)}`:''}<div class="yq-act"><button class="submit-btn" id="yh-again" type="button">Eyni suallarla yenidən keçir (yeni PIN)</button><button class="st-btn" id="yh-res" type="button">Ad-soyadla nəticələr</button></div><button class="back" id="yh-edit" type="button">Sualları dəyiş</button><button class="back" id="yh-lib" type="button">← Yarışlar siyahısı</button>`}
     $('yh-box').innerHTML=h+'</div>';
+    if(was){const d=document.querySelector('#yh-box .yh-det');if(d)d.open=true}
   }
   function hostAns(i){
     host.ans=[];host.ansN=0;
@@ -2436,7 +2506,7 @@ if(!FB.apiKey){
       const gr=gref();
       let first=true;
       host.us=[
-        onSnapshot(collection(gr,'players'),x=>{host.players={};x.forEach(d=>{host.players[d.id]=d.data().n});if(host.g)drawHost()}),
+        onSnapshot(collection(gr,'players'),x=>{host.players={};x.forEach(d=>{host.players[d.id]=d.data().n});hostNames();if(host.g)drawHost()}),
         onSnapshot(gr,x=>{
           host.g=x.data();
           if(first&&host.g){
@@ -2462,7 +2532,7 @@ if(!FB.apiKey){
     sp=sp!==false;
     await setDoc(doc(db,'games',pin),{status:'lobby',qIndex:-1,title,total:quiz.length,scores:{},createdAt:serverTimestamp(),quizId:qid||'',pts,sp});
     stopHost();
-    Object.assign(host,{quiz,pin,title,qid:qid||'',pts,sp,players:{},g:null,ans:[],ansN:0});
+    Object.assign(host,{quiz,pin,title,qid:qid||'',pts,sp,players:{},g:null,ans:[],ansN:0,um:'',ul:0});
     hrSave();
     clearInterval(host.hb);
     host.hb=setInterval(hrSave,10000);
@@ -2470,11 +2540,13 @@ if(!FB.apiKey){
     $('yh-err').textContent='';
     const gr=gref();
     host.us=[
-      onSnapshot(collection(gr,'players'),s=>{host.players={};s.forEach(d=>{host.players[d.id]=d.data().n});if(host.g)drawHost()}),
+      onSnapshot(collection(gr,'players'),s=>{host.players={};s.forEach(d=>{host.players[d.id]=d.data().n});hostNames();if(host.g)drawHost()}),
       onSnapshot(gr,s=>{host.g=s.data();drawHost()})
     ];
   }
   $('yh-box').onclick=e=>{
+    const kb=e.target.closest('button[data-k]');
+    if(kb)return hostKick(kb);
     const id=e.target.id;
     if(id==='yh-go')nextQ();
     if(id==='yh-rev')revealQ();
@@ -3907,13 +3979,15 @@ if(!FB.apiKey){
   };
 
   /* ===== QEYDİYYATDAN KEÇƏNLƏR (#users): admin siyahısı ===== */
-  const US={adm:false,list:[],loaded:false};
+  const US={adm:false,list:[],loaded:false,bans:{}};
   const usDate=t=>t&&t.toMillis?ylDate(t):'';
   async function usLoad(){
     $('us-msg').textContent='Yüklənir…';
     try{
       const s=await getDocs(collection(db,'users'));
       US.list=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>ylMs(b.createdAt)-ylMs(a.createdAt));
+      US.bans={};
+      try{(await getDocs(collection(db,'bans'))).docs.forEach(d=>{US.bans[d.id]=d.data()})}catch(e2){}
       US.loaded=true;
     }catch(e){
       US.list=[];
@@ -3937,7 +4011,7 @@ if(!FB.apiKey){
     US.list.forEach(u=>{const k=u.sinif||'-';by[k]=(by[k]||0)+1});
     $('us-kpi').innerHTML=`<b>Cəmi: ${US.list.length}</b> · Son 7 gündə: <b>${wk}</b>${Object.keys(by).length?' · '+Object.keys(by).sort((a,b)=>a.localeCompare(b,'az',{numeric:true})).map(k=>esc(k)+': <b>'+by[k]+'</b>').join(' · '):''}`;
     if(US.loaded)$('us-msg').textContent=(l.length===US.list.length?'':'Süzgəcə uyğun: '+l.length+' nəfər');
-    $('us-tbl').innerHTML=l.length?`<thead><tr><th>№</th><th>Ad Soyad</th><th>İstifadəçi</th><th>Email</th><th>Sinif</th><th>Qeydiyyat</th></tr></thead><tbody>${l.map((u,i)=>`<tr><td>${i+1}</td><td>${esc(sqName(u))}</td><td>@${esc(u.username||'')}</td><td>${esc(u.email||'')}</td><td>${esc(u.sinif||'')}</td><td>${usDate(u.createdAt)}</td></tr>`).join('')}</tbody>`:'<tbody><tr><td>Heç kim tapılmadı.</td></tr></tbody>';
+    $('us-tbl').innerHTML=l.length?`<thead><tr><th>№</th><th>Ad Soyad</th><th>İstifadəçi</th><th>Email</th><th>Sinif</th><th>Qeydiyyat</th><th>Qadağa</th></tr></thead><tbody>${l.map((u,i)=>`<tr${US.bans[u.id]?' class="us-ban"':''}><td>${i+1}</td><td>${esc(sqName(u))}</td><td>@${esc(u.username||'')}</td><td>${esc(u.email||'')}</td><td>${esc(u.sinif||'')}</td><td>${usDate(u.createdAt)}</td><td>${US.bans[u.id]?'<b class="us-bl">Bloklanıb</b> ':''}<button class="st-btn" type="button" data-ban="${ea(u.id)}" data-n="${ea(u.username||'')}">${US.bans[u.id]?'Qadağanı qaldır':'Blokla'}</button></td></tr>`).join('')}</tbody>`:'<tbody><tr><td>Heç kim tapılmadı.</td></tr></tbody>';
   }
   function usGate(){
     $('us-gate').hidden=US.adm;
@@ -4002,7 +4076,7 @@ if(!FB.apiKey){
 
   /* ===== ANA SƏHİFƏ: VİDEOLAR (admin saytdan əlavə edir) =====
    VIDEOS siyahısındakılar və admin əlavə etdikləri (videos kolleksiyası) birlikdə göstərilir */
-  const VD={adm:false,remote:[]};
+  const VD={adm:false,remote:[],mig:false,edit:null};
   const vdId=s=>{
     s=String(s||'').trim();
     if(/^[\w-]{11}$/.test(s))return s;
@@ -4010,19 +4084,34 @@ if(!FB.apiKey){
     return m?m[1]:'';
   };
   function vdShow(){
-    const all=VIDEOS.map(v=>({u:v.u||v.id,t:v.t||''})).concat(VD.remote.map(v=>({u:v.u,t:v.t||''})));
-    window.vdDraw(all);
-    const box=$('vd-box');
+    const rem=VD.remote,base=rem.length||VD.mig?[]:VIDEOS.map(v=>({u:v.u||v.id,t:v.t||''}));
+    window.vdDraw(base.concat(rem.map(v=>({u:v.u,t:v.t||''}))));
     $('vd-adm').hidden=!VD.adm;
-    if(VD.adm)box.removeAttribute('data-empty');
-    $('vd-list').innerHTML=VD.remote.map(v=>`<div class="yq-it"><div class="yq-b"><div class="yq-t">${esc(v.t||v.u)}</div><small class="muted">${esc(v.u)}</small></div><div class="yq-a"><button class="st-btn" type="button" data-a="vdel" data-id="${ea(v.id)}">Sil</button></div></div>`).join('');
+    if(VD.adm)$('vd-box').removeAttribute('data-empty');
+    const nm=v=>esc(v.t||'(başlıqsız)');
+    if(rem.length)$('vd-list').innerHTML=rem.map((v,i)=>`<div class="yq-it"><span class="rk">${i+1}</span><div class="yq-b"><div class="yq-t">${nm(v)}</div><small class="muted">${esc(v.u)}</small></div><div class="yq-a"><button class="st-btn" type="button" data-a="vup" data-id="${ea(v.id)}" aria-label="Yuxarı">↑</button><button class="st-btn" type="button" data-a="vdn" data-id="${ea(v.id)}" aria-label="Aşağı">↓</button><button class="st-btn" type="button" data-a="ved" data-id="${ea(v.id)}">Dəyiş</button><button class="st-btn" type="button" data-a="vdel" data-id="${ea(v.id)}">Sil</button></div></div>`).join('');
+    else if(base.length)$('vd-list').innerHTML='<p class="muted sq-h">İndi saytda faylda yazılmış video göstərilir. Siyahıya köçürsəniz sırasını dəyişə, başlığını yaza və silə bilərsiniz. Yeni video əlavə etdikdə də o avtomatik köçürülür.</p>'+base.map(v=>`<div class="yq-it"><div class="yq-b"><div class="yq-t">${nm(v)}</div><small class="muted">${esc(v.u)}</small></div></div>`).join('')+'<div class="yq-act"><button class="st-btn" type="button" data-a="vmig">Siyahıya köçür</button></div>';
+    else $('vd-list').innerHTML='';
   }
   async function vdLoad(){
     try{
       const s=await getDocs(collection(db,'videos'));
-      VD.remote=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.o||0)-(a.o||0));
+      VD.mig=s.docs.some(d=>d.id==='_m');
+      VD.remote=s.docs.filter(d=>d.id!=='_m').map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.o||0)-(b.o||0));
     }catch(e){VD.remote=[]}
     vdShow();
+  }
+  async function vdMigrate(){
+    const t=Date.now(),ops=[['set',doc(db,'videos','_m'),{m:1}]];
+    VIDEOS.forEach((v,i)=>{const id=vdId(v.u||v.id);if(id)ops.push(['set',doc(db,'videos',rid(10)),{u:id,t:v.t||'',o:t+i}])});
+    await saCommit(ops);
+  }
+  function vdEditOff(){
+    VD.edit=null;
+    $('vd-u').value='';
+    $('vd-t').value='';
+    $('vd-add').textContent='Videonu əlavə et';
+    $('vd-cancel').hidden=true;
   }
   $('vd-add').onclick=async()=>{
     const id=vdId($('vd-u').value),t=$('vd-t').value.trim().slice(0,100);
@@ -4030,21 +4119,58 @@ if(!FB.apiKey){
     const b=$('vd-add');
     b.disabled=true;
     try{
-      await setDoc(doc(db,'videos',rid(10)),{u:id,t,o:Date.now()});
-      $('vd-u').value='';
-      $('vd-t').value='';
-      say('vd-msg','Video əlavə olundu.',true);
+      if(VD.edit){
+        const cur=VD.remote.find(v=>v.id===VD.edit);
+        await setDoc(doc(db,'videos',VD.edit),{u:id,t,o:cur?cur.o||Date.now():Date.now()});
+        vdEditOff();
+        say('vd-msg','Dəyişiklik saxlanıldı.',true);
+      }else{
+        if(!VD.remote.length&&!VD.mig&&VIDEOS.length)await vdMigrate();
+        await setDoc(doc(db,'videos',rid(10)),{u:id,t,o:Date.now()+VIDEOS.length+5});
+        $('vd-u').value='';
+        $('vd-t').value='';
+        say('vd-msg','Video əlavə olundu.',true);
+      }
       await vdLoad();
-    }catch(e){say('vd-msg','Əlavə olunmadı. Admin girişini və firestore.rules faylının yenilənməsini yoxlayın.')}
+    }catch(e){say('vd-msg',saWhy(e,'Əlavə olunmadı'))}
     b.disabled=false;
   };
-  $('vd-list').onclick=e=>{
-    const b=e.target.closest('button[data-a="vdel"]');
+  $('vd-cancel').onclick=()=>{vdEditOff();say('vd-msg','')};
+  $('vd-list').onclick=async e=>{
+    const b=e.target.closest('button[data-a]');
     if(!b)return;
-    saSure(b,'Əminsiniz?',async()=>{
-      try{await saCommit([['del',doc(db,'videos',b.dataset.id)]]);say('vd-msg','');await vdLoad()}
-      catch(err){say('vd-msg',saWhy(err,'Silinmədi'))}
-    });
+    const a=b.dataset.a,id=b.dataset.id;
+    say('vd-msg','');
+    try{
+      if(a==='vdel')return saSure(b,'Əminsiniz?',async()=>{
+        try{
+          if(VD.edit===id)vdEditOff();
+          await saCommit([['del',doc(db,'videos',id)]]);
+          await vdLoad();
+        }catch(err){say('vd-msg',saWhy(err,'Silinmədi'))}
+      });
+      if(a==='vmig'){await vdMigrate();return vdLoad()}
+      if(a==='ved'){
+        const v=VD.remote.find(x=>x.id===id);
+        if(!v)return;
+        VD.edit=id;
+        $('vd-u').value=v.u;
+        $('vd-t').value=v.t||'';
+        $('vd-add').textContent='Dəyişikliyi saxla';
+        $('vd-cancel').hidden=false;
+        $('vd-u').focus();
+        return;
+      }
+      if(a==='vup'||a==='vdn'){
+        const i=VD.remote.findIndex(x=>x.id===id),j=a==='vup'?i-1:i+1;
+        if(i<0||j<0||j>=VD.remote.length)return;
+        const A=VD.remote[i],B=VD.remote[j],x=A.o||0,y=B.o||0,wb=writeBatch(db);
+        wb.update(doc(db,'videos',A.id),{o:y===x?y+(a==='vup'?-1:1):y});
+        wb.update(doc(db,'videos',B.id),{o:x});
+        await wb.commit();
+        await vdLoad();
+      }
+    }catch(err){say('vd-msg',saWhy(err,'Alınmadı'))}
   };
   onAuthStateChanged(auth,async u=>{
     VD.adm=false;
@@ -4308,6 +4434,151 @@ if(!FB.apiKey){
     }catch(e){say('gp-nmsg',gpWhy(e))}
     b.disabled=false;
   };
+  /* ===== MATERİALLAR: linklər (admin başlıq + link əlavə edir) =====
+     Materiallar səhifəsində kart kimi görünür; admin əlavə edir, sıralayır, dəyişir, silir (links kolleksiyası) */
+  const LK={adm:false,items:[],edit:null};
+  function lkUrl(s){
+    s=String(s||'').trim();
+    if(!s||/\s/.test(s))return '';
+    if(!/^[a-z][a-z0-9+.-]*:/i.test(s))s='https://'+s;
+    try{
+      const u=new URL(s);
+      return (u.protocol==='https:'||u.protocol==='http:')&&u.hostname.indexOf('.')>0?u.href:'';
+    }catch(e){return ''}
+  }
+  const lkHost=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
+  function lkShow(){
+    $('lk-adm').hidden=!LK.adm;
+    if(LK.items.length||LK.adm)$('lk').removeAttribute('data-empty');else $('lk').setAttribute('data-empty','1');
+    $('lk-grid').innerHTML=LK.items.map(v=>`<a class="lk-a" href="${ea(lkUrl(v.u))}" target="_blank" rel="noopener noreferrer"><b>${esc(v.t)}</b><small>${esc(lkHost(v.u))}</small></a>`).join('');
+    $('lk-list').innerHTML=LK.adm?LK.items.map((v,i)=>`<div class="yq-it"><span class="rk">${i+1}</span><div class="yq-b"><div class="yq-t">${esc(v.t)}</div><small class="muted">${esc(v.u)}</small></div><div class="yq-a"><button class="st-btn" type="button" data-a="lup" data-id="${ea(v.id)}" aria-label="Yuxarı">↑</button><button class="st-btn" type="button" data-a="ldn" data-id="${ea(v.id)}" aria-label="Aşağı">↓</button><button class="st-btn" type="button" data-a="led" data-id="${ea(v.id)}">Dəyiş</button><button class="st-btn" type="button" data-a="ldel" data-id="${ea(v.id)}">Sil</button></div></div>`).join(''):'';
+  }
+  async function lkLoad(){
+    try{
+      const s=await getDocs(collection(db,'links'));
+      LK.items=s.docs.map(d=>({id:d.id,...d.data()})).filter(v=>v.t&&lkUrl(v.u)).sort((a,b)=>(a.o||0)-(b.o||0));
+    }catch(e){LK.items=[]}
+    lkShow();
+  }
+  function lkEditOff(){
+    LK.edit=null;
+    $('lk-t').value='';
+    $('lk-u').value='';
+    $('lk-add').textContent='Linki əlavə et';
+    $('lk-cancel').hidden=true;
+  }
+  $('lk-add').onclick=async()=>{
+    const t=$('lk-t').value.trim().slice(0,80),u=lkUrl($('lk-u').value);
+    if(!t)return say('lk-msg','Başlığı yazın.');
+    if(!u)return say('lk-msg','Linki düzgün yazın (məs. instagram.com/səhifə və ya https://t.me/kanal).');
+    const b=$('lk-add');
+    b.disabled=true;
+    say('lk-msg','');
+    try{
+      if(LK.edit){
+        const cur=LK.items.find(v=>v.id===LK.edit);
+        await setDoc(doc(db,'links',LK.edit),{t,u,o:cur&&cur.o?cur.o:Date.now()});
+        lkEditOff();
+        say('lk-msg','Dəyişiklik saxlanıldı.',true);
+      }else{
+        await setDoc(doc(db,'links',rid(10)),{t,u,o:Date.now()});
+        $('lk-t').value='';
+        $('lk-u').value='';
+        say('lk-msg','Link əlavə olundu.',true);
+      }
+      await lkLoad();
+    }catch(e){say('lk-msg',saWhy(e,'Əlavə olunmadı'))}
+    b.disabled=false;
+  };
+  $('lk-cancel').onclick=()=>{lkEditOff();say('lk-msg','')};
+  $('lk-list').onclick=async e=>{
+    const b=e.target.closest('button[data-a]');
+    if(!b)return;
+    const a=b.dataset.a,id=b.dataset.id;
+    say('lk-msg','');
+    try{
+      if(a==='ldel')return saSure(b,'Əminsiniz?',async()=>{
+        try{
+          if(LK.edit===id)lkEditOff();
+          await saCommit([['del',doc(db,'links',id)]]);
+          await lkLoad();
+        }catch(err){say('lk-msg',saWhy(err,'Silinmədi'))}
+      });
+      if(a==='led'){
+        const v=LK.items.find(x=>x.id===id);
+        if(!v)return;
+        LK.edit=id;
+        $('lk-t').value=v.t;
+        $('lk-u').value=v.u;
+        $('lk-add').textContent='Dəyişikliyi saxla';
+        $('lk-cancel').hidden=false;
+        $('lk-t').focus();
+        return;
+      }
+      if(a==='lup'||a==='ldn'){
+        const i=LK.items.findIndex(x=>x.id===id),j=a==='lup'?i-1:i+1;
+        if(i<0||j<0||j>=LK.items.length)return;
+        const A=LK.items[i],B=LK.items[j],x=A.o||0,y=B.o||0,wb=writeBatch(db);
+        wb.update(doc(db,'links',A.id),{o:y===x?y+(a==='lup'?-1:1):y});
+        wb.update(doc(db,'links',B.id),{o:x});
+        await wb.commit();
+        await lkLoad();
+      }
+    }catch(err){say('lk-msg',saWhy(err,'Alınmadı'))}
+  };
+  onAuthStateChanged(auth,async u=>{
+    LK.adm=false;
+    if(u){try{LK.adm=(await getDoc(doc(db,'admins',u.uid))).exists()}catch(e){}}
+    lkShow();
+  });
+  addEventListener('hashchange',()=>{if(here()==='materials')lkLoad()});
+  lkLoad();
+
+  /* ===== BLOK / ÇIXARMA =====
+     admin yarış panelindən oyunçunu bu yarışdan çıxarır (games/PIN/kicked) və ya hesaba ümumi qadağa qoyur (bans);
+     qadağalı hesab yarışa qoşula, sınaq və giriş sorğusu göndərə bilmir. Admin istifadəçilər səhifəsində qadağanı qaldırır */
+  async function hostKick(b){
+    const u=b.dataset.u,k=b.dataset.k,n=host.players[u]||'';
+    saSure(b,'Əminsiniz?',async()=>{
+      if(!host.pin||!u)return;
+      try{
+        const ops=[['set',doc(db,'games',host.pin,'kicked',u),{n,t:Date.now()}],['del',doc(db,'games',host.pin,'players',u)]];
+        if(k==='ban')ops.push(['set',doc(db,'bans',u),{n,t:Date.now(),g:host.pin}]);
+        await saCommit(ops);
+        say('yh-err','');
+        if(US.bans)US.bans[u]=k==='ban'?{n}:US.bans[u];
+      }catch(err){say('yh-err',saWhy(err,'Alınmadı'))}
+    });
+  }
+  $('us-tbl').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-ban]');
+    if(!b)return;
+    const id=b.dataset.ban,on=!!US.bans[id];
+    saSure(b,'Əminsiniz?',async()=>{
+      try{
+        if(on)await saCommit([['del',doc(db,'bans',id)]]);
+        else await saCommit([['set',doc(db,'bans',id),{n:b.dataset.n||'',t:Date.now()}]]);
+        if(on)delete US.bans[id];else US.bans[id]={n:b.dataset.n||''};
+        usDraw();
+        $('us-msg').textContent=on?'Qadağa qaldırıldı.':'Hesaba qadağa qoyuldu.';
+      }catch(err){$('us-msg').textContent=saWhy(err,'Alınmadı')}
+    });
+  });
+  onAuthStateChanged(auth,async u=>{
+    const old=document.getElementById('ban-note');
+    if(old)old.remove();
+    if(!u)return;
+    try{
+      if((await getDoc(doc(db,'bans',u.uid))).exists()){
+        const d=document.createElement('div');
+        d.id='ban-note';
+        d.className='ban-note';
+        d.setAttribute('role','alert');
+        d.textContent='Hesabınıza qadağa qoyulub: onlayn yarışlarda və sınaqlarda iştirak edə bilməzsiniz. Məlumat üçün müəllimlə əlaqə saxlayın.';
+        document.body.insertBefore(d,document.body.firstChild);
+      }
+    }catch(e){}
+  });
 }
 </script>
 </body>
