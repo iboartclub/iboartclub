@@ -1258,6 +1258,7 @@ const WA='994553181929';
 const API='';
 function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
 function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+function rich(s){return esc(s).replace(/&lt;b&gt;([\s\S]*?)&lt;\/b&gt;/g,'<b>$1</b>').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>')}
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 /* ===== KÖHNƏ KOD: qeydiyyat formu göndərmə funksiyaları =====
    switchTab, readFile, handleSubmit: hazırkı səhifədə çağırılmır, saxlanılıb. */
@@ -1322,7 +1323,7 @@ async function handleSubmit(e,type){
    Yeni sətir: {type:'elan' və ya 'xəbər',date:'tarix',title:'başlıq',text:'mətn',img:['sekil1.jpg']}
    img boş ola bilər: []. Şəkilləri GitHub-a yükləyin, adı burada yazın. Yeni xəbər üstə yazılmalıdır. */
 const NEWS=[
-  {type:'elan',date:'',title:'Mövzu Sınaq İmtahanı - 2 (MSİ-2)',text:'Dekabr ayının ilk yarısında 2-ci Mövzu Sınaq İmtahanı keçiriləcək <b>(MSİ-2)</b>. İmtahana daxil olan <b>mövzular</b> aşağıda göstərilib.',moreTitle:'MSİ-2 mövzuları',moreOpen:true,more:[
+  {type:'elan',date:'',title:'Mövzu Sınaq İmtahanı - 2 (MSİ-2)',text:'**Dekabr ayının ilk yarısında 2-ci Mövzu Sınaq İmtahanı keçiriləcək (MSİ-2).** İmtahana daxil olan **mövzular** aşağıda göstərilib.',moreTitle:'MSİ-2 mövzuları',moreOpen:true,more:[
     '# 1. İnformasiya və informasiya prosesləri',
     '- 1.1. İnformatika və informasiya',
     '- 1.2. İnformasiyanın əsas xassələri, növləri və təqdimedilmə formaları',
@@ -1340,13 +1341,15 @@ const NEWS=[
     '- 3.2. İnformasiyanın miqdarının ölçülməsi',
     '- 3.3. Mətn informasiyasının kodlaşdırılması',
     '- 3.4. Kompüter qrafikası. Əsas anlayışları və növləri (rastr, vektor və üçölçülü qrafika)',
-    '- 3.5. Rastr qrafikası. Rəng modelləri (RGB, CMYK və s.)',
+    '- 3.5. Rastr qrafikası. Rəng modelləri (RGB, CMYK)',
     '- 3.6. Vektor qrafikası',
     '- 3.7. Üçölçülü qrafika',
     '- 3.8. Qrafik informasiyanın kodlaşdırılması',
+    '- 3.9. Video informasiyanın kodlaşdırılması',
+    '- 3.10. Səs informasiyasının kodlaşdırılması',
     '# 4. Say sistemləri',
     '- 4.1. Mövqesiz say sistemləri. Mövqeli say sistemləri',
-    '- 4.2. İkilik say sistemi. Səkkizlik say sistemi. Onaltılıq say sistemi və s.',
+    '- 4.2. İkilik say sistemi. Səkkizlik say sistemi. Onaltılıq say sistemi',
     '- 4.3. Bir say sistemindən başqasına keçid',
     '- 4.4. Müxtəlif say sistemlərində hesab əməlləri',
     '# 5. Modelləşdirmə',
@@ -1373,7 +1376,8 @@ const NEWS=[
 ];
 NEWS.forEach(function(n){var d=n.dir?n.dir.replace(/\/*$/,'/'):'';n.img=(n.img||[]).map(function(s){return d+s})});
 // Uzun mətn (mövzu siyahısı və s.) üçün: text-ə 1-2 cümləlik xülasə yaz (ana səhifədə o görünür), uzun hissəni more:'...' ilə ver,
-// başlıq üçün moreTitle:'Düyməyə yazılacaq söz'; moreOpen:true yazsan, siyahı açıq görünür. more daxilində sətir başlanğıcı: '# ' başlıq, '- ' bənd, '-- ' alt bənd, `kod` sözü.
+// başlıq üçün moreTitle:'Düyməyə yazılacaq söz'; moreOpen:true yazsan, siyahı açıq görünür.
+// Qalın yazı üçün sözü **belə** və ya <b>belə</b> yaz (text, title və more daxilində işləyir). more daxilində sətir başlanğıcı: '# ' başlıq, '- ' bənd, '-- ' alt bənd, `kod` sözü.
 // Yeni elan/xəbər əlavə etmək üçün siyahının BAŞINA (ən yeni yuxarıda görünür) bir sətir yaz:
 // {type:'elan',date:'15.12.2026',title:'Başlıq',text:'Mətn',img:[]},   (type: 'elan' və ya 'xəbər')
 // Şəkillər qovluqda olanda: dir:'images/xeber/2026-12-seher-yemeyi' yaz, img-də isə yalnız fayl adlarını: img:['1.jpg','2.jpg']
@@ -1381,7 +1385,7 @@ NEWS.forEach(function(n){var d=n.dir?n.dir.replace(/\/*$/,'/'):'';n.img=(n.img||
 // Qovluqsuz köhnə şəkillər (kökdə olanlar) üçün dir yazma, img:['seher-1.jpg'] kimi qalsın.
 // Şəkil sayı məhdud deyil. Adlar boşluqsuz və ingilis hərfləri ilə olsun. Kiçik şəkillər kimi görünür, üzərinə basanda böyüyür.
 function fmt(s){
-  function code(t){return esc(t).replace(/`([^`]+)`/g,'<code>$1</code>')}
+  function code(t){return rich(t).replace(/`([^`]+)`/g,'<code>$1</code>')}
   var h='',ul=false,sec=false;
   String(s).split('\n').forEach(function(l){
     l=l.replace(/\s+$/,'');
@@ -1404,7 +1408,7 @@ function fmt(s){
 function loadNews(){
   function card(n){
     var elan=n.type==='elan';
-    return '<div class="card nw'+(elan?' an':'')+'"><div class="nm"><span class="bd '+(elan?'sc':'nw-x')+'">'+(elan?'Elan':'Xəbər')+'</span>'+(n.date?'<small class="muted">'+esc(n.date)+'</small>':'')+'</div><h3>'+esc(n.title)+'</h3><p class="muted" style="white-space:pre-line">'+esc(n.text)+'</p>'+(n.more?'<details class="nw-more"'+(n.moreOpen?' open':'')+'><summary>'+esc(n.moreTitle||'Ətraflı')+'</summary><div class="nw-mb">'+fmt(n.more)+'</div></details>':'')+((n.img||[]).length?'<div class="gal">'+n.img.map(function(s,j){return '<button type="button" class="gi" data-n="'+NEWS.indexOf(n)+'" data-i="'+j+'" aria-label="Şəkil '+(j+1)+'"><img src="'+esc(s)+'" alt="" loading="lazy" onerror="this.parentNode.remove()"></button>'}).join('')+'</div>':'')+'</div>';
+    return '<div class="card nw'+(elan?' an':'')+'"><div class="nm"><span class="bd '+(elan?'sc':'nw-x')+'">'+(elan?'Elan':'Xəbər')+'</span>'+(n.date?'<small class="muted">'+esc(n.date)+'</small>':'')+'</div><h3>'+rich(n.title)+'</h3><p class="muted" style="white-space:pre-line">'+rich(n.text)+'</p>'+(n.more?'<details class="nw-more"'+(n.moreOpen?' open':'')+'><summary>'+esc(n.moreTitle||'Ətraflı')+'</summary><div class="nw-mb">'+fmt(n.more)+'</div></details>':'')+((n.img||[]).length?'<div class="gal">'+n.img.map(function(s,j){return '<button type="button" class="gi" data-n="'+NEWS.indexOf(n)+'" data-i="'+j+'" aria-label="Şəkil '+(j+1)+'"><img src="'+esc(s)+'" alt="" loading="lazy" onerror="this.parentNode.remove()"></button>'}).join('')+'</div>':'')+'</div>';
   }
   var EMPTY=['Hələlik elan və xəbər yoxdur.','Hələlik elan yoxdur.','Hələlik yeni xəbər yoxdur.'];
   tabs('ntabs',['Hamısı','Elanlar','Xəbərlər'],function(i){
@@ -1925,7 +1929,7 @@ const MEZUN_SAYI='100+';
   else{
     g('home-news').innerHTML=top.map(function(n){
       var elan=n.type==='elan';
-      return '<a class="hn-c" href="#news">'+((n.img||[]).length?'<img class="hn-th" loading="lazy" alt="" src="'+esc(n.img[0])+'" onerror="this.remove()">':'')+'<div class="hn-b"><span class="bd '+(elan?'sc':'nw-x')+'">'+(elan?'Elan':'Xəbər')+'</span>'+(n.date?' <small class="muted">'+esc(n.date)+'</small>':'')+'<h3>'+esc(n.title)+'</h3><p>'+esc(n.text)+'</p></div></a>';
+      return '<a class="hn-c" href="#news">'+((n.img||[]).length?'<img class="hn-th" loading="lazy" alt="" src="'+esc(n.img[0])+'" onerror="this.remove()">':'')+'<div class="hn-b"><span class="bd '+(elan?'sc':'nw-x')+'">'+(elan?'Elan':'Xəbər')+'</span>'+(n.date?' <small class="muted">'+esc(n.date)+'</small>':'')+'<h3>'+rich(n.title)+'</h3><p>'+rich(n.text)+'</p></div></a>';
     }).join('');
   }
 
