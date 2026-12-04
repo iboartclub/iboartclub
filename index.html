@@ -1109,10 +1109,10 @@ table.st{border-collapse:collapse;width:100%;font-size:.84rem}
           <h3 id="kb-name"></h3>
           <p class="muted" id="kb-meta"></p>
           <div class="kg" id="kg">
-            <h4>iboArt Club 2026–2027 qrupu</h4>
+            <h4>iboArt Club qrupları</h4>
             <p class="muted" id="kg-st"></p>
             <div id="kg-list"></div>
-            <p class="muted">Müəllimin verdiyi kodu yazıb qrupa üzv olun. Üzv olduqdan sonra qrupun PDF materialları Materiallar bölməsində açılır.</p>
+            <p class="muted">Müəllimin verdiyi kodu yazıb qrupa üzv olun (məsələn, iboArt Club 2026–2027 qrupu). Bir neçə qrupa üzv ola bilərsiniz. Üzv olduqdan sonra qrupun PDF materialları Materiallar bölməsində açılır.</p>
             <div class="gp-join">
               <input type="text" id="kg-code" placeholder="Qrup kodu" autocomplete="off" autocapitalize="off" maxlength="24" aria-label="Qrup kodu">
               <button class="submit-btn" id="kg-go" type="button">Üzv ol</button>
@@ -1136,6 +1136,11 @@ table.st{border-collapse:collapse;width:100%;font-size:.84rem}
     <div class="card" id="ms-gate"><p>Mesajları görmək üçün <a href="#kabinet">kabinetə daxil olun</a>.</p></div>
     <div id="ms-main" hidden>
       <div id="ms-adm" hidden>
+        <div id="ms-nt" hidden>
+          <h3 class="gp-h">Bildirişlər</h3>
+          <div id="ms-nt-list"></div>
+          <div class="yq-act"><button class="st-btn" id="ms-nt-clr" type="button">Hamısını təmizlə</button></div>
+        </div>
         <h3 class="gp-h">Mesaj göndər (admin)</h3>
         <p class="muted sq-h">Qrupa, hamıya və ya seçdiyiniz istifadəçilərə mesaj, link və sual göndərə bilərsiniz. Hər kəsin mesajı oxuyub-oxumadığı və cavabı aşağıda görünür.</p>
         <div class="yq-form">
@@ -4807,15 +4812,16 @@ if(!FB.apiKey){
   /* ===== MESAJLAR (#mesajlar) =====
      admin qrupa, hamıya və ya seçilmişlərə mesaj, link və sorğu (poll) göndərir; kimin oxuduğunu və cavabını görür.
      msgs/{id} mesajın özü (admin düzəldə bilər) · inbox/{uid_id} hər alıcı üçün bir sənəd (oxundu, cavab; cavab bir dəfə verilir) */
-  const MS={u:null,adm:false,groups:[],pick:{},sent:[],items:[],cache:{},det:null,edit:null,unread:0,last:0};
+  const MS={u:null,adm:false,groups:[],pick:{},sent:[],items:[],cache:{},det:null,edit:null,unread:0,last:0,nt:[],ntN:0,timer:0};
   const msId=()=>Date.now().toString(36)+rid(4);
   const msAns=a=>a?String(a).split('\n').filter(Boolean):[];
   function msBadge(n){
     MS.unread=n;
+    const t=n+(MS.adm?MS.ntN:0);
     const a=$('acct-msg');
-    if(a)a.textContent='Mesajlar'+(n?' ('+(n>=20?'20+':n)+')':'');
+    if(a)a.textContent='Mesajlar'+(t?' ('+(t>=20?'20+':t)+')':'');
     let d=document.getElementById('msg-note');
-    if(n&&here()!=='mesajlar'){
+    if(t&&here()!=='mesajlar'){
       if(!d){
         d=document.createElement('div');
         d.id='msg-note';
@@ -4824,17 +4830,20 @@ if(!FB.apiKey){
         d.innerHTML='<a href="#mesajlar"></a>';
         document.body.insertBefore(d,document.body.firstChild);
       }
-      d.firstChild.textContent='Sizin '+(n>=20?'20-dən çox':n)+' oxunmamış mesajınız var. Oxumaq üçün buraya basın.';
+      d.firstChild.textContent=MS.adm?'Sizin '+(t>=20?'20-dən çox':t)+' yeni bildirişiniz var (qrupdan çıxanlar və s.). Baxmaq üçün buraya basın.':'Sizin '+(t>=20?'20-dən çox':t)+' oxunmamış mesajınız var. Oxumaq üçün buraya basın.';
     }else if(d)d.remove();
   }
   async function msUnread(force){
     if(!MS.u)return;
     if(!force&&Date.now()-MS.last<120000)return;
     MS.last=Date.now();
+    let n=MS.unread;
     try{
       const s=await getDocs(query(collection(db,'inbox'),where('uid','==',MS.u.uid),where('r','==',false),limit(20)));
-      msBadge(s.size);
+      n=s.size;
     }catch(e){}
+    if(MS.adm)await msNotesLoad();
+    msBadge(n);
   }
   function msInboxDraw(){
     const l=MS.items;
@@ -4970,11 +4979,11 @@ if(!FB.apiKey){
   async function msRecipients(){
     const us=await saUsers(),to=$('ms-to').value;
     let ids;
-    if(to==='*')ids=Object.keys(us);
+    if(to==='*')ids=Object.keys(us).filter(x=>x!==MS.u.uid);
     else if(to==='#')ids=Object.keys(MS.pick).filter(k=>MS.pick[k]&&us[k]);
     else{
       const s=await getDocs(query(collection(db,'gmembers'),where('g','==',to.slice(2))));
-      ids=s.docs.map(d=>d.data().uid).filter(x=>us[x]);
+      ids=s.docs.map(d=>d.data().uid).filter(x=>us[x]&&x!==MS.u.uid);
     }
     return [...new Set(ids)].map(id=>({id,...us[id]}));
   }
@@ -5177,18 +5186,56 @@ if(!FB.apiKey){
     }
   });
 
+  /* admin: bildirişlər (qrupdan çıxanlar) */
+  function msNotesDraw(){
+    $('ms-nt').hidden=!MS.nt.length;
+    $('ms-nt-list').innerHTML=MS.nt.map(x=>`<div class="yq-it"><div class="yq-b"><div class="yq-t">${esc(x.n||'(adsız)')}${x.u?' (@'+esc(x.u)+')':''} qrupdan çıxdı</div><small class="muted">${esc(x.gn||'')} · ${ylDate(x.t)}</small></div><div class="yq-a"><button class="st-btn" type="button" data-nt="${ea(x.id)}">Oxundu</button></div></div>`).join('');
+  }
+  async function msNotesLoad(){
+    try{
+      const s=await getDocs(query(collection(db,'notes'),limit(50)));
+      MS.nt=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>ylMs(b.t)-ylMs(a.t));
+    }catch(e){MS.nt=[]}
+    MS.ntN=MS.nt.length;
+    msNotesDraw();
+  }
+  $('ms-nt-list').addEventListener('click',async e=>{
+    const b=e.target.closest('button[data-nt]');
+    if(!b)return;
+    try{
+      await saCommit([['del',doc(db,'notes',b.dataset.nt)]]);
+      MS.nt=MS.nt.filter(x=>x.id!==b.dataset.nt);
+      MS.ntN=MS.nt.length;
+      msNotesDraw();
+      msBadge(MS.unread);
+    }catch(err){}
+  });
+  $('ms-nt-clr').onclick=()=>{
+    const b=$('ms-nt-clr');
+    saSure(b,'Əminsiniz?',async()=>{
+      try{
+        await saCommit(MS.nt.map(x=>['del',doc(db,'notes',x.id)]));
+        MS.nt=[];
+        MS.ntN=0;
+        msNotesDraw();
+        msBadge(MS.unread);
+      }catch(err){}
+    });
+  };
+
   async function msOpen(){
     msBadge(MS.unread);
     if(!MS.u)return;
     msInbox();
     if(!MS.adm)return;
+    msNotesLoad().then(()=>msBadge(MS.unread));
     SA.users=null;
     try{
       const s=await getDocs(collection(db,'groups'));
       MS.groups=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ord||0)-(a.ord||0));
     }catch(e){MS.groups=[]}
     const cur=$('ms-to').value;
-    $('ms-to').innerHTML='<option value="*">Hamıya (bütün qeydiyyatdan keçənlər)</option>'+MS.groups.map(g=>'<option value="g:'+ea(g.id)+'">Qrup: '+esc(g.name||g.id)+'</option>').join('')+'<option value="#">Seçilmiş istifadəçilər…</option>';
+    $('ms-to').innerHTML='<option value="*">Hamıya (bütün qeydiyyatdan keçənlər, özünüzdən başqa)</option>'+MS.groups.map(g=>'<option value="g:'+ea(g.id)+'">Qrup: '+esc(g.name||g.id)+'</option>').join('')+'<option value="#">Seçilmiş istifadəçilər…</option>';
     if([...$('ms-to').options].some(o=>o.value===cur))$('ms-to').value=cur;
     if(!MS.edit)$('ms-pickbox').hidden=$('ms-to').value!=='#';
     if($('ms-to').value==='#'&&!MS.edit)msPickDraw();
@@ -5209,12 +5256,17 @@ if(!FB.apiKey){
     MS.sent=[];
     MS.det=null;
     MS.edit=null;
+    MS.nt=[];
+    MS.ntN=0;
+    clearInterval(MS.timer);
     $('ms-inbox').innerHTML='';
     $('ms-det').innerHTML='';
+    msNotesDraw();
     msBadge(0);
     if(u){try{MS.adm=(await getDoc(doc(db,'admins',u.uid))).exists()}catch(e){}}
     msGate();
     msUnread(true);
+    if(MS.adm)MS.timer=setInterval(()=>{if(!document.hidden)msUnread(true)},60000);
   });
   addEventListener('focus',()=>msUnread());
   addEventListener('hashchange',()=>{if(here()==='mesajlar')msOpen();else msBadge(MS.unread)});
@@ -5268,7 +5320,13 @@ if(!FB.apiKey){
     if(!b)return;
     saSure(b,'Əminsiniz?',async()=>{
       try{
-        await saCommit([['del',doc(db,'gmembers',b.dataset.kg)]]);
+        const x=KG.my.find(y=>y.id===b.dataset.kg);
+        let d={};
+        try{const p=await getDoc(doc(db,'profiles',KG.u.uid));if(p.exists())d=p.data()}catch(e2){}
+        const ops=[];
+        if(x)ops.push(['set',doc(db,'notes',rid(16)),{k:'leave',uid:KG.u.uid,n:(((d.ad||'')+' '+(d.soyad||'')).trim()||d.username||'').slice(0,80),u:String(d.username||'').slice(0,30),g:String(x.g).slice(0,60),gn:String(x.name||'').slice(0,80),t:serverTimestamp()}]);
+        ops.push(['del',doc(db,'gmembers',b.dataset.kg)]);
+        await saCommit(ops);
         await kgLoad();
         say('kg-msg','Qrupdan çıxdınız. Yenidən üzv olmaq üçün kodu yazın.',true);
       }catch(err){say('kg-msg','Alınmadı. İnterneti yoxlayın.')}
