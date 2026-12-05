@@ -6009,7 +6009,7 @@ if(!FB.apiKey){
 
   /* admin */
   const lqRead=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsText(f)});
-  const lqId=()=>$('lq-aex').value.trim().toLowerCase();
+  const lqId=()=>{const v=$('lq-aex').value.trim().toLowerCase();return $('lq-aex').disabled?v:v.replace(/[\s_-]+/g,'')};
   async function lqLoadEx(){
     const id=$('lq-asel').value;
     $('lq-asum').innerHTML='';
@@ -6042,6 +6042,7 @@ if(!FB.apiKey){
     if(!ft&&!old){say('lq-amsg','Optik oxucunun TXT faylını seçin. Mövcud imtahanın açarlarına düzəliş etmək üçün isə siyahıdan həmin imtahanı seçin, fayl lazım deyil.');return}
     say('lq-amsg','Hesablanır...',true);
     $('lq-asum').innerHTML='';
+    if(!$('lq-aex').disabled)$('lq-aex').value=id;
     try{
       const ks=lqKeys($('lq-ak').value);
       const T=ft?lqTxt(await lqRead(ft)):await lqStored(id);
@@ -6109,7 +6110,7 @@ if(!FB.apiKey){
       }
       await saCommit(ops);
       if(nr){LQ.rm=nr;LQ.newR=null;LQ.rt=new Date().toLocaleDateString('az');lqRInfo()}
-      say('lq-amsg',LQ.out.length+' şagirdin nəticəsi dərc olundu'+(nr?', rassadka da saxlandı ('+nr.size+' şagird)':'')+($('lq-aop').checked?'. Şagirdlər artıq baxa bilər.':', amma imtahan hələ gizlidir: "Şagirdlərə açıq et" qutusunu işarələyib yenidən dərc edin.'),true);
+      say('lq-amsg',LQ.out.length+' şagirdin nəticəsi "'+id+'" kodu ilə dərc olundu'+(nr?', rassadka da saxlandı ('+nr.size+' şagird)':'')+($('lq-aop').checked?'. Şagirdlər artıq baxa bilər.':', amma imtahan hələ gizlidir: "Şagirdlərə açıq et" qutusunu işarələyib yenidən dərc edin.'),true);
       lqExams();
     }catch(e){say('lq-amsg',saWhy(e,'Dərc olunmadı'))}
     LQ.busy=false;
@@ -6474,9 +6475,10 @@ if(!FB.apiKey){
   function rsPaint(){
     if(!RS.ok)return;
     const adm=MI.adm||LQ.adm;
+    const nm=v=>String(v).toLowerCase().replace(/[^a-z0-9]/g,'');
     const chip=(list,id,label,page)=>{
-      const x=list.find(y=>y.id===id);
-      if(x&&(x.op||adm))return '<a class="rs-chip" href="#'+page+'?e='+id+'">'+label+(x.op?'':'<small>gizli</small>')+'</a>';
+      const x=list.find(y=>y.id===id)||list.find(y=>nm(y.id)===id);
+      if(x&&(x.op||adm))return '<a class="rs-chip" href="#'+page+'?e='+encodeURIComponent(x.id)+'">'+label+(x.op?'':'<small>gizli</small>')+'</a>';
       return '<span class="rs-chip off">'+label+'<small>'+(adm?'yüklənməyib':'tezliklə')+'</small></span>';
     };
     $('rs-msi').innerHTML=[1,2,3,4].map(n=>chip(RS.m,'msi'+n,'MSİ-'+n,'msi')).join('');
@@ -6485,7 +6487,7 @@ if(!FB.apiKey){
     nt.hidden=!adm;
     if(!adm)return;
     nt.className=RS.err?'err':'muted';
-    nt.textContent=RS.err?'Firebase imtahan siyahısını oxumadı. firestore.rules faylını Firebase Console → Firestore Database → Rules bölməsində Publish edin, sonra səhifəni yeniləyin.':(!RS.m.length&&!RS.l.length?'Hələ heç bir imtahan dərc olunmayıb. Aşağıdakı "Admin" bölmələrindən faylları yükləyin. Şagirdlərin görməsi üçün "Şagirdlərə açıq et" qutusunu işarələyib "Dərc et" düyməsini basın.':'Siz admin kimi daxil olmusunuz. "gizli" yazılan imtahanı şagirdlər görmür, "yüklənməyib" yazılanın nəticəsi hələ yoxdur.');
+    nt.textContent=RS.err?'Firebase imtahan siyahısını oxumadı. firestore.rules faylını Firebase Console → Firestore Database → Rules bölməsində Publish edin, sonra səhifəni yeniləyin.':(!RS.m.length&&!RS.l.length?'Hələ heç bir imtahan dərc olunmayıb. Aşağıdakı "Admin" bölmələrindən faylları yükləyin. Şagirdlərin görməsi üçün "Şagirdlərə açıq et" qutusunu işarələyib "Dərc et" düyməsini basın.':'Siz admin kimi daxil olmusunuz. "gizli" yazılan imtahanı şagirdlər görmür, "yüklənməyib" yazılanın nəticəsi hələ yoxdur. Firebase-də dərc olunmuş imtahan kodları: '+RS.m.concat(RS.l).map(x=>x.id+' ('+(x.op?'açıq':'gizli')+(x.n?', '+x.n+' şagird':'')+')').join(', ')+'.');
   }
   async function rsDraw(force){
     if(RS.busy){RS.again=true;return}
