@@ -1226,7 +1226,7 @@ table.st{border-collapse:collapse;width:100%;font-size:.84rem}
           <label>Rassadka (xlsx, birinci vərəq)<input type="file" id="lq-ar" accept=".xlsx,.csv,.tsv,.txt"></label>
         </div>
         <label class="ms-fl">Cavab açarları (hər sətir bir fənn)<textarea id="lq-ak" rows="8" spellcheck="false" autocapitalize="off"></textarea></label>
-        <p class="muted">Sətrin quruluşu: sinif|qrup|variant|fənn№ (1-3)|fənnin adı|maksimum bal|22 qapalı cavab|4 açıq cavab (aralarında ;)|uyğunluq (məs. C,A,BE). Açarı yazılmayan sinif, qrup və variantın nəticəsi dərc olunmur. Açar yerində * hər cavabı düz sayır.</p>
+        <p class="muted">Sətrin quruluşu: sinif|qrup|variant|fənn№ (1-3)|fənnin adı|maksimum bal|22 qapalı cavab|4 açıq cavab (aralarında ;)|uyğunluq (məs. C,A,BE). Açarı yazılmayan sinif, qrup və variantın nəticəsi dərc olunmur. Açar yerində * olan sual hamının xeyrinə düz sayılır (boş cavab da).</p>
         <label class="ms-ck"><input type="checkbox" id="lq-aop"> Şagirdlərə açıq et</label>
         <div class="yq-act"><button class="st-btn" id="lq-aky" type="button">Yoxlanmış açarları qaytar</button><button class="submit-btn" id="lq-acalc" type="button">Hesabla</button><button class="submit-btn" id="lq-apub" type="button" disabled>Dərc et</button><button class="st-btn" id="lq-adel" type="button">İmtahanı sil</button></div>
         <p id="lq-amsg" role="status"></p>
@@ -5566,19 +5566,22 @@ if(!FB.apiKey){
       for(let j=0;j<22;j++){
         const x=u.c[j]||' ';
         a+=x;
+        if(k.c[j]==='*'){cc++;m+='+';continue}
         if(x===' '){m+='.';continue}
-        if(k.c[j]==='*'||x===k.c[j]){cc++;m+='+'}else{cw++;m+='-'}
+        if(x===k.c[j]){cc++;m+='+'}else{cw++;m+='-'}
       }
       const oa=[];
       for(let j=0;j<4;j++){
         const x=lqOn(u.o[j]);
         oa.push(x);
+        if(k.o[j]==='*'){oc++;om+='+';continue}
         if(!x){om+='.';continue}
-        if(k.o[j]==='*'||x===lqOn(k.o[j])){oc++;om+='+'}else{ow++;om+='-'}
+        if(x===lqOn(k.o[j])){oc++;om+='+'}else{ow++;om+='-'}
       }
       const qa=lqRows3(u.q);
-      if(qa.replace(/,/g,'')===''){om+='.'}
-      else if(k.q==='*'||lqQn(qa)===lqQn(k.q)){oc++;om+='+'}
+      if(k.q==='*'){oc++;om+='+'}
+      else if(qa.replace(/,/g,'')===''){om+='.'}
+      else if(lqQn(qa)===lqQn(k.q)){oc++;om+='+'}
       else{ow++;om+='-'}
       const st=[0,1,2].map(j=>{const c=u.s[j];return c==='1'||c==='2'?+c:0});
       const S=st.reduce((x,y)=>x+y/2,0);
