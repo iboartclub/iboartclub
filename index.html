@@ -525,6 +525,10 @@ table.st{border-collapse:collapse;width:100%;font-size:.84rem}
 .mi-sum .tt b{font-size:2.2rem;color:var(--navy)}
 .mi-sum .tt small{font-size:.85rem;color:var(--muted)}
 .mi-nt{font-size:.8rem;color:var(--muted);margin:12px 0 4px;line-height:1.5}
+.mi-abs{margin:18px 0 8px;padding:18px 16px;border:1px solid #e3c643;border-radius:12px;background:#fff4bf;color:#4a3b00;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.mi-abs b{display:block;font-size:1.15rem;margin-bottom:6px}
+.mi-abs span{font-size:.9rem}
+.mi-rp{margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .mi-sum .tt b{color:var(--gold)}}
 :root[data-theme="dark"] .mi-sum .tt b{color:var(--gold)}
 .mi-dt td:first-child{text-align:left}
@@ -1105,6 +1109,14 @@ html.pr-on,html.pr-on body{background:#fff!important}
       <details class="card lq-adm" id="mi-adm" hidden>
         <summary>Admin: MSİ nəticələrini yüklə və dərc et</summary>
         <p class="muted sq-h">MSİ nəticələrinin xlsx faylını verin (birinci vərəq ümumi nəticələr, qalan vərəqlər qruplar). Sayt hər şagirdə daimi iş nömrəsi verir: 10-cu sinif IBO1000-dən, 11-ci sinif IBO1100-dən. Sonrakı imtahanlarda eyni ad eyni nömrəni alır. Fayl özü yüklənmir, yalnız nəticələr Firebase-ə yazılır.</p>
+        <div class="yq-form mi-rp">
+          <h4 class="mi-h">İş nömrələri siyahısı</h4>
+          <p class="muted sq-h">Şagirdlərin iş nömrələri cədvəlini (xlsx: "Hamısı" və qrup vərəqləri, sütunlar İş nömrəsi, Ad-Soyad, Sinif, Qrup) bura yükləyin. Vərəqlər bir-biri ilə uyğun olmalıdır. Mövcud nömrələr dəyişmir. Yeni nömrələr əlavə olunur, başqa şagirdə verilən nömrənin köhnə nəticələri silinir. Dərc olunmuş imtahanlarda siyahıda olub nəticəsi olmayan şagirdə "Siz bu imtahanda iştirak etməmisiniz" yazılır.</p>
+          <label>Siyahı (xlsx)<input type="file" id="mi-rf" accept=".xlsx"></label>
+          <div class="yq-act"><button class="st-btn" id="mi-rcalc" type="button">Siyahını yoxla</button><button class="submit-btn" id="mi-rpub" type="button" disabled>Siyahını yaz</button></div>
+          <p id="mi-rmsg" role="status"></p>
+          <div id="mi-rsum"></div>
+        </div>
         <div class="yq-form">
           <div class="yq-row eq">
             <label>İmtahan<select id="mi-aex"><option value="msi1">MSİ-1</option><option value="msi2">MSİ-2</option><option value="msi3">MSİ-3</option><option value="msi4">MSİ-4</option><option value="msi5">MSİ-5</option><option value="msi6">MSİ-6</option></select></label>
@@ -1352,7 +1364,7 @@ html.pr-on,html.pr-on body{background:#fff!important}
     <div class="mi-lay">
     <div class="card lq-find">
       <label id="lq-exw" hidden>İmtahan<select id="lq-ex"></select></label>
-      <label>İş nömrəsi<input type="text" id="lq-n" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="məs. 9011"></label>
+      <label>İş nömrəsi<input type="text" id="lq-n" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="məs. 3011"></label>
       <button class="submit-btn" id="lq-go" type="button" disabled>Nəticəni göstər</button>
       <p id="lq-msg" class="muted" role="status"></p>
     </div>
@@ -6306,11 +6318,12 @@ if(!FB.apiKey){
       if(!r.g||r.g<5||r.g>12){warn.push('Sinif oxunmadı, atlandı: '+r.nm);return}
       seen.add(k);
       const gp=grp.get(k);
-      const it={...r,k,gp:gp?gp.n:'',gi:gp?gp.i:999,sel:byKey.get(k)||'',cands:[]};
+      const it={...r,k,gp:gp?gp.n:'',gi:gp?gp.i:999,sel:byKey.get(k)||'',cands:[],skip:false};
       if(!it.sel&&MI.roster.size){
         const used=new Set();
         MI.roster.forEach((v,ibo)=>{const d=miLev(k,v.k);if(d<=3&&v.g===r.g)it.cands.push({ibo,nm:v.nm,d})});
         it.cands.sort((a,b)=>a.d-b.d).splice(4);
+        it.skip=true;
       }
       items.push(it);
     });
@@ -6322,13 +6335,13 @@ if(!FB.apiKey){
     const used=new Set(items.filter(i=>i.sel).map(i=>i.sel));
     let dupe=0;
     items.forEach(i=>{i.nw='';i.over=false});
-    items.filter(i=>!i.sel).sort((a,b)=>a.gi-b.gi||(a.k<b.k?-1:a.k>b.k?1:0)).forEach(i=>{
+    items.filter(i=>!i.sel&&!i.skip).sort((a,b)=>a.gi-b.gi||(a.k<b.k?-1:a.k>b.k?1:0)).forEach(i=>{
       const n=(top[i.g]===undefined?-1:top[i.g])+1;
       top[i.g]=n;
       i.nw='IBO'+(i.g*100+n);
       i.over=n>99;
     });
-    const ids=items.map(i=>i.sel||i.nw),seen=new Set();
+    const ids=items.filter(i=>!i.skip).map(i=>i.sel||i.nw),seen=new Set();
     ids.forEach(x=>{if(seen.has(x))dupe++;seen.add(x)});
     return {dupe,over:items.some(i=>i.over)};
   }
@@ -6351,24 +6364,28 @@ if(!FB.apiKey){
       MI.plan=P;
       const A=miAssign(P.items);
       miSum();
-      const nc=P.items.filter(i=>!i.sel&&i.cands.length).length;
-      say('mi-amsg',(A.over?'Bir sinifdə 100-dən çox yeni şagird var, nömrələr tutuşur. ':'')+(nc?nc+' şagirdin adı mövcud siyahıdakı adlara oxşayır. Aşağıda yoxlayın, sonra dərc edin.':'Hesablandı. Yoxlayıb "Dərc et" düyməsini basın.'),!A.over);
+      const nc=P.items.filter(i=>!i.sel&&(i.cands.length||MI.roster.size)).length;
+      say('mi-amsg',(A.over?'Bir sinifdə 100-dən çox yeni şagird var, nömrələr tutuşur. ':'')+(nc?nc+' ad iş nömrələri siyahısında tapılmadı. Aşağıda yoxlayın: yazılmasın (atla), yeni nömrə versin və ya siyahıdakı şagirdi seçin. Sonra dərc edin.':'Hesablandı. Yoxlayıb "Dərc et" düyməsini basın.'),!A.over&&!nc);
       $('mi-apub').disabled=!!A.over;
     }catch(e){say('mi-amsg','Fayl oxunmadı: '+String((e&&e.message)||e).slice(0,160))}
   }
   function miSum(){
     const P=MI.plan,A=miAssign(P.items);
+    const act=P.items.filter(i=>!i.skip),sk=P.items.length-act.length;
     const by={};
     P.items.forEach(i=>by[i.g]=(by[i.g]||0)+1);
-    const fresh=P.items.filter(i=>!i.sel);
-    let h='<p><b>Oxundu:</b> '+P.items.length+' şagird ('+Object.keys(by).sort().map(g=>g+'-ci sinif: '+by[g]).join(', ')+'), '+P.groups+' qrup vərəqi.<br><b>Mövcud iş nömrəsi ilə uyğunlaşdı:</b> '+(P.items.length-fresh.length)+'. <b>Yeni iş nömrəsi alacaq:</b> '+fresh.length+'.</p>';
+    const fresh=act.filter(i=>!i.sel);
+    const hit=new Set(act.map(i=>i.sel).filter(Boolean)),gone=[...MI.roster.entries()].filter(([c])=>!hit.has(c)).sort((a,b)=>a[0]<b[0]?-1:1);
+    let h='<p><b>Oxundu:</b> '+P.items.length+' şagird ('+Object.keys(by).sort().map(g=>g+'-ci sinif: '+by[g]).join(', ')+'), '+P.groups+' qrup vərəqi.<br><b>Mövcud iş nömrəsi ilə uyğunlaşdı:</b> '+(act.length-fresh.length)+'. <b>Yeni iş nömrəsi alacaq:</b> '+fresh.length+'.'+(sk?'<br><b>Siyahıda tapılmadı, yazılmayacaq:</b> '+sk+'.':'')+(MI.roster.size?'<br><b>İştirak etməyib (siyahıda var, faylda yox):</b> '+gone.length+'.':'')+'</p>';
     if(P.warn.length)h+='<p class="muted">'+P.warn.map(esc).join('<br>')+'</p>';
-    const cs=P.items.filter(i=>!i.sel&&i.cands.length);
-    if(cs.length)h+='<p class="err">Bu adlar mövcud şagirdlərə oxşayır. Eyni şagirddirsə, siyahıdan onu seçin, yoxsa "Yeni şagird" qalsın:</p><div class="lq-w"><table class="lq-ct"><tr><th>Ad</th><th>Sinif</th><th>Seçim</th></tr>'+cs.map(i=>'<tr><td>'+esc(i.nm)+'</td><td>'+i.g+'</td><td><select data-mi="'+esc(i.k)+'"><option value="">Yeni şagird ('+esc(i.nw)+')</option>'+i.cands.map(c=>'<option value="'+esc(c.ibo)+'"'+(i.sel===c.ibo?' selected':'')+'>'+esc(c.nm)+' ('+esc(c.ibo)+')</option>').join('')+'</select></td></tr>').join('')+'</table></div>';
+    const cs=P.items.filter(i=>!i.sel&&(i.cands.length||MI.roster.size));
+    const opt=(v,t,on)=>'<option value="'+esc(v)+'"'+(on?' selected':'')+'>'+esc(t)+'</option>';
+    if(cs.length)h+='<p class="err">Bu adlar iş nömrələri siyahısında tapılmadı. Çıxıb gedən şagirdlərdirsə, "Atla" qalsın. Siyahıdakı şagirdin adı bir az fərqli yazılıbsa, onu seçin. Yeni şagirddirsə, "Yeni iş nömrəsi ver" seçin:</p><div class="lq-w"><table class="lq-ct"><tr><th>Ad</th><th>Sinif</th><th>Seçim</th></tr>'+cs.map(i=>'<tr><td>'+esc(i.nm)+'</td><td>'+i.g+'</td><td><select data-mi="'+esc(i.k)+'">'+(MI.roster.size?opt('-','Atla (nəticəsi yazılmasın)',i.skip):'')+opt('+','Yeni iş nömrəsi ver'+(i.nw?' ('+i.nw+')':''),!i.skip&&!i.sel)+i.cands.map(c=>opt(c.ibo,c.nm+' ('+c.ibo+')',i.sel===c.ibo)).join('')+'</select></td></tr>').join('')+'</table></div>';
     if(A.dupe)h+='<p class="err">Bir iş nömrəsi iki şagirdə seçilib. Seçimləri düzəldin.</p>';
-    h+='<details><summary>İş nömrələri ('+P.items.length+')</summary><div class="lq-w"><table class="lq-ct"><tr><th>İş nömrəsi</th><th>Ad</th><th>Sinif</th><th>Qrup</th><th>Yekun bal</th></tr>'+P.items.slice().sort((a,b)=>{const x=a.sel||a.nw,y=b.sel||b.nw;return x<y?-1:x>y?1:0}).map(i=>'<tr><td>'+esc(i.sel||i.nw)+(i.sel?'':' <small>(yeni)</small>')+'</td><td>'+esc(i.nm)+'</td><td>'+i.g+'</td><td>'+esc(i.gp)+'</td><td>'+miF(i.tot)+'</td></tr>').join('')+'</table></div></details>';
+    if(MI.roster.size&&gone.length)h+='<details><summary>İştirak etməyənlər ('+gone.length+')</summary><div class="lq-w"><table class="lq-ct"><tr><th>İş nömrəsi</th><th>Ad</th><th>Sinif</th><th>Qrup</th></tr>'+gone.map(([c,v])=>'<tr><td>'+esc(c)+'</td><td>'+esc(v.nm)+'</td><td>'+v.g+'</td><td>'+esc(v.grp||'')+'</td></tr>').join('')+'</table></div></details>';
+    h+='<details><summary>İş nömrələri ('+act.length+')</summary><div class="lq-w"><table class="lq-ct"><tr><th>İş nömrəsi</th><th>Ad</th><th>Sinif</th><th>Qrup</th><th>Yekun bal</th></tr>'+act.slice().sort((a,b)=>{const x=a.sel||a.nw,y=b.sel||b.nw;return x<y?-1:x>y?1:0}).map(i=>'<tr><td>'+esc(i.sel||i.nw)+(i.sel?'':' <small>(yeni)</small>')+'</td><td>'+esc(i.nm)+'</td><td>'+i.g+'</td><td>'+esc(i.gp)+'</td><td>'+miF(i.tot)+'</td></tr>').join('')+'</table></div></details>';
     $('mi-asum').innerHTML=h;
-    $('mi-apub').disabled=!!(A.over||A.dupe);
+    $('mi-apub').disabled=!!(A.over||A.dupe||!act.length);
   }
   async function miPub(){
     const id=$('mi-aex').value,P=MI.plan;
@@ -6379,28 +6396,152 @@ if(!FB.apiKey){
     $('mi-apub').disabled=true;
     say('mi-amsg','Yazılır...',true);
     try{
-      const ti=$('mi-ati').value.trim()||miTi0(id),ops=[];
+      const ti=$('mi-ati').value.trim()||miTi0(id),ops=[],act=P.items.filter(i=>!i.skip);
       const cv=x=>Math.round(x.tot*100),nmOf=i=>{const o=MI.roster.get(i.sel||i.nw);return o?o.nm:i.nm};
-      P.items.forEach(i=>{
-        i.rk=1+P.items.filter(x=>cv(x)>cv(i)).length;i.rn=P.items.length;
-        const gl=P.items.filter(x=>x.g===i.g);
+      act.forEach(i=>{
+        i.rk=1+act.filter(x=>cv(x)>cv(i)).length;i.rn=act.length;
+        const gl=act.filter(x=>x.g===i.g);
         i.rg=1+gl.filter(x=>cv(x)>cv(i)).length;i.rgn=gl.length;
       });
-      const top=P.items.filter(i=>i.rk<=10).sort((a,b)=>a.rk-b.rk||(a.k<b.k?-1:a.k>b.k?1:0)).slice(0,15).map(i=>({r:i.rk,n:nmOf(i),g:i.g,t:Math.round(i.tot*100)/100}));
-      P.items.forEach(i=>{
+      const top=act.filter(i=>i.rk<=10).sort((a,b)=>a.rk-b.rk||(a.k<b.k?-1:a.k>b.k?1:0)).slice(0,15).map(i=>({r:i.rk,n:nmOf(i),g:i.g,t:Math.round(i.tot*100)/100}));
+      const done=new Set(),rost=new Map(MI.roster);
+      act.forEach(i=>{
         const ibo=i.sel||i.nw,old=MI.roster.get(ibo);
         const nm=old?old.nm:i.nm;
-        if(!old)ops.push(['set',doc(db,'msroster',ibo),{nm,k:i.k,g:i.g,grp:i.gp,t:serverTimestamp()}]);
+        done.add(ibo);
+        if(!old){
+          ops.push(['set',doc(db,'msroster',ibo),{nm,k:i.k,g:i.g,grp:i.gp,t:serverTimestamp()}]);
+          rost.set(ibo,{nm,k:i.k,g:i.g,grp:i.gp});
+        }
         ops.push(['set',doc(db,'msr',id+'_'+ibo),{ex:id,ti,ibo,nm,g:i.g,grp:old?old.grp||i.gp:i.gp,cc:i.cc,cw:i.cw,cb:i.cb,oc:i.oc,wr:i.wr,qb:Math.round(i.qb*10000)/10000,ob:Math.round(i.ob*10000)/10000,tot:Math.round(i.tot*10000)/10000,rk:i.rk,rn:i.rn,rg:i.rg,rgn:i.rgn,mx:P.mx,t:serverTimestamp()}]);
       });
-      ops.push(['set',doc(db,'mspub',id),{ti,op:$('mi-aop').checked,n:P.items.length,o:+id.slice(3)||0,top,ts:serverTimestamp()}]);
+      let ab=0;
+      rost.forEach((v,ibo)=>{
+        if(done.has(ibo))return;
+        done.add(ibo);
+        ab++;
+        ops.push(['set',doc(db,'msr',id+'_'+ibo),{ex:id,ti,ibo,nm:v.nm,g:v.g,grp:v.grp||'',abs:true,t:serverTimestamp()}]);
+      });
+      const ex=await getDocs(query(collection(db,'msr'),where('ex','==',id)));
+      ex.docs.forEach(d=>{if(!done.has(d.id.slice(id.length+1)))ops.push(['del',d.ref])});
+      ops.push(['set',doc(db,'mspub',id),{ti,op:$('mi-aop').checked,n:act.length,o:+id.slice(3)||0,top,ts:serverTimestamp()}]);
       await saCommit(ops);
-      say('mi-amsg',P.items.length+' şagirdin nəticəsi dərc olundu'+($('mi-aop').checked?'. Şagirdlər iş nömrəsi ilə baxa bilər.':', amma imtahan hələ gizlidir: "Şagirdlərə açıq et" qutusunu işarələyib yenidən dərc edin.'),true);
+      say('mi-amsg',act.length+' şagirdin nəticəsi dərc olundu'+(ab?', '+ab+' şagird üçün "iştirak etməyib" qeydi yazıldı':'')+($('mi-aop').checked?'. Şagirdlər iş nömrəsi ilə baxa bilər.':', amma imtahan hələ gizlidir: "Şagirdlərə açıq et" qutusunu işarələyib yenidən dərc edin.'),true);
       MI.plan=null;
       $('mi-asum').innerHTML='';
       await miRoster();
       miExams();
     }catch(e){say('mi-amsg',saWhy(e,'Dərc olunmadı'));$('mi-apub').disabled=false}
+    MI.busy=false;
+  }
+  function miRpSheet(rows,name){
+    const out=[],err=[],seen=new Set();
+    let hi=-1,ix={};
+    for(let i=0;i<Math.min(rows.length,8)&&hi<0;i++){
+      const r=(rows[i]||[]).map(x=>String(x==null?'':x).toLowerCase());
+      const a=r.findIndex(x=>/ad.?soyad/.test(x)),c=r.findIndex(x=>/nömr|kod|ibo/.test(x));
+      if(a>=0&&c>=0){hi=i;ix={a,c,g:r.findIndex(x=>/sinif/.test(x)),q:r.findIndex(x=>/qrup/.test(x))}}
+    }
+    if(hi<0)return null;
+    for(let i=hi+1;i<rows.length;i++){
+      const r=rows[i]||[],raw=miClean(r[ix.c]),nm=miClean(r[ix.a]),at='Vərəq "'+name+'", sətir '+(i+1)+': ';
+      if(!raw&&!nm)continue;
+      const ibo=raw.toUpperCase().replace(/[^A-Z0-9]/g,''),k=miKey(nm);
+      if(!/^IBO\d{3,4}$/.test(ibo)||!k){err.push(at+'iş nömrəsi və ya ad oxunmadı ('+raw+' / '+nm+')');continue}
+      const g=Math.floor(+ibo.slice(3)/100),gc=ix.g>=0?miN(r[ix.g]):g;
+      if(g<5||g>12||gc!==g){err.push(at+ibo+' nömrəsi sinifə uyğun deyil ('+(r[ix.g]==null?'':r[ix.g])+')');continue}
+      if(seen.has(ibo)){err.push(at+'təkrar iş nömrəsi '+ibo);continue}
+      seen.add(ibo);
+      out.push({ibo,nm,k,g,grp:ix.q>=0?miClean(r[ix.q]):'',sh:name});
+    }
+    return {out,err};
+  }
+  function miRpRead(book){
+    const all=new Map(),err=[],byK=new Map();
+    let any=false;
+    book.forEach(sh=>{
+      const R=miRpSheet(sh.rows,sh.name);
+      if(!R)return;
+      any=true;
+      err.push(...R.err);
+      R.out.forEach(r=>{
+        const o=all.get(r.ibo);
+        if(!o){all.set(r.ibo,r);return}
+        if(o.k!==r.k||o.grp!==r.grp)err.push(r.ibo+': "'+o.sh+'" vərəqində "'+o.nm+' ('+o.grp+')", "'+r.sh+'" vərəqində "'+r.nm+' ('+r.grp+')". Vərəqlər üst-üstə düşmür.');
+      });
+    });
+    if(!any)throw new Error('Cədvəl tapılmadı (İş nömrəsi və Ad-Soyad sütunları lazımdır).');
+    all.forEach(r=>{
+      const x=byK.get(r.k);
+      if(x&&x!==r.ibo)err.push(r.nm+' iki nömrədə yazılıb ('+x+' və '+r.ibo+')');
+      byK.set(r.k,r.ibo);
+    });
+    return {rows:[...all.values()].sort((a,b)=>a.ibo<b.ibo?-1:1),err};
+  }
+  async function miRpCalc(){
+    const f=$('mi-rf').files[0];
+    if(!f){say('mi-rmsg','Siyahının xlsx faylını seçin.');return}
+    say('mi-rmsg','Oxunur...',true);
+    $('mi-rsum').innerHTML='';
+    $('mi-rpub').disabled=true;
+    MI.rp=null;
+    try{
+      await miRoster();
+      const R=miRpRead(await miBook(f));
+      if(!R.rows.length)throw new Error('Siyahı boşdur.');
+      const cl={nw:[],fx:[],sw:[],same:[],err:R.err};
+      R.rows.forEach(r=>{
+        const o=MI.roster.get(r.ibo);
+        if(!o){cl.nw.push(r);return}
+        if(o.k===r.k&&o.nm===r.nm&&(o.grp||'')===r.grp&&o.g===r.g){cl.same.push(r);return}
+        if(o.k===r.k||(o.g===r.g&&miLev(o.k,r.k)<=3))cl.fx.push({...r,o});
+        else cl.sw.push({...r,o});
+      });
+      const lst=new Set(R.rows.map(r=>r.ibo)),un=[...MI.roster.keys()].filter(c=>!lst.has(c));
+      let ex=[];
+      try{ex=(await getDocs(collection(db,'mspub'))).docs.map(d=>({id:d.id,ti:d.data().ti||miTi0(d.id)})).sort((a,b)=>(+a.id.slice(3)||0)-(+b.id.slice(3)||0))}catch(e){}
+      cl.ex=ex;
+      MI.rp=cl;
+      const t=(hd,rows)=>'<div class="lq-w"><table class="lq-ct"><tr>'+hd.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</table></div>';
+      let h='<p><b>Oxundu:</b> '+R.rows.length+' şagird. <b>Dəyişməyib:</b> '+cl.same.length+'. <b>Yeni nömrə:</b> '+cl.nw.length+'. <b>Ad və ya qrup düzəlişi:</b> '+cl.fx.length+'. <b>Nömrə başqa şagirdə keçir:</b> '+cl.sw.length+'.'+(ex.length?'<br><b>Dərc olunmuş imtahanlar:</b> '+ex.map(e=>esc(miNum(e.id))).join(', ')+'.':'')+(un.length?'<br><b>Siyahıda olmayan mövcud nömrələr:</b> '+un.length+' (toxunulmur).':'')+'</p>';
+      if(R.err.length)h+='<p class="err">'+R.err.slice(0,8).map(esc).join('<br>')+(R.err.length>8?'<br>və daha '+(R.err.length-8)+' xəta':'')+'</p>';
+      if(cl.sw.length)h+='<p class="err">Bu nömrələr başqa şagirdə verilir. Köhnə sahibinin nəticələri bu nömrədən silinəcək:</p>'+t(['İş nömrəsi','Köhnə ad','Yeni ad','Sinif','Qrup'],cl.sw.map(r=>[r.ibo,r.o.nm,r.nm,r.g,r.grp]));
+      if(cl.nw.length)h+='<p><b>Yeni nömrələr:</b></p>'+t(['İş nömrəsi','Ad','Sinif','Qrup'],cl.nw.map(r=>[r.ibo,r.nm,r.g,r.grp]));
+      if(cl.fx.length)h+='<p><b>Düzəlişlər (nəticələr qalır):</b></p>'+t(['İş nömrəsi','Köhnə ad','Yeni ad','Köhnə qrup','Yeni qrup'],cl.fx.map(r=>[r.ibo,r.o.nm,r.nm,r.o.grp||'',r.grp]));
+      $('mi-rsum').innerHTML=h;
+      const ch=cl.nw.length+cl.fx.length+cl.sw.length;
+      if(R.err.length)say('mi-rmsg','Cədvəldə xətalar var. Düzəldib yenidən yükləyin.');
+      else if(!ch)say('mi-rmsg','Siyahı saytdakı ilə eynidir, yazmaq lazım deyil.',true);
+      else{say('mi-rmsg','Yoxlandı. Yuxarıdakı dəyişiklikləri yoxlayıb "Siyahını yaz" düyməsini basın.',true);$('mi-rpub').disabled=false}
+    }catch(e){say('mi-rmsg','Fayl oxunmadı: '+String((e&&e.message)||e).slice(0,160))}
+  }
+  async function miRpPub(){
+    const R=MI.rp;
+    if(!R||MI.busy)return;
+    MI.busy=true;
+    $('mi-rpub').disabled=true;
+    say('mi-rmsg','Yazılır...',true);
+    try{
+      const ops=[],ex=R.ex;
+      const row=r=>({nm:r.nm,k:r.k,g:r.g,grp:r.grp,t:serverTimestamp()});
+      const absd=(e,r)=>['set',doc(db,'msr',e.id+'_'+r.ibo),{ex:e.id,ti:e.ti,ibo:r.ibo,nm:r.nm,g:r.g,grp:r.grp,abs:true,t:serverTimestamp()}];
+      R.nw.forEach(r=>{ops.push(['set',doc(db,'msroster',r.ibo),row(r)]);ex.forEach(e=>ops.push(absd(e,r)))});
+      for(const r of R.fx){
+        ops.push(['set',doc(db,'msroster',r.ibo),row(r)]);
+        (await getDocs(query(collection(db,'msr'),where('ibo','==',r.ibo)))).docs.forEach(d=>ops.push(['upd',d.ref,{nm:r.nm,g:r.g,grp:r.grp}]));
+      }
+      for(const r of R.sw){
+        ops.push(['set',doc(db,'msroster',r.ibo),row(r)]);
+        const keep=new Set(ex.map(e=>e.id+'_'+r.ibo));
+        (await getDocs(query(collection(db,'msr'),where('ibo','==',r.ibo)))).docs.forEach(d=>{if(!keep.has(d.id))ops.push(['del',d.ref])});
+        ex.forEach(e=>ops.push(absd(e,r)));
+      }
+      await saCommit(ops);
+      say('mi-rmsg','Siyahı yazıldı: '+R.nw.length+' yeni nömrə, '+R.fx.length+' düzəliş, '+R.sw.length+' nömrə yeni sahibə verildi.'+(ex.length&&(R.nw.length||R.sw.length)?' Dərc olunmuş imtahanlarda bu şagirdlərə "iştirak etməyib" qeydi yazıldı.':'')+(ex.length&&R.sw.length?' "Neçə şagirddən" sayları dəyişməyib: yeniləmək üçün imtahanın nəticə faylını yenidən yükləyib dərc edin.':''),true);
+      MI.rp=null;
+      $('mi-rsum').innerHTML='';
+      await miRoster();
+    }catch(e){say('mi-rmsg',saWhy(e,'Siyahı yazılmadı'));$('mi-rpub').disabled=false}
     MI.busy=false;
   }
   async function miDel(){
@@ -6483,24 +6624,29 @@ if(!FB.apiKey){
     const d=C.docs.find(x=>x.pid===C.sel)||C.docs[C.docs.length-1],mx=d.mx||{c:22,o:5,w:3,t:100};
     const tot=mx.t||100,units=mx.c+mx.o+2*mx.w,u=tot/units;
     const tabs=C.docs.length>1?'<div class="mi-tabs">'+C.docs.map(x=>'<button type="button" class="st-btn'+(x.pid===d.pid?' on':'')+'" data-e="'+esc(x.pid)+'">'+esc(miNum(x.pid))+'</button>').join('')+'</div>':'';
+    const real=C.docs.filter(x=>!x.abs);
     const pct=Math.max(0,Math.min(100,d.tot/tot*100));
     const bx=(l,v,sub,cls)=>'<div class="mi-bx'+(cls?' '+cls:'')+'"><span>'+l+'</span><b>'+v+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</div>';
     const fm=(expr,vah,bal)=>Math.abs(vah*u-bal)<0.02?'<p class="mi-fm">Hesablama: '+expr+' = <b>'+miC(vah)+'</b> vahid × '+miF(u)+' = <b>'+miF(bal)+'</b> bal</p>':'';
     let h='<div class="card lq-sheet mi-sheet" id="mi-sheet"><div class="mi-lh"><div><div class="mi-lb">iboArt Club</div><div class="mi-lo">Tədris Mərkəzi</div></div><div class="mi-lr">İnformatika<br>sınaq imtahanı</div></div>';
     h+='<h3 class="mi-ttl">'+esc(d.ti)+'</h3>';
     h+='<div class="mi-who"><div><span>Şagirdin adı, soyadı</span><b>'+esc(d.nm)+'</b></div><div><span>İş nömrəsi</span><b>'+esc(d.ibo)+'</b></div><div><span>Sinif</span><b>'+lqGr(d.g)+' sinif</b></div>'+(d.grp?'<div><span>Qrup</span><b>'+esc(d.grp)+'</b></div>':'')+'</div>'+tabs;
+    if(d.abs){
+      h+='<div class="mi-abs"><b>Siz bu imtahanda iştirak etməmisiniz.</b><span>Bu imtahan üzrə adınıza nəticə yoxdur.'+(real.length?' Digər imtahanların nəticələrinə yuxarıdakı bölmələrdən baxa bilərsiniz.':'')+'</span></div>';
+    }else{
     h+='<h4 class="mi-h">1. Variantlı (qapalı) suallar <small>'+mx.c+' sual</small></h4><div class="mi-gr">'+bx('Düz cavab',miC(d.cc),'/ '+mx.c,'ok')+bx('Yanlış cavab',miC(d.cw),'hər biri düzün ¼ hissəsini aparır','bad')+bx('Boş (cavabsız)',miC(d.cb),'bal gətirmir, bal aparmır')+bx('Qapalı bal',miF(d.qb),'','sc')+'</div>'+fm('('+miC(d.cc)+' − '+miC(d.cw)+' ÷ 4)',d.cc-d.cw/4,d.qb);
     h+='<h4 class="mi-h">2. Açıq və yazılı suallar <small>'+mx.o+' açıq + '+mx.w+' yazılı sual</small></h4><div class="mi-gr">'+bx('Açıq düz',miC(d.oc),'/ '+mx.o,'ok')+bx('Açıq düz olmayan',miC(Math.max(0,mx.o-d.oc)),'səhv və ya boş buraxılan','bad')+bx('Yazılı düz',miC(d.wr),'/ '+mx.w+' · hər biri 2 vahid','ok')+bx('Açıq bal',miF(d.ob),'','sc')+'</div>'+fm('('+miC(d.oc)+' + 2 × '+miC(d.wr)+')',d.oc+2*d.wr,d.ob);
     h+='<div class="mi-sum"><div><span>Qapalı bal</span><b>'+miF(d.qb)+'</b></div><i>+</i><div><span>Açıq bal</span><b>'+miF(d.ob)+'</b></div><i>=</i><div class="tt"><span>Yekun bal</span><b>'+miF(d.tot)+'</b><small>/ '+tot+'</small></div></div><div class="mi-bar"><i style="width:'+pct.toFixed(1)+'%"></i></div>';
     if(d.rk)h+='<p class="lq-rk"><span>Ümumi sıralamada <b>'+lqOrd(d.rk)+' yer</b> ('+d.rn+' şagirddən)</span><span>'+lqGr(d.g)+' siniflər arasında <b>'+lqOrd(d.rg)+' yer</b> ('+d.rgn+' şagirddən)</span></p>';
     h+='<p class="mi-nt"><b>Bal necə hesablanır?</b> İmtahan '+units+' vahiddən ibarətdir: '+mx.c+' variantlı sual (hər biri 1 vahid), '+mx.o+' açıq sual (hər biri 1 vahid) və '+mx.w+' yazılı sual (hər biri 2 vahid, qismən bal verilə bilər). 1 vahid = '+tot+' ÷ '+units+' = '+miF(u)+' bal. Variantlı suallarda hər yanlış cavab düz cavabın dörddə birini götürür, boş qalan sual isə nə bal gətirir, nə də bal aparır.</p>';
-    if(C.docs.length>1){
+    }
+    if(real.length>1){
       h+='<h4 class="mi-h">İmtahanların müqayisəsi</h4><div class="lq-w"><table class="lq-ct mi-ct"><tr><th>İmtahan</th><th>Düz</th><th>Yanlış</th><th>Boş</th><th>Açıq</th><th>Yazılı</th><th>Qapalı bal</th><th>Açıq bal</th><th>Yekun bal</th><th>Yer</th><th>Dəyişmə</th></tr>'
-        +C.docs.map((x,i)=>{
-          const df=i?x.tot-C.docs[i-1].tot:null;
+        +real.map((x,i)=>{
+          const df=i?x.tot-real[i-1].tot:null;
           return '<tr'+(x.pid===d.pid?' class="mi-cur"':'')+'><td>'+esc(miNum(x.pid))+'</td><td>'+miC(x.cc)+'</td><td>'+miC(x.cw)+'</td><td>'+miC(x.cb)+'</td><td>'+miC(x.oc)+'</td><td>'+miC(x.wr)+'</td><td>'+miF(x.qb)+'</td><td>'+miF(x.ob)+'</td><td><b>'+miF(x.tot)+'</b></td><td>'+(x.rk?x.rk+'/'+x.rn:'—')+'</td><td>'+(df===null?'—':'<span class="'+(df>0.005?'lq-p':df<-0.005?'lq-m':'')+'">'+(df>0.005?'▲ +':df<-0.005?'▼ −':'')+miF(Math.abs(df))+'</span>')+'</td></tr>';
         }).join('')+'</table></div>'
-        +'<div class="mi-bars">'+C.docs.map(x=>'<div class="mi-br"><span>'+esc(miNum(x.pid))+'</span><div class="mi-bar"><i style="width:'+Math.max(0,Math.min(100,x.tot/((x.mx||{}).t||100)*100)).toFixed(1)+'%"></i></div><b>'+miF(x.tot)+'</b></div>').join('')+'</div>';
+        +'<div class="mi-bars">'+real.map(x=>'<div class="mi-br"><span>'+esc(miNum(x.pid))+'</span><div class="mi-bar"><i style="width:'+Math.max(0,Math.min(100,x.tot/((x.mx||{}).t||100)*100)).toFixed(1)+'%"></i></div><b>'+miF(x.tot)+'</b></div>').join('')+'</div>';
     }
     h+='<p class="lq-ft">iboArt Club Tədris Mərkəzi · Bakı şəhəri, Elmlər m/s yaxınlığı, Hüseyn Cavid prospekti 253-cü məhəllə · 055 318 19 29</p><div class="lq-pr"><button class="st-btn" type="button" id="mi-print">Çap et / PDF kimi saxla</button> <button class="st-btn" type="button" id="mi-open">Ayrı səhifədə aç</button></div></div>';
     $('mi-res').innerHTML=h;
@@ -6524,9 +6670,11 @@ if(!FB.apiKey){
   $('mi-adm').addEventListener('change',e=>{
     if(e.target.id==='mi-aex')miAdmFill();
     const k=e.target.dataset&&e.target.dataset.mi;
-    if(k&&MI.plan){const it=MI.plan.items.find(i=>i.k===k);if(it){it.sel=e.target.value;miSum()}}
+    if(k&&MI.plan){const it=MI.plan.items.find(i=>i.k===k),v=e.target.value;if(it){it.skip=v==='-';it.sel=v==='-'||v==='+'?'':v;miSum()}}
   });
   $('mi-acalc').onclick=miCalc;
+  $('mi-rcalc').onclick=miRpCalc;
+  $('mi-rpub').onclick=function(){const n=MI.rp?MI.rp.sw.length:0;n?saSure(this,'Əminsiniz? '+n+' iş nömrəsi başqa şagirdə veriləcək, köhnə nəticələr silinəcək',miRpPub):miRpPub()};
   $('mi-apub').onclick=miPub;
   $('mi-acsv').onclick=miCsv;
   $('mi-adel').onclick=function(){saSure(this,'Əminsiniz? Bu imtahanın nəticələri silinəcək',miDel)};
