@@ -109,7 +109,7 @@ footer p{margin:0}
 .opt input{display:inline-block;width:auto;margin:0 8px 0 0}
 .steps{margin:0 0 18px;padding-left:20px}
 .gap{margin-top:14px}
-@media print{body *{visibility:hidden}#ticket,#ticket *{visibility:visible}#ticket{position:absolute;left:0;top:0;width:100%}}
+@media print{body *{visibility:hidden}#ticket,#ticket *,#lq-sheet,#lq-sheet *{visibility:visible}#ticket,#lq-sheet{position:absolute;left:0;top:0;width:100%}}
 .hero .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .call.alt{background:transparent;color:#fff;border:2px solid var(--gold)}
 .g{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:8px 0}
@@ -456,6 +456,33 @@ table.st{border-collapse:collapse;width:100%;font-size:.84rem}
 /* ===== SINAQ ƏLDƏ ET =====
    kartlar, suallar, nəticə, admin cədvəlləri, PDF və cavab vərəqi */
 .yq-row.eq{grid-template-columns:1fr 1fr}
+.lq-find{display:grid;gap:12px;max-width:420px}
+.lq-find label,.lq-adm label{display:grid;gap:4px;font-weight:600;font-size:.9rem}
+.lq-find input,.lq-find select{padding:10px;font:inherit;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.lq-adm{margin-top:22px}
+.lq-adm summary{cursor:pointer;font-weight:700}
+.lq-sheet{margin-top:16px;padding:14px;overflow:hidden}
+.lq-h{text-align:center;margin:0 0 10px;font-size:1.05rem}
+.lq-hd{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;font-size:.95rem}
+.lq-mt{font-size:.85rem;margin:6px 0 2px}
+.lq-nt{font-size:.78rem;color:var(--muted);margin:2px 0 8px}
+.lq-sub{border-top:1px solid var(--line);padding:10px 0}
+.lq-sub h4{margin:10px 0 2px;font-size:.9rem}
+.lq-w{overflow-x:auto}
+.lq-t{border-collapse:collapse;font-size:clamp(9.5px,2.6vw,13px);min-width:100%}
+.lq-t th{text-align:left;font-style:italic;font-weight:600;white-space:nowrap;padding:3px 6px 3px 0}
+.lq-t td{text-align:center;padding:3px 2px;min-width:1.15em}
+.lq-p{color:#0a7a37;font-weight:700}
+.lq-m{color:#c0262d;font-weight:700}
+.lq-st{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.85rem;margin-top:10px}
+.lq-fn{flex-basis:100%;font-size:.95rem}
+.lq-w+.lq-w{margin-top:6px}
+.lq-tot{border-top:1px solid var(--line);text-align:center;font-size:1.5rem;padding:12px 0 6px}
+.lq-ft{text-align:center;font-size:.85rem;color:var(--muted);margin:4px 0}
+.lq-pr{text-align:right}
+.lq-ct{border-collapse:collapse;font-size:.85rem;margin:8px 0}
+.lq-ct th,.lq-ct td{border:1px solid var(--line);padding:4px 8px;text-align:center}
+@media print{.lq-pr{display:none!important}}
 @media(max-width:520px){.yq-row.eq{grid-template-columns:1fr}}
 .sq-card{margin:12px 0}
 .sq-card h3{margin:0 0 6px}
@@ -667,6 +694,7 @@ table.st{border-collapse:collapse;width:100%;font-size:.84rem}
           <ul class="sub">
             <li><a href="#results">Sınaq imtahanı nəticələri</a></li>
             <li><a href="#alumni">Qəbul imtahan nəticələri</a></li>
+            <li><a href="#lqt">Lisey LQT nəticələri</a></li>
           </ul>
         </li>
         <!-- ===== MENYU BƏNDİ: Müəllimlər ===== bölmə #teachers -->
@@ -742,6 +770,7 @@ table.st{border-collapse:collapse;width:100%;font-size:.84rem}
       <a class="ht" href="#news"><span class="hi"><svg class="i"><use href="#i-news"/></svg></span><b>Elan və xəbərlər</b><small>Elanlar və mərkəzdən xəbərlər</small></a>
       <a class="ht" href="#results"><span class="hi"><svg class="i"><use href="#i-results"/></svg></span><b>Sınaq nəticələri</b><small>İmtahanların Top 5-i</small></a>
       <a class="ht" href="#alumni"><span class="hi"><svg class="i"><use href="#i-alumni"/></svg></span><b>Qəbul imtahan nəticələri</b><small>İllər üzrə məzunlarımızın nəticələri</small></a>
+      <a class="ht" href="#lqt"><span class="hi"><svg class="i"><use href="#i-results"/></svg></span><b>LQT nəticələri</b><small>İş nömrəsi ilə lisey LQT nəticən</small></a>
       <a class="ht" href="#teachers"><span class="hi"><svg class="i"><use href="#i-teachers"/></svg></span><b>Müəllimlər</b><small>Komandamızla tanış ol</small></a>
       <a class="ht" href="#sinaq"><span class="hi"><svg class="i"><use href="#i-exam"/></svg></span><b>Sınaq əldə et</b><small>Pulsuz və ödənişli onlayn sınaqlar</small></a>
       <a class="ht" href="#yaris"><span class="hi"><svg class="i"><use href="#i-yaris"/></svg></span><b>Onlayn yarış</b><small>Canlı quiz yarışı</small></a>
@@ -1173,6 +1202,38 @@ table.st{border-collapse:collapse;width:100%;font-size:.84rem}
       <div id="ms-inbox"></div>
     </div>
   </section>
+  <section id="lqt" class="page">
+    <h2>LQT nəticələri</h2>
+    <p class="muted">Akademik Zərifə Əliyeva adına lisey. İş nömrənizi yazın, LQT imtahanının nəticəsi cavab vərəqinizlə birlikdə açılacaq.</p>
+    <div class="card lq-find">
+      <label id="lq-exw" hidden>İmtahan<select id="lq-ex"></select></label>
+      <label>İş nömrəsi<input type="text" id="lq-n" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="məs. 3011"></label>
+      <button class="submit-btn" id="lq-go" type="button" disabled>Nəticəni göstər</button>
+      <p id="lq-msg" class="muted" role="status"></p>
+    </div>
+    <div id="lq-res"></div>
+    <details class="card lq-adm" id="lq-adm" hidden>
+      <summary>Admin: nəticələri yüklə</summary>
+      <p class="muted sq-h">Optik oxucunun TXT faylını, rassadkanı (xlsx) və cavab açarlarını verin. Sayt hər şagirdin balını hesablayıb dərc edir. Fayllar özü yüklənmir, yalnız hesablanmış nəticələr Firebase-ə yazılır.</p>
+      <div class="yq-form">
+        <div class="yq-row eq">
+          <label>Mövcud imtahan<select id="lq-asel"><option value="">Yeni imtahan</option></select></label>
+          <label>İmtahanın kodu<input type="text" id="lq-aex" maxlength="20" autocomplete="off" autocapitalize="off" placeholder="məs. lqt1"></label>
+        </div>
+        <label class="ms-fl">Başlıq (şagird görəcək)<input type="text" id="lq-ati" maxlength="150" autocomplete="off"></label>
+        <div class="yq-row eq">
+          <label>Optik oxucunun TXT faylı<input type="file" id="lq-at" accept=".txt,text/plain"></label>
+          <label>Rassadka (xlsx, birinci vərəq)<input type="file" id="lq-ar" accept=".xlsx,.csv,.tsv,.txt"></label>
+        </div>
+        <label class="ms-fl">Cavab açarları (hər sətir bir fənn)<textarea id="lq-ak" rows="8" spellcheck="false" autocapitalize="off"></textarea></label>
+        <p class="muted">Sətrin quruluşu: sinif|qrup|variant|fənn№ (1-3)|fənnin adı|maksimum bal|22 qapalı cavab|4 açıq cavab (aralarında ;)|uyğunluq (məs. C,A,BE). Açarı yazılmayan sinif, qrup və variantın nəticəsi dərc olunmur. Açar yerində * hər cavabı düz sayır.</p>
+        <label class="ms-ck"><input type="checkbox" id="lq-aop"> Şagirdlərə açıq et</label>
+        <div class="yq-act"><button class="st-btn" id="lq-aky" type="button">Yoxlanmış açarları qaytar</button><button class="submit-btn" id="lq-acalc" type="button">Hesabla</button><button class="submit-btn" id="lq-apub" type="button" disabled>Dərc et</button><button class="st-btn" id="lq-adel" type="button">İmtahanı sil</button></div>
+        <p id="lq-amsg" role="status"></p>
+        <div id="lq-asum"></div>
+      </div>
+    </details>
+  </section>
   <section id="users" class="page">
     <h2>Qeydiyyatdan keçənlər</h2>
     <p class="muted" id="us-off" hidden>Bu siyahı üçün Firebase qoşulmalıdır. Qoşulandan sonra bu səhifə yalnız admin üçün açılır.</p>
@@ -1329,6 +1390,7 @@ table.st{border-collapse:collapse;width:100%;font-size:.84rem}
         <li><a href="#news">Elan və xəbərlər</a></li>
         <li><a href="#results">Sınaq nəticələri</a></li>
         <li><a href="#alumni">Qəbul imtahan nəticələri</a></li>
+        <li><a href="#lqt">LQT nəticələri</a></li>
         <li><a href="#teachers">Müəllimlər</a></li>
         <li><a href="#sinaq">Sınaq əldə et</a></li>
         <li><a href="#yaris">Onlayn yarış</a></li>
@@ -1568,8 +1630,8 @@ function avatar(t,lg){return '<span class="av'+(lg?' lg':'')+'"><span>'+esc(init
 /* ===== YUXARI ZOLAQ VƏ MENYU: səhifə marşrutları =====
    Yeni səhifə əlavə etmək üçün: 1) <section id="ad" class="page"> yarat,
    2) aşağıdakı ROUTES siyahısına "ad" yaz, 3) menyuya <a href="#ad"> əlavə et. */
-var ROUTES=['hazirliq','sinaq','calc','calc-bal','calc-base','results','alumni','teachers','materials','news','about','kabinet','yaris','stat','users','mesajlar'];
-var PARENT={'calc-bal':'calc','calc-base':'calc','results':'nat','alumni':'nat','sinaq':'onl','yaris':'onl'};
+var ROUTES=['hazirliq','sinaq','calc','calc-bal','calc-base','results','alumni','teachers','materials','news','about','kabinet','yaris','stat','users','mesajlar','lqt'];
+var PARENT={'calc-bal':'calc','calc-base':'calc','results':'nat','alumni':'nat','sinaq':'onl','yaris':'onl','lqt':'nat'};
 var tb=document.getElementById('topbar'),burger=document.getElementById('burger');
 function closeMenus(){
   tb.classList.remove('open');burger.setAttribute('aria-expanded','false');
@@ -2087,7 +2149,7 @@ if(!FB.apiKey){
 
   /* ===== SAYT STATİSTİKASI (#stat): ziyarət qeydi + admin səhifəsi ===== */
   $('st-gate').hidden=false;
-  const NAMES={hazirliq:'Hazırlıq',news:'Elan və xəbərlər',results:'Sınaq nəticələri',alumni:'Qəbul imtahan nəticələri',teachers:'Müəllimlər',sinaq:'Sınaq əldə et',yaris:'Onlayn yarış',kabinet:'Kabinet',calc:'Kalkulyatorlar','calc-bal':'Bal hesablama','calc-base':'Say sistemləri',materials:'Materiallar',about:'Haqqımızda'};
+  const NAMES={lqt:'LQT nəticələri',hazirliq:'Hazırlıq',news:'Elan və xəbərlər',results:'Sınaq nəticələri',alumni:'Qəbul imtahan nəticələri',teachers:'Müəllimlər',sinaq:'Sınaq əldə et',yaris:'Onlayn yarış',kabinet:'Kabinet',calc:'Kalkulyatorlar','calc-bal':'Bal hesablama','calc-base':'Say sistemləri',materials:'Materiallar',about:'Haqqımızda'};
   const rid=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,x=>(x%36).toString(36)).join('')};
   const here=()=>{const r=location.hash.slice(1).split('?')[0];return ROUTES.indexOf(r)<0?'hazirliq':r};
   /* QADAĞA: bans/{uid} sənədində a = ümumi, y = yarış, s = sınaq, m = qrup materialları (köhnə sənədlərdə a yoxdursa ümumi sayılır) */
@@ -5352,6 +5414,375 @@ if(!FB.apiKey){
       }catch(err){$('us-msg').textContent=saWhy(err,'Alınmadı')}
     });
   });
+
+
+  /* ===== LQT NƏTİCƏLƏRİ (#lqt) =====
+     Optik oxucunun TXT faylı + rassadka (xlsx/csv) + cavab açarları brauzerdə hesablanır və lqr/{imtahan_işnömrəsi} sənədlərinə yazılır.
+     Şagird yalnız öz iş nömrəsi ilə öz sənədini oxuyur (siyahı yalnız adminə açıqdır).
+     DÜSTUR (iki nümunə vərəqlə yoxlanıb): xam = düz − səhv/4 + açıq düz + situasiya; fənn balı = xam/30 × fənnin maksimumu.
+     Açar sətri: sinif|qrup|variant|fənn nömrəsi (1-3)|fənnin adı|maksimum|22 qapalı cavab|4 açıq cavab (; ilə)|uyğunluq (C,A,BE) */
+  const LQ={u:null,adm:false,exams:[],out:[],skip:[],busy:false};
+  const LQ_KEYS0=[
+    '10|1|B|1|Riyaziyyat|150|DDEEACDDCBEBCCEBADDBAA|57;190;6;5|C,A,BE',
+    '10|1|B|2|Fizika|150|DABDEBBEEAABBECCBEDBEA|36;24;0,9;1,3|C,D,E',
+    '10|1|B|3|İnformatika|100|BADEACCBBAECADADEADEBB|2000;*;44;1204|D,E,C',
+    '11|1|B|1|Riyaziyyat|150|DABCBCDCDCAAEBBCACEEDE|4;5;140;1,5|AB,E,D',
+    '11|1|B|2|Fizika|150|BDBADDBCBADABCAAEBBDCC|15;40;400;5|B,C,E',
+    '11|1|B|3|İnformatika|100|BDDDABCEBDEEDEBCAEECAC|241;35;192;2773|CD,BE,'
+  ].join('\n');
+  const LQ_TI0='26.11.2026 tarixli LQT-1 (9-11-ci siniflər) nəticəsi';
+  const LQ_RM=['','I','II','III','IV'];
+  const LQ_BL={A:'Azərbaycan bölməsi',R:'Rus bölməsi'};
+  const LQ_GR={'8':8,'9':9,a:10,b:11};
+  const LQ_AZ={u:'Ü',e:'Ə',i:'İ',o:'Ö',g:'Ğ',c:'Ç',s:'Ş'};
+  const lqFix=s=>String(s||'').replace(/\s+/g,' ').trim().replace(/[a-z]/g,c=>LQ_AZ[c]||c.toUpperCase()).replace(/\*/g,'?');
+  const lqOn=s=>String(s||'').replace(/\s/g,'').replace(/\./g,',');
+  const lqQn=s=>String(s||'').split(',').concat(['','','']).slice(0,3).map(r=>[...r.replace(/\s/g,'').toUpperCase()].sort().join('')).join(',');
+  const lqRows3=q=>[0,5,10].map(i=>q.slice(i,i+5).replace(/\s/g,'')).join(',');
+  const lqNum=x=>String(Math.round(x*100)/100);
+
+  function lqKeys(txt){
+    const K={},err=[];
+    String(txt||'').split(/\r?\n/).forEach((ln,i)=>{
+      if(!ln.trim())return;
+      const p=ln.split('|');
+      const bad=m=>err.push((i+1)+'-ci sətir: '+m);
+      if(p.length<9)return bad('9 hissə olmalıdır (sinif|qrup|variant|fənn№|ad|maks|açıq cavablar|uyğunluq).');
+      const g=+p[0].trim(),qr=+p[1].trim(),v=p[2].trim().toUpperCase(),sl=+p[3].trim(),M=parseFloat(p[5].replace(',','.'));
+      const c=p[6].trim().toUpperCase(),o=p[7].split(';').map(x=>x.trim()),q=p[8].trim().toUpperCase();
+      if(![9,10,11].includes(g))return bad('sinif 9, 10 və ya 11 olmalıdır.');
+      if(![1,2,3,4].includes(qr))return bad('qrup 1-4 olmalıdır.');
+      if(!/^[AB]$/.test(v))return bad('variant A və ya B olmalıdır.');
+      if(![1,2,3].includes(sl))return bad('fənn nömrəsi 1, 2 və ya 3 olmalıdır.');
+      if(!(M>0))return bad('maksimum bal düzgün deyil.');
+      if(c.length!==22)return bad('qapalı cavablar 22 simvol olmalıdır (indi '+c.length+').');
+      if(o.length!==4)return bad('açıq cavablar 4 olmalıdır, aralarında ; ilə.');
+      const k=g+'|'+qr+'|'+v;
+      (K[k]=K[k]||[])[sl-1]={ad:p[4].trim(),M,c,o,q};
+    });
+    return {K,err};
+  }
+
+  function lqTxt(text){
+    const rows=[],bad=[],seen={},dup=[];
+    String(text||'').replace(/^﻿/,'').split(/\r?\n/).forEach((ln,i)=>{
+      if(!ln.trim())return;
+      const l=ln.padEnd(230),n=l.slice(26,30);
+      if(!/^\d{4}$/.test(n)){bad.push(i+1);return}
+      const subs=[35,99,163].map(b=>({c:l.slice(b,b+22),o:[0,1,2,3].map(k=>l.slice(b+22+6*k,b+28+6*k)),q:l.slice(b+46,b+61),s:l.slice(b+61,b+64)}));
+      const r={line:i+1,sur:l.slice(0,13).trim(),ad:l.slice(13,26).trim(),n,si:l[30],v:l[31].trim().toUpperCase(),qr:l[32].trim(),ck:l[33].trim(),bl:l[34].trim().toUpperCase(),subs,fill:ln.slice(35).replace(/\s/g,'').length};
+      if(seen[n]){dup.push(n);if(seen[n].fill>=r.fill)return;rows.splice(rows.indexOf(seen[n]),1)}
+      seen[n]=r;rows.push(r);
+    });
+    return {rows,bad,dup};
+  }
+
+  async function lqInflate(u8){
+    const ds=new DecompressionStream('deflate-raw'),w=ds.writable.getWriter();
+    w.write(u8);w.close();
+    return new Uint8Array(await new Response(ds.readable).arrayBuffer());
+  }
+  function lqZip(buf){
+    const u=new Uint8Array(buf),dv=new DataView(buf);
+    let e=-1;
+    for(let i=u.length-22;i>=Math.max(0,u.length-70000);i--){if(dv.getUint32(i,true)===0x06054b50){e=i;break}}
+    if(e<0)throw new Error('zip');
+    const cnt=dv.getUint16(e+10,true);
+    let p=dv.getUint32(e+16,true);
+    const out={};
+    for(let i=0;i<cnt;i++){
+      if(dv.getUint32(p,true)!==0x02014b50)break;
+      const meth=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+      const name=new TextDecoder().decode(u.subarray(p+46,p+46+nl));
+      out[name]=async()=>{
+        const s=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true),d=u.subarray(s,s+cs);
+        return meth===0?d:lqInflate(d);
+      };
+      p+=46+nl+xl+cl;
+    }
+    return out;
+  }
+  async function lqXlsx(file){
+    const z=lqZip(await file.arrayBuffer());
+    const txt=async n=>z[n]?new TextDecoder().decode(await z[n]()):'';
+    const P=new DOMParser(),xml=s=>P.parseFromString(s,'application/xml');
+    let sheet='xl/worksheets/sheet1.xml';
+    try{
+      const wb=xml(await txt('xl/workbook.xml')),rl=xml(await txt('xl/_rels/workbook.xml.rels'));
+      const sh=wb.getElementsByTagName('sheet')[0],rid=sh.getAttribute('r:id');
+      for(const r of rl.getElementsByTagName('Relationship'))if(r.getAttribute('Id')===rid){
+        const t=r.getAttribute('Target');
+        sheet=t[0]==='/'?t.slice(1):'xl/'+t.replace(/^\.\//,'');
+      }
+    }catch(e){}
+    const ss=[],sx=await txt('xl/sharedStrings.xml');
+    if(sx)for(const si of xml(sx).getElementsByTagName('si'))ss.push(Array.from(si.getElementsByTagName('t')).map(t=>t.textContent).join(''));
+    const rows=[];
+    for(const r of xml(await txt(sheet)).getElementsByTagName('row')){
+      const row=[];
+      for(const c of r.getElementsByTagName('c')){
+        let ci=0;
+        for(const ch of (c.getAttribute('r')||'').replace(/\d+/g,''))ci=ci*26+ch.charCodeAt(0)-64;
+        ci--;
+        const t=c.getAttribute('t'),v=c.getElementsByTagName('v')[0];
+        row[ci<0?row.length:ci]=t==='s'?(v?ss[+v.textContent]||'':''):t==='inlineStr'?Array.from(c.getElementsByTagName('t')).map(x=>x.textContent).join(''):(v?v.textContent:'');
+      }
+      rows.push(row);
+    }
+    return rows;
+  }
+  function lqCsv(text){
+    const ls=String(text||'').replace(/^﻿/,'').split(/\r?\n/).filter(x=>x.trim());
+    const d=ls.some(x=>x.includes('\t'))?'\t':ls.some(x=>x.includes(';'))?';':',';
+    return ls.map(x=>x.split(d).map(c=>c.replace(/^"|"$/g,'').trim()));
+  }
+  function lqRoster(rows){
+    const m=new Map();
+    let hi=-1,nI=2,aI=1,sI=3;
+    for(let i=0;i<Math.min(rows.length,15);i++){
+      const r=(rows[i]||[]).map(x=>String(x==null?'':x).toLowerCase());
+      const a=r.findIndex(x=>/iş\s*nöm|is\s*nom/.test(x));
+      if(a<0)continue;
+      hi=i;nI=a;
+      const b=r.findIndex(x=>/saa|soyad/.test(x));aI=b>=0?b:a-1;
+      const c=r.findIndex(x=>/sinif/.test(x));sI=c>=0?c:a+1;
+      break;
+    }
+    let dup=0;
+    for(let i=hi+1;i<rows.length;i++){
+      const r=rows[i]||[],n=String(r[nI]==null?'':r[nI]).trim();
+      if(!/^\d{4}$/.test(n)||!r[aI])continue;
+      if(m.has(n)){dup++;continue}
+      m.set(n,{ad:String(r[aI]).replace(/\s+/g,' ').trim(),sn:String(r[sI]==null?'':r[sI]).replace(/\s+/g,' ').trim()});
+    }
+    return {m,dup,hdr:hi>=0};
+  }
+
+  function lqScore(r,ks,ex,ti,ro){
+    let sum=0;
+    const s=ks.map((k,i)=>{
+      const u=r.subs[i];
+      let cc=0,cw=0,oc=0,ow=0,m='',a='',om='';
+      for(let j=0;j<22;j++){
+        const x=u.c[j]||' ';
+        a+=x;
+        if(x===' '){m+='.';continue}
+        if(k.c[j]==='*'||x===k.c[j]){cc++;m+='+'}else{cw++;m+='-'}
+      }
+      const oa=[];
+      for(let j=0;j<4;j++){
+        const x=lqOn(u.o[j]);
+        oa.push(x);
+        if(!x){om+='.';continue}
+        if(k.o[j]==='*'||x===lqOn(k.o[j])){oc++;om+='+'}else{ow++;om+='-'}
+      }
+      const qa=lqRows3(u.q);
+      if(qa.replace(/,/g,'')===''){om+='.'}
+      else if(k.q==='*'||lqQn(qa)===lqQn(k.q)){oc++;om+='+'}
+      else{ow++;om+='-'}
+      const st=[0,1,2].map(j=>{const c=u.s[j];return c==='1'||c==='2'?+c:0});
+      const S=st.reduce((x,y)=>x+y/2,0);
+      const raw=cc-cw/4+oc+S;
+      sum+=k.M*raw/30;
+      return {ad:k.ad,M:k.M,k:k.c,a,m,ok:k.o,oa,om,qk:k.q,qa,st,cc,cw,oc,ow,S,bal:Math.round(k.M*raw/30*100)/100};
+    });
+    return {ex,ti,n:r.n,nm:ro?ro.ad:lqFix(r.sur+' '+r.ad),sn:ro?ro.sn:'',g:LQ_GR[r.si],qr:+r.qr,v:r.v||'A',bl:r.bl,ck:r.ck,s,tot:Math.round(sum),t:serverTimestamp()};
+  }
+
+  function lqSheet(d){
+    const mk=c=>c==='+'?'<td class="lq-p">+</td>':c==='-'?'<td class="lq-m">−</td>':'<td></td>';
+    const sh=x=>String(x==null?'':x).replace(/\*/g,'#');
+    const sit=c=>c===2?'1+':c===1?'0.5+':'';
+    const sub=(x,i)=>{
+      const b=1+30*i;
+      const half=(f,e)=>{
+        let t1='<tr><th>Suallar</th>',t2='<tr><th>Düzgün cavab</th>',t3='<tr><th>Sizin cavabınız</th>',t4='<tr><th>Nəticə</th>';
+        for(let j=f;j<e;j++){
+          t1+='<td>'+(b+j)+'</td>';
+          t2+='<td>'+esc(x.k[j])+'</td>';
+          t3+='<td>'+esc(sh(x.a[j]).trim())+'</td>';
+          t4+=mk(x.m[j]);
+        }
+        return '<table class="lq-t">'+t1+'</tr>'+t2+'</tr>'+t3+'</tr>'+t4+'</tr></table>';
+      };
+      let o1='<tr><th>Suallar</th>',o2='<tr><th>Düzgün cavab</th>',o3='<tr><th>Sizin cavabınız</th>',o4='<tr><th>Nəticə</th>';
+      for(let j=0;j<4;j++){
+        o1+='<td>'+(b+22+j)+'</td>';
+        o2+='<td>'+esc(x.ok[j])+'</td>';
+        o3+='<td>'+esc(sh(x.oa[j]))+'</td>';
+        o4+=mk(x.om[j]);
+      }
+      o1+='<td>'+(b+26)+'</td>';
+      o2+='<td>'+esc(x.qk)+'</td>';
+      o3+='<td>'+esc(sh(x.qa).replace(/^,+$/,''))+'</td>';
+      o4+=mk(x.om[4]);
+      for(let j=0;j<3;j++){
+        o1+='<td>'+(b+27+j)+'</td>';
+        o2+='<td></td>';
+        o3+='<td></td>';
+        o4+=x.st[j]?'<td class="lq-p">'+sit(x.st[j])+'</td>':'<td></td>';
+      }
+      return '<div class="lq-sub"><div class="lq-w">'+half(0,11)+'</div><div class="lq-w">'+half(11,22)+'</div>'
+        +'<h4>Açıq suallar</h4><div class="lq-w"><table class="lq-t">'+o1+'</tr>'+o2+'</tr>'+o3+'</tr>'+o4+'</tr></table></div>'
+        +'<div class="lq-st"><span class="lq-fn">Fənnin adı: <b>'+esc(x.ad)+'</b></span><span>Qapalı düz: <b>'+x.cc+'</b></span><span>Qapalı səhv: <b>'+x.cw+'</b></span><span>Açıq düz: <b>'+x.oc+'</b></span><span>Açıq səhv: <b>'+x.ow+'</b></span><span>Situasiya: <b>'+lqNum(x.S)+'</b></span><span>Bal: <b>'+x.bal.toFixed(2)+'</b></span></div></div>';
+    };
+    const meta=[d.sn?'Sinif: <b>'+esc(d.sn)+'</b>':'',d.bl&&LQ_BL[d.bl]?'Bölmə: <b>'+LQ_BL[d.bl]+'</b>':'','Variant: <b>'+esc(d.v)+' variantı</b>',LQ_RM[d.qr]?'<b>'+LQ_RM[d.qr]+' qrup</b>':'',d.ck?'Cins: <b>'+esc(d.ck)+'</b>':''].filter(Boolean).join(' · ');
+    return '<div class="card lq-sheet" id="lq-sheet"><h3 class="lq-h">'+esc(d.ti||'LQT nəticəsi')+'</h3><div class="lq-hd"><b>'+esc(d.nm)+'</b><span>İş nömrəsi: <b>'+esc(d.n)+'</b></span></div><p class="lq-mt">'+meta+'</p><p class="lq-nt">Qeyd: # simvolu imtahançının səhv kodlaşdırma apardığını bildirir.</p>'
+      +d.s.map(sub).join('')+'<div class="lq-tot">Ümumi bal: <b>'+d.tot+'</b></div><p class="lq-ft">Akademik Zərifə Əliyeva adına lisey</p><div class="lq-pr"><button class="st-btn" type="button" id="lq-print">Çap et</button></div></div>';
+  }
+
+  async function lqExams(){
+    try{
+      const s=await getDocs(collection(db,'lqpub'));
+      LQ.exams=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.op||LQ.adm).sort((a,b)=>saMs(b.ts)-saMs(a.ts));
+    }catch(e){LQ.exams=[]}
+    const sel=$('lq-ex'),old=sel.value;
+    sel.innerHTML=LQ.exams.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.ti||x.id)+(x.op?'':' (hələ gizlidir)')+'</option>').join('');
+    if(LQ.exams.some(x=>x.id===old))sel.value=old;
+    $('lq-exw').hidden=LQ.exams.length<2;
+    $('lq-go').disabled=!LQ.exams.length;
+    $('lq-msg').textContent=LQ.exams.length?'':'Hələ nəticə dərc olunmayıb.';
+    const as=$('lq-asel');
+    if(as){
+      const cur=as.value;
+      as.innerHTML='<option value="">Yeni imtahan</option>'+LQ.exams.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.id)+' · '+esc(x.ti||'')+'</option>').join('');
+      as.value=LQ.exams.some(x=>x.id===cur)?cur:'';
+    }
+  }
+  async function lqFind(){
+    const n=$('lq-n').value.trim(),ex=$('lq-ex').value;
+    $('lq-res').innerHTML='';
+    if(!/^\d{4}$/.test(n)){$('lq-msg').textContent='İş nömrəsi 4 rəqəmdən ibarətdir, məsələn 3011.';return}
+    if(!ex){$('lq-msg').textContent='Hələ nəticə dərc olunmayıb.';return}
+    $('lq-msg').textContent='Axtarılır...';
+    try{
+      const s=await getDoc(doc(db,'lqr',ex+'_'+n));
+      if(!s.exists()){$('lq-msg').textContent='Bu iş nömrəsi ilə nəticə tapılmadı. Nömrəni yoxlayın. Nəticəniz hələ hazır olmaya bilər.';return}
+      $('lq-msg').textContent='';
+      $('lq-res').innerHTML=lqSheet(s.data());
+    }catch(e){$('lq-msg').textContent='Nəticə yüklənmədi. İnterneti yoxlayıb yenidən cəhd edin.'}
+  }
+  function lqGate(){
+    $('lq-adm').hidden=!LQ.adm;
+    if(here()==='lqt')lqExams();
+  }
+  $('lq-go').onclick=lqFind;
+  $('lq-n').addEventListener('keydown',e=>{if(e.key==='Enter')lqFind()});
+  $('lq-n').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,4)});
+  $('lqt').addEventListener('click',e=>{if(e.target.id==='lq-print')window.print()});
+
+  /* admin */
+  const lqRead=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsText(f)});
+  const lqId=()=>$('lq-aex').value.trim().toLowerCase();
+  async function lqLoadEx(){
+    const id=$('lq-asel').value;
+    $('lq-asum').innerHTML='';
+    LQ.out=[];LQ.skip=[];
+    $('lq-apub').disabled=true;
+    if(!id){$('lq-aex').value='';$('lq-ati').value=LQ_TI0;$('lq-aop').checked=false;$('lq-ak').value=LQ_KEYS0;$('lq-aex').disabled=false;return}
+    $('lq-aex').value=id;
+    $('lq-aex').disabled=true;
+    const x=LQ.exams.find(e=>e.id===id)||{};
+    $('lq-ati').value=x.ti||'';
+    $('lq-aop').checked=!!x.op;
+    try{const k=await getDoc(doc(db,'lqkeys',id));$('lq-ak').value=k.exists()?k.data().txt:LQ_KEYS0}catch(e){$('lq-ak').value=LQ_KEYS0}
+  }
+  async function lqCalc(){
+    const id=lqId();
+    if(!/^[a-z0-9-]{2,20}$/.test(id)){say('lq-amsg','İmtahanın kodu 2-20 simvol olmalıdır: kiçik latın hərfləri, rəqəm və tire (məs. lqt1).');return}
+    const ft=$('lq-at').files[0];
+    if(!ft){say('lq-amsg','Optik oxucunun TXT faylını seçin.');return}
+    say('lq-amsg','Hesablanır...',true);
+    $('lq-asum').innerHTML='';
+    try{
+      const ks=lqKeys($('lq-ak').value);
+      const T=lqTxt(await lqRead(ft));
+      let R=null,rinfo='Rassadka seçilməyib: adlar optik oxucudan götürüləcək (Ə, Ü, İ... hərfləri bərpa olunur), sinif göstərilməyəcək.';
+      const fr=$('lq-ar').files[0];
+      if(fr){
+        const rows=/\.xlsx$/i.test(fr.name)?await lqXlsx(fr):lqCsv(await lqRead(fr));
+        R=lqRoster(rows);
+        rinfo='Rassadka: '+R.m.size+' şagird oxundu'+(R.hdr?'':' (başlıq sətri tapılmadı, sütunlar sıra ilə götürüldü)')+(R.dup?', '+R.dup+' təkrar iş nömrəsi atlandı':'')+'.';
+      }
+      const ti=$('lq-ati').value.trim()||LQ_TI0;
+      const combos={},out=[],skip=[],warn=[];
+      T.rows.forEach(r=>{
+        const g=LQ_GR[r.si],qr=+r.qr;
+        let v=r.v;
+        if(!v&&g===9)v='A';
+        const ck=g+'|'+qr+'|'+v;
+        const c=combos[ck]=combos[ck]||{g,qr,v,n:0,ok:0,miss:[]};
+        c.n++;
+        if(!g||![1,2,3,4].includes(qr)||!/^[AB]$/.test(v)){skip.push({n:r.n,why:'sinif/qrup/variant oxunmayıb'});return}
+        const k=ks.K[ck];
+        const miss=[0,1,2].filter(i=>!(k&&k[i]));
+        if(miss.length){skip.push({n:r.n,why:'açar yoxdur',ck});miss.forEach(i=>{if(!c.miss.includes(i+1))c.miss.push(i+1)});return}
+        const ro=R&&R.m.get(r.n);
+        if(R&&!ro)warn.push(r.n+' ('+lqFix(r.sur+' '+r.ad)+') rassadkada yoxdur');
+        else if(ro&&ro.sn&&parseInt(ro.sn)!==g)warn.push(r.n+' ('+ro.ad+'): rassadkada sinif '+ro.sn+', cavab vərəqində '+g);
+        c.ok++;
+        out.push(lqScore({...r,v},k,id,ti,ro));
+      });
+      LQ.out=out;LQ.skip=skip;
+      const cs=Object.values(combos).sort((a,b)=>a.g-b.g||a.qr-b.qr||a.v.localeCompare(b.v));
+      let h='<p><b>TXT:</b> '+T.rows.length+' şagird oxundu'+(T.bad.length?', '+T.bad.length+' sətir atlandı (iş nömrəsi oxunmadı)':'')+(T.dup.length?', təkrar iş nömrəsi: '+esc(T.dup.join(', ')):'')+'.<br>'+esc(rinfo)+'</p>';
+      if(ks.err.length)h+='<p class="err">Açarlarda xəta var:<br>'+ks.err.map(esc).join('<br>')+'</p>';
+      h+='<div class="lq-w"><table class="lq-ct"><tr><th>Sinif</th><th>Qrup</th><th>Variant</th><th>Şagird</th><th>Hesablandı</th><th>Açar</th></tr>'
+        +cs.map(c=>'<tr><td>'+(c.g||'?')+'</td><td>'+(LQ_RM[c.qr]||'?')+'</td><td>'+esc(c.v||'?')+'</td><td>'+c.n+'</td><td>'+c.ok+'</td><td>'+(c.miss.length?'<span class="err">yoxdur (fənn '+c.miss.join(', ')+')</span>':'✓')+'</td></tr>').join('')+'</table></div>';
+      h+='<p><b>Dərc olunacaq: '+out.length+'</b> şagird. Açarı olmadığı üçün hələlik buraxılan: <b>'+skip.length+'</b>.</p>';
+      if(warn.length)h+='<details><summary>Xəbərdarlıqlar ('+warn.length+')</summary><p class="muted">'+warn.slice(0,60).map(esc).join('<br>')+(warn.length>60?'<br>...':'')+'</p></details>';
+      $('lq-asum').innerHTML=h;
+      $('lq-apub').disabled=!out.length;
+      say('lq-amsg',out.length?'Hesablandı. Yoxlayıb "Dərc et" düyməsini basın.':'Dərc ediləcək şagird yoxdur. Açarları yoxlayın.',!!out.length);
+    }catch(e){say('lq-amsg','Fayl oxunmadı: '+String((e&&e.message)||e).slice(0,150))}
+  }
+  async function lqPub(){
+    const id=lqId();
+    if(!LQ.out.length||LQ.busy)return;
+    LQ.busy=true;
+    $('lq-apub').disabled=true;
+    say('lq-amsg','Yazılır...',true);
+    try{
+      const ti=$('lq-ati').value.trim()||LQ_TI0;
+      const ops=LQ.out.map(d=>['set',doc(db,'lqr',id+'_'+d.n),{...d,ti}]);
+      ops.push(['set',doc(db,'lqkeys',id),{txt:$('lq-ak').value,t:serverTimestamp()}]);
+      ops.push(['set',doc(db,'lqpub',id),{ti,op:$('lq-aop').checked,n:LQ.out.length,ts:serverTimestamp()}]);
+      await saCommit(ops);
+      say('lq-amsg',LQ.out.length+' şagirdin nəticəsi dərc olundu'+($('lq-aop').checked?'. Şagirdlər artıq baxa bilər.':', amma imtahan hələ gizlidir: "Şagirdlərə açıq et" qutusunu işarələyib yenidən dərc edin.'),true);
+      lqExams();
+    }catch(e){say('lq-amsg',saWhy(e,'Dərc olunmadı'))}
+    LQ.busy=false;
+    $('lq-apub').disabled=!LQ.out.length;
+  }
+  async function lqDel(){
+    const id=lqId();
+    if(!id||$('lq-aex').disabled===false)return;
+    try{
+      say('lq-amsg','Silinir...',true);
+      const s=await getDocs(query(collection(db,'lqr'),where('ex','==',id)));
+      const ops=s.docs.map(d=>['del',d.ref]);
+      ops.push(['del',doc(db,'lqkeys',id)],['del',doc(db,'lqpub',id)]);
+      await saCommit(ops);
+      say('lq-amsg','İmtahan silindi.',true);
+      $('lq-asel').value='';
+      await lqExams();
+      lqLoadEx();
+    }catch(e){say('lq-amsg',saWhy(e,'Silinmədi'))}
+  }
+  $('lq-asel').onchange=lqLoadEx;
+  $('lq-acalc').onclick=lqCalc;
+  $('lq-apub').onclick=lqPub;
+  $('lq-adel').onclick=function(){if(!$('lq-asel').value){say('lq-amsg','Silmək üçün əvvəlcə siyahıdan imtahanı seçin.');return}saSure(this,'Əminsiniz? Bütün nəticələr silinəcək',lqDel)};
+  $('lq-aky').onclick=()=>{$('lq-ak').value=LQ_KEYS0};
+  $('lq-ak').value=LQ_KEYS0;
+  $('lq-ati').value=LQ_TI0;
+  onAuthStateChanged(auth,async u=>{
+    LQ.u=u;LQ.adm=false;
+    if(u){try{LQ.adm=(await getDoc(doc(db,'admins',u.uid))).exists()}catch(e){}}
+    lqGate();
+  });
+  addEventListener('hashchange',()=>{if(here()==='lqt')lqExams()});
+  if(here()==='lqt')lqExams();
 
 }
 </script>
