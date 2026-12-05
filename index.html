@@ -1138,7 +1138,8 @@ html.pr-on,html.pr-on body{background:#fff!important}
           <p class="muted" id="lq-arinfo"></p>
           <label class="ms-fl">Cavab açarları (hər sətir bir fənn)<textarea id="lq-ak" rows="14" spellcheck="false" autocapitalize="off"></textarea></label>
           <p class="muted">Sətrin quruluşu: sinif|qrup|variant|fənn№ (1-3)|fənnin adı|maksimum bal|22 qapalı cavab|4 açıq cavab (aralarında ;)|uyğunluq (məs. C,A,BE)|bölmə (istəyə görə). Variant yalnız 10-11-ci sinif I qrupda A və ya B-dir, qalanlarında * yazın. Sonuncu hissə boşdursa açar həm Azərbaycan (A), həm Rus (R) bölməsinə aiddir. Açarı yazılmayan sinif, qrup və variantın nəticəsi dərc olunmur. Açar yerində * olan sual hamının xeyrinə düz sayılır (boş cavab da).</p>
-          <label class="ms-ck"><input type="checkbox" id="lq-aloose"> Açıq cavabda rəqəm siyahısı üçün vergülü nəzərə alma (açar 1,3 olanda 13 də düz sayılır; Riyaziyyatda və ondalıq açarlarda (1,5; 16,8) vergül mütləq nəzərə alınır)</label>
+          <input type="checkbox" id="lq-aloose" hidden>
+          <p class="muted">Açıq cavablarda vergül məktəb qaydası ilə mütləq nəzərə alınır: açar 1,3 olanda şagird 13 yazıbsa, cavab səhv sayılır.</p>
           <p class="muted">Mövcud imtahana düzəliş: yuxarıdakı siyahıdan imtahanı seçin, açarları dəyişin, fayl seçmədən "Hesabla" və "Dərc et" basın. Saxlanmış cavablar yenidən hesablanır, TXT yenidən lazım deyil. Yeni imtahan (məs. lqt2) üçün açarları öz imtahanınıza uyğun yazın, LQT-1-in açarlarını saxlamayın.</p>
           <label class="ms-ck"><input type="checkbox" id="lq-aop"> Şagirdlərə açıq et</label>
           <div class="yq-act"><button class="st-btn" id="lq-aky" type="button">LQT-1 açarlarını (tam siyahı) yüklə</button><button class="submit-btn" id="lq-acalc" type="button">Hesabla</button><button class="submit-btn" id="lq-apub" type="button" disabled>Dərc et</button><button class="st-btn" id="lq-adel" type="button">İmtahanı sil</button></div>
@@ -6072,8 +6073,8 @@ if(!FB.apiKey){
     const x=LQ.exams.find(e=>e.id===id)||{};
     $('lq-ati').value=x.ti||'';
     $('lq-aop').checked=!!x.op;
-    try{const k=await getDoc(doc(db,'lqkeys',id));$('lq-ak').value=k.exists()?k.data().txt:LQ_KEYS0;$('lq-aloose').checked=!!(k.exists()&&k.data().lo);
-      if(k.exists()&&k.data().lo)say('lq-amsg','Diqqət: bu imtahan "vergülü nəzərə alma" (yumşaq) qaydası ilə hesablanıb, ona görə ballar məktəbin vərəqlərindən yüksək çıxa bilər. Məktəb qaydası üçün həmin qutunu götürüb "Hesabla" və "Dərc et" basın.',false);
+    try{const k=await getDoc(doc(db,'lqkeys',id));$('lq-ak').value=k.exists()?k.data().txt:LQ_KEYS0;$('lq-aloose').checked=false;
+      if(k.exists()&&k.data().lo)say('lq-amsg','Diqqət: bu imtahan əvvəllər vergülü nəzərə almayan (yumşaq) qayda ilə dərc olunub, ona görə ballar məktəbin vərəqlərindən yüksək ola bilər. İndi yalnız məktəb qaydası tətbiq olunur: "Hesabla" və "Dərc et" basın.',false);
       if(id==='lqt1'){const m=lqMerge($('lq-ak').value,LQ_KEYS0);if(m.n){$('lq-ak').value=m.txt;say('lq-amsg','Bu imtahanda saxlanmış açarlarda '+m.n+' sətir çatışırdı (digər sinif və qrupların açarları), onlar əlavə olundu. Şagird TXT və rassadka faylını seçib "Hesabla" basın, sonra "Dərc et".',true)}}}catch(e){$('lq-ak').value=LQ_KEYS0}
   }
   async function lqStored(id){
@@ -6112,7 +6113,7 @@ if(!FB.apiKey){
       }
       const ti=$('lq-ati').value.trim()||LQ_TI0;
       const combos={},out=[],skip=[],warn=[],nf=[];
-      const loose=$('lq-aloose').checked;
+      const loose=false;
       const fix=new Map();
       if(R){
         const have=new Set(T.rows.map(r=>r.n)),used=new Set();
@@ -6168,7 +6169,7 @@ if(!FB.apiKey){
       const ti=$('lq-ati').value.trim()||LQ_TI0;
       const ops=LQ.out.map(d=>['set',doc(db,'lqr',id+'_'+d.n),{...d,ti}]);
       LQ.out.filter(d=>d.cn&&d.cn!==d.n).forEach(d=>ops.push(['set',doc(db,'lqr',id+'_'+d.cn),{ex:id,al:d.n,t:serverTimestamp()}]));
-      ops.push(['set',doc(db,'lqkeys',id),{txt:$('lq-ak').value,lo:$('lq-aloose').checked,t:serverTimestamp()}]);
+      ops.push(['set',doc(db,'lqkeys',id),{txt:$('lq-ak').value,lo:false,t:serverTimestamp()}]);
       ops.push(['set',doc(db,'lqpub',id),{ti,op:$('lq-aop').checked,n:LQ.out.length,top:LQ.top||{},ts:serverTimestamp()}]);
       const nr=LQ.newR;
       if(nr){
