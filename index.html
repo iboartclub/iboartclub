@@ -648,8 +648,9 @@ html.pr-on,html.pr-on body{background:#fff!important}
 .sq-subs p{margin:4px 0}
 
 /* ===== ONLAYN YARIŞ: podium (ilk 3-lük) =====
-   Açılış vaxtları: --t3 (3-cü yer), --t2 (2-ci yer), --t1 (1-ci yer). Yavaş/sürətli etmək üçün bu üç rəqəmi dəyişin. */
-.pd{--t3:.1s;--t2:4.1s;--t1:8.3s;--g:.8s;display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:22px 0 14px;min-height:240px}
+   Açılış vaxtları (yarış bitən anda başlayır): --t3 (3-cü yer), --t2 (2-ci yer), --t1 (1-ci yer). Rəqəm kiçik olsa o yer tez açılır.
+   --t3:0s = 3-cü yer dərhal başlayır. --g = 2-ci və 1-ci yerdə sütun qalxandan sonra adın görünmə gecikməsi. */
+.pd{--t3:0s;--t2:4.1s;--t1:8.3s;--g:.8s;display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:22px 0 14px;min-height:240px}
 .pd.pd-q{--t3:.3s;--t2:1.1s;--t1:1.9s;--g:.8s}
 .pd-c{flex:1;max-width:160px;min-width:0;display:flex;flex-direction:column;align-items:center}
 .pd-c.pd-e{visibility:hidden}
@@ -658,10 +659,10 @@ html.pr-on,html.pr-on body{background:#fff!important}
 .pd-b{width:100%;height:0;border-radius:10px 10px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;box-sizing:border-box;font-size:1.9rem;font-weight:800;color:#fff;animation:pdUp 1.2s ease-out forwards}
 .pd-1 .pd-b{--h:170px;background:var(--gold);color:var(--navy);animation-delay:var(--t1);animation-duration:1.8s}
 .pd-2 .pd-b{--h:125px;background:#8d9aae;animation-delay:var(--t2)}
-.pd-3 .pd-b{--h:90px;background:#b87b45;animation-delay:var(--t3)}
+.pd-3 .pd-b{--h:90px;background:#b87b45;animation-delay:var(--t3);animation-duration:.9s}
 .pd-1 .pd-n,.pd-1 .pd-s{animation-delay:calc(var(--t1) + var(--g) + .6s)}
 .pd-2 .pd-n,.pd-2 .pd-s{animation-delay:calc(var(--t2) + var(--g))}
-.pd-3 .pd-n,.pd-3 .pd-s{animation-delay:calc(var(--t3) + var(--g))}
+.pd-3 .pd-n,.pd-3 .pd-s{animation-delay:calc(var(--t3) + .3s);animation-duration:.5s}
 .pd-late{opacity:0;animation:pdIn .6s 10.5s forwards}
 @keyframes pdUp{to{height:var(--h)}}
 @keyframes pdIn{to{opacity:1}}
@@ -1669,6 +1670,8 @@ async function handleSubmit(e,type){
    Yeni sətir: {type:'elan' və ya 'xəbər',date:'tarix',title:'başlıq',text:'mətn',img:['sekil1.jpg']}
    img boş ola bilər: []. Şəkilləri GitHub-a yükləyin, adı burada yazın. Yeni xəbər üstə yazılmalıdır. */
 const NEWS=[
+  {type:'xəbər',date:'06.12.2026',slug:'seher-yemeyi-11-sinif',title:'11-ci sinif şagirdlərimizin növbəti qrupu ilə səhər yeməyində görüşdük',text:'11-ci sinif şagirdlərindən ibarət növbəti qrupla səhər yeməyində bir araya gəldik. Çay süfrəsi arxasında səmimi söhbətlər etdik, birlikdə xoş vaxt keçirdik.\n\nDərsdən, testdən və imtahan həyəcanından uzaq belə görüşlər şagirdlərlə müəllim arasındakı münasibəti daha da möhkəmləndirir. Şagirdlər sərbəst ünsiyyət qurur, fikirlərini rahat bölüşür və imtahan öncəsi əlavə ruh yüksəkliyi qazanır.\n\nXatirə şəkilləri də çəkdirdik. Bütün şagirdlərimizə qarşıdakı imtahanlarda uğurlar arzulayırıq!',img:['1.jpg','2.jpg','3.jpg','4.jpg']},
+  {type:'xəbər',date:'06.12.2026',slug:'eylence-merkezi',title:'Şagirdlərimizlə əyləncə mərkəzində maraqlı vaxt keçirdik',text:'Hazırlıq qrupumuzun bir qrup şagirdi ilə əyləncə mərkəzində maraqlı vaxt keçirdik. “Bowling” və “Air Hockey” oynadıq, bir-birimizlə yarışdıq və çox əyləndik.\n\nDərsdən kənarda keçirilən belə görüşlər şagirdləri daha yaxından tanımağa imkan verir. Komanda ruhu, qarşılıqlı dəstək və bir-birinə hörmət də məhz belə sadə və əyləncəli anlarda güclənir.\n\nİntensiv hazırlıq dövründə istirahət də vacibdir: dincəlmiş beyin daha səmərəli işləyir. Şagirdlərimizin gülüşü və yaxşı əhval-ruhiyyəsi bizim üçün ən yaxşı nəticədir.',img:['1.jpg','2.jpg','3.jpg','4.jpg','5.jpg','6.jpg','7.jpg']},
   {type:'elan',date:'',title:'Mövzu Sınaq İmtahanı - 2 (MSİ-2)',text:'**Dekabr ayının ilk yarısında 2-ci Mövzu Sınaq İmtahanı keçiriləcək (MSİ-2).** İmtahana daxil olan **mövzular** aşağıda göstərilib.',moreTitle:'MSİ-2 mövzuları',moreOpen:true,more:[
     '# 1. İnformasiya və informasiya prosesləri',
     '- 1.1. İnformatika və informasiya',
