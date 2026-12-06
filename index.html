@@ -646,23 +646,37 @@ html.pr-on,html.pr-on body{background:#fff!important}
 .sq-subs{margin:8px 0}
 .sq-subs p{margin:4px 0}
 
-/* ===== ONLAYN YARIŞ: podium (ilk 3-lük) ===== */
-.pd{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:22px 0 14px;min-height:240px}
+/* ===== ONLAYN YARIŞ: podium (ilk 3-lük) =====
+   Açılış vaxtları: --t3 (3-cü yer), --t2 (2-ci yer), --t1 (1-ci yer). Yavaş/sürətli etmək üçün bu üç rəqəmi dəyişin. */
+.pd{--t3:.6s;--t2:4.6s;--t1:8.8s;--g:1s;display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:22px 0 14px;min-height:240px}
+.pd.pd-q{--t3:.3s;--t2:1.1s;--t1:1.9s;--g:.8s}
 .pd-c{flex:1;max-width:160px;min-width:0;display:flex;flex-direction:column;align-items:center}
 .pd-c.pd-e{visibility:hidden}
-.pd-n{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;color:var(--ink);opacity:0;animation:pdIn .5s forwards}
-.pd-s{font-size:.85rem;color:var(--muted);margin-bottom:6px;opacity:0;animation:pdIn .5s forwards}
-.pd-b{width:100%;height:0;border-radius:10px 10px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;box-sizing:border-box;font-size:1.9rem;font-weight:800;color:#fff;animation:pdUp .9s ease-out forwards}
-.pd-1 .pd-b{--h:170px;background:var(--gold);color:var(--navy);animation-delay:1.9s}
-.pd-2 .pd-b{--h:125px;background:#8d9aae;animation-delay:1.1s}
-.pd-3 .pd-b{--h:90px;background:#b87b45;animation-delay:.3s}
-.pd-1 .pd-n,.pd-1 .pd-s{animation-delay:2.7s}
-.pd-2 .pd-n,.pd-2 .pd-s{animation-delay:1.9s}
-.pd-3 .pd-n,.pd-3 .pd-s{animation-delay:1.1s}
+.pd-n{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;color:var(--ink);opacity:0;animation:pdIn .6s forwards}
+.pd-s{font-size:.85rem;color:var(--muted);margin-bottom:6px;opacity:0;animation:pdIn .6s forwards}
+.pd-b{width:100%;height:0;border-radius:10px 10px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;box-sizing:border-box;font-size:1.9rem;font-weight:800;color:#fff;animation:pdUp 1.2s ease-out forwards}
+.pd-1 .pd-b{--h:170px;background:var(--gold);color:var(--navy);animation-delay:var(--t1);animation-duration:1.8s}
+.pd-2 .pd-b{--h:125px;background:#8d9aae;animation-delay:var(--t2)}
+.pd-3 .pd-b{--h:90px;background:#b87b45;animation-delay:var(--t3)}
+.pd-1 .pd-n,.pd-1 .pd-s{animation-delay:calc(var(--t1) + var(--g) + .6s)}
+.pd-2 .pd-n,.pd-2 .pd-s{animation-delay:calc(var(--t2) + var(--g))}
+.pd-3 .pd-n,.pd-3 .pd-s{animation-delay:calc(var(--t3) + var(--g))}
+.pd-late{opacity:0;animation:pdIn .6s 11.2s forwards}
 @keyframes pdUp{to{height:var(--h)}}
 @keyframes pdIn{to{opacity:1}}
-@media(prefers-reduced-motion:reduce){.pd *{animation-duration:.01s!important;animation-delay:0s!important}}
+@media(prefers-reduced-motion:reduce){.pd *,.pd-late{animation-duration:.01s!important;animation-delay:0s!important}}
 @media(max-width:520px){.pd{gap:6px}.pd-b{font-size:1.5rem}}
+.yq-img{display:block;max-width:100%;max-height:55vh;margin:10px auto;border-radius:10px;border:1px solid var(--line);background:#fff;object-fit:contain}
+.yq-im{margin:10px 0}
+.yq-im img{display:block;max-width:240px;max-height:160px;margin:8px 0;border-radius:8px;border:1px solid var(--line);background:#fff}
+.yq-imr{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.yq-imb{cursor:pointer}
+.yq-an{font-size:.82rem}
+.yq-an td,.yq-an th{text-align:center;padding:4px 6px;white-space:nowrap}
+.yq-an td:nth-child(2),.yq-an th:nth-child(2){text-align:left}
+.yq-ok{color:#1a7f37;font-weight:700}
+.yq-no{color:#c0392b;font-weight:700}
+.yq-na{color:var(--muted)}
 /* ===== QEYDİYYATDAN KEÇƏNLƏR ===== */
 #us-kpi{margin:10px 0}
 #users{max-width:1000px;margin-left:auto;margin-right:auto}
@@ -1114,11 +1128,11 @@ html.pr-on,html.pr-on body{background:#fff!important}
     <p id="rs-note" class="muted" hidden></p>
     <div class="rs-grp">
       <h3>iboArt Club sınaq nəticələri</h3>
-      <p class="muted">İnformatika fənni üzrə MSİ imtahanları. İş nömrənizlə (IBO...) baxın, imtahanları müqayisə edin və çap edin.</p>
+      <p class="muted">İnformatika fənni üzrə iboArt Club sınaq imtahanları. İş nömrənizlə (IBO...) baxın, imtahanları müqayisə edin və çap edin.</p>
       <div class="rs-chips" id="rs-msi"><span class="rs-chip off">MSİ-1<small>&nbsp;</small></span><span class="rs-chip off">MSİ-2<small>&nbsp;</small></span><span class="rs-chip off">MSİ-3<small>&nbsp;</small></span><span class="rs-chip off">MSİ-4<small>&nbsp;</small></span></div>
       <details class="card lq-adm" id="mi-adm" hidden>
         <summary>Admin: MSİ nəticələrini yüklə və dərc et</summary>
-        <p class="muted sq-h">MSİ nəticələrinin xlsx faylını verin (birinci vərəq ümumi nəticələr, qalan vərəqlər qruplar). Sayt hər şagirdə daimi iş nömrəsi verir: 10-cu sinif IBO1000-dən, 11-ci sinif IBO1100-dən. Sonrakı imtahanlarda eyni ad eyni nömrəni alır. Fayl özü yüklənmir, yalnız nəticələr Firebase-ə yazılır.</p>
+        <p class="muted sq-h">MSİ nəticələrinin xlsx faylını verin (birinci vərəq ümumi nəticələr, qalan vərəqlər qruplar). Sayt hər şagirdə daimi iş nömrəsi verir: 10-cu sinif IBO1000-dən, 11-ci sinif IBO1100-dən. Sonrakı imtahanlarda eyni ad eyni nömrəni alır. Fayl özü yüklənmir, yalnız nəticələr Firebase-ə yazılır. Başqa sınaq üçün (məs. ÜSİ-1): "İmtahan" siyahısından "Yeni imtahan" seçin və kodu yazın (usi1). Sayt onu ÜSİ-1 kimi göstərir.</p>
         <div class="yq-form mi-rp">
           <h4 class="mi-h">İş nömrələri siyahısı</h4>
           <p class="muted sq-h">Şagirdlərin iş nömrələri cədvəlini (xlsx: "Hamısı" və qrup vərəqləri, sütunlar İş nömrəsi, Ad-Soyad, Sinif, Qrup) bura yükləyin. Vərəqlər bir-biri ilə uyğun olmalıdır. Mövcud nömrələr dəyişmir. Yeni nömrələr əlavə olunur, başqa şagirdə verilən nömrənin köhnə nəticələri silinir. Dərc olunmuş imtahanlarda siyahıda olub nəticəsi olmayan şagirdə "Siz bu imtahanda iştirak etməmisiniz" yazılır.</p>
@@ -1129,11 +1143,13 @@ html.pr-on,html.pr-on body{background:#fff!important}
         </div>
         <div class="yq-form">
           <div class="yq-row eq">
-            <label>İmtahan<select id="mi-aex"><option value="msi1">MSİ-1</option><option value="msi2">MSİ-2</option><option value="msi3">MSİ-3</option><option value="msi4">MSİ-4</option><option value="msi5">MSİ-5</option><option value="msi6">MSİ-6</option></select></label>
+            <label>İmtahan<select id="mi-aex"><option value="msi1">MSİ-1</option><option value="msi2">MSİ-2</option><option value="msi3">MSİ-3</option><option value="msi4">MSİ-4</option><option value="msi5">MSİ-5</option><option value="msi6">MSİ-6</option><option value="+">Yeni imtahan (kodu yazın)</option></select></label>
             <label>Nəticələr (xlsx)<input type="file" id="mi-af" accept=".xlsx"></label>
           </div>
+          <label class="ms-fl" id="mi-acw" hidden>İmtahanın kodu<input type="text" id="mi-acode" maxlength="12" autocomplete="off" autocapitalize="off" placeholder="məs. usi1 (ÜSİ-1 kimi göstərilir)"></label>
           <label class="ms-fl">Başlıq (şagird görəcək)<input type="text" id="mi-ati" maxlength="150" autocomplete="off"></label>
           <label class="ms-ck"><input type="checkbox" id="mi-aop"> Şagirdlərə açıq et</label>
+          <label class="ms-ck"><input type="checkbox" id="mi-aab" checked> Siyahıda olub iştirak etməyənlərə "iştirak etməyib" qeydi yaz</label>
           <div class="yq-act"><button class="st-btn" id="mi-acsv" type="button">İş nömrələri siyahısını yüklə (CSV)</button><button class="submit-btn" id="mi-acalc" type="button">Hesabla</button><button class="submit-btn" id="mi-apub" type="button" disabled>Dərc et</button><button class="st-btn" id="mi-adel" type="button">İmtahanı sil</button></div>
           <p id="mi-amsg" role="status"></p>
           <div id="mi-asum"></div>
@@ -1494,6 +1510,12 @@ html.pr-on,html.pr-on body{background:#fff!important}
             <label>Vaxt (saniyə)<input type="number" id="yq-time" min="5" max="300" value="20"></label>
           </div>
           <label>Sualın mətni<textarea id="yq-text" rows="2" maxlength="500"></textarea></label>
+          <div class="yq-im">
+            <div class="yq-imr"><label class="st-btn yq-imb">Şəkil əlavə et<input type="file" id="yq-imf" accept="image/*" hidden></label><span class="muted">və ya şəkli kopyalayıb səhifəyə yapışdırın (Ctrl+V)</span></div>
+            <div id="yq-pv" hidden><img id="yq-imi" alt=""><button type="button" class="st-btn" id="yq-imx">Şəkli sil</button></div>
+            <label class="yq-iml">Şəklin linki (istəyə görə: https://... və ya sayt daxilində images/...)<input type="text" id="yq-imu" maxlength="300" autocomplete="off" autocapitalize="off"></label>
+            <p class="muted" id="yq-imn"></p>
+          </div>
           <div id="yq-fields"></div>
           <div class="yq-act"><button class="submit-btn" id="yq-save" type="button">Sualı əlavə et</button><button class="st-btn" id="yq-cancel" type="button" hidden>Ləğv et</button></div>
           <p id="yq-msg" class="err"></p>
@@ -1697,16 +1719,35 @@ const NEWS=[
   {type:'xəbər',date:'',title:'Şagirdlərimizlə səhər yeməyində görüşdük',text:'Hazırlıq qrupumuzdan bir neçə 11-ci sinif şagirdi ilə səhər yeməyində bir araya gəldik. Dərsdən, testdən və imtahan telaşından uzaq, sadə və səmimi bir görüş oldu: bir süfrə arxasında maraqlı söhbətlər, gülüş və xoş anlar.\n\nBelə görüşlər imtahan öncəsi şagirdlərə əlavə ruh yüksəkliyi verir, onları bir-birinə və müəllimlərinə daha da yaxınlaşdırır. Üstəlik, düzgün və sağlam səhər yeməyi diqqəti artırır, beyin fəaliyyətinə kömək edir və gün boyu enerjini qorumağa yardımçı olur. Bu da dərsin məhsuldarlığına birbaşa təsir göstərir.\n\nMəqsədimiz sadədir: şagirdlər imtahanlara həm fiziki, həm də psixoloji baxımdan gümrah və yaxşı əhval-ruhiyyə ilə hazırlaşsınlar.',img:['seher-1.jpg', 'seher-2.jpg', 'seher-3.jpg', 'seher-4.jpg']},
   {type:'xəbər',date:'',title:'Mövzu Sınaq İmtahanı - 1 keçirildi',text:'Mövzu Sınaq İmtahanlarının birincisini keçirdik. Bir saat ərzində şagirdlər informatika üzrə bilik və bacarıqlarını real imtahan şəraitində yoxladılar. Bu, həm Dövlət İmtahan Mərkəzinin qəbul imtahanlarına hazırlığın vacib bir hissəsi, həm də öz səviyyələrini görmək üçün yaxşı fürsət idi.\n\nİmtahandan sonra ən maraqlı hissə başladı: müəllimlərlə birlikdə sualları addım-addım təhlil etdik, buraxılan səhvlərə baxdıq və düzgün cavabların məntiqini birgə müzakirə etdik. Belə təhlillər şagirdlərə imtahan həyəcanını idarə etməyi öyrədir, hansı mövzularda boşluq olduğunu da aydın göstərir ki, onları vaxtında doldurmaq mümkün olsun.\n\nİmtahanın Top 5 nəticələri “Nəticələr” bölməsində paylaşılıb.',img:['msi1-4.jpg', 'msi1-2.jpg', 'msi1-3.jpg', 'msi1-1.jpg', 'msi1-5.jpg']}
 ];
-NEWS.forEach(function(n){var d=n.dir?n.dir.replace(/\/*$/,'/'):'';n.img=(n.img||[]).map(function(s){return d+s})});
+NEWS.forEach(function(n){
+  var d=n.dir;
+  if(!d&&n.slug){
+    var m=/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(String(n.date||'').trim());
+    d='images/xeber/'+(m?m[3]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[1]).slice(-2)+'-':'')+n.slug;
+  }
+  d=d?String(d).replace(/\/*$/,'/'):'';
+  n.img=(n.img||[]).map(function(s){return d+s});
+});
 // Uzun mətn (mövzu siyahısı və s.) üçün: text-ə 1-2 cümləlik xülasə yaz (ana səhifədə o görünür), uzun hissəni more:'...' ilə ver,
 // başlıq üçün moreTitle:'Düyməyə yazılacaq söz'; moreOpen:true yazsan, siyahı açıq görünür.
 // Qalın yazı üçün sözü **belə** və ya <b>belə</b> yaz (text, title və more daxilində işləyir). more daxilində sətir başlanğıcı: '# ' başlıq, '- ' bənd, '-- ' alt bənd, `kod` sözü.
 // Yeni elan/xəbər əlavə etmək üçün siyahının BAŞINA (ən yeni yuxarıda görünür) bir sətir yaz:
 // {type:'elan',date:'15.12.2026',title:'Başlıq',text:'Mətn',img:[]},   (type: 'elan' və ya 'xəbər')
-// Şəkillər qovluqda olanda: dir:'images/xeber/2026-12-seher-yemeyi' yaz, img-də isə yalnız fayl adlarını: img:['1.jpg','2.jpg']
-// Nümunə: {type:'xəbər',date:'05.12.2026',title:'Başlıq',text:'Mətn',dir:'images/xeber/2026-12-seher-yemeyi',img:['1.jpg','2.jpg']},
-// Qovluqsuz köhnə şəkillər (kökdə olanlar) üçün dir yazma, img:['seher-1.jpg'] kimi qalsın.
-// Şəkil sayı məhdud deyil. Adlar boşluqsuz və ingilis hərfləri ilə olsun. Kiçik şəkillər kimi görünür, üzərinə basanda böyüyür.
+// ŞƏKİL QAYDASI (yeni xəbər və elanlar üçün)
+// 1) Hər xəbərin şəkilləri GitHub-da ayrıca qovluqda olur: images/xeber/İL-AY-GÜN-qisa-ad/  (məs. images/xeber/2026-12-05-seher-yemeyi/)
+//    Qovluğun adındakı tarix xəbərin tarixidir: il-ay-gün sırası ilə yazılır ki, GitHub-da qovluqlar tarix sırası ilə düzülsün.
+//    GitHub-da axtarış: faylların siyahısında "t" düyməsini basıb 2026 (il) və ya 2026-09 (il və ay) yaz, həmin dövrün qovluqları çıxır.
+//    Qovluq siyahısında hər qovluğun sağında GitHub özü "3 months ago" kimi sonuncu yükləmə vaxtını göstərir.
+// 2) Xəbər sətrində qovluğun adını əl ilə yazmaq lazım deyil: tarixi 05.12.2026 (gün.ay.il) kimi və slug-ı yaz, sayt qovluğu özü tapır.
+//    {type:'xəbər',date:'05.12.2026',title:'Başlıq',text:'Mətn',slug:'seher-yemeyi',img:['1.jpg','2.jpg']},
+//    Bu sətir üçün şəkillər images/xeber/2026-12-05-seher-yemeyi/1.jpg və 2.jpg kimi yüklənməlidir. slug işləməsi üçün date mütləq yazılmalıdır.
+//    İstəsən köhnə qayda da işləyir: dir:'images/xeber/2026-12-05-seher-yemeyi' və img-də yalnız fayl adları.
+// 3) Köhnə şəkillər (kökdəki seher-1.jpg və s.) üçün slug və dir yazma, img:['seher-1.jpg'] kimi qalsın.
+// 4) Şəklin ölçüsü: üfüqi (enli) şəkil, tövsiyə 1600×900 px (16:9), JPG, bir şəkil 300 KB-dan çox olmasın (telefonda tez açılsın). 2000 px-dən böyük göndərmə.
+//    Ana səhifədəki xəbər kartında yalnız İLK şəkil görünür və 16:9 kəsilir. Xəbərdəki kiçik şəkillər kvadrat kəsilir, ona görə əsas obyekt şəklin ORTASINDA olsun, kənarlara mətn yazma.
+//    Üzərinə basanda şəkil tam (kəsilmədən) böyüyür.
+// 5) Fayl adları ingilis hərfləri ilə, boşluqsuz olsun: 1.jpg, 2.jpg və ya seher-1.jpg. Şəkil sayı məhdud deyil.
+// Onlayn yarışın sual şəkilləri bura aid deyil: onlar yarış redaktorundan əlavə olunur, GitHub-a yüklənmir və avtomatik kiçildilir.
 function fmt(s){
   function code(t){return rich(t).replace(/`([^`]+)`/g,'<code>$1</code>')}
   var h='',ul=false,sec=false;
@@ -2740,6 +2781,7 @@ if(!FB.apiKey){
     const g=yr.g,box=$('yr-box'),u=auth.currentUser,sc=g.scores||{},me=sc[u.uid]||{s:0,p:0};
     const rk=rankList(sc),mine=rk.find(x=>x.u===u.uid),pos=mine?mine.r:'-';
     const top=rkRows(rk,0,5);
+    if(g.status!=='end')box.dataset.e='';
     if(g.status==='lobby'){box.innerHTML=`<div class="card"><h3>Gözləyin…</h3><p class="muted">Yarış tezliklə başlayır. Siz: <b>${esc(yr.name)}</b></p></div>`+yrOut;return}
     if(g.status==='question'){
       const q=g.q;let inp;
@@ -2747,14 +2789,17 @@ if(!FB.apiKey){
       else if(q.type==='mcq'||q.type==='tf')inp=q.options.map((o,i)=>`<button class="yb" data-a="${i}">${q.type==='tf'?'':L[i]+'. '}${esc(o)}</button>`).join('');
       else if(q.type==='match')inp=q.left.map(l=>`<label>${esc(l)}<select class="ms">${q.right.map((r,j)=>`<option value="${j}">${esc(r)}</option>`).join('')}</select></label>`).join('')+'<button class="submit-btn gap" id="yr-send">Göndər</button>';
       else inp='<input id="yr-open" type="text" autocomplete="off"><button class="submit-btn gap" id="yr-send">Göndər</button>';
-      box.innerHTML=`<div class="bar"><b>Sual ${g.qIndex+1}/${g.total}</b><b id="yr-t"></b></div><h3>${esc(q.text)}</h3><div id="yr-in">${inp}</div>`+yrOut;
+      const qi=q.img&&YQ_IMG.test(q.img)?`<img class="yq-img" src="${ea(q.img)}" alt="Sualın şəkli">`:'';
+      box.innerHTML=`<div class="bar"><b>Sual ${g.qIndex+1}/${g.total}</b><b id="yr-t"></b></div><h3>${esc(q.text)}</h3>${qi}<div id="yr-in">${inp}</div>`+yrOut;
       return;
     }
     if(g.status==='reveal'){
       box.innerHTML=`<div class="card"><h3>${me.p>0?'Düzdür! +'+me.p+' bal':'Səhv və ya cavabsız'}</h3><p>Düzgün cavab: <b>${esc(ansText(g.q,g.reveal.ans))}</b></p><p class="muted">Cəmi: ${me.s} bal · ${pos}-ci yer</p></div><h3>Liderlər</h3>${top}`+yrOut;
       return;
     }
-    box.innerHTML=`<div class="card"><h3>Yarış bitdi</h3><p>Sizin yeriniz: <b>${pos}</b> / ${rk.length} · ${me.s} bal</p></div>${rk.length?podium(rk.slice(0,3)):''}${rk.length>3?`<h3 class="yq-h">Digər liderlər</h3>${rkRows(rk,3,10)}`:''}<button class="submit-btn gap" id="yr-again" type="button">Yeni yarışa qoşul</button>`;
+    if(box.dataset.e===yr.pin&&box.firstChild)return;
+    box.dataset.e=yr.pin;
+    box.innerHTML=`<div class="card"><h3>Yarış bitdi</h3><p${typeof pos==='number'&&pos<=3?' class="pd-late"':''}>Sizin yeriniz: <b>${pos}</b> / ${rk.length} · ${me.s} bal</p></div>${rk.length?podium(rk.slice(0,3)):''}${rk.length>3?`<h3 class="yq-h">Digər liderlər</h3>${rkRows(rk,3,10)}`:''}<button class="submit-btn gap" id="yr-again" type="button">Yeni yarışa qoşul</button>`;
   }
   function tickP(){
     const g=yr.g;
@@ -2763,10 +2808,10 @@ if(!FB.apiKey){
     if(e)e.textContent=left+' s';
     const w=$('yr-in');
     if(left===0&&w){
-      const st=(Date.now()-yr.rec)/1000>g.q.time+25?'2':'1';
+      const st=(Date.now()-yr.rec)/1000>g.q.time+60?'2':'1';
       if(w.dataset.s!==st){
         w.dataset.s=st;
-        w.innerHTML=st==='2'?'<p class="muted">Müəllimdən cavab gəlmir. Bir az gözləyin, olmasa yenidən qoşulun.</p><button class="submit-btn gap" id="yr-rj" type="button">Yenidən qoşul</button>':'<p class="muted">Vaxt bitdi. Nəticəni gözləyin…</p>';
+        w.innerHTML=st==='2'?'<p class="muted">Növbəti suala keçilməsi gözlənilir. Səhifəni bağlamayın. Çox uzun çəkirsə, yenidən qoşulun.</p><button class="submit-btn gap" id="yr-rj" type="button">Yenidən qoşul</button>':'<p class="muted">Vaxt bitdi. Növbəti sualı gözləyin…</p>';
       }
     }
   }
@@ -2932,9 +2977,10 @@ if(!FB.apiKey){
     else if(q.type==='match'){o.left=q.left.map(String);o.right=q.right.map(String);o.answer=q.answer.map(Number)}
     else if(q.type==='open')o.answer=[].concat(q.answer).map(String);
     else throw new Error('type');
+    if(q.img)o.img=String(q.img);
     return o;
   }
-  const pub=q=>({type:q.type,text:q.text,time:q.time,...(q.options?{options:q.options}:{}),...(q.left?{left:q.left,right:q.right}:{})});
+  const pub=q=>({type:q.type,text:q.text,time:q.time,...(q.img?{img:q.img}:{}),...(q.options?{options:q.options}:{}),...(q.left?{left:q.left,right:q.right}:{})});
   const gref=()=>doc(db,'games',host.pin);
   function hostList(){
     return Object.entries(host.players).map(([u,n])=>({u,n:String(n||''),f:ylNm(u,'')})).sort((x,y)=>x.n.localeCompare(y.n)).map(x=>`<span>${x.f&&x.f!==x.n?'<b>'+esc(x.f)+'</b> ':''}@${esc(x.n)}<button type="button" class="yh-k" data-k="kick" data-u="${ea(x.u)}" title="Bu yarışdan çıxar">Çıxar</button><button type="button" class="yh-k yh-kb" data-k="ban" data-u="${ea(x.u)}" title="Hesaba qadağa qoy">Blokla</button></span>`).join('');
@@ -2947,13 +2993,20 @@ if(!FB.apiKey){
     ylUsers().then(()=>{host.ul=0;if(host.g)drawHost()},()=>{host.ul=0});
   }
   function drawHost(){
-    const g=host.g,n=Object.keys(host.players).length,was=!!document.querySelector('#yh-box .yh-det[open]');
+    const g=host.g,bx=$('yh-box');
+    if(g.status==='end'){if(bx.dataset.e===host.pin&&bx.firstChild)return;bx.dataset.e=host.pin}else bx.dataset.e='';
+    const n=Object.keys(host.players).length,was=!!document.querySelector('#yh-box .yh-det[open]');
     let h=`<div class="card"><h3>PIN: <span style="font-size:2rem;letter-spacing:4px">${host.pin}</span></h3><p class="muted">Qoşulan: ${n} nəfər</p>`;
     if(g.status==='lobby')h+=n?`<div class="yh-pl">${hostList()}</div>`:'<p class="muted">Hələ heç kim qoşulmayıb. Şagirdlər PIN-i yazdıqca adları burada görünəcək.</p>';
     else if(g.status!=='end'&&n)h+=`<details class="yh-det"><summary>Qoşulanlar (${n})</summary><div class="yh-pl">${hostList()}</div></details>`;
     if(g.status==='lobby')h+='<button class="submit-btn" id="yh-go">Yarışı başlat</button><button class="back" id="yh-edit" type="button">Ləğv et və sualları dəyiş</button><button class="back" id="yh-lib" type="button">← Yarışlar siyahısı</button>';
-    if(g.status==='question')h+=`<p><b>Sual ${g.qIndex+1}/${g.total}:</b> ${esc(g.q.text)}</p><p class="muted">Cavab verən: <b id="yh-n">${host.ansN}</b></p><button class="submit-btn" id="yh-rev">Cavabı göstər</button><button class="back" id="yh-end" type="button">Yarışı indi bitir</button>`;
-    if(g.status==='reveal')h+=`<p class="muted">Cavablar göstərildi.</p><button class="submit-btn" id="yh-go">${g.qIndex+1>=g.total?'Yarışı bitir':'Növbəti sual'}</button>${g.qIndex+1<g.total?'<button class="back" id="yh-end" type="button">Yarışı indi bitir</button>':''}<h3 class="yq-h">Liderlər</h3>${board(g.scores,10)}`;
+    if(g.status==='question')h+=`<p><b>Sual ${g.qIndex+1}/${g.total}:</b> ${esc(g.q.text)}</p>${g.q.img&&YQ_IMG.test(g.q.img)?`<img class="yq-img" src="${ea(g.q.img)}" alt="">`:''}<p class="muted">Cavab verən: <b id="yh-n">${host.ansN}</b> / ${n}</p><button class="submit-btn" id="yh-rev">Cavabı göstər</button><button class="back" id="yh-end" type="button">Yarışı indi bitir</button>`;
+    if(g.status==='reveal'){
+      const sv=Object.values(g.scores||{}),okN=sv.filter(v=>v.p>0).length;
+      let ca='';
+      try{ca=ansText(g.q,g.reveal.ans)}catch(e){}
+      h+=`<p>${ca?'Düzgün cavab: <b>'+esc(ca)+'</b>':'Cavablar göstərildi.'}</p><p class="muted">Düz cavab verən: <b>${okN}</b> / ${sv.length}</p><h3 class="yq-h">Liderlər (ilk 5)</h3>${board(g.scores,5)}<button class="submit-btn" id="yh-go">${g.qIndex+1>=g.total?'Yarışı bitir':'Növbəti sual'}</button>${g.qIndex+1<g.total?'<button class="back" id="yh-end" type="button">Yarışı indi bitir</button>':''}`;
+    }
     if(g.status==='end'){const rk=rankList(g.scores);h+=`<h3>Yarış bitdi</h3>${rk.length?podium(rk.slice(0,3)):'<p class="muted">İştirakçı olmayıb.</p>'}${rk.length>3?`<h3 class="yq-h">Digər iştirakçılar (${rk.length-3})</h3>${rkRows(rk,3,rk.length)}`:''}<div class="yq-act"><button class="submit-btn" id="yh-again" type="button">Eyni suallarla yenidən keçir (yeni PIN)</button><button class="st-btn" id="yh-res" type="button">Ad-soyadla nəticələr</button></div><button class="back" id="yh-edit" type="button">Sualları dəyiş</button><button class="back" id="yh-lib" type="button">← Yarışlar siyahısı</button>`}
     $('yh-box').innerHTML=h+'</div>';
     if(was){const d=document.querySelector('#yh-box .yh-det');if(d)d.open=true}
@@ -2961,22 +3014,57 @@ if(!FB.apiKey){
   function hostAns(i){
     host.ans=[];host.ansN=0;
     if(host.ua)host.ua();
-    host.ua=onSnapshot(query(collection(gref(),'answers'),where('q','==',i)),s=>{host.ans=s.docs.map(d=>d.data());host.ansN=s.size;const e=$('yh-n');if(e)e.textContent=s.size});
+    host.ua=onSnapshot(query(collection(gref(),'answers'),where('q','==',i)),s=>{host.ans=s.docs.map(d=>d.data());host.ansN=s.size;const e=$('yh-n');if(e)e.textContent=s.size;hostAll()});
+  }
+  function hostAll(){
+    const g=host.g;
+    if(!g||g.status!=='question'||host.rv||host.early)return;
+    const us=Object.keys(host.players);
+    if(us.length&&us.every(u=>host.ans.some(x=>x.uid===u))){host.early=1;setTimeout(revealQ,1200)}
+  }
+  function hostPulse(){
+    const g=host.g;
+    if(!host.pin||!g||g.status!=='question'||host.rv||!host.qd)return;
+    if(Date.now()>=host.qd)revealQ();
+  }
+  function hostWorker(on){
+    if(!on){
+      if(host.wk){try{host.wk.terminate()}catch(e){}host.wk=null}
+      if(host.lkr){host.lkr();host.lkr=null}
+      return;
+    }
+    if(host.wk)return;
+    try{
+      const u=URL.createObjectURL(new Blob(['setInterval(function(){postMessage(1)},1000)'],{type:'text/javascript'}));
+      host.wk=new Worker(u);
+      host.wk.onmessage=hostPulse;
+      setTimeout(()=>URL.revokeObjectURL(u),3000);
+    }catch(e){host.wk=null}
+    try{if(navigator.locks)navigator.locks.request('iboart-host',()=>new Promise(r=>{host.lkr=r})).catch(()=>{})}catch(e){}
   }
   async function nextQ(){
     const i=host.g.qIndex+1;
     if(i>=host.quiz.length)return updateDoc(gref(),{status:'end'});
+    host.early=0;
     hostAns(i);
     await updateDoc(gref(),{status:'question',qIndex:i,q:pub(host.quiz[i]),startedAt:serverTimestamp(),reveal:null});
     clearTimeout(host.timer);
+    host.qd=Date.now()+host.quiz[i].time*1000+2000;
     host.timer=setTimeout(revealQ,host.quiz[i].time*1000+2000);
   }
   async function revealQ(){
+    if(host.rv)return;
+    host.rv=1;
+    try{await revealQ0();host.qd=0}
+    catch(e){host.qd=Date.now()+4000}
+    finally{host.rv=0}
+  }
+  async function revealQ0(){
     clearTimeout(host.timer);
     const g=(await getDoc(gref())).data();
     if(g.status!=='question')return;
     const Q=host.quiz[g.qIndex],st=g.startedAt.toMillis(),T=Q.time*1000,scores={};
-    Object.entries(host.players).forEach(([u,n])=>{const o=(g.scores||{})[u];scores[u]={n,s:o?o.s:0,p:0}});
+    Object.entries(host.players).forEach(([u,n])=>{const o=(g.scores||{})[u];scores[u]={n,s:o?o.s:0,p:0,h:String(o&&o.h||'').padEnd(g.qIndex,'-')}});
     host.ans.forEach(x=>{
       const ms=x.at.toMillis()-st;
       if(scores[x.uid]&&ms>-300&&ms<=T+1500&&isOk(Q,x.a)){
@@ -2984,6 +3072,7 @@ if(!FB.apiKey){
         scores[x.uid].p=p;scores[x.uid].s+=p;
       }
     });
+    Object.keys(scores).forEach(u=>{scores[u].h+=scores[u].p>0?'1':host.ans.some(x=>x.uid===u)?'0':'-'});
     await updateDoc(gref(),{status:'reveal',reveal:{ans:Q.answer},scores});
   }
   function hostWake(){
@@ -2991,11 +3080,15 @@ if(!FB.apiKey){
     if(document.hidden||!host.pin||!g||g.status!=='question'||!host.quiz[g.qIndex])return;
     const T=host.quiz[g.qIndex].time*1000,st=g.startedAt&&g.startedAt.toMillis?g.startedAt.toMillis():Date.now();
     clearTimeout(host.timer);
-    host.timer=setTimeout(revealQ,Math.min(Math.max(st+T+2000-Date.now(),2500),T+2000));
+    const wt=Math.min(Math.max(st+T+2000-Date.now(),2500),T+2000);
+    host.qd=Date.now()+wt;
+    host.timer=setTimeout(revealQ,wt);
   }
   document.addEventListener('visibilitychange',hostWake);
   window.addEventListener('online',hostWake);
   const stopHost=()=>{
+    hostWorker(false);
+    host.qd=0;
     clearTimeout(host.timer);
     clearInterval(host.hb);
     if(host.ua)host.ua();
@@ -3008,9 +3101,9 @@ if(!FB.apiKey){
     a.forEach((x,i)=>{x.r=i&&a[i-1].s===x.s?a[i-1].r:i+1});
     return a;
   }
-  function podium(top,nm){
+  function podium(top,nm,quick){
     const c=[top[1],top[0],top[2]],cl=['pd-2','pd-1','pd-3'];
-    return '<div class="pd">'+c.map((x,i)=>x?`<div class="pd-c ${cl[i]}"><div class="pd-n">${esc(nm?nm(x):x.n)}</div><div class="pd-s">${x.s} bal</div><div class="pd-b"><span>${x.r}</span></div></div>`:`<div class="pd-c ${cl[i]} pd-e"></div>`).join('')+'</div>';
+    return '<div class="pd'+(quick?' pd-q':'')+'">'+c.map((x,i)=>x?`<div class="pd-c ${cl[i]}"><div class="pd-n">${esc(nm?nm(x):x.n)}</div><div class="pd-s">${x.s} bal</div><div class="pd-b"><span>${x.r}</span></div></div>`:`<div class="pd-c ${cl[i]} pd-e"></div>`).join('')+'</div>';
   }
   const rkRows=(rk,from,to)=>rk.slice(from,to).map(x=>`<div class="g"><div><span class="rk">${x.r}</span><b>${esc(x.n)}</b></div><span class="bd sc">${x.s}</span></div>`).join('');
   const board=(sc,n)=>rkRows(rankList(sc),0,n);
@@ -3044,7 +3137,7 @@ if(!FB.apiKey){
       const gr=gref();
       let first=true;
       host.us=[
-        onSnapshot(collection(gr,'players'),x=>{host.players={};x.forEach(d=>{host.players[d.id]=d.data().n});hostNames();if(host.g)drawHost()}),
+        onSnapshot(collection(gr,'players'),x=>{host.players={};x.forEach(d=>{host.players[d.id]=d.data().n});hostNames();if(host.g){drawHost();hostAll()}}),
         onSnapshot(gr,x=>{
           host.g=x.data();
           if(first&&host.g){
@@ -3054,12 +3147,15 @@ if(!FB.apiKey){
               hostAns(host.g.qIndex);
               const T=Q.time*1000,st=host.g.startedAt&&host.g.startedAt.toMillis?host.g.startedAt.toMillis():Date.now();
               clearTimeout(host.timer);
-              host.timer=setTimeout(revealQ,Math.min(Math.max(st+T+2000-Date.now(),2500),T+2000));
+              const wt=Math.min(Math.max(st+T+2000-Date.now(),2500),T+2000);
+              host.qd=Date.now()+wt;
+              host.timer=setTimeout(revealQ,wt);
             }
           }
           if(host.g)drawHost();
         })
       ];
+      hostWorker(true);
       return true;
     }finally{host.rs=0}
   }
@@ -3078,9 +3174,10 @@ if(!FB.apiKey){
     $('yh-err').textContent='';
     const gr=gref();
     host.us=[
-      onSnapshot(collection(gr,'players'),s=>{host.players={};s.forEach(d=>{host.players[d.id]=d.data().n});hostNames();if(host.g)drawHost()}),
+      onSnapshot(collection(gr,'players'),s=>{host.players={};s.forEach(d=>{host.players[d.id]=d.data().n});hostNames();if(host.g){drawHost();hostAll()}}),
       onSnapshot(gr,s=>{host.g=s.data();drawHost()})
     ];
+    hostWorker(true);
   }
   $('yh-box').onclick=e=>{
     const kb=e.target.closest('button[data-k]');
@@ -3097,10 +3194,15 @@ if(!FB.apiKey){
 
   const TY={mcq:'Test',tf:'Doğru / Yanlış',open:'Açıq cavab',match:'Uyğunluq'},DT={mcq:20,tf:10,open:20,match:30};
   const ea=s=>esc(s).replace(/"/g,'&quot;');
-  const yq={list:[],edit:null,id:null,cr:null,on:false};
+  const yq={list:[],edit:null,id:null,cr:null,on:false,img:''};
+  const YQ_IMG=/^(data:image\/(webp|jpeg|png|gif);base64,[A-Za-z0-9+\/=]+|https:\/\/[^\s"'<>]+|images\/[\w\-./%]+)$/;
+  const YQ_MAX=880000;
+  const yqDl=x=>x&&String(x).slice(0,5)==='data:'?String(x).length:0;
+  const yqUsed=()=>yq.list.reduce((a,q,i)=>a+(i===yq.edit?0:yqDl(q.img)),0)+yqDl(yq.img);
   const okq=q=>{
     try{
       if(!q||!TY[q.type]||!String(q.text||'').trim())return false;
+      if(q.img!==undefined&&q.img!==''&&!(typeof q.img==='string'&&q.img.length<=220000&&YQ_IMG.test(q.img)))return false;
       if(!(+q.time>=5&&+q.time<=300))return false;
       if(q.type==='mcq')return Array.isArray(q.options)&&q.options.length>=2&&q.options.length<=5&&Number.isInteger(+q.answer)&&+q.answer>=0&&+q.answer<q.options.length;
       if(q.type==='tf')return typeof q.answer==='boolean';
@@ -3111,7 +3213,7 @@ if(!FB.apiKey){
   const yqSave=()=>{if(yq.on&&!yq.id)store('yhq',JSON.stringify({t:$('yh-title').value,l:yq.list,p:$('yh-pts').value,s:$('yh-sp').checked}))};
   function yqDraw(){
     $('yq-count').textContent=yq.list.length;
-    $('yq-list').innerHTML=yq.list.map((q,i)=>`<div class="yq-it${yq.edit===i?' on':''}"><span class="rk">${i+1}</span><div class="yq-b"><span class="bd nw-x">${TY[q.type]}</span> <small class="muted">${q.time} s</small><div class="yq-t">${esc(q.text)}</div></div><div class="yq-a"><button type="button" class="st-btn" data-a="up" data-i="${i}" aria-label="Yuxarı">↑</button><button type="button" class="st-btn" data-a="dn" data-i="${i}" aria-label="Aşağı">↓</button><button type="button" class="st-btn" data-a="ed" data-i="${i}" aria-label="Dəyiş">✎</button><button type="button" class="st-btn" data-a="rm" data-i="${i}" aria-label="Sil">✕</button></div></div>`).join('')||'<p class="muted">Hələ sual yoxdur. Aşağıdan sual növünü seçib əlavə edin.</p>';
+    $('yq-list').innerHTML=yq.list.map((q,i)=>`<div class="yq-it${yq.edit===i?' on':''}"><span class="rk">${i+1}</span><div class="yq-b"><span class="bd nw-x">${TY[q.type]}</span>${q.img?' <span class="bd nw-x">Şəkilli</span>':''} <small class="muted">${q.time} s</small><div class="yq-t">${esc(q.text)}</div></div><div class="yq-a"><button type="button" class="st-btn" data-a="up" data-i="${i}" aria-label="Yuxarı">↑</button><button type="button" class="st-btn" data-a="dn" data-i="${i}" aria-label="Aşağı">↓</button><button type="button" class="st-btn" data-a="ed" data-i="${i}" aria-label="Dəyiş">✎</button><button type="button" class="st-btn" data-a="rm" data-i="${i}" aria-label="Sil">✕</button></div></div>`).join('')||'<p class="muted">Hələ sual yoxdur. Aşağıdan sual növünü seçib əlavə edin.</p>';
     yqSave();
   }
   function yqFields(t,q){
@@ -3128,8 +3230,58 @@ if(!FB.apiKey){
     const t=$('yq-type').value;
     $('yq-fields').innerHTML=yqFields(t,q&&q.type===t?q:null);
   }
+  function yqImgDraw(){
+    const im=yq.img||'';
+    $('yq-pv').hidden=!im;
+    if(im)$('yq-imi').src=im;
+    else $('yq-imi').removeAttribute('src');
+    $('yq-imu').value=im&&im.slice(0,5)!=='data:'?im:'';
+    const u=yqUsed();
+    $('yq-imn').textContent=u?'Şəkillərin ümumi həcmi: '+Math.round(u/1024)+' KB / '+Math.round(YQ_MAX/1024)+' KB. Şəkillər avtomatik kiçildilir.':'Şəkillər avtomatik kiçildilir və yarışla birlikdə saxlanılır.';
+  }
+  async function yqImg(f){
+    say('yq-msg','');
+    try{
+      if(!f||!/^image\//.test(f.type))throw new Error('Yalnız şəkil faylı seçin.');
+      const url=URL.createObjectURL(f);
+      const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('Şəkil oxunmadı.'));i.src=url});
+      URL.revokeObjectURL(url);
+      const nw=im.naturalWidth||800,nh=im.naturalHeight||600;
+      let sc=Math.min(1,1000/Math.max(nw,nh)),q=.82,out='';
+      for(let k=0;k<14;k++){
+        const w=Math.max(1,Math.round(nw*sc)),h=Math.max(1,Math.round(nh*sc)),c=document.createElement('canvas');
+        c.width=w;c.height=h;
+        const x=c.getContext('2d');
+        x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);
+        out=c.toDataURL('image/webp',q);
+        if(out.slice(0,15)!=='data:image/webp')out=c.toDataURL('image/jpeg',q);
+        if(out.length<=110000)break;
+        if(q>.55)q-=.1;else sc*=.82;
+      }
+      if(out.length>200000)throw new Error('Şəkil çox böyükdür. Daha kiçik şəkil seçin.');
+      yq.img=out;
+    }catch(err){say('yq-msg',err.message||'Şəkil oxunmadı.');return}
+    yqImgDraw();
+  }
+  $('yq-imf').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)yqImg(f)};
+  $('yq-imx').onclick=()=>{yq.img='';yqImgDraw()};
+  $('yq-imu').onchange=e=>{
+    const v=e.target.value.trim();
+    if(!v){yq.img='';return yqImgDraw()}
+    if(!YQ_IMG.test(v)||v.slice(0,5)==='data:'){say('yq-msg','Link https:// ilə və ya images/ ilə başlamalıdır.');return}
+    say('yq-msg','');
+    yq.img=v;
+    yqImgDraw();
+  };
+  document.addEventListener('paste',e=>{
+    if($('yh-setup').hidden)return;
+    const f=[...((e.clipboardData&&e.clipboardData.files)||[])].find(x=>/^image\//.test(x.type));
+    if(f){e.preventDefault();yqImg(f)}
+  });
   function yqReset(){
     yq.edit=null;
+    yq.img='';
+    yqImgDraw();
     $('yq-text').value='';
     $('yq-time').value=DT[$('yq-type').value];
     yqType();
@@ -3165,12 +3317,14 @@ if(!FB.apiKey){
       q.right=ord.map(i=>ok[i][1]);
       q.answer=ok.map((_,i)=>ord.indexOf(i));
     }
+    if(yq.img)q.img=yq.img;
     return q;
   }
   $('yq-type').onchange=()=>{yqType();if(yq.edit===null)$('yq-time').value=DT[$('yq-type').value]};
   $('yq-save').onclick=()=>{
     let q;
     try{q=yqRead()}catch(err){return say('yq-msg',err.message)}
+    if(yqDl(q.img)&&yqUsed()>YQ_MAX)return say('yq-msg','Şəkillərin ümumi həcmi limiti keçir ('+Math.round(yqUsed()/1024)+' KB / '+Math.round(YQ_MAX/1024)+' KB). Bəzi şəkilləri silin və ya daha kiçik şəkil seçin.');
     if(yq.edit!==null)yq.list[yq.edit]=q;else yq.list.push(q);
     yqReset();
     yqDraw();
@@ -3187,6 +3341,8 @@ if(!FB.apiKey){
       $('yq-text').value=q.text;
       $('yq-time').value=q.time;
       yqType(q);
+      yq.img=q.img||'';
+      yqImgDraw();
       $('yq-save').textContent='Sualı yenilə';
       $('yq-cancel').hidden=false;
       $('yq-ft').textContent='Sualı dəyiş (№ '+(i+1)+')';
@@ -3290,6 +3446,7 @@ if(!FB.apiKey){
   }
   async function ylSave(){
     if(!yq.list.length){say('yh-msg','Ən azı bir sual əlavə edin.');return null}
+    if(JSON.stringify(yq.list).length>950000){say('yh-msg','Yarışın ümumi həcmi limiti keçir. Bəzi şəkilləri silin və ya daha kiçik şəkil seçin.');return null}
     const title=$('yh-title').value.trim()||'Yarış',pts=Math.max(1,Math.min(1000,Math.round(+$('yh-pts').value)||100)),sp=$('yh-sp').checked,id=yq.id||rid(12);
     try{
       await setDoc(doc(db,'quizzes',id),{title,qs:JSON.parse(JSON.stringify(yq.list)),pts,sp,n:yq.list.length,upd:serverTimestamp(),cr:yq.cr||serverTimestamp()});
@@ -3349,6 +3506,11 @@ if(!FB.apiKey){
     s.docs.forEach(d=>{YL.users[d.id]=d.data()});
   }
   const ylNm=(uid,n)=>{const u=(YL.users||{})[uid];return u?(((u.ad||'')+' '+(u.soyad||'')).trim()||n):n};
+  const ylSt=g=>{
+    if(g.status==='end'||(g.status==='reveal'&&g.qIndex+1>=g.total))return {k:'sc',t:'Bitib'};
+    if(g.status==='lobby')return {k:'nw-x',t:'Başlamayıb'};
+    return {k:'nw-x',t:'Yarımçıq · '+(g.qIndex+1)+'/'+(g.total||'?')+' sual'};
+  };
   async function ylRuns(qid){
     YL.qid=qid;
     ylView('res');
@@ -3364,7 +3526,7 @@ if(!FB.apiKey){
     const x=qid?YL.items.find(i=>i.id===qid):null,title=qid?(x?x.title:'Yarış'):'Bütün keçirilmiş yarışlar';
     $('yl-res').innerHTML=`<button class="back" type="button" data-a="lib">← Yarışlar siyahısı</button><h3>${esc(title)}</h3>${qid?'':'<p class="muted">Son 100 yarış göstərilir. Əvvəl keçirilmiş yarışların sualları saxlanılmayıb, yalnız nəticələri qalıb.</p>'}`+(runs.length?runs.map(g=>{
       const rk=rankList(g.scores),w=rk[0];
-      return `<div class="yq-it"><div class="yq-b"><span class="bd ${g.status==='end'?'sc':'nw-x'}">${g.status==='end'?'Bitib':'Bitməyib'}</span> <small class="muted">${ylDate(g.createdAt)} · PIN ${esc(g.pin)}</small><div class="yq-t">${qid?'':esc(g.title||'Yarış')+' · '}${rk.length} iştirakçı${w?' · 1-ci: '+esc(w.n)+' ('+w.s+' bal)':''}</div></div><div class="yq-a"><button class="st-btn" type="button" data-a="run" data-p="${esc(g.pin)}">Bax</button></div></div>`;
+      return `<div class="yq-it"><div class="yq-b"><span class="bd ${ylSt(g).k}">${ylSt(g).t}</span> <small class="muted">${ylDate(g.createdAt)} · PIN ${esc(g.pin)}</small><div class="yq-t">${qid?'':esc(g.title||'Yarış')+' · '}${rk.length} iştirakçı${w?' · 1-ci: '+esc(w.n)+' ('+w.s+' bal)':''}</div></div><div class="yq-a"><button class="st-btn" type="button" data-a="run" data-p="${esc(g.pin)}">Bax</button></div></div>`;
     }).join(''):'<p class="muted">Bu yarış hələ keçirilməyib.</p>');
   }
   async function ylRun(pin){
@@ -3383,9 +3545,16 @@ if(!FB.apiKey){
     const sc={...(g.scores||{})};
     pl.docs.forEach(d=>{if(!sc[d.id])sc[d.id]={n:d.data().n,s:0,p:0}});
     const rk=rankList(sc);
-    YL.run={pin,g,rk};
+    YL.run={pin,g,rk,sc};
     const un=u=>(YL.users[u.u]&&YL.users[u.u].sinif)||'';
-    $('yl-res').innerHTML=`<button class="back" type="button" data-a="runs">← Yarışlara qayıt</button><h3>${esc(g.title||'Yarış')}</h3><p class="muted">${ylDate(g.createdAt)} · PIN ${esc(pin)} · ${g.status==='end'?'Bitib':'Bitməyib'} · ${rk.length} iştirakçı${g.pts?' · hər sual ən çox '+g.pts+' bal':''}</p>${rk.length?podium(rk.slice(0,3),x=>ylNm(x.u,x.n)):''}<div class="yq-act"><button class="st-btn" type="button" data-a="rcsv">CSV yüklə</button><button class="st-btn" type="button" data-a="rdel">Bu yarışın qeydini sil</button></div>${rk.length?`<div class="sq-tw"><table class="sq-tbl"><thead><tr><th>Yer</th><th>Ad Soyad</th><th>İstifadəçi</th><th>Sinif</th><th>Bal</th></tr></thead><tbody>${rk.map(x=>`<tr><td>${x.r}</td><td>${esc(ylNm(x.u,x.n))}</td><td>@${esc(x.n)}</td><td>${esc(un(x))}</td><td><b>${x.s}</b></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">İştirakçı olmayıb.</p>'}`;
+    const hh=x=>String((sc[x.u]||{}).h||''),nq=rk.reduce((m,x)=>Math.max(m,hh(x).length),0);
+    const cell=c=>c==='1'?'<span class="yq-ok">✓</span>':c==='0'?'<span class="yq-no">✗</span>':'<span class="yq-na">–</span>';
+    let an='';
+    if(nq){
+      const cnt=Array.from({length:nq},(_,i)=>rk.filter(x=>hh(x)[i]==='1').length),pc=cnt.map(c=>rk.length?Math.round(c/rk.length*100):0),hard=pc.indexOf(Math.min(...pc));
+      an=`<details class="yh-det"><summary>Sual üzrə təhlil (${nq} sual)</summary><p class="muted">✓ düz, ✗ səhv, – cavab verməyib. Nömrələr yarışdakı sual sırasıdır. Ən az düz cavab: ${hard+1}-ci sual (${pc[hard]}%).</p><div class="sq-tw"><table class="sq-tbl yq-an"><thead><tr><th>Yer</th><th>Ad Soyad</th><th>Bal</th>${cnt.map((_,i)=>'<th>'+(i+1)+'</th>').join('')}</tr></thead><tbody>${rk.map(x=>`<tr><td>${x.r}</td><td>${esc(ylNm(x.u,x.n))}</td><td><b>${x.s}</b></td>${Array.from({length:nq},(_,i)=>'<td>'+cell(hh(x)[i])+'</td>').join('')}</tr>`).join('')}</tbody><tfoot><tr><td></td><td><b>Düz cavab</b></td><td></td>${cnt.map((c,i)=>'<td><b>'+pc[i]+'%</b><br><small>'+c+'/'+rk.length+'</small></td>').join('')}</tr></tfoot></table></div></details>`;
+    }
+    $('yl-res').innerHTML=`<button class="back" type="button" data-a="runs">← Yarışlara qayıt</button><h3>${esc(g.title||'Yarış')}</h3><p class="muted">${ylDate(g.createdAt)} · PIN ${esc(pin)} · ${ylSt(g).t} · ${rk.length} iştirakçı${g.pts?' · hər sual ən çox '+g.pts+' bal':''}</p>${rk.length?podium(rk.slice(0,3),x=>ylNm(x.u,x.n),true):''}<div class="yq-act"><button class="st-btn" type="button" data-a="rcsv">CSV yüklə</button>${g.status==='question'||g.status==='reveal'?'<button class="st-btn" type="button" data-a="rend">Bitmiş kimi qeyd et</button>':''}<button class="st-btn" type="button" data-a="rdel">Bu yarışın qeydini sil</button></div>${rk.length?`<div class="sq-tw"><table class="sq-tbl"><thead><tr><th>Yer</th><th>Ad Soyad</th><th>İstifadəçi</th><th>Sinif</th><th>Bal</th></tr></thead><tbody>${rk.map(x=>`<tr><td>${x.r}</td><td>${esc(ylNm(x.u,x.n))}</td><td>@${esc(x.n)}</td><td>${esc(un(x))}</td><td><b>${x.s}</b></td></tr>`).join('')}</tbody></table></div>${an}`:'<p class="muted">İştirakçı olmayıb.</p>'}`;
   }
   $('yl-res').onclick=async e=>{
     const b=e.target.closest('button[data-a]');
@@ -3396,8 +3565,9 @@ if(!FB.apiKey){
     if(a==='run')return ylRun(b.dataset.p);
     if(a==='rcsv'&&YL.run){
       const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
-      const head=['Yer','Ad Soyad','İstifadəçi adı','Sinif','Bal'];
-      const body=YL.run.rk.map(x=>[x.r,ylNm(x.u,x.n),x.n,(YL.users[x.u]&&YL.users[x.u].sinif)||'',x.s].map(q).join(';'));
+      const sc=YL.run.sc||{},nq=YL.run.rk.reduce((m,x)=>Math.max(m,String((sc[x.u]||{}).h||'').length),0);
+      const head=['Yer','Ad Soyad','İstifadəçi adı','Sinif','Bal'].concat(Array.from({length:nq},(_,i)=>'Sual '+(i+1)));
+      const body=YL.run.rk.map(x=>[x.r,ylNm(x.u,x.n),x.n,(YL.users[x.u]&&YL.users[x.u].sinif)||'',x.s].concat(Array.from({length:nq},(_,i)=>{const c=String((sc[x.u]||{}).h||'')[i];return c==='1'?1:c==='0'?0:''})).map(q).join(';'));
       const blob=new Blob(['﻿'+head.map(q).join(';')+'\n'+body.join('\n')],{type:'text/csv;charset=utf-8'});
       const u=URL.createObjectURL(blob),l=document.createElement('a');
       l.href=u;
@@ -3407,6 +3577,10 @@ if(!FB.apiKey){
       l.remove();
       setTimeout(()=>URL.revokeObjectURL(u),2000);
     }
+    if(a==='rend'&&YL.run)saSure(b,'Əminsiniz? Yarış bitmiş kimi qeyd olunacaq, qoşulmuş şagirdlərdə final ekranı açılacaq.',async()=>{
+      try{await updateDoc(doc(db,'games',YL.run.pin),{status:'end'});ylRun(YL.run.pin)}
+      catch(err){say('yh-err','Qeyd olunmadı. İnterneti və admin girişini yoxlayın.')}
+    });
     if(a==='rdel'&&YL.run)saSure(b,'Əminsiniz?',async()=>{
       const pin=YL.run.pin;
       say('yh-err','');
@@ -5818,7 +5992,7 @@ if(!FB.apiKey){
     const A=lqOn(a),K=lqOn(k);
     if(A===K)return true;
     if(!loose)return false;
-    if(K.includes(',')&&(ad==='Riyaziyyat'||!K.split(',').every(p=>/^\d$/.test(p))))return false;
+    if(K.includes(',')&&(ad==='Riyaziyyat'||K.split(',')[0]==='0'||!K.split(',').every(p=>/^\d$/.test(p))))return false;
     return A.replace(/,/g,'')===K.replace(/,/g,'');
   }
   const lqGr=g=>g===9?'9-cu':g===10?'10-cu':'11-ci';
@@ -6055,7 +6229,19 @@ if(!FB.apiKey){
     $('lq-topb').innerHTML=[9,10,11].filter(g=>t[g]&&t[g].length).map(g=>'<div class="lq-tg"><h4>'+lqGr(g)+' siniflər</h4>'+t[g].map(r=>'<div class="lq-tr"><span class="lq-tp">'+r.r+'</span><span class="lq-tn">'+esc(r.n)+'</span><b>'+r.t+'</b></div>').join('')+'</div>').join('');
     box.hidden=false;
   }
+  function shOpen(){
+    const w=window.open('','_blank');
+    if(w){try{w.document.write('<!doctype html><meta charset="utf-8"><title>iboArt Club</title><p style="font:16px system-ui,sans-serif;padding:24px;color:#0b1f44">Nəticə yüklənir…</p>');w.document.close()}catch(e){}}
+    return w;
+  }
   async function lqFind(){
+    const w=shOpen();
+    let ok=false;
+    try{ok=await lqFind0()}catch(e){}
+    if(ok)sheetOpen('lq-sheet',w);
+    else if(w){try{w.close()}catch(e){}}
+  }
+  async function lqFind0(){
     const n=$('lq-n').value.trim(),ex=$('lq-ex').value;
     $('lq-res').innerHTML='';
     if(!/^\d{4}$/.test(n)){$('lq-msg').textContent='İş nömrəsi 4 rəqəmdən ibarətdir, məsələn 3011.';return}
@@ -6067,6 +6253,7 @@ if(!FB.apiKey){
       if(!s.exists()){$('lq-msg').textContent='Bu iş nömrəsi ilə nəticə tapılmadı. Nömrəni yoxlayın. Nəticəniz hələ hazır olmaya bilər.';return}
       $('lq-msg').textContent='';
       $('lq-res').innerHTML=lqSheet(s.data());
+      return true;
     }catch(e){$('lq-msg').textContent='Nəticə yüklənmədi. İnterneti yoxlayıb yenidən cəhd edin.'}
   }
   function lqRInfo(){
@@ -6111,10 +6298,10 @@ if(!FB.apiKey){
     document.documentElement.classList.remove('pr-on');
     document.querySelectorAll('[data-pr-hide]').forEach(e=>e.removeAttribute('data-pr-hide'));
   });
-  function sheetOpen(id){
+  function sheetOpen(id,w0){
     const el=$(id);
     if(!el)return;
-    const w=window.open('','_blank');
+    const w=w0===undefined?window.open('','_blank'):w0;
     if(!w){
       const pr=el.querySelector('.lq-pr');
       if(pr&&!pr.querySelector('.err'))pr.insertAdjacentHTML('beforeend','<p class="err">Brauzer yeni pəncərəni blokladı. Ünvan sətrindəki blok işarəsinə basıb icazə verin, sonra yenidən cəhd edin.</p>');
@@ -6293,13 +6480,21 @@ if(!FB.apiKey){
      10-cu sinif IBO1000-dan, 11-ci sinif IBO1100-dən artır (msroster). Nəticələr msr/{imtahan_IBOnömrə} sənədlərinə yazılır,
      şagird iş nömrəsi ilə bütün imtahanlarını görür, müqayisə edir və çap edir. */
   const MI={adm:false,exams:[],roster:new Map(),plan:null,busy:false,cur:null};
+  /* YENİ SINAQ NÖVÜ: kod hərfləri → göstərilən ad. Məs. usi1 → ÜSİ-1. Siyahıda olmayan kod böyük hərflə göstərilir (xyz1 → XYZ-1). */
+  const MI_AD={msi:'MSİ',usi:'ÜSİ'};
   const MI_C={'ə':'e','Ə':'e','ı':'i','İ':'i','I':'i','ö':'o','Ö':'o','ü':'u','Ü':'u','ğ':'g','Ğ':'g','ş':'s','Ş':'s','ç':'c','Ç':'c'};
   const miKey=s=>(String(s||'').split('').map(c=>MI_C[c]||c).join('').toLowerCase().match(/[a-z]+/g)||[]).sort().join(' ');
   const miClean=s=>String(s||'').replace(/\s+/g,' ').trim();
   const miN=x=>{const v=parseFloat(String(x==null?'':x).replace(',','.'));return isNaN(v)?null:v};
   const miF=x=>(Math.round(x*100)/100).toFixed(2);
   const miC=x=>String(Math.round(x*100)/100);
-  const miNum=n=>/^msi(\d+)$/.test(n)?'MSİ-'+n.slice(3):n.toUpperCase();
+  const miSl=x=>String(x||'').split('').map(c=>MI_C[c]||c).join('').toLowerCase().replace(/[^a-z0-9]/g,'');
+  const miPre=n=>(/^([a-z]+)\d+$/.exec(n)||[])[1]||'';
+  const miNo=n=>+((/(\d+)$/.exec(n)||[])[1]||0);
+  const miOrd=n=>{const p=Object.keys(MI_AD).indexOf(miPre(n));return (p<0?Object.keys(MI_AD).length:p)*100+miNo(n)};
+  const miOk=id=>/^[a-z]{2,8}\d{1,3}$/.test(id);
+  const miNum=n=>{const m=/^([a-z]+)(\d+)$/.exec(n);return m?(MI_AD[m[1]]||m[1].toUpperCase())+'-'+m[2]:String(n).toUpperCase()};
+  const miId=()=>{const v=$('mi-aex').value;return v==='+'?miSl($('mi-acode').value):v};
   const miTi0=id=>'İnformatika fənni üzrə iboArt Club '+miNum(id)+' imtahanının nəticələri';
   const miParam=k=>{const q=location.hash.split('?')[1];return q?new URLSearchParams(q).get(k):null};
   function miLev(a,b){
@@ -6360,7 +6555,7 @@ if(!FB.apiKey){
       const v=j=>j>=0?(miN(r[j])||0):0;
       out.push({nm,g:miN(r[ix.g]),cc:v(ix.cc),cw:v(ix.cw),cb:v(ix.cb),oc:v(ix.oc),wr:v(ix.wr),qb:v(ix.qb),ob:v(ix.ob),tot});
     }
-    return {out,mx,ok:true};
+    return {out,mx,ok:true,bd:ix.cc>=0&&ix.oc>=0};
   }
   function miPlan(book){
     const main=miRows(book[0].rows);
@@ -6387,7 +6582,7 @@ if(!FB.apiKey){
       }
       items.push(it);
     });
-    return {items,mx:main.mx,title:miClean((book[0].rows[0]||[])[0]),warn,groups:book.length-1};
+    return {items,mx:main.mx,bd:main.bd,title:miClean((book[0].rows[0]||[])[0]),warn,groups:book.length-1};
   }
   function miAssign(items){
     const top={};
@@ -6448,8 +6643,9 @@ if(!FB.apiKey){
     $('mi-apub').disabled=!!(A.over||A.dupe||!act.length);
   }
   async function miPub(){
-    const id=$('mi-aex').value,P=MI.plan;
+    const id=miId(),P=MI.plan;
     if(!P||MI.busy)return;
+    if(!miOk(id)){say('mi-amsg','İmtahanın kodu hərflərdən və sondakı rəqəmdən ibarət olmalıdır, məsələn usi1.');return}
     const A=miAssign(P.items);
     if(A.over||A.dupe)return;
     MI.busy=true;
@@ -6473,10 +6669,11 @@ if(!FB.apiKey){
           ops.push(['set',doc(db,'msroster',ibo),{nm,k:i.k,g:i.g,grp:i.gp,t:serverTimestamp()}]);
           rost.set(ibo,{nm,k:i.k,g:i.g,grp:i.gp});
         }
-        ops.push(['set',doc(db,'msr',id+'_'+ibo),{ex:id,ti,ibo,nm,g:i.g,grp:old?old.grp||i.gp:i.gp,cc:i.cc,cw:i.cw,cb:i.cb,oc:i.oc,wr:i.wr,qb:Math.round(i.qb*10000)/10000,ob:Math.round(i.ob*10000)/10000,tot:Math.round(i.tot*10000)/10000,rk:i.rk,rn:i.rn,rg:i.rg,rgn:i.rgn,mx:P.mx,t:serverTimestamp()}]);
+        ops.push(['set',doc(db,'msr',id+'_'+ibo),{ex:id,ti,ibo,nm,g:i.g,grp:old?old.grp||i.gp:i.gp,cc:i.cc,cw:i.cw,cb:i.cb,oc:i.oc,wr:i.wr,qb:Math.round(i.qb*10000)/10000,ob:Math.round(i.ob*10000)/10000,tot:Math.round(i.tot*10000)/10000,rk:i.rk,rn:i.rn,rg:i.rg,rgn:i.rgn,mx:P.mx,...(P.bd?{}:{bd:false}),t:serverTimestamp()}]);
       });
       let ab=0;
-      rost.forEach((v,ibo)=>{
+      const wab=$('mi-aab').checked;
+      if(wab)rost.forEach((v,ibo)=>{
         if(done.has(ibo))return;
         done.add(ibo);
         ab++;
@@ -6484,13 +6681,14 @@ if(!FB.apiKey){
       });
       const ex=await getDocs(query(collection(db,'msr'),where('ex','==',id)));
       ex.docs.forEach(d=>{if(!done.has(d.id.slice(id.length+1)))ops.push(['del',d.ref])});
-      ops.push(['set',doc(db,'mspub',id),{ti,op:$('mi-aop').checked,n:act.length,o:+id.slice(3)||0,top,ts:serverTimestamp()}]);
+      ops.push(['set',doc(db,'mspub',id),{ti,op:$('mi-aop').checked,n:act.length,o:miOrd(id),ab:wab,top,ts:serverTimestamp()}]);
       await saCommit(ops);
       say('mi-amsg',act.length+' şagirdin nəticəsi dərc olundu'+(ab?', '+ab+' şagird üçün "iştirak etməyib" qeydi yazıldı':'')+($('mi-aop').checked?'. Şagirdlər iş nömrəsi ilə baxa bilər.':', amma imtahan hələ gizlidir: "Şagirdlərə açıq et" qutusunu işarələyib yenidən dərc edin.'),true);
       MI.plan=null;
       $('mi-asum').innerHTML='';
       await miRoster();
-      miExams();
+      await miExams();
+      if([...$('mi-aex').options].some(o=>o.value===id)){$('mi-aex').value=id;miAdmFill()}
     }catch(e){say('mi-amsg',saWhy(e,'Dərc olunmadı'));$('mi-apub').disabled=false}
     MI.busy=false;
   }
@@ -6559,7 +6757,7 @@ if(!FB.apiKey){
       });
       const lst=new Set(R.rows.map(r=>r.ibo)),un=[...MI.roster.keys()].filter(c=>!lst.has(c));
       let ex=[];
-      try{ex=(await getDocs(collection(db,'mspub'))).docs.map(d=>({id:d.id,ti:d.data().ti||miTi0(d.id)})).sort((a,b)=>(+a.id.slice(3)||0)-(+b.id.slice(3)||0))}catch(e){}
+      try{ex=(await getDocs(collection(db,'mspub'))).docs.map(d=>({id:d.id,ti:d.data().ti||miTi0(d.id),ab:d.data().ab!==false})).sort((a,b)=>miOrd(a.id)-miOrd(b.id))}catch(e){}
       cl.ex=ex;
       MI.rp=cl;
       const t=(hd,rows)=>'<div class="lq-w"><table class="lq-ct"><tr>'+hd.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</table></div>';
@@ -6582,19 +6780,19 @@ if(!FB.apiKey){
     $('mi-rpub').disabled=true;
     say('mi-rmsg','Yazılır...',true);
     try{
-      const ops=[],ex=R.ex;
+      const ops=[],ex=R.ex,exa=ex.filter(e=>e.ab);
       const row=r=>({nm:r.nm,k:r.k,g:r.g,grp:r.grp,t:serverTimestamp()});
       const absd=(e,r)=>['set',doc(db,'msr',e.id+'_'+r.ibo),{ex:e.id,ti:e.ti,ibo:r.ibo,nm:r.nm,g:r.g,grp:r.grp,abs:true,t:serverTimestamp()}];
-      R.nw.forEach(r=>{ops.push(['set',doc(db,'msroster',r.ibo),row(r)]);ex.forEach(e=>ops.push(absd(e,r)))});
+      R.nw.forEach(r=>{ops.push(['set',doc(db,'msroster',r.ibo),row(r)]);exa.forEach(e=>ops.push(absd(e,r)))});
       for(const r of R.fx){
         ops.push(['set',doc(db,'msroster',r.ibo),row(r)]);
         (await getDocs(query(collection(db,'msr'),where('ibo','==',r.ibo)))).docs.forEach(d=>ops.push(['upd',d.ref,{nm:r.nm,g:r.g,grp:r.grp}]));
       }
       for(const r of R.sw){
         ops.push(['set',doc(db,'msroster',r.ibo),row(r)]);
-        const keep=new Set(ex.map(e=>e.id+'_'+r.ibo));
+        const keep=new Set(exa.map(e=>e.id+'_'+r.ibo));
         (await getDocs(query(collection(db,'msr'),where('ibo','==',r.ibo)))).docs.forEach(d=>{if(!keep.has(d.id))ops.push(['del',d.ref])});
-        ex.forEach(e=>ops.push(absd(e,r)));
+        exa.forEach(e=>ops.push(absd(e,r)));
       }
       await saCommit(ops);
       say('mi-rmsg','Siyahı yazıldı: '+R.nw.length+' yeni nömrə, '+R.fx.length+' düzəliş, '+R.sw.length+' nömrə yeni sahibə verildi.'+(ex.length&&(R.nw.length||R.sw.length)?' Dərc olunmuş imtahanlarda bu şagirdlərə "iştirak etməyib" qeydi yazıldı.':'')+(ex.length&&R.sw.length?' "Neçə şagirddən" sayları dəyişməyib: yeniləmək üçün imtahanın nəticə faylını yenidən yükləyib dərc edin.':''),true);
@@ -6605,7 +6803,8 @@ if(!FB.apiKey){
     MI.busy=false;
   }
   async function miDel(){
-    const id=$('mi-aex').value;
+    const id=miId();
+    if(!miOk(id)){say('mi-amsg','Silinəcək imtahanı siyahıdan seçin.');return}
     try{
       say('mi-amsg','Silinir...',true);
       const s=await getDocs(query(collection(db,'msr'),where('ex','==',id)));
@@ -6639,6 +6838,9 @@ if(!FB.apiKey){
       MI.exams=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.op||MI.adm).sort((a,b)=>(a.o||0)-(b.o||0));
     }catch(e){MI.exams=[]}
     dispatchEvent(new Event('rs-dirty'));
+    miOpts();
+    const tp=[...new Set(MI.exams.map(x=>miPre(x.id)).filter(Boolean))].map(p=>MI_AD[p]||p.toUpperCase());
+    $('msi').querySelector('h2').textContent='iboArt Club '+(tp.length?tp.length>1?tp.slice(0,-1).join(', ')+' və '+tp[tp.length-1]:tp[0]:'MSİ')+' nəticələri';
     miTopDraw();
     $('mi-go').disabled=!MI.exams.length;
     const want=miParam('e'),w=MI.exams.find(x=>x.id===want);
@@ -6655,12 +6857,27 @@ if(!FB.apiKey){
     $('mi-topb').innerHTML=x.top.map(r=>'<div class="lq-tr"><span class="lq-tp">'+r.r+'</span><span class="lq-tn">'+esc(r.n)+' <small class="muted">'+r.g+'-ci sinif</small></span><b>'+miF(r.t)+'</b></div>').join('');
     box.hidden=false;
   }
+  function miOpts(){
+    const s=$('mi-aex'),cur=s.value,ids=new Set(['msi1','msi2','msi3','msi4','msi5','msi6']);
+    MI.exams.forEach(x=>ids.add(x.id));
+    s.innerHTML=[...ids].sort((a,b)=>miOrd(a)-miOrd(b)).map(i=>'<option value="'+esc(i)+'">'+esc(miNum(i))+'</option>').join('')+'<option value="+">Yeni imtahan (kodu yazın)</option>';
+    s.value=[...s.options].some(o=>o.value===cur)?cur:s.options[0].value;
+  }
   function miAdmFill(){
-    const x=MI.exams.find(e=>e.id===$('mi-aex').value);
-    $('mi-ati').value=x?x.ti||miTi0(x.id):miTi0($('mi-aex').value);
+    $('mi-acw').hidden=$('mi-aex').value!=='+';
+    const id=miId(),x=MI.exams.find(e=>e.id===id);
+    $('mi-ati').value=x?x.ti||miTi0(x.id):miOk(id)?miTi0(id):'';
     $('mi-aop').checked=!!(x&&x.op);
+    $('mi-aab').checked=x?x.ab!==false:true;
   }
   async function miFind(){
+    const w=shOpen();
+    let ok=false;
+    try{ok=await miFind0()}catch(e){}
+    if(ok)sheetOpen('mi-sheet',w);
+    else if(w){try{w.close()}catch(e){}}
+  }
+  async function miFind0(){
     let v=$('mi-n').value.toUpperCase().replace(/[^A-Z0-9]/g,'');
     if(/^\d{3,4}$/.test(v))v='IBO'+v;
     $('mi-res').innerHTML='';
@@ -6676,6 +6893,7 @@ if(!FB.apiKey){
       const want=miParam('e');
       MI.cur={ibo:v,docs,sel:(docs.find(d=>d.pid===want)||docs[docs.length-1]).pid};
       miDraw();
+      return true;
     }catch(e){$('mi-msg').textContent='Nəticə yüklənmədi. İnterneti yoxlayıb yenidən cəhd edin.'}
   }
   function miDraw(){
@@ -6691,8 +6909,12 @@ if(!FB.apiKey){
     let h='<div class="card lq-sheet mi-sheet" id="mi-sheet"><div class="mi-lh"><div><div class="mi-lb">iboArt Club</div><div class="mi-lo">Tədris Mərkəzi</div></div><div class="mi-lr">İnformatika<br>sınaq imtahanı</div></div>';
     h+='<h3 class="mi-ttl">'+esc(d.ti)+'</h3>';
     h+='<div class="mi-who"><div><span>Şagirdin adı, soyadı</span><b>'+esc(d.nm)+'</b></div><div><span>İş nömrəsi</span><b>'+esc(d.ibo)+'</b></div><div><span>Sinif</span><b>'+lqGr(d.g)+' sinif</b></div>'+(d.grp?'<div><span>Qrup</span><b>'+esc(d.grp)+'</b></div>':'')+'</div>'+tabs;
+    const nb=d.bd===false;
     if(d.abs){
       h+='<div class="mi-abs"><b>Siz bu imtahanda iştirak etməmisiniz.</b><span>Bu imtahan üzrə adınıza nəticə yoxdur.'+(real.length?' Digər imtahanların nəticələrinə yuxarıdakı bölmələrdən baxa bilərsiniz.':'')+'</span></div>';
+    }else if(nb){
+      h+='<div class="mi-sum"><div class="tt"><span>Yekun bal</span><b>'+miF(d.tot)+'</b><small>/ '+tot+'</small></div></div><div class="mi-bar"><i style="width:'+pct.toFixed(1)+'%"></i></div>';
+      if(d.rk)h+='<p class="lq-rk"><span>Ümumi sıralamada <b>'+lqOrd(d.rk)+' yer</b> ('+d.rn+' şagirddən)</span><span>'+lqGr(d.g)+' siniflər arasında <b>'+lqOrd(d.rg)+' yer</b> ('+d.rgn+' şagirddən)</span></p>';
     }else{
     h+='<h4 class="mi-h">1. Variantlı (qapalı) suallar <small>'+mx.c+' sual</small></h4><div class="mi-gr">'+bx('Düz cavab',miC(d.cc),'/ '+mx.c,'ok')+bx('Yanlış cavab',miC(d.cw),'hər biri düzün ¼ hissəsini aparır','bad')+bx('Boş (cavabsız)',miC(d.cb),'bal gətirmir, bal aparmır')+bx('Qapalı bal',miF(d.qb),'','sc')+'</div>'+fm('('+miC(d.cc)+' − '+miC(d.cw)+' ÷ 4)',d.cc-d.cw/4,d.qb);
     h+='<h4 class="mi-h">2. Açıq və yazılı suallar <small>'+mx.o+' açıq + '+mx.w+' yazılı sual</small></h4><div class="mi-gr">'+bx('Açıq düz',miC(d.oc),'/ '+mx.o,'ok')+bx('Açıq düz olmayan',miC(Math.max(0,mx.o-d.oc)),'səhv və ya boş buraxılan','bad')+bx('Yazılı düz',miC(d.wr),'/ '+mx.w+' · hər biri 2 vahid','ok')+bx('Açıq bal',miF(d.ob),'','sc')+'</div>'+fm('('+miC(d.oc)+' + 2 × '+miC(d.wr)+')',d.oc+2*d.wr,d.ob);
@@ -6701,10 +6923,11 @@ if(!FB.apiKey){
     h+='<p class="mi-nt"><b>Bal necə hesablanır?</b> İmtahan '+units+' vahiddən ibarətdir: '+mx.c+' variantlı sual (hər biri 1 vahid), '+mx.o+' açıq sual (hər biri 1 vahid) və '+mx.w+' yazılı sual (hər biri 2 vahid, qismən bal verilə bilər). 1 vahid = '+tot+' ÷ '+units+' = '+miF(u)+' bal. Variantlı suallarda hər yanlış cavab düz cavabın dörddə birini götürür, boş qalan sual isə nə bal gətirir, nə də bal aparır.</p>';
     }
     if(real.length>1){
-      h+='<h4 class="mi-h">İmtahanların müqayisəsi</h4><div class="lq-w"><table class="lq-ct mi-ct"><tr><th>İmtahan</th><th>Düz</th><th>Yanlış</th><th>Boş</th><th>Açıq</th><th>Yazılı</th><th>Qapalı bal</th><th>Açıq bal</th><th>Yekun bal</th><th>Yer</th><th>Dəyişmə</th></tr>'
+      const rb=real.some(x=>x.bd===false);
+      h+='<h4 class="mi-h">İmtahanların müqayisəsi</h4><div class="lq-w"><table class="lq-ct mi-ct"><tr><th>İmtahan</th>'+(rb?'':'<th>Düz</th><th>Yanlış</th><th>Boş</th><th>Açıq</th><th>Yazılı</th><th>Qapalı bal</th><th>Açıq bal</th>')+'<th>Yekun bal</th><th>Yer</th><th>Dəyişmə</th></tr>'
         +real.map((x,i)=>{
-          const df=i?x.tot-real[i-1].tot:null;
-          return '<tr'+(x.pid===d.pid?' class="mi-cur"':'')+'><td>'+esc(miNum(x.pid))+'</td><td>'+miC(x.cc)+'</td><td>'+miC(x.cw)+'</td><td>'+miC(x.cb)+'</td><td>'+miC(x.oc)+'</td><td>'+miC(x.wr)+'</td><td>'+miF(x.qb)+'</td><td>'+miF(x.ob)+'</td><td><b>'+miF(x.tot)+'</b></td><td>'+(x.rk?x.rk+'/'+x.rn:'—')+'</td><td>'+(df===null?'—':'<span class="'+(df>0.005?'lq-p':df<-0.005?'lq-m':'')+'">'+(df>0.005?'▲ +':df<-0.005?'▼ −':'')+miF(Math.abs(df))+'</span>')+'</td></tr>';
+          const pv=real.slice(0,i).reverse().find(y=>miPre(y.pid)===miPre(x.pid)),df=pv?x.tot-pv.tot:null;
+          return '<tr'+(x.pid===d.pid?' class="mi-cur"':'')+'><td>'+esc(miNum(x.pid))+'</td>'+(rb?'':'<td>'+miC(x.cc)+'</td><td>'+miC(x.cw)+'</td><td>'+miC(x.cb)+'</td><td>'+miC(x.oc)+'</td><td>'+miC(x.wr)+'</td><td>'+miF(x.qb)+'</td><td>'+miF(x.ob)+'</td>')+'<td><b>'+miF(x.tot)+'</b></td><td>'+(x.rk?x.rk+'/'+x.rn:'—')+'</td><td>'+(df===null?'—':'<span class="'+(df>0.005?'lq-p':df<-0.005?'lq-m':'')+'">'+(df>0.005?'▲ +':df<-0.005?'▼ −':'')+miF(Math.abs(df))+'</span>')+'</td></tr>';
         }).join('')+'</table></div>'
         +'<div class="mi-bars">'+real.map(x=>'<div class="mi-br"><span>'+esc(miNum(x.pid))+'</span><div class="mi-bar"><i style="width:'+Math.max(0,Math.min(100,x.tot/((x.mx||{}).t||100)*100)).toFixed(1)+'%"></i></div><b>'+miF(x.tot)+'</b></div>').join('')+'</div>';
     }
@@ -6727,6 +6950,7 @@ if(!FB.apiKey){
     const b=e.target.closest('[data-e]');
     if(b&&MI.cur){MI.cur.sel=b.dataset.e;miDraw()}
   });
+  $('mi-adm').addEventListener('input',e=>{if(e.target.id==='mi-acode')miAdmFill()});
   $('mi-adm').addEventListener('change',e=>{
     if(e.target.id==='mi-aex')miAdmFill();
     const k=e.target.dataset&&e.target.dataset.mi;
@@ -6758,7 +6982,9 @@ if(!FB.apiKey){
       if(x&&(x.op||adm))return '<a class="rs-chip" href="#'+page+'?e='+encodeURIComponent(x.id)+'">'+label+(x.op?'':'<small>gizli</small>')+'</a>';
       return '<span class="rs-chip off">'+label+'<small>'+(adm?'yüklənməyib':'tezliklə')+'</small></span>';
     };
-    $('rs-msi').innerHTML=[1,2,3,4].map(n=>chip(RS.m,'msi'+n,'MSİ-'+n,'msi')).join('');
+    const pr=Object.keys(MI_AD);
+    RS.m.forEach(x=>{const p=miPre(x.id);if(p&&pr.indexOf(p)<0)pr.push(p)});
+    $('rs-msi').innerHTML=pr.map(p=>{const ns=new Set(p==='msi'?[1,2,3,4]:[]);RS.m.forEach(x=>{if(miPre(x.id)===p)ns.add(miNo(x.id))});return [...ns].sort((a,b)=>a-b).map(n=>chip(RS.m,p+n,miNum(p+n),'msi')).join('')}).join('');
     $('rs-lqt').innerHTML=[1,2,3].map(n=>chip(RS.l,'lqt'+n,'LQT-'+n,'lqt')).join('');
     const nt=$('rs-note');
     nt.hidden=!adm;
