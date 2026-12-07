@@ -469,6 +469,29 @@ table.st{border-collapse:collapse;width:100%;font-size:.84rem}
 .lq-adm{margin-top:22px}
 .lq-adm summary{cursor:pointer;font-weight:700}
 .lq-sheet{margin-top:16px;padding:14px;overflow:hidden}
+.lk-g,.lk-q{border:1px solid var(--line);border-radius:10px;background:var(--card);margin:8px 0;padding:0 10px}
+.lk-q{background:var(--bg)}
+.lk-g>summary,.lk-q>summary{cursor:pointer;font-weight:700;padding:9px 0}
+.lk-g>summary small{font-weight:400;color:var(--muted)}
+.lk-b{margin:10px 0 2px;font-size:.85rem;color:var(--navy2,#0a4aa8)}
+:root[data-theme="dark"] .lk-b{color:var(--gold)}
+.lk-c{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0 10px;background:var(--card)}
+.lk-t{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:center}
+.lk-tag{font-size:.76rem;color:var(--muted);margin:2px 0 6px}
+.lk-r{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0;align-items:flex-end}
+.lk-r label{display:flex;flex-direction:column;align-items:center;font-size:.66rem;color:var(--muted);margin:0}
+.lk-i{display:block;width:2.1em;margin:2px 0 0;padding:4px 0;text-align:center;font-weight:700;font-size:.9rem;border-radius:6px}
+.lk-i.lk-w{width:6.2em}
+.lk-i.lk-ch{background:#fff3c4;color:#0b1f44;border-color:var(--gold)}
+.lk-mx{display:flex;align-items:center;gap:6px;font-size:.8rem;margin:0}
+.lk-mx .lk-i{width:4.6em}
+.lk-l{font-size:.75rem;font-weight:700;margin-right:2px;align-self:center}
+.lk-bad{color:#b3261e;font-size:.8rem}
+.lk-ta{border:1px dashed var(--line);border-radius:10px;background:var(--card);margin:8px 0 10px;padding:0 10px}
+.lk-ta>summary{cursor:pointer;font-weight:700;font-size:.9rem;padding:8px 0}
+.lk-ta textarea{width:100%;box-sizing:border-box;min-height:90px;margin:2px 0 6px;font-family:ui-monospace,Consolas,monospace;font-size:.74rem;line-height:1.45;white-space:pre;overflow:auto}
+.lk-m{font-size:.8rem;margin:0 0 8px}
+.lk-sp{font-size:.74rem;padding:3px 8px;margin-left:6px}
 .lq-h{text-align:center;margin:0 0 10px;font-size:1.05rem}
 .lq-hd{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;font-size:.95rem}
 .lq-mt{font-size:.85rem;margin:6px 0 2px}
@@ -800,9 +823,9 @@ html.pr-on,html.pr-on body{background:#fff!important}
       <ul>
         <!-- ===== MENYU BƏNDİ: Elan və xəbərlər ===== bölmə #news -->
         <li><a href="#news">Elan və xəbərlər</a></li>
-        <!-- ===== MENYU BƏNDİ: İmtahan nəticələri ===== açılan siyahı: İmtahan nəticələri (#results), Qəbul imtahan nəticələri (#alumni) -->
+        <!-- ===== MENYU BƏNDİ: Nəticələr ===== açılan siyahı: Sınaq imtahanı nəticələri (#results), Qəbul imtahan nəticələri (#alumni) -->
         <li class="has-sub">
-          <button class="sub-btn" type="button" data-grp="nat" aria-expanded="false" aria-haspopup="true">İmtahan nəticələri</button>
+          <button class="sub-btn" type="button" data-grp="nat" aria-expanded="false" aria-haspopup="true">Nəticələr</button>
           <ul class="sub">
             <li><a href="#results">Sınaq imtahanı nəticələri</a></li>
             <li><a href="#alumni">Qəbul imtahan nəticələri</a></li>
@@ -1176,7 +1199,10 @@ html.pr-on,html.pr-on body{background:#fff!important}
             <label>Rassadka (xlsx, birinci vərəq)<input type="file" id="lq-ar" accept=".xlsx,.csv,.tsv,.txt"></label>
           </div>
           <p class="muted" id="lq-arinfo"></p>
-          <label class="ms-fl">Cavab açarları (hər sətir bir fənn)<textarea id="lq-ak" rows="14" spellcheck="false" autocapitalize="off"></textarea></label>
+          <h4 class="yq-h">Açar redaktoru</h4>
+          <p class="muted">Sinifi, sonra qrupu açın. Hər xananın üstündə sualın nömrəsi (cavab vərəqindəki kimi) yazılıb. Xananı dəyişəndə dəyişiklik avtomatik aşağıdakı mətnə düşür (sarı xana: bu açılışda dəyişdirdiyiniz). Hər sinfin içində "mətn şablonu" sahəsi var: həmin sinfin sətirlərini oradan kopyalaya, ya da orada yapışdıra bilərsiniz (başqa sinfin sətirləri qəbul olunmur). Yapışdırandan sonra sahədən kənara klikləyin, sinfin açarları dəyişir və görünüş təzələnir. Hər qrupun hər fənni ayrıca sətirdir, ona görə I və II qrupun Riyaziyyatı bir-birindən asılı deyil. "Azərbaycan və Rus bölməsi (ortaq açar)" kartında "Azərbaycan və Rus üçün ayrı et" düyməsi var: iki bölmənin açarı fərqli olanda onu basıb yalnız lazım olanı dəyişin. Dəyişiklikdən sonra "Hesabla" və "Dərc et" basın. Variant: A variantı Kimya, B variantı İnformatikadır (10-11-ci siniflər, I qrup).</p>
+          <div id="lq-ked"></div>
+          <label class="ms-fl">Cavab açarları (bütün siniflər birlikdə, mətn görünüşü, hər sətir bir fənn)<textarea id="lq-ak" rows="14" spellcheck="false" autocapitalize="off"></textarea></label>
           <p class="muted">Sətrin quruluşu: sinif|qrup|variant|fənn№ (1-3)|fənnin adı|maksimum bal|22 qapalı cavab|4 açıq cavab (aralarında ;)|uyğunluq (məs. C,A,BE)|bölmə (istəyə görə). Variant yalnız 10-11-ci sinif I qrupda A və ya B-dir, qalanlarında * yazın. Sonuncu hissə boşdursa açar həm Azərbaycan (A), həm Rus (R) bölməsinə aiddir. Açarı yazılmayan sinif, qrup və variantın nəticəsi dərc olunmur. Açar yerində * olan sual hamının xeyrinə düz sayılır (boş cavab da).</p>
           <p class="muted">Rəqəm siyahısı olan açıq cavablar açarda vergülsüz yazılır (məs. 13, 125). Ondalıq cavablarda və Riyaziyyatda vergül qalır (məs. 16,8; 1,5).</p>
           <label class="ms-ck"><input type="checkbox" id="lq-aloose"> Vergülü nəzərə alma (açar 13 olanda şagird 1,3 yazıbsa, o da düz sayılır; Riyaziyyatda və ondalıq açarlarda vergül mütləq nəzərə alınır)</label>
@@ -1671,7 +1697,7 @@ async function handleSubmit(e,type){
    img boş ola bilər: []. Şəkilləri GitHub-a yükləyin, adı burada yazın. Yeni xəbər üstə yazılmalıdır. */
 const NEWS=[
   {type:'xəbər',date:'06.12.2026',slug:'seher-yemeyi-11-sinif',title:'11-ci sinif şagirdlərimizin növbəti qrupu ilə səhər yeməyində görüşdük',text:'11-ci sinif şagirdlərindən ibarət növbəti qrupla səhər yeməyində bir araya gəldik. Çay süfrəsi arxasında səmimi söhbətlər etdik, birlikdə xoş vaxt keçirdik.\n\nDərsdən, testdən və imtahan həyəcanından uzaq belə görüşlər şagirdlərlə müəllim arasındakı münasibəti daha da möhkəmləndirir. Şagirdlər sərbəst ünsiyyət qurur, fikirlərini rahat bölüşür və imtahan öncəsi əlavə ruh yüksəkliyi qazanır.\n\nXatirə şəkilləri də çəkdirdik. Bütün şagirdlərimizə qarşıdakı imtahanlarda uğurlar arzulayırıq!',img:['1.jpg','2.jpg','3.jpg','4.jpg']},
-  {type:'xəbər',date:'06.12.2026',slug:'eylence-merkezi',title:'Şagirdlərimizlə əyləncə mərkəzində maraqlı vaxt keçirdik',text:'Hazırlıq qrupumuzun bir qrup şagirdi ilə əyləncə mərkəzində maraqlı vaxt keçirdik. “Bowling” və “Air Hockey” oynadıq, bir-birimizlə yarışdıq və çox əyləndik.\n\nDərsdən kənarda keçirilən belə görüşlər şagirdləri daha yaxından tanımağa imkan verir. Komanda ruhu, qarşılıqlı dəstək və bir-birinə hörmət də məhz belə sadə və əyləncəli anlarda güclənir.\n\nİntensiv hazırlıq dövründə istirahət də vacibdir: dincəlmiş beyin daha səmərəli işləyir. Şagirdlərimizin gülüşü və yaxşı əhval-ruhiyyəsi bizim üçün ən yaxşı nəticədir.',img:['1.jpg','2.jpg','3.jpg','4.jpg','5.jpg','6.jpg']},
+  {type:'xəbər',date:'06.12.2026',slug:'eylence-merkezi',title:'Şagirdlərimizlə əyləncə mərkəzində maraqlı vaxt keçirdik',text:'Hazırlıq qrupumuzun bir qrup şagirdi ilə əyləncə mərkəzində maraqlı vaxt keçirdik. “Bowling” və “Air Hockey” oynadıq, bir-birimizlə yarışdıq və çox əyləndik.\n\nDərsdən kənarda keçirilən belə görüşlər şagirdləri daha yaxından tanımağa imkan verir. Komanda ruhu, qarşılıqlı dəstək və bir-birinə hörmət də məhz belə sadə və əyləncəli anlarda güclənir.\n\nİntensiv hazırlıq dövründə istirahət də vacibdir: dincəlmiş beyin daha səmərəli işləyir. Şagirdlərimizin gülüşü və yaxşı əhval-ruhiyyəsi bizim üçün ən yaxşı nəticədir.',img:['1.jpg','2.jpg','3.jpg','4.jpg','5.jpg','6.jpg','7.jpg']},
   {type:'elan',date:'',title:'Mövzu Sınaq İmtahanı - 2 (MSİ-2)',text:'**Dekabr ayının ilk yarısında 2-ci Mövzu Sınaq İmtahanı keçiriləcək (MSİ-2).** İmtahana daxil olan **mövzular** aşağıda göstərilib.',moreTitle:'MSİ-2 mövzuları',moreOpen:true,more:[
     '# 1. İnformasiya və informasiya prosesləri',
     '- 1.1. İnformatika və informasiya',
@@ -5900,11 +5926,11 @@ if(!FB.apiKey){
     '9|4|*|3|Fizika|100|ABDAECCEDABCBCAAEABCAA|6;8400;10;900|C,B,E',
     '10|1|A|1|Riyaziyyat|150|DDEEACDDCBEBCCEBADDBAA|57;190;6;5|C,A,BE',
     '10|1|A|2|Fizika|150|DABDEBBEEAABBECCBEDBEA|36;24;0,9;13|C,D,E',
-    '10|1|A|3|Kimya|100|ADDDABEBADABCCBDCECAAD|38;24;245;80|C,E,A|A',
+    '10|1|A|3|Kimya|100|ADDDABEBADABCCEDCECAAD|38;24;245;80|C,E,A|A',
     '10|1|A|3|Kimya|100|ADDAABE*ABABCC*DCECAAD|38;24;245;80|C,E,A|R',
     '10|1|B|1|Riyaziyyat|150|DDEEACDDCBEBCCEBADDBAA|57;190;6;5|C,A,BE',
     '10|1|B|2|Fizika|150|DABDEBBEEAABBECCBEDBEA|36;24;0,9;13|C,D,E',
-    '10|1|B|3|İnformatika|100|BADEACCBBAECADADEADEBB|2000;*;44;1204|D,E,C',
+    '10|1|B|3|İnformatika|100|BADEACCBDAECADADEADEBB|2000;*;44;1204|D,E,C',
     '10|2|*|1|Riyaziyyat|150|DDEEACDDCBEBCCEBADDBAA|57;190;6;5|C,A,BE',
     '10|2|*|2|Coğrafiya|150|BEECCDBACABBCDC*ECABCC|15;35;245;14|AE,BCD,',
     '10|2|*|3|Tarix|100|EBACBDEEDDECDDDCEBCDDB|321;12;24;1|AC,BD,',
@@ -5984,6 +6010,69 @@ if(!FB.apiKey){
     return {K,err};
   }
 
+  let lqKedMsg=null;
+  const lqKedGr=(txt,g)=>String(txt||'').split(/\r?\n/).filter(l=>l.trim()&&+l.split('|')[0]===g);
+  function lqKed(){
+    const box=$('lq-ked');
+    if(!box)return;
+    const op=new Set([...box.querySelectorAll('details[open]')].map(d=>d.dataset.k));
+    const it=[];
+    let skip=0;
+    $('lq-ak').value.split(/\r?\n/).forEach((ln,i)=>{
+      if(!ln.trim())return;
+      const p=ln.split('|');
+      const g=+p[0],qr=+p[1],v=(p[2]||'').trim().toUpperCase(),sl=+p[3],bl=(p[9]||'').trim().toUpperCase();
+      if(p.length<9||![9,10,11].includes(g)||![1,2,3,4].includes(qr)||![1,2,3].includes(sl)||!/^[AB*]$/.test(v)||!/^[AR]?$/.test(bl)){skip++;return}
+      it.push({i,g,qr,v,sl,bl,ad:p[4].trim(),M:p[5].trim(),c:p[6].trim().toUpperCase(),o:p[7].split(';').map(x=>x.trim()),q:p[8].trim()});
+    });
+    const vo={'*':0,A:1,B:2},bo={'':0,A:1,R:2};
+    const spl=new Set(it.filter(x=>x.bl).map(x=>x.g+'|'+x.qr+'|'+x.v+'|'+x.sl));
+    it.sort((a,b)=>a.g-b.g||a.qr-b.qr||vo[a.v]-vo[b.v]||bo[a.bl]-bo[b.bl]||a.sl-b.sl);
+    const VN={A:'A variantı (Kimya)',B:'B variantı (İnformatika)'},BN={'':'Azərbaycan və Rus bölməsi (ortaq açar)',A:'Azərbaycan bölməsi',R:'Rus bölməsi'};
+    const card=x=>{
+      const b=1+30*(x.sl-1),okc=x.c.length===22,oko=x.o.length===4,ro=okc&&oko?'':' readonly';
+      const tag=[lqGr(x.g)+' sinif',LQ_RM[x.qr]+' qrup',VN[x.v],BN[x.bl]].filter(Boolean).join(' · ');
+      const row=(f,e)=>'<div class="lk-r">'+Array.from({length:e-f},(_,k)=>{const j=f+k;return '<label><span>'+(b+j)+'</span><input class="lk-i" data-k="c" data-j="'+j+'" maxlength="1" autocomplete="off" spellcheck="false"'+ro+' value="'+ea(x.c[j]||'')+'"></label>'}).join('')+'</div>';
+      const op4=Array.from({length:4},(_,j)=>'<label><span>'+(b+22+j)+'</span><input class="lk-i lk-w" data-k="o" data-j="'+j+'" autocomplete="off" spellcheck="false"'+ro+' value="'+ea(x.o[j]||'')+'"></label>').join('');
+      return '<div class="lk-c" data-i="'+x.i+'"><div class="lk-t"><b>'+lqOrd(x.sl)+' fənn: '+esc(x.ad)+'</b><label class="lk-mx">Maks. bal<input class="lk-i" data-k="m" autocomplete="off" value="'+ea(x.M)+'"></label></div>'
+        +'<div class="lk-tag">'+esc(tag)+(!x.bl&&okc&&oko&&!spl.has(x.g+'|'+x.qr+'|'+x.v+'|'+x.sl)?'<button type="button" class="st-btn lk-sp" data-i="'+x.i+'">Azərbaycan və Rus üçün ayrı et</button>':'')+'</div>'
+        +(okc&&oko?'':'<div class="lk-bad">Bu sətirdə qapalı cavablar 22, açıq cavablar 4 olmalıdır. Mətn görünüşündə düzəldin.</div>')
+        +row(0,11)+row(11,22)
+        +'<div class="lk-r"><span class="lk-l">Açıq</span>'+op4+'<span class="lk-l">Uyğunluq</span><label><span>'+(b+26)+'</span><input class="lk-i lk-w" data-k="q" autocomplete="off" spellcheck="false" value="'+ea(x.q)+'"></label></div></div>';
+    };
+    const G=new Map();
+    it.forEach(x=>{
+      if(!G.has(x.g))G.set(x.g,new Map());
+      const Q=G.get(x.g),kq=x.qr+'|'+x.v;
+      if(!Q.has(kq))Q.set(kq,new Map());
+      const B=Q.get(kq);
+      if(!B.has(x.bl))B.set(x.bl,[]);
+      B.get(x.bl).push(x);
+    });
+    let h='';
+    if(!it.length)h+='<p class="muted">Açar sətri yoxdur. "LQT-1 açarlarını yüklə" düyməsini basın və ya sinfin mətn şablonuna sətirləri yapışdırın.</p>';
+    [9,10,11].forEach(g=>{
+      const Q=G.get(g)||new Map(),kg='g'+g,kt=kg+'|txt',tl=lqKedGr($('lq-ak').value,g);
+      let n=0;
+      Q.forEach(B=>B.forEach(a=>{n+=a.length}));
+      h+='<details class="lk-g" data-k="'+kg+'"'+(op.has(kg)?' open':'')+'><summary>'+lqGr(g)+' sinif <small>('+(n?n+' fənn açarı':'açar yoxdur')+')</small></summary>';
+      h+='<details class="lk-ta" data-k="'+kt+'"'+(op.has(kt)||!tl.length?' open':'')+'><summary>'+lqGr(g)+' sinfin mətn şablonu (kopyala / yapışdır)</summary><textarea data-g="'+g+'" rows="'+Math.min(20,Math.max(4,tl.length+1))+'" wrap="off" spellcheck="false" autocapitalize="off" placeholder="'+g+'|qrup|variant|fənn№|ad|maks|22 qapalı|4 açıq|uyğunluq|bölmə">'+esc(tl.join('\n'))+'</textarea><p class="muted lk-m" data-g="'+g+'"></p></details>';
+      Q.forEach((B,kq)=>{
+        const qv=kq.split('|'),kk=kg+'|'+kq;
+        h+='<details class="lk-q" data-k="'+ea(kk)+'"'+(op.has(kk)?' open':'')+'><summary>'+LQ_RM[+qv[0]]+' qrup'+(VN[qv[1]]?' · '+VN[qv[1]]:'')+'</summary>';
+        B.forEach((a,bl)=>{h+='<h5 class="lk-b">'+BN[bl]+'</h5>'+a.map(card).join('')});
+        h+='</details>';
+      });
+      h+='</details>';
+    });
+    if(skip)h+='<p class="muted">Redaktorda göstərilməyən sətir: '+skip+'. Onları mətn görünüşündə yoxlayın.</p>';
+    box.innerHTML=h;
+    if(lqKedMsg){
+      const m=box.querySelector('.lk-m[data-g="'+lqKedMsg.g+'"]');
+      if(m){m.textContent=lqKedMsg.t;m.style.color=lqKedMsg.bad?'#b3261e':''}
+      lqKedMsg=null;
+    }
+  }
   function lqPick(K,g,qr,v,bl){
     const out=[];
     [g+'|'+qr+'|'+v+'|'+bl,g+'|'+qr+'|'+v+'|',g+'|'+qr+'|*|'+bl,g+'|'+qr+'|*|'].forEach(k=>{
@@ -6156,7 +6245,7 @@ if(!FB.apiKey){
       else{ow++;om+='-'}
       const st=[0,1,2].map(j=>{const c=u.s[j];return c==='1'||c==='2'?+c:0});
       const S=st.reduce((x,y)=>x+y/2,0);
-      const raw=cc-cw/4+oc+S;
+      const raw=Math.max(0,cc-cw/4)+oc+S;
       sum+=k.M*raw/30;
       return {ad:k.ad,M:k.M,k:k.c,a,m,ok:k.o,oa,om,qk:k.q,qa,st,cc,cw,oc,ow,S,bal:Math.round(k.M*raw/30*100)/100};
     });
@@ -6329,7 +6418,7 @@ if(!FB.apiKey){
     $('lq-asum').innerHTML='';
     LQ.out=[];LQ.skip=[];
     $('lq-apub').disabled=true;
-    if(!id){$('lq-aex').value='';$('lq-ati').value=LQ_TI0;$('lq-aop').checked=false;$('lq-aloose').checked=false;$('lq-ak').value=LQ_KEYS0;$('lq-aex').disabled=false;return}
+    if(!id){$('lq-aex').value='';$('lq-ati').value=LQ_TI0;$('lq-aop').checked=false;$('lq-aloose').checked=false;$('lq-ak').value=LQ_KEYS0;$('lq-aex').disabled=false;lqKed();return}
     $('lq-aex').value=id;
     $('lq-aex').disabled=true;
     $('lq-aloose').checked=false;
@@ -6338,7 +6427,8 @@ if(!FB.apiKey){
     $('lq-aop').checked=!!x.op;
     try{const k=await getDoc(doc(db,'lqkeys',id));$('lq-ak').value=k.exists()?k.data().txt:LQ_KEYS0;if(k.exists()&&!(k.data().ver>=2))$('lq-ak').value=lqKeyFix(k.data().txt);$('lq-aloose').checked=!!(k.exists()&&k.data().lo);
       if(k.exists()&&k.data().lo)say('lq-amsg','Diqqət: bu imtahan "vergülü nəzərə alma" (yumşaq) qaydası ilə hesablanıb, ona görə ballar məktəbin vərəqlərindən yüksək çıxa bilər. Məktəb qaydası üçün həmin qutunu götürüb "Hesabla" və "Dərc et" basın.',false);
-      if(id==='lqt1'){const m=lqMerge($('lq-ak').value,LQ_KEYS0);if(m.n){$('lq-ak').value=m.txt;say('lq-amsg','Bu imtahanda saxlanmış açarlarda '+m.n+' sətir çatışırdı (digər sinif və qrupların açarları), onlar əlavə olundu. Şagird TXT və rassadka faylını seçib "Hesabla" basın, sonra "Dərc et".',true)}}}catch(e){$('lq-ak').value=LQ_KEYS0}
+      if(id==='lqt1'&&!(k.exists()&&k.data().full)){const m=lqMerge($('lq-ak').value,LQ_KEYS0);if(m.n){$('lq-ak').value=m.txt;say('lq-amsg','Bu imtahanda saxlanmış açarlarda '+m.n+' sətir çatışırdı (digər sinif və qrupların açarları), onlar əlavə olundu. Şagird TXT və rassadka faylını seçib "Hesabla" basın, sonra "Dərc et".',true)}}}catch(e){$('lq-ak').value=LQ_KEYS0}
+    lqKed();
   }
   async function lqStored(id){
     const s=await getDocs(query(collection(db,'lqr'),where('ex','==',id))),rows=[],ro=new Map();
@@ -6432,7 +6522,7 @@ if(!FB.apiKey){
       const ti=$('lq-ati').value.trim()||LQ_TI0;
       const ops=LQ.out.map(d=>['set',doc(db,'lqr',id+'_'+d.n),{...d,ti}]);
       LQ.out.filter(d=>d.cn&&d.cn!==d.n).forEach(d=>ops.push(['set',doc(db,'lqr',id+'_'+d.cn),{ex:id,al:d.n,t:serverTimestamp()}]));
-      ops.push(['set',doc(db,'lqkeys',id),{txt:$('lq-ak').value,lo:$('lq-aloose').checked,ver:2,t:serverTimestamp()}]);
+      ops.push(['set',doc(db,'lqkeys',id),{txt:$('lq-ak').value,lo:$('lq-aloose').checked,ver:2,full:true,t:serverTimestamp()}]);
       ops.push(['set',doc(db,'lqpub',id),{ti,op:$('lq-aop').checked,n:LQ.out.length,top:LQ.top||{},ts:serverTimestamp()}]);
       const nr=LQ.newR;
       if(nr){
@@ -6467,8 +6557,88 @@ if(!FB.apiKey){
   $('lq-acalc').onclick=lqCalc;
   $('lq-apub').onclick=lqPub;
   $('lq-adel').onclick=function(){if(!$('lq-asel').value){say('lq-amsg','Silmək üçün əvvəlcə siyahıdan imtahanı seçin.');return}saSure(this,'Əminsiniz? Bütün nəticələr silinəcək',lqDel)};
-  $('lq-aky').onclick=()=>{$('lq-ak').value=LQ_KEYS0};
+  $('lq-aky').onclick=()=>{$('lq-ak').value=LQ_KEYS0;lqKed()};
   $('lq-ak').value=LQ_KEYS0;
+  $('lq-ak').addEventListener('input',lqKed);
+  $('lq-ked').addEventListener('focusin',e=>{if(e.target.classList.contains('lk-i')&&!e.target.readOnly)e.target.select()});
+  $('lq-ked').addEventListener('change',e=>{
+    const t=e.target,c=t.closest('.lk-c');
+    if(c&&t.dataset.k==='c'&&!t.value)t.value=(($('lq-ak').value.split(/\r?\n/)[+c.dataset.i]||'').split('|')[6]||'').trim()[+t.dataset.j]||'';
+  });
+  $('lq-ked').addEventListener('input',e=>{
+    const t=e.target,c=t.closest('.lk-c'),k=t.dataset.k;
+    if(!c||!k||t.readOnly)return;
+    const ls=$('lq-ak').value.split(/\r?\n/),i=+c.dataset.i,p=(ls[i]||'').split('|');
+    if(p.length<9)return;
+    if(k==='c'){
+      const v=t.value.toUpperCase().replace(/[^A-E*]/g,'').slice(-1);
+      t.value=v;
+      if(!v)return;
+      const j=+t.dataset.j,z=p[6].trim();
+      p[6]=z.slice(0,j)+v+z.slice(j+1);
+      const all=[...c.querySelectorAll('input[data-k="c"]')],nx=all[all.indexOf(t)+1];
+      if(nx){nx.focus();nx.select()}
+    }else if(k==='o'){
+      const o=p[7].split(';'),v=t.value.replace(/[|;]/g,'');
+      if(v!==t.value)t.value=v;
+      o[+t.dataset.j]=v.trim();
+      p[7]=o.join(';');
+    }else if(k==='q'){
+      const v=t.value.replace(/\|/g,'');
+      if(v!==t.value)t.value=v;
+      p[8]=v.trim();
+    }else if(k==='m'){
+      const v=t.value.replace(/[^0-9.,]/g,'');
+      if(v!==t.value)t.value=v;
+      p[5]=v;
+    }
+    t.classList.add('lk-ch');
+    ls[i]=p.join('|');
+    $('lq-ak').value=ls.join('\n');
+    const ta=$('lq-ked').querySelector('textarea[data-g="'+(+p[0])+'"]');
+    if(ta&&document.activeElement!==ta)ta.value=lqKedGr($('lq-ak').value,+p[0]).join('\n');
+  });
+  $('lq-ked').addEventListener('change',e=>{
+    const t=e.target;
+    if(t.tagName!=='TEXTAREA'||!t.dataset.g)return;
+    const g=+t.dataset.g,all=t.value.split(/\r?\n/).map(l=>l.replace(/\s+$/,'')).filter(l=>l.trim());
+    const mine=all.filter(l=>+l.split('|')[0]===g),other=all.length-mine.length,m=t.parentNode.querySelector('.lk-m');
+    if(all.length&&!mine.length){
+      m.textContent='Bu sahəyə yalnız '+g+' ilə başlayan sətirlər yazılır. Dəyişiklik tətbiq olunmadı.';
+      m.style.color='#b3261e';
+      return;
+    }
+    const hd=l=>{const p=l.split('|');return [p[0],p[1],p[2],p[3],p[9]].map(x=>String(x||'').trim().toUpperCase()).join('|')};
+    const dup=mine.length-new Set(mine.map(hd)).size;
+    const err=lqKeys(mine.join('\n')).err;
+    const out=[];
+    let put=false;
+    $('lq-ak').value.split(/\r?\n/).filter(l=>l.trim()).forEach(l=>{
+      const n=+l.split('|')[0];
+      if(n===g){if(!put){out.push(...mine);put=true}return}
+      if(!put&&[9,10,11].includes(n)&&n>g){out.push(...mine);put=true}
+      out.push(l);
+    });
+    if(!put)out.push(...mine);
+    $('lq-ak').value=out.join('\n');
+    const parts=[mine.length?mine.length+' sətir tətbiq olundu.':lqGr(g)+' sinif üçün açar sətri qalmadı, bu sinfin nəticəsi dərc olunmayacaq.'];
+    if(other)parts.push(other+' sətir başqa sinifə aid olduğu üçün əlavə olunmadı.');
+    if(dup)parts.push('Eyni qrup, variant, fənn və bölmə üçün '+dup+' təkrar sətir var, sonuncusu keçərlidir.');
+    if(err.length)parts.push('Diqqət: '+err.slice(0,3).join(' '));
+    lqKedMsg={g,t:parts.join(' '),bad:!!(other||dup||err.length)};
+    lqKed();
+  });
+  $('lq-ked').addEventListener('click',e=>{
+    const b=e.target.closest('.lk-sp');
+    if(!b)return;
+    const ls=$('lq-ak').value.split(/\r?\n/),i=+b.dataset.i,p=(ls[i]||'').split('|');
+    if(p.length<9)return;
+    const base=p.slice(0,9);
+    ls.splice(i,1,base.concat(['A']).join('|'),base.concat(['R']).join('|'));
+    $('lq-ak').value=ls.join('\n');
+    lqKed();
+  });
+  lqKed();
   $('lq-ati').value=LQ_TI0;
   onAuthStateChanged(auth,async u=>{
     LQ.u=u;LQ.adm=false;
