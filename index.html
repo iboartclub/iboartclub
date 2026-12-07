@@ -1370,8 +1370,9 @@ html.pr-on,html.pr-on body{background:#fff!important}
             <div class="fg"><label>Sinif<select id="rg-sinif"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>Məzun</option><option>Müəllim</option></select></label></div>
             <div class="fg"><label>İstifadəçi adı<input type="text" id="rg-un" autocomplete="username" autocapitalize="off" placeholder="məsələn: cavid_a" required></label></div>
             <div class="fg full"><label>Email<input type="email" id="rg-email" autocomplete="email" required></label></div>
-            <div class="fg full"><label>Şifrə (ən azı 8 simvol)<span class="pw"><input type="password" id="rg-pass" autocomplete="new-password" minlength="8" required><button class="pw-t" type="button" data-for="rg-pass" aria-label="Şifrəni göstər"><svg class="i"><use href="#i-eye"/></svg></button></span></label></div>
-            <div class="fg full"><label>Şifrəni təkrar yaz<span class="pw"><input type="password" id="rg-pass2" autocomplete="new-password" minlength="8" required><button class="pw-t" type="button" data-for="rg-pass2" aria-label="Şifrəni göstər"><svg class="i"><use href="#i-eye"/></svg></button></span></label></div>
+            <div class="fg full"><label>Şifrə (ən azı 8 simvol)<span class="pw"><input type="password" id="rg-pass" autocomplete="new-password" required><button class="pw-t" type="button" data-for="rg-pass" aria-label="Şifrəni göstər"><svg class="i"><use href="#i-eye"/></svg></button></span></label></div>
+            <div class="fg full"><label>Şifrəni təkrar yaz<span class="pw"><input type="password" id="rg-pass2" autocomplete="new-password" required><button class="pw-t" type="button" data-for="rg-pass2" aria-label="Şifrəni göstər"><svg class="i"><use href="#i-eye"/></svg></button></span></label></div>
+            <p class="muted full" id="rg-pwn">Şifrədə böyük hərf, kiçik hərf, rəqəm və simvol (məsələn ! ? . * #) olmalıdır. İstifadəçi adında isə yalnız kiçik latın hərfləri, rəqəm və _ ola bilər.</p>
             <p class="muted full">Bir şəxs yalnız bir dəfə qeydiyyatdan keçə bilər. Rol (şagird, məzun və ya müəllim) seçiləndən sonra dəyişdirilmir.</p>
             <label class="ck full"><input type="checkbox" id="rg-ok" required><span>Məlumatlarımın bu platformada istifadəsinə razıyam. 18 yaşdan kiçiksə, valideynimin razılığı var.</span></label>
             <button class="submit-btn full" type="submit">Qeydiyyatdan keç</button>
@@ -1542,6 +1543,13 @@ html.pr-on,html.pr-on body{background:#fff!important}
       </div>
       <p class="muted" id="st-msg" role="status"></p>
       <p class="muted" id="st-diag"></p>
+      <h3>Yekun say</h3>
+      <div class="sq-tw"><table class="sq-tbl" id="st-sum"></table></div>
+      <p class="muted" id="st-roll" role="status"></p>
+      <h3>Bölgü</h3>
+      <div class="st-ctl"><select id="st-gr" aria-label="Bölgü"><option value="d">Gün-gün (son 31 gün)</option><option value="w">Həftə-həftə (son 12)</option><option value="m">Ay-ay (son 12)</option><option value="y">İl-il</option></select></div>
+      <div class="sq-tw"><table class="sq-tbl" id="st-grt"></table></div>
+      <p class="muted">Ziyarət: brauzerin saytı yenidən açması. Unikal cihaz: eyni brauzer bir dəfə sayılır, həqiqi nəfər sayına ən yaxın göstərici budur. Eyni şəxs həm telefonla, həm kompüterlə girsə iki sayılır, brauzerin yaddaşını təmizləyən də yenidən sayılır. Həftə bazar ertəsindən başlayır, gün Bakı vaxtı ilə hesablanır. * işarəsi: o dövrün bəzi günlərinin qeydləri tam deyil.</p>
       <div class="st-kpi" id="st-kpi"></div>
       <h3>Son 14 gün</h3>
       <div class="st-chart" id="st-chart"></div>
@@ -2475,6 +2483,7 @@ const ERR={
   'auth/email-already-in-use':'Bu email artıq qeydiyyatdan keçib.',
   'auth/invalid-email':'Email düzgün deyil.',
   'auth/weak-password':'Şifrə ən azı 8 simvol olmalıdır.',
+  'auth/password-does-not-meet-requirements':'Şifrə qaydalara uyğun deyil: ən azı 8 simvol, böyük hərf, kiçik hərf, rəqəm və simvol olmalıdır.',
   'auth/invalid-credential':'Email və ya şifrə yanlışdır.',
   'auth/too-many-requests':'Çox cəhd edildi, bir az sonra yenidən yoxlayın.',
   'auth/network-request-failed':'İnternet bağlantısını yoxlayın.',
@@ -2627,6 +2636,7 @@ if(!FB.apiKey){
 
   const ST_KEY='iboStC2',ST_DAYS=31,ST_MAXR=30000,ST_PAGE=500,ST_CAP=12000,ST_OVER=3600e3;
   const stMap=new Map();
+  const ST_C={cf:0,top:Infinity};
   let stInit=false;
   const stRow=(id,x)=>({id,t:x.t&&x.t.toDate?x.t.toDate():new Date(0),vid:String(x.vid||''),ip:String(x.ip||''),cc:String(x.cc||'').toUpperCase().slice(0,2),ref:String(x.ref||''),ua:String(x.ua||''),pg:Array.isArray(x.pg)?x.pg.map(String):String(x.pg||'').split(',').filter(Boolean)});
   function stCacheLoad(){
@@ -2634,6 +2644,9 @@ if(!FB.apiKey){
       const j=JSON.parse(lsGet(ST_KEY)||'null');
       if(!j||j.v!==2||!Array.isArray(j.r))return;
       j.r.forEach(a=>{stMap.set(a[0],{id:a[0],t:new Date(a[1]),vid:a[2],ip:a[3],cc:a[4],ua:j.u[a[5]]||'',ref:j.f[a[6]]||'',pg:a[7]?a[7].split(','):[]})});
+      let old=Infinity;
+      stMap.forEach(x=>{if(x.t.getTime()<old)old=x.t.getTime()});
+      ST_C.cf=j.cf||(old===Infinity?0:old);
     }catch(e){}
   }
   function stCacheSave(){
@@ -2641,7 +2654,7 @@ if(!FB.apiKey){
       const u=[],f=[],ui=new Map(),fi=new Map();
       const ix=(m,l,v)=>{if(!m.has(v)){m.set(v,l.length);l.push(v)}return m.get(v)};
       const r=[...stMap.values()].map(x=>[x.id,x.t.getTime(),x.vid,x.ip,x.cc,ix(ui,u,x.ua),ix(fi,f,x.ref),x.pg.join(',')]);
-      localStorage.setItem(ST_KEY,JSON.stringify({v:2,u,f,r}));
+      localStorage.setItem(ST_KEY,JSON.stringify({v:2,cf:ST_C.cf,u,f,r}));
     }catch(e){try{localStorage.removeItem(ST_KEY)}catch(e2){}}
   }
   async function load(){
@@ -2653,6 +2666,7 @@ if(!FB.apiKey){
       let newest=0;
       stMap.forEach(x=>{if(x.t.getTime()>newest)newest=x.t.getTime()});
       let reads=0,capped=false;
+      ST_C.top=Infinity;
       const take=s=>{
         let last=0;
         s.docs.forEach(d=>{const r=stRow(d.id,d.data());stMap.set(d.id,r);if(r.t.getTime()>last)last=r.t.getTime()});
@@ -2665,11 +2679,12 @@ if(!FB.apiKey){
           reads+=s.size;
           const last=take(s);
           if(s.size<ST_PAGE||last<=from)break;
-          if(reads>=ST_CAP){capped=true;break}
+          if(reads>=ST_CAP){capped=true;ST_C.top=last;break}
           from=last;
         }
       }else{
         let cur=null;
+        ST_C.cf=minT;
         for(;;){
           const base=[where('t','>=',new Date(minT)),orderBy('t','desc')];
           if(cur)base.push(startAfter(cur));
@@ -2679,17 +2694,135 @@ if(!FB.apiKey){
           take(s);
           if(s.size<ST_PAGE)break;
           cur=s.docs[s.docs.length-1];
-          if(reads>=ST_CAP||stMap.size>=ST_MAXR){capped=true;break}
+          if(reads>=ST_CAP||stMap.size>=ST_MAXR){
+            capped=true;
+            let old=Infinity;
+            stMap.forEach(x=>{if(x.t.getTime()<old)old=x.t.getTime()});
+            ST_C.cf=old;
+            break;
+          }
         }
       }
+      ST_C.cf=Math.max(ST_C.cf,minT);
       let all=[...stMap.values()].sort((a,b)=>b.t-a.t);
-      if(all.length>ST_MAXR){all.slice(ST_MAXR).forEach(x=>stMap.delete(x.id));all=all.slice(0,ST_MAXR)}
+      if(all.length>ST_MAXR){all.slice(ST_MAXR).forEach(x=>stMap.delete(x.id));all=all.slice(0,ST_MAXR);ST_C.cf=Math.max(ST_C.cf,all[all.length-1].t.getTime())}
       rows=all;
       stCacheSave();
+      await stRoll();
       loaded=true;
       $('st-msg').textContent=rows.length?'Firebase-dən bu dəfə oxunan qeyd: '+reads+(capped?'. Çox qeyd olduğundan limit qoruması işlədi, qalanı növbəti "Yenilə"də yüklənəcək.':'. Qalanı bu cihazın yaddaşındandır, buna görə Firebase-in pulsuz oxuma limiti az sərf olunur.'):'Hələ ziyarət qeydi yoxdur.';
+      stSumDraw();
       stDraw();
     }catch(e){$('st-msg').textContent='Məlumat oxunmadı. Firestore qaydalarına "visits" əlavə olunub və hesabınız "admins" siyahısındadır?'}
+  }
+
+  const STD={m:new Map(),last:'',note:''};
+  const dayStart=k=>new Date(k+'T00:00:00+04:00').getTime();
+  const d8=v=>String(v||'').slice(0,8);
+  const shiftDay=(k,n)=>{const t=new Date(k+'T00:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)};
+  const wkKey=k=>{const t=new Date(k+'T00:00:00Z');t.setUTCDate(t.getUTCDate()-(t.getUTCDay()+6)%7);return t.toISOString().slice(0,10)};
+  const dmy=k=>k.slice(8)+'.'+k.slice(5,7)+'.'+k.slice(0,4);
+  function stAgg(list){
+    const m=new Map();
+    list.forEach(r=>{
+      const k=dayKey(r.t);
+      let o=m.get(k);
+      if(!o){o={v:0,d:new Set(),ip:new Set(),mob:0};m.set(k,o)}
+      o.v++;
+      o.d.add(d8(r.vid));
+      if(r.ip)o.ip.add(r.ip);
+      if(r.ua.startsWith('Mobil'))o.mob++;
+    });
+    return m;
+  }
+  async function stLoadDays(){
+    for(let n=0;n<20;n++){
+      const c=collection(db,'statdays');
+      const s=await getDocs(STD.last?query(c,where('k','>',STD.last),orderBy('k','asc'),limit(400)):query(c,orderBy('k','asc'),limit(400)));
+      s.docs.forEach(d=>{
+        const x=d.data(),k=String(x.k||d.id);
+        STD.m.set(k,{v:+x.v||0,d:new Set(String(x.d||'').split(',').filter(Boolean)),ip:+x.ip||0,mob:+x.mob||0});
+        if(k>STD.last)STD.last=k;
+      });
+      if(s.size<400)break;
+    }
+  }
+  async function stRoll(){
+    STD.note='';
+    try{await stLoadDays()}
+    catch(e){STD.note='Günlük yekunlar oxunmadı ('+String((e&&e.code)||'xəta').replace('firestore/','')+'). firestore.rules faylını Firebase-də yenidən Publish edin. Hələlik yalnız son '+ST_DAYS+' günün qeydləri sayılır.';return}
+    const today=dayKey(new Date()),ops=[];
+    stAgg(rows).forEach((o,k)=>{
+      const a=dayStart(k);
+      if(k<today&&!STD.m.has(k)&&a>=ST_C.cf&&a+864e5<=ST_C.top)ops.push([k,o]);
+    });
+    if(!ops.length)return;
+    try{
+      for(let i=0;i<ops.length;i+=400){
+        const b=writeBatch(db);
+        ops.slice(i,i+400).forEach(([k,o])=>b.set(doc(db,'statdays',k),{k,v:o.v,n:o.d.size,d:[...o.d].join(','),ip:o.ip.size,mob:o.mob}));
+        await b.commit();
+      }
+      ops.forEach(([k,o])=>{STD.m.set(k,{v:o.v,d:o.d,ip:o.ip.size,mob:o.mob});if(k>STD.last)STD.last=k});
+      STD.note=ops.length+' günün yekunu Firebase-də saxlanıldı.';
+    }catch(e){STD.note='Günlük yekunlar yazılmadı ('+String((e&&e.code)||'xəta').replace('firestore/','')+'). firestore.rules faylına "statdays" əlavə olunub Publish edilməlidir. Hələlik yalnız son '+ST_DAYS+' günün qeydləri sayılır.'}
+  }
+  function stDays(){
+    const out=new Map(),today=dayKey(new Date());
+    STD.m.forEach((o,k)=>out.set(k,{v:o.v,d:o.d,part:false}));
+    stAgg(rows).forEach((o,k)=>{
+      if(k!==today&&STD.m.has(k))return;
+      out.set(k,{v:o.v,d:o.d,part:k!==today&&dayStart(k)<ST_C.cf});
+    });
+    return out;
+  }
+  function stGroup(days,keyf){
+    const g=new Map();
+    days.forEach((o,k)=>{
+      const x=keyf(k);
+      let r=g.get(x);
+      if(!r){r={v:0,d:new Set(),part:false};g.set(x,r)}
+      r.v+=o.v;
+      o.d.forEach(z=>r.d.add(z));
+      r.part=r.part||o.part;
+    });
+    return g;
+  }
+  const stTr=(a,b,c,p)=>'<tr><td>'+a+'</td><td>'+b+'</td><td>'+c+(p?' *':'')+'</td></tr>';
+  const stTh='<thead><tr><th>Dövr</th><th>Ziyarət</th><th>Unikal cihaz</th></tr></thead>';
+  function stSumDraw(){
+    const T=dayKey(new Date()),days=stDays();
+    const pm=(()=>{const t=new Date(T.slice(0,7)+'-01T00:00:00Z');t.setUTCMonth(t.getUTCMonth()-1);return t.toISOString().slice(0,7)})();
+    const defs=[
+      ['Bu gün',k=>k===T],
+      ['Dünən',k=>k===shiftDay(T,-1)],
+      ['Bu həftə',k=>wkKey(k)===wkKey(T)],
+      ['Keçən həftə',k=>wkKey(k)===wkKey(shiftDay(T,-7))],
+      ['Son 7 gün',k=>k>shiftDay(T,-7)],
+      ['Bu ay',k=>k.slice(0,7)===T.slice(0,7)],
+      ['Keçən ay',k=>k.slice(0,7)===pm],
+      ['Son 30 gün',k=>k>shiftDay(T,-30)],
+      ['Bu il',k=>k.slice(0,4)===T.slice(0,4)],
+      ['Bütün vaxt',()=>true]
+    ];
+    $('st-sum').innerHTML=stTh+'<tbody>'+defs.map(([n,f])=>{
+      let v=0,part=false;const d=new Set();
+      days.forEach((o,k)=>{if(f(k)){v+=o.v;o.d.forEach(z=>d.add(z));part=part||o.part}});
+      return stTr(n,v,d.size,part);
+    }).join('')+'</tbody>';
+    $('st-roll').textContent=STD.note||(STD.m.size?'Günlük yekunlar Firebase-də saxlanılır ('+STD.m.size+' gün), köhnə qeydləri silsəniz də say itmir.':'');
+    stGr();
+  }
+  function stGr(){
+    const gr=$('st-gr').value,days=stDays();
+    let list=[];
+    if(gr==='d')list=[...days.entries()].sort((a,b)=>b[0]<a[0]?-1:1).slice(0,31).map(([k,o])=>[dmy(k),o.v,o.d.size,o.part]);
+    else{
+      const keyf=gr==='w'?wkKey:gr==='m'?(k=>k.slice(0,7)):(k=>k.slice(0,4));
+      const g=stGroup(days,keyf);
+      list=[...g.entries()].sort((a,b)=>b[0]<a[0]?-1:1).slice(0,gr==='y'?50:12).map(([k,o])=>[gr==='w'?dmy(k).slice(0,5)+' – '+dmy(shiftDay(k,6)):gr==='m'?k.slice(5)+'.'+k.slice(0,4):k,o.v,o.d.size,o.part]);
+    }
+    $('st-grt').innerHTML=stTh+'<tbody>'+(list.length?list.map(x=>stTr(x[0],x[1],x[2],x[3])).join(''):'<tr><td>Məlumat yoxdur.</td><td></td><td></td></tr>')+'</tbody>';
   }
 
   function stList(){
@@ -2741,15 +2874,17 @@ if(!FB.apiKey){
     setTimeout(()=>URL.revokeObjectURL(a.href),2000);
   };
   $('st-per').onchange=stDraw;
+  $('st-gr').onchange=stGr;
   let stT=0;
   $('st-q').oninput=()=>{clearTimeout(stT);if(rows.length<=3000)stDraw();else stT=setTimeout(stDraw,200)};
   $('st-refresh').onclick=load;
   $('st-nostat').onclick=()=>{lsSet('nostat',lsGet('nostat')==='1'?'0':'1');paintNostat()};
   $('st-del').onclick=async()=>{
     const days=+$('st-dsel').value;
-    if(!confirm(days+' gündən köhnə ziyarət qeydləri silinsin? Bu geri qaytarılmır.'))return;
+    if(!confirm(days+' gündən köhnə ziyarət qeydləri silinsin? Günlük yekunlar (gün-gün say) qalır, yalnız ətraflı qeydlər (IP, cihaz, bölmə) silinir. Bu geri qaytarılmır.'))return;
     $('st-msg').textContent='Silinir…';
     try{
+      if(loaded)await stRoll();
       const cut=new Date(Date.now()-days*864e5);
       let n=0;
       for(let i=0;i<20;i++){
@@ -3021,12 +3156,28 @@ if(!FB.apiKey){
     await showUser(u);
   };
 
+  const pwMiss=p=>{
+    const m=[];
+    if(p.length<8)m.push('ən azı 8 simvol');
+    if(!/\p{Ll}/u.test(p))m.push('kiçik hərf');
+    if(!/\p{Lu}/u.test(p))m.push('böyük hərf');
+    if(!/\p{N}/u.test(p))m.push('rəqəm');
+    if(!/[^\p{L}\p{N}\s]/u.test(p))m.push('simvol (məsələn ! ? . * #)');
+    return m;
+  };
+  const PW_NOTE=$('rg-pwn').textContent;
+  $('rg-pass').oninput=()=>{
+    const p=$('rg-pass').value,m=pwMiss(p),n=$('rg-pwn');
+    n.textContent=!p?PW_NOTE:m.length?'Şifrədə hələ çatışmır: '+m.join(', ')+'.':'Şifrə qaydalara uyğundur.';
+    n.classList.toggle('ok',!!p&&!m.length);
+  };
   $('rg-pass2').onchange=()=>{const a=$('rg-pass').value,b=$('rg-pass2').value;say('rg-msg',b&&a!==b?'Şifrələr üst-üstə düşmür.':'')};
   $('kb-reg').onsubmit=async e=>{
     e.preventDefault();
     const v=id=>$(id).value.trim(),un=v('rg-un').toLowerCase();
     if(!/^[a-z0-9_]{3,20}$/.test(un))return say('rg-msg','İstifadəçi adı 3-20 simvol olmalı, yalnız kiçik latın hərfləri, rəqəm və _ ola bilər.');
-    if($('rg-pass').value.length<8)return say('rg-msg',ERR['auth/weak-password']);
+    const pm=pwMiss($('rg-pass').value);
+    if(pm.length)return say('rg-msg','Şifrədə çatışmır: '+pm.join(', ')+'.');
     if($('rg-pass').value!==$('rg-pass2').value)return say('rg-msg','Şifrələr üst-üstə düşmür. Təkrar xanasını yoxlayın.');
     if(!nameOk(v('rg-ad'),v('rg-soyad')))return say('rg-msg','Ad və soyadı düzgün yazın.');
     say('rg-msg','');
