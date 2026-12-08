@@ -4306,10 +4306,16 @@ if(!FB.apiKey){
     const x=sqEx(eid);
     say('sq-msg','Yüklənir…',true);
     let qs;
+    if(x&&x.kind==='paid'&&!SQ.at[eid]){
+      try{
+        const tk=doc(db,'starts',sqId(eid));
+        if(!(await getDoc(tk)).exists())await setDoc(tk,{eid,uid:SQ.u.uid,t:serverTimestamp()});
+      }catch(e){}
+    }
     try{
       const s=await getDocs(collection(db,'exams',eid,'qs'));
       qs=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.n||0)-(b.n||0));
-    }catch(e){return say('sq-msg',await banWhy(SQ.u,'s','Bu sınağa giriş icazəniz yoxdur.'))}
+    }catch(e){return say('sq-msg',await banWhy(SQ.u,'s',x&&x.kind==='paid'?'Bu sınağa giriş icazəniz yoxdur və ya sınaq üçün ayrılan vaxt bitib. Müəllimlə əlaqə saxlayın.':'Bu sınağa giriş icazəniz yoxdur.'))}
     if(!qs.length)return say('sq-msg','Bu sınaqda hələ sual yoxdur.');
     say('sq-msg','');
     let d={};
@@ -4593,17 +4599,19 @@ if(!FB.apiKey){
 
   async function saDelete(id){
     try{
-      const [qs,at,gr,rq]=await Promise.all([
+      const [qs,at,gr,rq,st]=await Promise.all([
         getDocs(collection(db,'exams',id,'qs')),
         getDocs(query(collection(db,'attempts'),where('eid','==',id))),
         getDocs(query(collection(db,'grants'),where('eid','==',id))),
-        getDocs(query(collection(db,'requests'),where('eid','==',id)))
+        getDocs(query(collection(db,'requests'),where('eid','==',id))),
+        getDocs(query(collection(db,'starts'),where('eid','==',id))).catch(()=>({docs:[]}))
       ]);
       const ops=[];
       qs.docs.forEach(d=>ops.push(['del',doc(db,'exams',id,'qs',d.id)]));
       at.docs.forEach(d=>ops.push(['del',doc(db,'attempts',d.id)]));
       gr.docs.forEach(d=>ops.push(['del',doc(db,'grants',d.id)]));
       rq.docs.forEach(d=>ops.push(['del',doc(db,'requests',d.id)]));
+      st.docs.forEach(d=>ops.push(['del',doc(db,'starts',d.id)]));
       const pn=(sqEx(id)||{}).pdfN||0;
       for(let i=0;i<pn;i++)ops.push(['del',doc(db,'pdfs',id+'_'+i)]);
       ops.push(['del',doc(db,'keys',id)]);
@@ -4991,9 +4999,9 @@ if(!FB.apiKey){
     $('sa-res').hidden=false;
     $('sa-res').innerHTML='<p class="muted">Yüklənir…</p>';
     SA.users=null;
-    let qsS,keyS,atS,us,grS;
+    let qsS,keyS,atS,us,grS,stS;
     try{
-      [qsS,keyS,atS,us,grS]=await Promise.all([getDocs(collection(db,'exams',id,'qs')),getDoc(doc(db,'keys',id)),getDocs(query(collection(db,'attempts'),where('eid','==',id))),saUsers(),getDocs(query(collection(db,'grades'),where('eid','==',id)))]);
+      [qsS,keyS,atS,us,grS,stS]=await Promise.all([getDocs(collection(db,'exams',id,'qs')),getDoc(doc(db,'keys',id)),getDocs(query(collection(db,'attempts'),where('eid','==',id))),saUsers(),getDocs(query(collection(db,'grades'),where('eid','==',id))),getDocs(query(collection(db,'starts'),where('eid','==',id))).catch(()=>null)]);
     }catch(err){
       $('sa-res').innerHTML='<p class="err">Nəticələr yüklənmədi.</p><button class="back" type="button" data-a="back">← Geri</button>';
       return;
@@ -5007,6 +5015,9 @@ if(!FB.apiKey){
       const a=d.data(),u=us[a.uid],g=gm[a.uid];
       return {aid:d.id,uid:a.uid,name:sqName(u),un:(u&&u.username)||'',sinif:(u&&u.sinif)||'',r:sqCalc(sqEx(id),qs,key,a.ans||{},g?(g.g||{}):null),g:!!g,ms:a.ms||0,t:saMs(a.t)};
     }).sort((a,b)=>b.r.bal-a.r.bal||a.ms-b.ms);
+    const done=new Set(rows.map(r=>r.uid));
+    const opened=stS?stS.docs.map(d=>d.data()).filter(z=>!done.has(z.uid)).sort((a,b)=>saMs(b.t)-saMs(a.t)):[];
+    const openedHtml=!stS?'':opened.length?'<div class="card"><h4 class="yq-h">Sualları açıb təhvil verməyənlər ('+opened.length+')</h4><p class="muted">Ödənişli sınağın suallarını açıb cavab göndərməyən hesablar. Ehtimal ki, ya sınaq yarımçıq qalıb, ya da suallar skriptlə götürülüb. Şübhə varsa, Qadağalar bölməsində "sınaq" qadağası qoyun.</p>'+opened.map(z=>{const u=us[z.uid];return '<p>'+esc(sqName(u))+(u&&u.username?' <small class="muted">@'+esc(u.username)+'</small>':'')+' <small class="muted">· '+esc(usDate(z.t))+'</small></p>'}).join('')+'</div>':'';
     const avg=rows.length?Math.round(10*rows.reduce((s,r)=>s+r.r.bal,0)/rows.length)/10:0;
     const pendN=rows.filter(r=>r.r.pend).length;
     const pq=qs.map((q,i)=>{
@@ -5021,7 +5032,7 @@ if(!FB.apiKey){
     SA.hasW=hasW;
     SA.cur={id,qs,key,W,us};
     SA.rid=id;
-    $('sa-res').innerHTML=`<button class="back" type="button" data-a="back">← Sınaqlara qayıt</button><h3>${esc(saTitle(id))}</h3><p class="muted">İştirakçı: <b>${rows.length}</b> · Orta bal: <b>${avg}</b>${hasW?` · Yazılısı yoxlanılmalı: <b>${pendN}</b>`:''}</p><div class="yq-act"><button class="st-btn" type="button" data-a="csv">CSV yüklə</button></div>${rows.length?`<div class="sq-tw"><table class="sq-tbl"><thead><tr><th>№</th><th>Ad Soyad</th><th>İstifadəçi</th><th>Sinif</th><th>Düz</th><th>Səhv</th><th>Boş</th>${hasW?'<th>Yazılı</th>':''}<th>Bal</th>${bg?bg.s.map(z=>'<th>'+esc(z.n)+'</th>').join(''):''}<th>Vaxt</th><th></th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.name)}</td><td>${r.un?'@'+esc(r.un):''}</td><td>${esc(r.sinif)}</td><td>${r.r.ok}</td><td>${r.r.bad}</td><td>${r.r.blank}</td>${wcell(r)}<td><b>${r.r.bal}</b></td>${bg?r.r.subs.map(z=>'<td>'+(z.empty?'-':z.bal)+'</td>').join(''):''}<td>${sqFmt(Math.round(r.ms/1000))}</td><td>${hasW&&r.r.wrSent?`<button class="st-btn" type="button" data-a="gr" data-u="${ea(r.uid)}">Yoxla</button> `:''}<button class="st-btn" type="button" data-a="rst" data-id="${r.aid}">Sıfırla</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">Hələ heç kim sınağı verməyib.</p>'}${pq?`<h4 class="yq-h">Sual üzrə düz cavab faizi</h4><div class="chips">${pq}</div>`:''}`;
+    $('sa-res').innerHTML=`<button class="back" type="button" data-a="back">← Sınaqlara qayıt</button><h3>${esc(saTitle(id))}</h3><p class="muted">İştirakçı: <b>${rows.length}</b> · Orta bal: <b>${avg}</b>${hasW?` · Yazılısı yoxlanılmalı: <b>${pendN}</b>`:''}</p>${openedHtml}<div class="yq-act"><button class="st-btn" type="button" data-a="csv">CSV yüklə</button></div>${rows.length?`<div class="sq-tw"><table class="sq-tbl"><thead><tr><th>№</th><th>Ad Soyad</th><th>İstifadəçi</th><th>Sinif</th><th>Düz</th><th>Səhv</th><th>Boş</th>${hasW?'<th>Yazılı</th>':''}<th>Bal</th>${bg?bg.s.map(z=>'<th>'+esc(z.n)+'</th>').join(''):''}<th>Vaxt</th><th></th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.name)}</td><td>${r.un?'@'+esc(r.un):''}</td><td>${esc(r.sinif)}</td><td>${r.r.ok}</td><td>${r.r.bad}</td><td>${r.r.blank}</td>${wcell(r)}<td><b>${r.r.bal}</b></td>${bg?r.r.subs.map(z=>'<td>'+(z.empty?'-':z.bal)+'</td>').join(''):''}<td>${sqFmt(Math.round(r.ms/1000))}</td><td>${hasW&&r.r.wrSent?`<button class="st-btn" type="button" data-a="gr" data-u="${ea(r.uid)}">Yoxla</button> `:''}<button class="st-btn" type="button" data-a="rst" data-id="${r.aid}">Sıfırla</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">Hələ heç kim sınağı verməyib.</p>'}${pq?`<h4 class="yq-h">Sual üzrə düz cavab faizi</h4><div class="chips">${pq}</div>`:''}`;
   }
 
   async function saGrade(uid){
@@ -5078,7 +5089,7 @@ if(!FB.apiKey){
       setTimeout(()=>URL.revokeObjectURL(u),2000);
     }
     if(a==='rst')saSure(b,'Əminsiniz?',async()=>{
-      try{await saCommit([['del',doc(db,'attempts',b.dataset.id)]]);saResults(SA.rid)}
+      try{await saCommit([['del',doc(db,'attempts',b.dataset.id)],['del',doc(db,'starts',b.dataset.id)]]);saResults(SA.rid)}
       catch(err){say('sa-msg','Sıfırlanmadı.')}
     });
   };
