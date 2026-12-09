@@ -910,9 +910,19 @@ details.ol-c[open]{border-color:var(--gold)}
 .mz-small{min-height:70px;font:.9rem/1.45 ui-monospace,Consolas,monospace}
 .mz-bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .mz-note{font-size:.85rem}
-.mz-dt{margin:10px 0}
-.mz-dt summary{cursor:pointer;font-weight:700}
-.mz-out{margin:8px 0;padding:10px;background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:40px;white-space:pre-wrap;font:.9rem/1.45 ui-monospace,Consolas,monospace}
+.mz-own{margin:14px 0 6px;max-width:760px}
+.mz-own label{display:block;font-weight:700;margin-bottom:6px}
+.mz-own label small{font-weight:400;color:var(--muted)}
+.mz-own .mz-small{width:100%;min-height:56px}
+.mz-tio{margin:8px 0}
+.mz-ed{position:relative}
+.mz-ed .mz-code{display:block;width:100%}
+.mz-hl{position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;pointer-events:none;z-index:1;box-sizing:border-box;white-space:pre;color:transparent}
+.mz-hl #mz-hli{will-change:transform}
+.mz-hl u{text-decoration:underline wavy #d93025;text-decoration-thickness:1.5px;text-decoration-skip-ink:none;text-underline-offset:3px}
+.mz-er{margin:6px 0;white-space:pre-wrap;font-size:.88rem}
+.mz-bar2{align-items:stretch}
+.mz-bar2 .submit-btn{flex:1 1 240px;width:auto;font-family:inherit;font-weight:800;font-size:1.1rem;letter-spacing:.2px}
 .mz-card{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
 .mz-ring{--c:#2e9d62;flex:none;width:112px;height:112px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
 .mz-ring::before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--card)}
@@ -9485,6 +9495,7 @@ if(!FB.apiKey){
    problems/{id}  : başlıq t, şərt d, giriş fi, çıxış fo, bal pt, sıra n, görünür v, növ k, YouTube yt, nümunə hallar ex[{i,o}], testlər ts[{i,h,s}] (h = gözlənilən çıxışın SHA-256 izi)
    pkeys/{id}     : yalnız admin: gözlənilən çıxışlar o[] və etalon həll sol (yarış məsələləri üçün də)
    psol/{uid_id}  : şagirdin nəticəsi (cəhd sayı att, ən yaxşı bal best, həll ok, ilk cəhddə cl, kod, yapışdırma % pr, vaxt ms): yalnız özü və admin oxuyur
+   pcode/{uid_id} : şagirdin ən son göndərdiyi kod (hər cihazda açılır); ccode/{uid_pid} : eyni, yarış məsələləri üçün (yarış vaxtı daxilində)
    pb/{uid}       : Python reytinqi (ləqəb un, bal tot, gün-gün qazanılan bal d); pbx/{uid} : blok sxem reytinqi. Cəhd sayı burada yoxdur.
    Yarış (ayrıca bölmə):
    contests/{id}  : başlıq t, növ k, izah d, başlama vaxtı st (ms), müddət du (dəq), elan olunub v, məsələ siyahısı pids[], ümumi bal mx
@@ -9500,6 +9511,27 @@ if(!FB.apiKey){
   const mzQ=()=>new URLSearchParams(location.hash.split('?')[1]||'');
   const mzDay=t=>{const d=new Date(t);return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
   const mzNorm=s=>pyNorm(s).join('\n');
+  const mzLc=x=>String(x).toLowerCase().replace(/\u0307/g,'').trim();
+  const mzAlSplit=g=>String(g).split('|').map(x=>x.trim()).filter(Boolean);
+  function mzAlMap(al){
+    const m=new Map();
+    (al||[]).forEach(g=>{const it=mzAlSplit(g);if(it.length<2)return;it.forEach(x=>{const k=mzLc(x);if(!m.has(k))m.set(k,it[0])})});
+    return m;
+  }
+  function mzNormAl(s,al){
+    const m=mzAlMap(al),l=pyNorm(s);
+    return (m.size?l.map(x=>m.get(mzLc(x))||x):l).join('\n');
+  }
+  function mzDiff(got,exp,inp){
+    const a=pyNorm(got),b=pyNorm(exp),n=Math.max(a.length,b.length);
+    let i=0;
+    while(i<n&&a[i]===b[i])i++;
+    let d=(i+1)+'-ci sətir fərqlidir.\nGözlənilən: '+(b[i]===undefined?'(boş)':b[i])+'\nSizin cavab: '+(a[i]===undefined?'(boş)':a[i]);
+    if(a.length!==b.length)d+='\nGözlənilən çıxış '+b.length+' sətirdir, sizin proqram '+a.length+' sətir çap etdi.';
+    const ni=pyLines(inp||'').length;
+    if(ni>1)d+='\nBu halın girişi '+ni+' sətirdir, proqramınız bütün giriş sətirlərini oxumalıdır.';
+    return d;
+  }
   const mzKd=p=>p&&p.k==='sx'?'sx':'py';
   const mzKN=k=>k==='sx'?'Blok sxem':'Python';
   const mzCol=k=>k==='sx'?'pbx':'pb';
@@ -9521,6 +9553,7 @@ if(!FB.apiKey){
     try{const x=new URL(u);return /^(www\.|m\.)?(youtube\.com|youtu\.be)$/i.test(x.hostname)?x.href:''}catch(e){return ''}
   };
   const mzKey=p=>'iboMz_'+(MZ.u?MZ.u.uid:'g')+'_'+p.id;
+  const mzLs=(p,v)=>{lsSet(mzKey(p),v);lsSet(mzKey(p)+'_t',String(Date.now()+(MZ.off||0)))};
   const mzMsg=(t,ok)=>{const e=$(here()==='progyaris'?'ky-msg':'mz-msg');if(e){e.textContent=t||'';e.className=ok?'ok':'err'}};
   const mzFmtMs=ms=>{const m=Math.round(ms/60000);return m<1?'1 dəqiqədən az':m+' dəq'};
   const mzUrl=o=>{const p=new URLSearchParams();if(MZ.kd==='sx')p.set('k','sx');for(const k in o)if(o[k])p.set(k,o[k]);const s=p.toString();return '#meseleler'+(s?'?'+s:'')};
@@ -9641,7 +9674,9 @@ if(!FB.apiKey){
     const fi=p.fi&&!(ex.length&&same(p.fi,ex[0].i))?p.fi:'',fo=p.fo&&!(ex.length&&same(p.fo,ex[0].o))?p.fo:'';
     if(fi)h+='<h4 class="mz-h">Giriş formatı</h4><div class="mz-d">'+mzE(fi)+'</div>';
     if(fo)h+='<h4 class="mz-h">Çıxış formatı</h4><div class="mz-d">'+mzE(fo)+'</div>';
+    const alg=(p.al||[]).map(mzAlSplit).filter(g=>g.length>1);
     ex.forEach((x,i)=>{h+='<div class="mz-ex">'+(ex.length>1?'<h4 class="mz-h">'+(i+1)+'-ci hal</h4>':'')+'<div class="mz-io"><div><h4 class="mz-h">Giriş məlumatı</h4>'+mzPre(x.i)+'</div><div><h4 class="mz-h">Çıxış məlumatı</h4>'+mzPre(x.o)+'</div></div></div>'});
+    if(alg.length)h+='<p class="muted mz-note">Bu yazılışlar eyni sayılır: '+alg.map(g=>mzE(g.join(' / '))).join('; ')+'. Qalan çıxış sətirləri olduğu kimi müqayisə olunur.</p>';
     if(yt)h+='<p><a class="st-btn mz-yt" href="'+ea(yt)+'" target="_blank" rel="noopener noreferrer">▶ İzahına YouTube-da bax</a></p>';
     h+='<h4 class="mz-h">'+(sx?'Həlliniz (blok sxem)':'Həlliniz (Python)')+'</h4>';
     if(!MZ.u)h+='<p class="muted mz-gate">Həlli yoxlaya bilərsiniz, amma nəticənin yazılması və reytinq üçün <a href="#kabinet">Kabinetdən daxil olun</a>.</p>';
@@ -9651,23 +9686,32 @@ if(!FB.apiKey){
     const m=mzMn()[p.id];
     if(m&&m.ok&&!MZ.adm)h+='<p class="ok mz-gate">Bu məsələ həll olunub. Yenidən göndərmək yalnız yoxlama üçündür, bal və cəhd sayı dəyişmir.</p>';
     if(sx)h+='<p class="muted mz-note">Blok sxemi «Blok sxem» bölməsində qurun, sonra «Blok sxemdən götür» düyməsinə basın. Yalnız sxemdən gələn Python kodu yoxlanılır (aşağıdakı xanaya əl ilə yazmaq olmur).</p>';
-    h+='<textarea id="mz-code" class="mz-code" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="20000" aria-label="'+(sx?'Blok sxemin Python kodu':'Python kodu')+'"'+(sx?' readonly':'')+' placeholder="'+(sx?'Blok sxemi qurub «Blok sxemdən götür» düyməsinə basın':'Kodunuzu bura yazın')+'"></textarea>';
-    const bRun='<button class="st-btn" type="button" data-a="run">▶ İşə sal</button>'+(ex.length?'<button class="st-btn" type="button" data-a="try">Nümunələri yoxla</button>':''),bSub='<button class="submit-btn" type="button" id="mz-sub" data-a="sub">Göndər və yoxla</button>',bSx='<button class="st-btn" type="button" data-a="sx">Blok sxemdən götür</button>',bClr='<button class="st-btn" type="button" data-a="clr">Təmizlə</button>';
-    h+='<div class="mz-bar">'+(sx?'<a class="st-btn" href="#sxem">Blok sxemi aç</a>'+bSx+bRun+bSub+bClr:bRun+bSub+bSx+bClr)+'</div>';
-    h+=sx?'<p class="muted mz-note">Yoxlama çıxışı olduğu kimi müqayisə edir, ona görə sxemdəki «Daxil et» blokuna izahat mətni yazmayın.</p>':'<p class="muted mz-note">Kodu sınamaq üçün <a href="#python">Python redaktoru</a>, blok sxem qurmaq üçün <a href="#sxem">Blok sxem</a> bölməsindən istifadə edə bilərsiniz. Sxemi qurandan sonra «Blok sxemdən götür» düyməsi Python kodunu bura gətirir. Yoxlama çıxışı olduğu kimi müqayisə edir, ona görə input() içinə izahat mətni yazmayın.</p>';
-    h+='<details class="mz-dt" id="mz-dt"><summary>Öz giriş məlumatınla sına</summary><textarea id="mz-in" class="mz-small" spellcheck="false" aria-label="Giriş məlumatı" placeholder="Hər input() üçün bir sətir"></textarea><pre class="mz-out" id="mz-out"></pre></details>';
+    h+='<div class="mz-ed"><textarea id="mz-code" class="mz-code" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="20000" aria-label="'+(sx?'Blok sxemin Python kodu':'Python kodu')+'"'+(sx?' readonly':'')+' placeholder="'+(sx?'Blok sxemi qurub «Blok sxemdən götür» düyməsinə basın':'Kodunuzu bura yazın')+'"></textarea><div class="mz-hl" id="mz-hl" aria-hidden="true"></div></div><p class="err mz-er" id="mz-er" role="status" hidden></p>';
+    const bTry=ex.length?'<button class="st-btn" type="button" data-a="try">Nümunələri yoxla</button>':'',bSub='<button class="submit-btn" type="button" id="mz-sub" data-a="sub">Göndər və yoxla</button>',bSx='<button class="st-btn" type="button" data-a="sx">Blok sxemdən götür</button>',bClr='<button class="st-btn" type="button" data-a="clr">Təmizlə</button>';
+    h+='<div class="mz-own"><label for="mz-in">Test et <small>(hər input() üçün bir sətir yazın)</small></label><textarea id="mz-in" class="mz-small" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="5000" placeholder="məs. 256"></textarea><div class="mz-bar"><button class="st-btn" type="button" data-a="run">▶ İşə sal</button></div><div class="mz-io mz-tio" id="mz-out" hidden><div><h4 class="mz-h">Giriş məlumatı</h4><pre class="mz-pre" id="mz-oi"></pre></div><div><h4 class="mz-h">Çıxış məlumatı</h4><pre class="mz-pre" id="mz-oo"></pre></div></div></div>';
+    h+='<div class="mz-bar mz-bar2">'+(sx?'<a class="st-btn" href="#sxem">Blok sxemi aç</a>'+bSx+bTry+bSub+bClr:bTry+bSub+bClr)+'</div>';
+    h+=sx?'<p class="muted mz-note">Yoxlama çıxışı olduğu kimi müqayisə edir, ona görə sxemdəki «Daxil et» blokuna izahat mətni yazmayın.</p>':'<p class="muted mz-note">Kodu sınamaq üçün yuxarıdakı xanadan və ya <a href="#python">Python redaktorundan</a> istifadə edə bilərsiniz. Yoxlama çıxışı olduğu kimi müqayisə edir, ona görə input() içinə izahat mətni yazmayın.</p>';
     h+='<p id="mz-st" class="muted" role="status"></p><div id="mz-res"></div>';
     $(cx?'ky-body':'mz-body').innerHTML=h;
     mzFab();
     const ta=$('mz-code');
     ta.value=lsGet(mzKey(p))||'';
+    MZ.er=0;
+    mzLint();
+    if(MZ.rn===p.id)$('mz-st').textContent='Ən son göndərdiyiniz kod yükləndi.';
+    mzRemote(p,ta);
     ta.addEventListener('paste',e=>{const t=(e.clipboardData&&e.clipboardData.getData('text'))||'';MZ.pc+=t.length;if(!MZ.t0)MZ.t0=Date.now()});
+    ta.addEventListener('scroll',mzHlPos);
     ta.addEventListener('input',e=>{
+      MZ.rn='';
+      mzHlClear();
+      clearTimeout(MZ.lt2);
+      MZ.lt2=setTimeout(mzLint,700);
       if(!MZ.t0)MZ.t0=Date.now();
       const t=e.inputType||'';
       if(t==='insertText'||t==='insertLineBreak'||t==='insertCompositionText')MZ.tc+=(e.data?e.data.length:1);
       else if(t==='insertFromDrop')MZ.pc+=(e.data?e.data.length:1);
-      lsSet(mzKey(p),ta.value);
+      mzLs(p,ta.value);
     });
     ta.addEventListener('keydown',e=>{
       if(e.key==='Tab'&&!e.shiftKey&&!e.ctrlKey&&!e.altKey&&!e.metaKey){
@@ -9676,17 +9720,96 @@ if(!FB.apiKey){
         const s=ta.selectionStart,f=ta.selectionEnd;
         ta.setRangeText('    ',s,f,'end');
         MZ.tc+=4;
-        lsSet(mzKey(p),ta.value);
-      }else if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();mzRun()}
+        mzLs(p,ta.value);
+      }else if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){
+        e.preventDefault();mzRun();
+      }else if(e.key==='Enter'&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.isComposing){
+        if(ta.readOnly)return;
+        e.preventDefault();
+        const s=ta.selectionStart,v=ta.value,ls=v.lastIndexOf('\n',s-1)+1,cur=v.slice(ls,s);
+        let ind=/^[ \t]*/.exec(cur)[0];
+        if(/:\s*$/.test(cur))ind+='    ';
+        const ins='\n'+ind;
+        let done=false;
+        try{done=document.execCommand('insertText',false,ins)}catch(x){}
+        if(!done||ta.value===v){
+          ta.setRangeText(ins,s,ta.selectionEnd,'end');
+          MZ.tc+=ins.length;
+          mzLs(p,ta.value);
+        }
+      }
     });
   }
+  async function mzRemote(p,ta){
+    if(!MZ.u||MZ.adm||MZ.ban)return;
+    const v0=ta.value,cx=MZ.cx,key=mzKey(p);
+    try{
+      const s=await getDoc(doc(db,cx?'ccode':'pcode',MZ.u.uid+'_'+p.id));
+      if(!s.exists()||MZ.cur!==p||$('mz-code')!==ta||ta.value!==v0)return;
+      const d=s.data(),code=String(d.code||''),st=d.t&&d.t.toMillis?d.t.toMillis():0,lt=+lsGet(key+'_t')||0;
+      if(!code.trim()||code===ta.value)return;
+      if(lt?lt>=st:!!ta.value.trim())return;
+      ta.value=code;
+      lsSet(key,code);lsSet(key+'_t',String(st||Date.now()));
+      MZ.rn=p.id;
+      $('mz-st').textContent='Ən son göndərdiyiniz kod yükləndi.';
+      mzLint();
+    }catch(e){}
+  }
+  async function mzKeep(p,code){
+    const cx=MZ.cx;
+    try{
+      const d={uid:MZ.u.uid,pid:p.id,code,t:serverTimestamp()};
+      if(cx)d.cid=cx.id;
+      await setDoc(doc(db,cx?'ccode':'pcode',MZ.u.uid+'_'+p.id),d);
+    }catch(e){}
+  }
+  function mzHlClear(){
+    const hl=$('mz-hl'),er=$('mz-er');
+    if(hl)hl.innerHTML='';
+    if(er){er.hidden=true;er.textContent=''}
+  }
+  function mzHlPos(){
+    const ta=$('mz-code'),i=$('mz-hli');
+    if(ta&&i)i.style.transform='translate('+(-ta.scrollLeft)+'px,'+(-ta.scrollTop)+'px)';
+  }
+  function mzLint(){
+    const ta=$('mz-code'),hl=$('mz-hl'),er=$('mz-er');
+    if(!ta||!hl||!er||ta.readOnly)return;
+    mzHlClear();
+    const src=ta.value;
+    if(!src.trim())return;
+    let e=null;
+    try{e=PY.check(src)}catch(x){e=null}
+    if(!e)return;
+    const lines=src.replace(/\r/g,'').split('\n');
+    let L=Math.min(Math.max(e.line|0,1),lines.length);
+    while(L>1&&!lines[L-1].trim())L--;
+    const cs=getComputedStyle(ta);
+    ['fontFamily','fontSize','fontWeight','lineHeight','letterSpacing','tabSize','paddingTop','paddingRight','paddingBottom','paddingLeft'].forEach(k=>{hl.style[k]=cs[k]});
+    hl.style.border=cs.borderTopWidth+' solid transparent';
+    const body=lines.map((x,i)=>{
+      if(i!==L-1)return mzE(x);
+      const lead=/^\s*/.exec(x)[0];
+      return mzE(lead)+'<u>'+mzE(x.slice(lead.length)||' ')+'</u>';
+    }).join('\n');
+    hl.innerHTML='<div id="mz-hli">'+body+'</div>';
+    mzHlPos();
+    er.textContent='⚠ '+pyErrText(e);
+    er.hidden=false;
+  }
   function mzRun(){
-    const code=$('mz-code').value;
-    $('mz-dt').open=true;
-    const o=$('mz-out');
-    if(!code.trim()){o.textContent='Əvvəlcə kodu yazın.';return}
-    const r=PY.run(code,{inputs:pyLines($('mz-in').value),maxSteps:MZ_STEPS});
-    o.textContent=(r.out||'')+(r.err?(r.out&&!/\n$/.test(r.out)?'\n':'')+pyErrText(r.err):'');
+    const code=$('mz-code').value,o=$('mz-out');
+    if(!o)return;
+    o.hidden=false;
+    const inp=$('mz-in').value.replace(/\r/g,'');
+    $('mz-oi').textContent=inp.trim()?inp:'(boş)';
+    if(!code.trim()){$('mz-oo').textContent='Əvvəlcə kodu yazın.';return}
+    const r=PY.run(code,{inputs:pyLines(inp),maxSteps:MZ_STEPS,echo:false});
+    let t=r.out||'';
+    if(r.err)t+=(t&&!/\n$/.test(t)?'\n':'')+pyErrText(r.err);
+    else if(r.need!=null)t+=(t&&!/\n$/.test(t)?'\n':'')+'Proqram daha çox giriş gözləyir (input()). Giriş xanasına lazım olan qədər sətir yazın.';
+    $('mz-oo').textContent=t||'(çıxış yoxdur)';
   }
   function mzSx(){
     let c='';
@@ -9696,7 +9819,7 @@ if(!FB.apiKey){
     ta.value=c.replace(/\n+$/,'')+'\n';
     MZ.sx+=c.length;
     if(!MZ.t0)MZ.t0=Date.now();
-    lsSet(mzKey(MZ.cur),ta.value);
+    mzLs(MZ.cur,ta.value);
     $('mz-st').textContent='Blok sxemin Python kodu gətirildi.';
   }
   function mzFab(){
@@ -9738,10 +9861,10 @@ if(!FB.apiKey){
         s=r.err.name==='TimeoutError'?'tl':'re';
         if(s==='re')d=pyErrText(r.err);
       }else{
-        const h=await mzSha(mzNorm(r.out));
+        const h=await mzSha(mzNormAl(r.out,p.al));
         if(h!==t.h){
           s='wa';
-          if(ex){const c=pyCompare(r.out,ex.o);d='Gözlənilən: '+c.exp+'\nSizin cavab: '+c.got}
+          if(ex)d=mzDiff(r.out,ex.o,t.i);
         }
       }
       if(s==='ok')pass++;
@@ -9791,6 +9914,7 @@ if(!FB.apiKey){
     const total=gr.total,full=pass===total,pts=full?(p.pt|0):Math.floor((p.pt|0)*pass/total);
     const res={pass,total,full,pts,pt:p.pt|0,rows,saved:false,first:false};
     const old=mzMn()[p.id],why=mzCanSave();
+    if(!why)await mzKeep(p,code);
     if(why)res.note=why;
     else if(old&&old.ok)res.note='Bu məsələ əvvəl həll olunub, bal və cəhd sayı dəyişmir.';
     else{
@@ -9885,6 +10009,7 @@ if(!FB.apiKey){
     let h='<div class="yq-form"><h4 class="yq-h">'+(ed.id?'Məsələni dəyiş':'Yeni məsələ')+(cx?' (yarış: '+mzE(cx.t)+')':'')+'</h4>';
     h+='<div class="yq-row"><label>Başlıq<input type="text" id="mz-ft" maxlength="120" value="'+ea(p.t)+'"></label><label>Bal<input type="number" id="mz-fp" min="1" max="1000" value="'+(p.pt|0)+'"></label></div>';
     h+='<label>Şərt<textarea id="mz-fd" class="mz-small" maxlength="6000">'+mzE(p.d)+'</textarea></label>';
+    h+='<label>Qəbul olunan alternativ yazılışlar (istəyə görə)<textarea id="mz-fal" class="mz-small" maxlength="2000" spellcheck="false" placeholder="Bəli | Hə | Yes | Da&#10;Xeyr | No | Net">'+mzE((p.al||[]).join('\n'))+'</textarea></label><p class="muted sq-h">Hər sətir bir qrupdur, yazılışları | ilə ayırın. Şagirdin çıxışında bütöv bir sətir qrupdakı yazılışlardan birinə bərabərdirsə (böyük-kiçik hərf fərqi nəzərə alınmadan), qəbul olunur. Gözlənilən çıxışı qrupdakı istənilən yazılışla yaza bilərsiniz. Yalnız bütöv sətir üçün işləyir, sətrin içindəki söz üçün yox. Boş buraxsanız, çıxış hərfi-hərfinə müqayisə olunur.</p>';
     h+='<div class="yq-row eq"><label>Giriş formatının izahı (istəyə görə)<textarea id="mz-ffi" class="mz-small" maxlength="2000" placeholder="məs. Hər sətirdə bir tam ədəd">'+mzE(p.fi)+'</textarea></label><label>Çıxış formatının izahı (istəyə görə)<textarea id="mz-ffo" class="mz-small" maxlength="2000" placeholder="məs. Bir tam ədəd">'+mzE(p.fo)+'</textarea></label></div>';
     h+='<div class="yq-row eq"><label>YouTube izahı (istəyə görə)<input type="text" id="mz-fy" maxlength="200" placeholder="https://youtu.be/..." value="'+ea(p.yt)+'"></label>'+(cx?'':'<label>Sıra nömrəsi<input type="number" id="mz-fn" min="0" max="9999" value="'+(p.n|0)+'"></label>')+'</div>';
     if(!cx){
@@ -9892,7 +10017,7 @@ if(!FB.apiKey){
       h+='<label class="yq-o"><input type="checkbox" id="mz-fv"'+(p.v?' checked':'')+'> Şagirdlərə görünsün</label>';
     }
     h+='<label>Etalon həll (Python, istəyə görə: çıxışları avtomatik doldurmaq üçün)<textarea id="mz-fsol" class="mz-code mz-small" spellcheck="false" maxlength="20000">'+mzE(ed.sol)+'</textarea></label>';
-    h+='<h4 class="yq-h">Testlər</h4><p class="muted sq-h">Hər test bir haldır: giriş və gözlənilən çıxışı yazın. «Şagirdə göstər» seçilən 1 və ya 2 hal məsələdə «Giriş məlumatı / Çıxış məlumatı» kimi görünür və şagird onu «Nümunələri yoxla» ilə sına bilir. Qalanları gizli yoxlama testləridir: onların çıxışı şagirdlərə göstərilmir, bazada yalnız şifrələnmiş izi saxlanır. Etalon həll yazsanız, «Çıxışları doldur» düyməsi hər giriş üçün çıxışı özü hesablayır.</p>';
+    h+='<h4 class="yq-h">Testlər</h4><p class="muted sq-h">Hər test bir haldır: giriş və gözlənilən çıxışı yazın. Bir neçə ayrı ədədi yoxlamaq istəyirsinizsə, hər birini ayrıca test edin. Bir testin girişində bir neçə sətir varsa, şagirdin proqramı hamısını oxuyub bütün cavabları çap etməlidir. «Şagirdə göstər» seçilən 1 və ya 2 hal məsələdə «Giriş məlumatı / Çıxış məlumatı» kimi görünür və şagird onu «Nümunələri yoxla» ilə sına bilir. Qalanları gizli yoxlama testləridir: onların çıxışı şagirdlərə göstərilmir, bazada yalnız şifrələnmiş izi saxlanır. Etalon həll yazsanız, «Çıxışları doldur» düyməsi hər giriş üçün çıxışı özü hesablayır.</p>';
     h+='<div id="mz-rows">'+ed.rows.map(mzRowHtml).join('')+'</div>';
     h+='<div class="yq-act"><button class="st-btn" type="button" data-a="tadd">Test əlavə et</button><button class="st-btn" type="button" data-a="tfill">Çıxışları doldur</button></div>';
     h+='<div class="yq-act"><button class="submit-btn" type="button" data-a="save">Yadda saxla</button><button class="st-btn" type="button" data-a="cancel">Ləğv et</button></div><p id="mz-fm" class="err" role="status"></p></div>';
@@ -9936,16 +10061,28 @@ if(!FB.apiKey){
     for(let k=0;k<rows.length;k++)if(!mzNorm(rows[k].o).trim())return mzFm((k+1)+'-ci testin gözlənilən çıxışı boşdur.');
     const yt=$('mz-fy').value.trim();
     if(yt&&!mzYt(yt))return mzFm('YouTube linki düzgün deyil (youtube.com və ya youtu.be olmalıdır).');
+    const alr=$('mz-fal').value.replace(/\r/g,'').split('\n').map(x=>mzAlSplit(x).join(' | ')).filter(Boolean),seen=new Set();
+    if(alr.length>20)return mzFm('Alternativ yazılış qruplarının sayı 20-dən çox ola bilməz.');
+    for(let k=0;k<alr.length;k++){
+      const it=mzAlSplit(alr[k]);
+      if(it.length<2)return mzFm('Alternativ yazılışlar: '+(k+1)+'-ci qrupda ən azı 2 yazılış olmalıdır.');
+      if(it.length>12||it.some(x=>x.length>100))return mzFm('Alternativ yazılışlar: '+(k+1)+'-ci qrup çox uzundur.');
+      const mine=new Set(it.map(mzLc));
+      for(const x of mine){
+        if(seen.has(x))return mzFm('Alternativ yazılışlar: «'+x+'» iki qrupda təkrarlanır.');
+      }
+      mine.forEach(x=>seen.add(x));
+    }
     const btn=document.querySelector('[data-a="save"]');
     btn.disabled=true;
     try{
       const ts=[],ex=[],os=[];
       for(const r of rows){
-        ts.push({i:r.i,h:await mzSha(mzNorm(r.o)),s:r.s?1:0});
+        ts.push({i:r.i,h:await mzSha(mzNormAl(r.o,alr)),s:r.s?1:0});
         os.push(r.o);
         if(r.s)ex.push({i:r.i,o:pyNorm(r.o).join('\n')});
       }
-      const id=ed.id||(cx?cx.id+'p'+rid(6):'m'+rid(8)),pd={t,d:$('mz-fd').value.trim(),fi:$('mz-ffi').value.trim(),fo:$('mz-ffo').value.trim(),yt:mzYt(yt),pt,n,ex,ts};
+      const id=ed.id||(cx?cx.id+'p'+rid(6):'m'+rid(8)),pd={t,d:$('mz-fd').value.trim(),fi:$('mz-ffi').value.trim(),fo:$('mz-ffo').value.trim(),yt:mzYt(yt),pt,n,ex,ts,al:alr};
       if(cx){pd.cid=cx.id;pd.v=true}
       else{pd.v=$('mz-fv').checked;pd.k=$('mz-fk').value==='sx'?'sx':'py'}
       if(JSON.stringify(pd).length>700000)throw new Error('big');
@@ -9988,6 +10125,7 @@ if(!FB.apiKey){
     wb.delete(doc(db,mzCol(kd),uid));
     await wb.commit();
     MZ.bd[kd]=null;
+    try{const w2=writeBatch(db);ids.forEach(id=>w2.delete(doc(db,'pcode',uid+'_'+id)));await w2.commit()}catch(e){}
   }
   async function mzCsvSubs(){
     const kd=MZ.kd,pm={},ord={};
@@ -10226,6 +10364,7 @@ if(!FB.apiKey){
     wb.delete(doc(db,'cb',c.id+'_'+uid));
     await wb.commit();
     KY.bd=null;
+    try{const w2=writeBatch(db);(KY.probs||[]).forEach(q=>w2.delete(doc(db,'ccode',uid+'_'+q.id)));await w2.commit()}catch(e){}
   }
   function kyFormHtml(c){
     const x=c||{t:'',k:MZ.kd,d:'',st:Math.ceil((Date.now()+3600000)/60000)*60000,du:90,v:false};
@@ -10283,6 +10422,12 @@ if(!FB.apiKey){
     for(const d of s2.docs)await del(doc(db,'cb',d.id));
     await del(doc(db,'contests',id));
     await flush();
+    try{
+      const s3=await getDocs(query(collection(db,'ccode'),where('cid','==',id)));
+      let w=writeBatch(db),k=0;
+      for(const d of s3.docs){w.delete(d.ref);k++;if(k>=400){await w.commit();w=writeBatch(db);k=0}}
+      if(k)await w.commit();
+    }catch(e){}
     KY.pk='';
   }
   async function kyRoute(){
@@ -10375,11 +10520,11 @@ if(!FB.apiKey){
       return false;
     };
     try{
-      if(a==='run')mzRun();
-      else if(a==='sub')mzSubmit();
+      if(a==='sub')mzSubmit();
       else if(a==='try')mzTry();
       else if(a==='sx')mzSx();
-      else if(a==='clr'){$('mz-code').value='';lsSet(mzKey(MZ.cur),'');MZ.pc=0;MZ.tc=0;MZ.sx=0;MZ.t0=0;$('mz-out').textContent='';$('mz-res').innerHTML=''}
+      else if(a==='run')mzRun();
+      else if(a==='clr'){$('mz-code').value='';mzLs(MZ.cur,'');MZ.pc=0;MZ.tc=0;MZ.sx=0;MZ.t0=0;$('mz-res').innerHTML='';const o=$('mz-out');if(o)o.hidden=true;mzHlClear()}
       else if(a==='kd'){
         MZ.kd=b.dataset.v==='sx'?'sx':'py';MZ.ed=null;
         const q=mzQ();
