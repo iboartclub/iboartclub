@@ -18,6 +18,7 @@
     SAY SİSTEMLƏRİ                 #calc-base
     SINAQ İMTAHANI NƏTİCƏLƏRİ      #results (TOPS)
     QƏBUL İMTAHAN NƏTİCƏLƏRİ       #alumni (ALUMNI)
+    OLİMPİADALAR                   #olimp: beynəlxalq (OL_INT) və ölkə daxili (OL_LOC) olimpiada kartları, ortaq qeydiyyat linki və müəllim ID-si
     MÜƏLLİMLƏR                     #teachers (TEACHERS)
     MATERİALLAR                    #materials (MATERIALS)
     QRUP MATERİALLARI              #materials: kodla açılan PDF kitabxanası (şagird kodu yazır, admin qrup və PDF idarə edir)
@@ -32,6 +33,8 @@
   MƏLUMATI ÖZÜNÜZ DƏYİŞDİYİNİZ YERLƏR (Ctrl+F ilə axtarın):
     const WA=          WhatsApp nömrəsi
     const FB=          Firebase ayarları
+    var OL_REG=        olimpiadalara ortaq qeydiyyat linki, var OL_SID= müəllim (supervisor) ID-si
+    var OL_INT=        beynəlxalq olimpiadalar (tarixlər, qrand final), var OL_LOC= ölkə daxili müsabiqələr
     const FORM=        hazırlıq qeydiyyat formunun linki
     const GROUPS=      qruplar və statusları
     const ELANLAR=     elanlar
@@ -259,6 +262,7 @@ label{font-size:.85rem}
 .tb-ic:hover{background:rgba(255,255,255,.24)}
 .tb-ic:focus-visible,.tb-cta:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .menu .sub a{font-size:.88rem}
+@media(min-width:1240px) and (max-width:1359px){.menu>ul{gap:0}.menu>ul>li>a,.menu>ul>li>.sub-btn{padding:8px 6px}}
 @media(max-width:1239px){
   .burger{display:flex}
   .menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--navy);border-bottom:3px solid var(--gold);max-height:calc(100vh - 80px);overflow:auto}
@@ -338,6 +342,13 @@ label{font-size:.85rem}
 .hz[open]>summary::after{transform:rotate(-135deg);margin:5px 0 0 2px}
 .hz>summary:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 .hz-h{font-size:.85rem;color:var(--muted);font-weight:600}
+.hz-btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.hz-btns a,.hz-btns button{font:inherit;font-weight:700;font-size:.9rem;line-height:1.3;padding:9px 18px;border-radius:30px;border:2px solid var(--gold);cursor:pointer;text-decoration:none}
+.hz-btns a{background:var(--gold);color:var(--navy)}
+.hz-btns button{background:transparent;color:var(--ink)}
+.hz-btns a:hover,.hz-btns button:hover{filter:brightness(.94)}
+.hz-btns a:focus-visible,.hz-btns button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:420px){.hz-btns a,.hz-btns button{padding:9px 14px;font-size:.86rem}}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:10px}
 .fa{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;box-shadow:var(--sh)}
 .fa small{display:block;color:var(--muted);font-weight:700;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
@@ -750,6 +761,50 @@ html.pr-on,html.pr-on body{background:#fff!important}
 .lk-a:hover{transform:translateY(-2px);border-color:var(--navy)}
 .lk-a b{font-size:1rem;overflow-wrap:anywhere}
 .lk-a small{color:var(--muted);overflow-wrap:anywhere}
+/* ===== OLİMPİADALAR (#olimp) ===== kartlar, mərhələ siyahısı, qeydiyyat bloku */
+.ol-reg{border:2px solid var(--gold);border-radius:var(--r);background:var(--card);padding:14px 16px;margin:0 0 16px;box-shadow:var(--sh)}
+.ol-reg h3{margin:0 0 6px;font-size:1.05rem}
+.ol-reg p{margin:4px 0}
+.ol-id{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
+.ol-id code{font:800 1.25rem ui-monospace,Consolas,monospace;letter-spacing:.08em;background:var(--bg);border:1px dashed var(--navy);border-radius:8px;padding:4px 12px;color:var(--ink)}
+.ol-btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.ol-btn{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;text-decoration:none;padding:9px 18px;border-radius:30px;border:2px solid var(--gold);font-size:.92rem}
+.ol-btn.alt{background:transparent;color:var(--ink)}
+.ol-btn:hover{filter:brightness(.94)}
+details.ol-c{border:1px solid var(--line);border-radius:var(--r);background:var(--card);box-shadow:var(--sh);margin:0 0 12px}
+details.ol-c[open]{border-color:var(--gold)}
+.ol-c>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:var(--r)}
+.ol-c>summary::-webkit-details-marker{display:none}
+.ol-c>summary::after{content:"";flex:none;width:9px;height:9px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg);margin:-4px 2px 0 0;transition:transform .2s}
+.ol-c[open]>summary::after{transform:rotate(-135deg);margin:5px 2px 0 0}
+.ol-c>summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.ol-sm{flex:1;min-width:0}
+.ol-sm b{display:block;font-size:1.02rem;line-height:1.3;overflow-wrap:anywhere}
+.ol-sm small{display:block;color:var(--muted);font-size:.82rem;line-height:1.35;margin-top:2px}
+.ol-sm .ol-g{color:var(--ink);font-weight:600}
+.ol-in{padding:2px 16px 16px;border-top:1px solid var(--line)}
+.ol-ab{margin:12px 0 10px;line-height:1.55}
+.ol-fs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:0 0 10px}
+.ol-f{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.ol-f small{display:block;color:var(--muted);font-weight:700;font-size:.7rem;text-transform:uppercase;letter-spacing:.05em}
+.ol-f span{display:block;font-size:.9rem;line-height:1.4;margin-top:2px;overflow-wrap:anywhere}
+.ol-h{margin:14px 0 6px;font-size:.95rem}
+.ol-st{list-style:none;margin:0;padding:0}
+.ol-s{display:flex;flex-direction:column;gap:2px;padding:9px 12px;margin:6px 0;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px}
+.ol-dt{font-weight:800;font-size:.9rem}
+.ol-nm b{display:block;font-size:.92rem;line-height:1.35;overflow-wrap:anywhere}
+.ol-nm small{display:block;color:var(--muted);font-size:.8rem;line-height:1.4;overflow-wrap:anywhere}
+.ol-bd{align-self:flex-start;font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:20px;background:var(--line);color:var(--muted)}
+.ol-bd.on{background:#15803d;color:#fff}
+.ol-bd.nx{background:var(--gold);color:var(--navy)}
+.ol-s.past{opacity:.55}
+.ol-s.now{border-left-color:#15803d}
+.ol-s.next{border-left-color:var(--gold)}
+.ol-nt{font-size:.82rem;margin:8px 0 0;line-height:1.5}
+.ol-src{font-size:.8rem;margin:10px 2px 0;line-height:1.5}
+.ol-d{font-size:.85rem;opacity:.85;overflow-wrap:anywhere}
+@media(min-width:700px){.ol-s{display:grid;grid-template-columns:190px 1fr auto;align-items:center;gap:12px}.ol-bd{align-self:center}}
+@media(max-width:420px){.ol-in{padding:2px 12px 14px}.ol-c>summary{padding:12px}.ol-btn{padding:9px 14px}}
 .yh-k{margin-left:8px;border:0;background:transparent;color:var(--muted);cursor:pointer;font:inherit;font-size:.8rem;text-decoration:underline;padding:0}
 .yh-kb{color:#c62828}
 .ban-note{background:#b71c1c;color:#fff;padding:9px 16px;text-align:center;font-weight:600;font-size:.92rem}
@@ -824,6 +879,7 @@ html.pr-on,html.pr-on body{background:#fff!important}
 <symbol id="i-teachers" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></symbol>
 <symbol id="i-exam" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16l1.5 1.5L14 14"/></symbol>
 <symbol id="i-yaris" viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></symbol>
+<symbol id="i-olimp" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/></symbol>
 <symbol id="i-kabinet" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-2 5.4-2 6 0M14 10h4M14 14h4"/></symbol>
 <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></symbol>
 <symbol id="i-materials" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5M9 7h6"/></symbol>
@@ -867,6 +923,8 @@ html.pr-on,html.pr-on body{background:#fff!important}
             <li><a href="#yaris">Onlayn yarış</a></li>
           </ul>
         </li>
+        <!-- ===== MENYU BƏNDİ: Olimpiadalar ===== bölmə #olimp: beynəlxalq olimpiadalar və ölkə daxili müsabiqələr -->
+        <li><a href="#olimp">Olimpiadalar</a></li>
         <!-- ===== MENYU BƏNDİ: Kalkulyatorlar ===== açılan siyahı: Blok imtahanı (#calc-bal), Say sistemləri (#calc-base) -->
         <li class="has-sub">
           <button class="sub-btn" type="button" data-grp="calc" aria-expanded="false" aria-haspopup="true">Kalkulyatorlar</button>
@@ -937,6 +995,7 @@ html.pr-on,html.pr-on body{background:#fff!important}
       <a class="ht" href="#teachers"><span class="hi"><svg class="i"><use href="#i-teachers"/></svg></span><b>Müəllimlər</b><small>Komandamızla tanış ol</small></a>
       <a class="ht" href="#sinaq"><span class="hi"><svg class="i"><use href="#i-exam"/></svg></span><b>Sınaq əldə et</b><small>Pulsuz və ödənişli onlayn sınaqlar</small></a>
       <a class="ht" href="#yaris"><span class="hi"><svg class="i"><use href="#i-yaris"/></svg></span><b>Onlayn yarış</b><small>Canlı quiz yarışı</small></a>
+      <a class="ht" href="#olimp"><span class="hi"><svg class="i"><use href="#i-olimp"/></svg></span><b>Olimpiadalar</b><small>Beynəlxalq və ölkə daxili olimpiadalar</small></a>
       <a class="ht" href="#kabinet"><span class="hi"><svg class="i"><use href="#i-kabinet"/></svg></span><b>Şagird kabineti</b><small>Hesabına daxil ol</small></a>
       <a class="ht" href="#calc"><span class="hi"><svg class="i"><use href="#i-calc"/></svg></span><b>Kalkulyatorlar</b><small>Bal hesablama, say sistemləri</small></a>
       <a class="ht" href="#materials"><span class="hi"><svg class="i"><use href="#i-materials"/></svg></span><b>Materiallar</b><small>Sual, həll və izahlar</small></a>
@@ -988,6 +1047,12 @@ html.pr-on,html.pr-on body{background:#fff!important}
         <div class="fa"><small>Onlayn dərslər</small><b>100 AZN</b><span class="muted">8 dərs üçün</span></div>
       </div>
       <p class="muted">Ödəniş hər 8 dərsin əvvəlində edilir.</p>
+      <!-- ===== HAZIRLIQ: QEYDİYYAT VƏ LİNK DÜYMƏLƏRİ ===== Qeydiyyata yazıl: Google Form (FORM). Kopyalanan link bu hissəni açıq göstərir (#hazirliq?info) -->
+      <div class="hz-btns">
+        <a id="hz-reg" target="_blank" rel="noopener noreferrer">Qeydiyyata yazıl</a>
+        <button type="button" id="hz-cl">Bu məlumatın linkini kopyala</button>
+        <button type="button" id="hz-cf">Qeydiyyat linkini kopyala</button>
+      </div>
     </details>
     <h3 class="gap">Qruplar</h3>
     <div id="groups"></div>
@@ -1262,6 +1327,43 @@ html.pr-on,html.pr-on body{background:#fff!important}
     <h2>Qəbul imtahan nəticələri</h2>
     <div class="chips" id="ytabs"></div>
     <div id="alist"></div>
+  </section>
+
+  <!-- ===== OLİMPİADALAR ===== menyu: Olimpiadalar · bölmə #olimp · kartlar OL_INT (beynəlxalq) və OL_LOC (ölkə daxili) siyahılarındadır; admin əlavə keçidləri olinks kolleksiyasındadır -->
+  <section id="olimp" class="page">
+    <h2>Olimpiadalar və müsabiqələr</h2>
+    <p class="muted">Olimpiadanın adına toxunun, qısa məlumat açılsın. Ətraflı məlumat üçün rəsmi sayta keçin.</p>
+    <div class="chips" id="ol-tabs" role="tablist">
+      <button class="tab-btn active" type="button" data-t="int" role="tab" aria-selected="true">Beynəlxalq olimpiadalar</button>
+      <button class="tab-btn" type="button" data-t="loc" role="tab" aria-selected="false">Ölkə daxili müsabiqələr</button>
+    </div>
+    <div id="ol-int">
+      <div class="ol-reg" id="ol-reg"></div>
+      <div id="ol-list-int"></div>
+      <h3 class="gp-h" id="ol-xh-int" hidden>Əlavə keçidlər</h3>
+      <div class="lk-grid" id="ol-x-int"></div>
+    </div>
+    <div id="ol-loc" hidden>
+      <div id="ol-list-loc"></div>
+      <h3 class="gp-h" id="ol-xh-loc" hidden>Əlavə keçidlər</h3>
+      <div class="lk-grid" id="ol-x-loc"></div>
+    </div>
+    <!-- ===== OLİMPİADALAR: ƏLAVƏ KEÇİDLƏR (admin) ===== admin bölmə seçib başlıq və link əlavə edir; index.html-i yenidən yükləmək lazım deyil -->
+    <div class="vd-adm" id="ol-adm" hidden>
+      <h4 class="yq-h">Əlavə keçid əlavə et (admin)</h4>
+      <p class="muted sq-h">Bölməni seçin, başlığı və linki yazın. Keçid bütün ziyarətçilərə həmin bölmənin altında görünəcək. Sıranı ↑ ↓ ilə dəyişə bilərsiniz.</p>
+      <div class="yq-row eq">
+        <label>Bölmə<select id="ol-s"><option value="int">Beynəlxalq olimpiadalar</option><option value="loc">Ölkə daxili müsabiqələr</option></select></label>
+        <label>Başlıq<input type="text" id="ol-t" maxlength="80" placeholder="məs. Kenquru müsabiqəsi" autocomplete="off"></label>
+      </div>
+      <div class="yq-row eq">
+        <label>Link<input type="text" id="ol-u" placeholder="məs. site.az və ya https://site.az/səhifə" autocomplete="off" autocapitalize="off"></label>
+        <label>Qısa qeyd (istəyə görə)<input type="text" id="ol-d" maxlength="160" placeholder="məs. IX–XI siniflər, qeydiyyat dekabrda" autocomplete="off"></label>
+      </div>
+      <div class="yq-act"><button class="submit-btn" id="ol-add" type="button">Keçidi əlavə et</button><button class="st-btn" id="ol-cancel" type="button" hidden>Ləğv et</button></div>
+      <p id="ol-msg" class="err" role="status"></p>
+      <div id="ol-list"></div>
+    </div>
   </section>
 
   <!-- ===== MÜƏLLİMLƏR ===== menyu: Müəllimlər · bölmə #teachers · məlumat TEACHERS siyahısındadır -->
@@ -1680,6 +1782,7 @@ html.pr-on,html.pr-on body{background:#fff!important}
         <li><a href="#teachers">Müəllimlər</a></li>
         <li><a href="#sinaq">Sınaq əldə et</a></li>
         <li><a href="#yaris">Onlayn yarış</a></li>
+        <li><a href="#olimp">Olimpiadalar</a></li>
         <li><a href="#kabinet">Kabinet</a></li>
         <li><a href="#calc">Kalkulyatorlar</a></li>
         <li><a href="#materials">Materiallar</a></li>
@@ -1990,10 +2093,172 @@ function avatar(t,lg){return '<span class="av'+(lg?' lg':'')+'"><span>'+esc(init
   dlg.addEventListener('click',function(e){if(e.target===dlg)closeT()});
 })();
 
+/* ===== OLİMPİADALAR (#olimp) =====
+   Beynəlxalq olimpiadalar OL_INT, ölkə daxili müsabiqələr OL_LOC siyahısındadır; hər kart açılan məlumat blokudur.
+   Mərhələ sətri: [başlama tarixi, bitmə tarixi, tarixin mətni, ad, təfərrüat]; tarix İİİİ-AA-GG yazılır.
+   Keçmiş mərhələlər avtomatik "Keçib", ən yaxın mərhələ "Növbəti" kimi göstərilir.
+   Yeni olimpiada əlavə etmək üçün siyahıya yeni kart yazın. Index.html-i dəyişmədən keçid əlavə etmək üçün
+   admin olimpiadalar səhifəsinin altındakı formdan istifadə edir (olinks kolleksiyası). */
+var OL_REG='https://auth.main-team.org/auth/stem/signup',OL_SID='AZT1000';
+var OL_PDF='https://main-team.org/documents/exam_schedule_2026_2027.pdf';
+var OL_INT=[
+  {id:'stem',n:'STEM Olympiad',s:'Riyaziyyat, Elm, Texnologiya və Mühəndislik · 1–12-ci siniflər',g:'Qrand final: Lissabon, Portuqaliya · 24–30 iyun 2027',site:'https://stemolympiad.org/',
+   about:'Dünyanın ən böyük beynəlxalq STEM olimpiadasıdır (7-ci olimpiada). Onlayn mərhələlərdən sonra qrand final Lissabonda keçirilir.',
+   f:[['Siniflər','Riyaziyyat və Elm: 1–12; Texnologiya və Mühəndislik: 7–11'],['Qrand final','Lissabon, Portuqaliya · 24–30 iyun 2027']],
+   st:[['2026-10-01','2026-12-21','1 oktyabr – 21 dekabr 2026','Layihə əsaslı STEM Maker Challenge','4–9-cu siniflər · layihənin təqdim olunma son tarixi 21 dekabr'],
+       ['2026-11-21','2026-11-21','21 noyabr 2026','Seçmə mərhələ (1-ci seçim)','Onlayn · 24 saat (GMT) · Riyaziyyat, Elm, Texnologiya və Mühəndislik'],
+       ['2027-01-30','2027-01-30','30 yanvar 2027','Seçmə mərhələ (2-ci seçim)','Onlayn · 24 saat (GMT)'],
+       ['2027-02-13','2027-02-13','13 fevral 2027','Final (onlayn)','Riyaziyyat 09:00 · Elm 11:00 · Texnologiya və Mühəndislik 13:00 (yerli vaxt)'],
+       ['2027-03-06','2027-03-06','6 mart 2027','BOB (Best of the Bests)','Onlayn · saatı sonra elan olunacaq'],
+       ['2027-06-24','2027-06-30','24–30 iyun 2027','Qrand final · Lissabon, Portuqaliya','7 gün · əyani']]},
+  {id:'neo',n:'NEO Science Olympiad',s:'Təbiət elmləri və riyaziyyat · 3–11-ci siniflər',g:'Qrand final: Orlando–Mayami, ABŞ · 1–6 fevral 2027',site:'https://neoscience.org/',
+   about:'Kimya, biologiya, fizika, riyaziyyat, təbiət elmləri və astronomiya üzrə beynəlxalq olimpiada. Onlayn seçmə imtahanlarından sonra qrand final ABŞ-də keçirilir.',
+   f:[['Siniflər','Riyaziyyat və Astronomiya: 3–11; Təbiət elmləri: 3–8; Kimya, Biologiya, Fizika: 9–11'],['Qrand final','5-ci olimpiada: Orlando–Mayami, ABŞ · 1–6 fevral 2027. 6-cı olimpiada: Nyu-York, ABŞ · 22–28 iyul 2027']],
+   st:[['2026-10-03','2026-10-03','3 oktyabr 2026','5-ci olimpiada · Kimya və Biologiya','Seçmə imtahanı · Kimya 09:00 · Biologiya 11:00 (9–11-ci siniflər)'],
+       ['2026-10-17','2026-10-17','17 oktyabr 2026','5-ci olimpiada · Riyaziyyat, Təbiət elmləri, Fizika','Riyaziyyat 09:00 (3–11) · Təbiət elmləri 11:00 (3–8) · Fizika 11:00 (9–11)'],
+       ['2026-11-29','2026-11-29','29 noyabr 2026','5-ci olimpiada · Astronomiya','Seçmə imtahanı · 10:00 (3–11-ci siniflər)'],
+       ['2027-02-01','2027-02-06','1–6 fevral 2027','5-ci olimpiada · Qrand final','Orlando–Mayami, ABŞ · 6 gün'],
+       ['2027-02-27','2027-02-27','27 fevral 2027','6-cı olimpiada · Kimya və Biologiya','Seçmə imtahanı · Kimya 09:00 · Biologiya 11:00 (9–11-ci siniflər)'],
+       ['2027-03-13','2027-03-13','13 mart 2027','6-cı olimpiada · Riyaziyyat, Təbiət elmləri, Fizika','Riyaziyyat 09:00 · Təbiət elmləri 11:00 · Fizika 13:00 (yerli vaxt)'],
+       ['2027-07-22','2027-07-28','22–28 iyul 2027','6-cı olimpiada · Qrand final','Nyu-York, ABŞ · 7 gün']]},
+  {id:'coding',n:'Coding Olympiad',s:'Proqramlaşdırma və süni intellekt · 1–12-ci siniflər',g:'Qrand final: Orlando–Mayami, ABŞ · 1–6 fevral 2027',site:'https://codingolympiad.org/',
+   about:'Blok proqramlaşdırma, Python və JavaScript üzrə beynəlxalq olimpiada. Üç istiqamət var: Challenges (Codementum), Arena Battles (CodeCombat) və süni intellekt promptları (AI Prompt Engineering).',
+   f:[['Siniflər','Challenges: 1–12 · Arena Battles: 4–12 · AI Prompt Engineering: 6–11'],['Qrand final','Orlando–Mayami, ABŞ · 1–6 fevral 2027. Rəsmi cədvəldə Lissabon (24–30 iyun 2027) və Nyu-York (22–28 iyul 2027) finalları da göstərilib']],
+   st:[['2026-10-31','2026-11-01','31 oktyabr – 1 noyabr 2026','Seçmə mərhələ (1-ci seçim)','Onlayn · Challenges 24 saat, Arena Battles 36 saat (GMT)'],
+       ['2026-11-28','2026-11-28','28 noyabr 2026','Final imtahanı','Kompüter elmləri 10:00 (3–11) · AI Prompt Engineering 12:00 (6–11) · yerli vaxt'],
+       ['2026-12-19','2026-12-20','19–20 dekabr 2026','Seçmə mərhələ (2-ci seçim)','Onlayn · Challenges 24 saat, Arena Battles 36 saat (GMT)'],
+       ['2027-02-01','2027-02-06','1–6 fevral 2027','Qrand final · Orlando–Mayami, ABŞ','6 gün'],
+       ['2027-02-20','2027-02-21','20–21 fevral 2027','Seçmə mərhələ (3-cü seçim)','Onlayn · Challenges 24 saat, Arena Battles 36 saat (GMT)'],
+       ['2027-03-06','2027-03-07','6–7 mart 2027','Final · Arena Battles','Onlayn · 36 saat (GMT)'],
+       ['2027-03-14','2027-03-14','14 mart 2027','Final · Challenges','Onlayn · saat 10:00 (yerli vaxt)'],
+       ['2027-06-24','2027-06-30','24–30 iyun 2027','Qrand final · Lissabon, Portuqaliya','7 gün'],
+       ['2027-07-22','2027-07-28','22–28 iyul 2027','Qrand final · Nyu-York, ABŞ','7 gün']]},
+  {id:'hilingua',n:'Hi-Lingua Language Competition',s:'Xarici dillər · 3–11-ci siniflər',g:'Qrand final: Barselona, İspaniya · 8–13 aprel 2027',site:'https://hi-lingua.org/',
+   about:'İngilis, fransız, alman və ispan dilləri üzrə beynəlxalq müsabiqə. Yarımfinal onlayn test, final mərhələ danışıq və esse, qrand final Barselonada keçirilir.',
+   f:[['Siniflər','3–11'],['Qrand final','Barselona, İspaniya · 8–13 aprel 2027'],['Yarımfinal','30 test sualı, 60 dəqiqə'],['Ödəniş','Yarımfinal: hər dil üçün 25 €. Esse yazma və final mərhələ pulsuzdur']],
+   st:[['2026-11-07','2026-11-07','7 noyabr 2026','Yarımfinal (1-ci seçim)','Onlayn test · 24 saat (GMT)'],
+       ['2026-11-29','2026-11-29','29 noyabr 2026','Esse yazma (pulsuz)','Onlayn · 24 saat (GMT)'],
+       ['2026-12-20','2026-12-20','20 dekabr 2026','Yarımfinal (2-ci seçim)','Onlayn test · 24 saat (GMT)'],
+       ['2027-01-16','2027-01-17','16–17 yanvar 2027','Final mərhələ (danışıq və esse)','Saatı sonra elan olunacaq'],
+       ['2027-04-08','2027-04-13','8–13 aprel 2027','Qrand final · Barselona, İspaniya','6 gün']],
+   note:'Ana dili ingilis, fransız, ispan və ya alman dili olan şagird həmin dildə imtahan verə bilməz.'},
+  {id:'gmath',n:'German Math Olympiad',s:'Riyaziyyat · 3–11-ci siniflər',g:'Qrand final: Berlin, Almaniya · 5–9 may 2027',site:'https://germanmath.org/',
+   about:'Almaniya təşkilatçılığı ilə riyaziyyat olimpiadası (2-ci olimpiada). Dörd onlayn mərhələ pulsuzdur, qrand final Berlində əyani keçirilir.',
+   f:[['Siniflər','3–11'],['Qrand final','Berlin, Almaniya · 5–9 may 2027'],['Onlayn final üçün şərt','Seçmə imtahanlarının birində ən azı 40 bal'],['Ödəniş','Onlayn mərhələlər pulsuzdur']],
+   st:[['2026-06-13','2026-06-13','13 iyun 2026','Seçmə mərhələ 1','Onlayn · 24 saat (GMT)'],
+       ['2026-09-26','2026-09-26','26 sentyabr 2026','Seçmə mərhələ 2','Onlayn · 24 saat (GMT)'],
+       ['2026-12-05','2026-12-05','5 dekabr 2026','Seçmə mərhələ 3','Onlayn · 24 saat (GMT)'],
+       ['2026-12-12','2026-12-12','12 dekabr 2026','Onlayn final','Saat 10:00 (yerli vaxt)'],
+       ['2027-05-05','2027-05-09','5–9 may 2027','Qrand final · Berlin, Almaniya','5 gün · əyani']]}
+];
+var OL_LOC=[
+  {id:'rfo',n:'Respublika Fənn Olimpiadaları (RFO)',s:'VIII–XI siniflər · 8 fənn',
+   about:'Elm və Təhsil Nazirliyinin hər tədris ilində keçirdiyi əsas ölkə olimpiadasıdır. Fənlər: riyaziyyat, fizika, kimya, biologiya, informatika, Azərbaycan dili və ədəbiyyatı, coğrafiya, tarix. Mərhələlər: məktəb turu, rayon (şəhər) mərhələsi, respublika mərhələsinin yarımfinal və final turları.',
+   f:[['Siniflər','VIII–XI'],['Qeydiyyat','Elektron, portal.edu.az saytının «Müsabiqə və olimpiadalar» bölməsində']],
+   note:'Elektron qeydiyyat adətən noyabr–dekabr aylarında olur (keçən il 4–18 noyabr). Cari tədris ilinin tarixlərini rəsmi saytdan yoxlayın.',
+   links:[['Qeydiyyat portalı','https://portal.edu.az/'],['Rəsmi məlumat','https://edu.gov.az/az/olimpiada-ve-musabiqeler']]},
+  {id:'rfm',n:'Respublika Fənn Müsabiqələri (RFM)',s:'VI–VII siniflər',
+   about:'VI–VII sinif şagirdləri arasında riyaziyyat, informatika, fizika, kimya və biologiya fənləri üzrə keçirilən müsabiqədir. Məqsəd istedadlı şagirdləri aşkar edib beynəlxalq olimpiadalara hazırlıq mərkəzlərinə cəlb etməkdir.',
+   f:[['Siniflər','VI–VII'],['Qeydiyyat','Elektron, portal.edu.az saytının «Müsabiqə və olimpiadalar» bölməsində']],
+   note:'Tarixlər hər il Elm və Təhsil Nazirliyi tərəfindən elan olunur. Rəsmi saytı izləyin.',
+   links:[['Qeydiyyat portalı','https://portal.edu.az/'],['Rəsmi məlumat','https://edu.gov.az/az/olimpiada-ve-musabiqeler']]},
+  {id:'sabah',n:'«Sabahın alimləri» Respublika Layihə Müsabiqəsi',s:'IX–XI siniflər · XVI müsabiqə',g:'Qeydiyyat: 18 dekabr 2026, saat 15:00-dək',
+   about:'Şagirdlərin elmi-tədqiqat layihələri müsabiqəsidir. ABŞ-də keçirilən Beynəlxalq Elm və Mühəndislik Sərgisinə (ISEF) milli seçim turudur. İştirak pulsuzdur. Müsabiqənin dili Azərbaycan və rus dilləridir, ingilis dilini bilmək şərtdir.',
+   f:[['Siniflər','IX–XI'],['İstiqamətlər','Riyaziyyat, fizika və astronomiya, kimya, biologiya, tibb və sağlamlıq, ekologiya, mühəndislik, kompüter elmləri, robototexnika və süni intellekt']],
+   st:[['2026-11-19','2026-12-18','19 noyabr – 18 dekabr 2026','Qeydiyyat','18 dekabr saat 15:00-dək · anket.edu.az platforması, formalar göndərilməklə tamamlanır']],
+   links:[['Qeydiyyat','https://anket.edu.az/user/396'],['Qaydalar və formalar','https://sabahinalimleri.edu.az/'],['Təhsil İnstitutu','https://arti.edu.az/']]},
+  {id:'wrcc',n:'World Robot Caspian Cup (WRCC)',s:'Robot yarışı · Xəzər Kuboku',
+   about:'Robototexnika, süni intellekt, dronlar və avtomatlaşdırma üzrə beynəlxalq çempionatdır. Azərbaycan mərhələsini AREA (Azərbaycan Robot Mühəndisliyi Akademiyası) təşkil edir. Yeni mövsümün tarixləri və qeydiyyat rəsmi saytda elan olunur.',
+   f:[['Son keçirilən','WRCC 2026: 26–28 iyun, Bakı'],['Yaş','WRC Azərbaycan 2025-də 8–30 yaş arası iştirakçılar yarışıb']],
+   links:[['Rəsmi sayt','https://wrc.az/']]},
+  {id:'wro',n:'World Robotics Olympiad (WRO): Azərbaycan finalı',s:'Dünya Robot Olimpiadası',
+   about:'Azərbaycan 2017-ci ildən Dünya Robot Olimpiadasının (WRO) üzvüdür. Milli seçim mərhələsini Gənclər və İdman Nazirliyi, WRO Assosiasiyası və AREA birgə təşkil edir. Qalib komandalar dünya finalında ölkəmizi təmsil edir.',
+   f:[['Son məlum seçim mərhələsi','2025: 18–22 sentyabr']],
+   note:'Yeni mövsümün tarixləri rəsmi saytlarda elan olunur.',
+   links:[['Azərbaycan komitəsi','https://wro-azerbaijan.az/'],['Beynəlxalq sayt','https://wro-association.org/']]}
+];
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function A(x){return esc(x).replace(/"/g,'&quot;')}
+  function today(){return new Date(Date.now()+4*36e5).toISOString().slice(0,10)}
+  function dd(a,b){return Math.round((Date.parse(b)-Date.parse(a))/864e5)}
+  function facts(f){
+    return f&&f.length?'<div class="ol-fs">'+f.map(function(x){return '<div class="ol-f"><small>'+esc(x[0])+'</small><span>'+esc(x[1])+'</span></div>'}).join('')+'</div>':'';
+  }
+  function stages(list){
+    if(!list||!list.length)return '';
+    var t=today(),nx=-1,i;
+    for(i=0;i<list.length;i++){if(list[i][0]>t){nx=i;break}}
+    return '<h4 class="ol-h">Mərhələlər və tarixlər</h4><ul class="ol-st">'+list.map(function(s,i){
+      var c='',b='',k;
+      if(s[1]<t){c=' past';b='<span class="ol-bd">Keçib</span>'}
+      else if(s[0]<=t){
+        c=' now';k=dd(t,s[1]);
+        b='<span class="ol-bd on">'+(s[0]===s[1]?'Bu gün':'Davam edir · '+(k>0?k+' gün qalıb':'bu gün bitir'))+'</span>';
+      }else if(i===nx){
+        c=' next';k=dd(t,s[0]);
+        b='<span class="ol-bd nx">Növbəti · '+(k===1?'sabah':k+' gün sonra')+'</span>';
+      }
+      return '<li class="ol-s'+c+'"><span class="ol-dt">'+esc(s[2])+'</span><span class="ol-nm"><b>'+esc(s[3])+'</b>'+(s[4]?'<small>'+esc(s[4])+'</small>':'')+'</span>'+b+'</li>';
+    }).join('')+'</ul>';
+  }
+  function card(o,intl){
+    var h='<details class="ol-c" id="ol-'+A(o.id)+'"><summary><span class="ol-sm"><b>'+esc(o.n)+'</b><small>'+esc(o.s)+'</small>'+(o.g?'<small class="ol-g">'+esc(o.g)+'</small>':'')+'</span></summary><div class="ol-in">';
+    h+='<p class="ol-ab">'+esc(o.about)+'</p>'+facts(o.f)+stages(o.st);
+    if(o.note)h+='<p class="muted ol-nt">'+esc(o.note)+'</p>';
+    var bt='';
+    if(intl)bt='<a class="ol-btn" href="'+A(OL_REG)+'" target="_blank" rel="noopener noreferrer">Qeydiyyat</a><a class="ol-btn alt" href="'+A(o.site)+'" target="_blank" rel="noopener noreferrer">Rəsmi sayt</a>';
+    else bt=(o.links||[]).map(function(l,i){return '<a class="ol-btn'+(i?' alt':'')+'" href="'+A(l[1])+'" target="_blank" rel="noopener noreferrer">'+esc(l[0])+'</a>'}).join('');
+    h+='<div class="ol-btns">'+bt+'</div>';
+    if(intl)h+='<p class="muted ol-nt">Qeydiyyat zamanı müəllim ID xanasına <b>'+esc(OL_SID)+'</b> yazın.</p>';
+    return h+'</div></details>';
+  }
+  function reg(){
+    $('ol-reg').innerHTML='<h3>Qeydiyyat: 5 olimpiada üçün bir hesab</h3>'
+      +'<p>Aşağıdakı bütün olimpiadalar üçün qeydiyyat linki eynidir. Qeydiyyat zamanı sizdən <b>müəllim (supervisor) ID</b> istənəcək.</p>'
+      +'<div class="ol-id"><span>Müəllim ID:</span><code id="ol-sid">'+esc(OL_SID)+'</code><button class="st-btn" id="ol-cp" type="button">Kopyala</button></div>'
+      +'<div class="ol-btns"><a class="ol-btn" href="'+A(OL_REG)+'" target="_blank" rel="noopener noreferrer">Qeydiyyatdan keç</a><a class="ol-btn alt" href="'+A(OL_PDF)+'" target="_blank" rel="noopener noreferrer">İmtahan cədvəli (PDF)</a></div>';
+  }
+  function draw(){
+    reg();
+    $('ol-list-int').innerHTML=OL_INT.map(function(o){return card(o,true)}).join('')
+      +'<p class="muted ol-src">Məlumat rəsmi 2026–2027 imtahan cədvəlindən və olimpiadaların saytlarından götürülüb. Dəqiq saatlı imtahanlar ölkənin yerli vaxtı ilə, 24–36 saatlıq pəncərələr isə GMT ilə hesablanır. Tarixlər dəyişə bilər, ətraflı məlumat üçün hər olimpiadanın rəsmi saytına baxın.</p>';
+    $('ol-list-loc').innerHTML=OL_LOC.map(function(o){return card(o,false)}).join('')
+      +'<p class="muted ol-src">Məlumat rəsmi saytlardan götürülüb. Tarixlər hər il yenilənir, ona görə cari tədris ilinin tarixlərini rəsmi saytdan yoxlayın.</p>';
+  }
+  draw();
+  $('ol-tabs').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-t]');
+    if(!b)return;
+    Array.prototype.forEach.call($('ol-tabs').querySelectorAll('button'),function(x){var on=x===b;x.classList.toggle('active',on);x.setAttribute('aria-selected',String(on))});
+    $('ol-int').hidden=b.dataset.t!=='int';
+    $('ol-loc').hidden=b.dataset.t!=='loc';
+  });
+  $('olimp').addEventListener('toggle',function(e){
+    var d=e.target;
+    if(!d.open||!d.classList||!d.classList.contains('ol-c'))return;
+    Array.prototype.forEach.call(document.querySelectorAll('#olimp details.ol-c[open]'),function(x){if(x!==d)x.open=false});
+  },true);
+  $('olimp').addEventListener('click',function(e){
+    var b=e.target.closest('#ol-cp');
+    if(!b)return;
+    function ok(){b.textContent='Kopyalandı ✓';setTimeout(function(){b.textContent='Kopyala'},1800)}
+    function fb(){
+      var ta=document.createElement('textarea');
+      ta.value=OL_SID;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');ok()}catch(x){}
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(OL_SID).then(ok,fb);else fb();
+  });
+  window.addEventListener('hashchange',function(){if((location.hash||'').slice(1).split('?')[0]==='olimp')draw()});
+})();
+
 /* ===== YUXARI ZOLAQ VƏ MENYU: səhifə marşrutları =====
    Yeni səhifə əlavə etmək üçün: 1) <section id="ad" class="page"> yarat,
    2) aşağıdakı ROUTES siyahısına "ad" yaz, 3) menyuya <a href="#ad"> əlavə et. */
-var ROUTES=['hazirliq','sinaq','calc','calc-bal','calc-base','results','alumni','teachers','materials','elan','news','about','kabinet','yaris','stat','users','mesajlar','lqt','msi'];
+var ROUTES=['hazirliq','sinaq','calc','calc-bal','calc-base','results','alumni','teachers','materials','elan','news','about','kabinet','yaris','olimp','stat','users','mesajlar','lqt','msi'];
 var PARENT={'elan':'nws','news':'nws','calc-bal':'calc','calc-base':'calc','results':'nat','alumni':'nat','sinaq':'onl','yaris':'onl','lqt':'nat','msi':'nat'};
 var tb=document.getElementById('topbar'),burger=document.getElementById('burger');
 function closeMenus(){
@@ -2031,6 +2296,7 @@ function showRoute(){
     if(a.getAttribute('href')==='#'+r)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   });
   Array.prototype.forEach.call(document.querySelectorAll('.sub-btn'),function(b){b.classList.toggle('on',b.dataset.grp===r||b.dataset.grp===PARENT[r])});
+  if(r==='hazirliq'&&/\?info\b/.test(location.hash))document.getElementById('hz').open=true;
   closeMenus();
   window.scrollTo({top:0,behavior:'instant'});
 }
@@ -2183,6 +2449,24 @@ const MATERIALS=[
   {t:'Qısa izahlar',d:'TikTok',u:'https://tiktok.com/@iboartclub'},
   {t:'Gündəlik paylaşımlar',d:'Instagram',u:'https://instagram.com/iboartclub'}
 ];
+(function(){
+  var reg=document.getElementById('hz-reg'),cl=document.getElementById('hz-cl'),cf=document.getElementById('hz-cf');
+  reg.href=FORM;
+  function copy(b,t){
+    var old=b.textContent;
+    function ok(){b.textContent='Kopyalandı ✓';setTimeout(function(){b.textContent=old},1800)}
+    function fb(){
+      var ta=document.createElement('textarea');
+      ta.value=t;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');ok()}catch(x){}
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb();
+  }
+  cl.onclick=function(){copy(cl,location.origin+location.pathname+'#hazirliq?info')};
+  cf.onclick=function(){copy(cf,FORM)};
+})();
 document.getElementById('groups').innerHTML=GROUPS.map(function(g){
   return '<div class="g"><div><b>'+esc(g.d)+'</b><br><span class="muted">'+esc(g.t)+' · '+esc(g.c)+'</span></div><span class="bd '+g.s+'">'+STATUS[g.s]+'</span></div>';
 }).join('');
@@ -5822,13 +6106,119 @@ if(!FB.apiKey){
       }
     }catch(err){say('lk-msg',saWhy(err,'Alınmadı'))}
   };
+  const OLX={adm:false,items:[],edit:null};
   onAuthStateChanged(auth,async u=>{
     LK.adm=false;
     if(u){try{LK.adm=(await getDoc(doc(db,'admins',u.uid))).exists()}catch(e){}}
     lkShow();
+    olSync();
   });
   addEventListener('hashchange',()=>{if(here()==='materials')lkLoad()});
   if(here()==='materials')lkLoad();
+
+  /* ===== OLİMPİADALAR: əlavə keçidlər (admin əlavə edir) =====
+     #olimp səhifəsində hər bölmənin altında kart kimi görünür (olinks kolleksiyası).
+     Əsas olimpiadalar OL_INT və OL_LOC siyahılarındadır; admin əlavə etdikləri onların yanında göstərilir */
+  const olSec=x=>x==='loc'?'loc':'int';
+  const olName=x=>x==='loc'?'Ölkə daxili':'Beynəlxalq';
+  function olSync(){OLX.adm=LK.adm;olShow()}
+  const olOrd=()=>OLX.items.filter(v=>olSec(v.s)==='int').concat(OLX.items.filter(v=>olSec(v.s)==='loc'));
+  function olShow(){
+    $('ol-adm').hidden=!OLX.adm;
+    ['int','loc'].forEach(k=>{
+      const a=OLX.items.filter(v=>olSec(v.s)===k);
+      $('ol-xh-'+k).hidden=!a.length;
+      $('ol-x-'+k).innerHTML=a.map(v=>`<a class="lk-a" href="${ea(lkUrl(v.u))}" target="_blank" rel="noopener noreferrer"><b>${esc(v.t)}</b>${v.d?`<span class="ol-d">${esc(v.d)}</span>`:''}<small>${esc(lkHost(v.u))}</small></a>`).join('');
+    });
+    $('ol-list').innerHTML=OLX.adm?olOrd().map((v,i)=>`<div class="yq-it"><span class="rk">${i+1}</span><div class="yq-b"><div class="yq-t">${esc(v.t)}</div><small class="muted">${olName(v.s)} · ${esc(v.u)}</small></div><div class="yq-a"><button class="st-btn" type="button" data-a="oup" data-id="${ea(v.id)}" aria-label="Yuxarı">↑</button><button class="st-btn" type="button" data-a="odn" data-id="${ea(v.id)}" aria-label="Aşağı">↓</button><button class="st-btn" type="button" data-a="oed" data-id="${ea(v.id)}">Dəyiş</button><button class="st-btn" type="button" data-a="odel" data-id="${ea(v.id)}">Sil</button></div></div>`).join(''):'';
+  }
+  async function olLoad(){
+    try{
+      let c=null;
+      try{c=JSON.parse(sessionStorage.getItem('iboOlC')||'null')}catch(e){}
+      if(c&&!OLX.adm&&Date.now()-c.t<VD_TTL&&Array.isArray(c.r))OLX.items=c.r;
+      else{
+        const s=await getDocs(collection(db,'olinks'));
+        OLX.items=s.docs.map(d=>({id:d.id,...d.data()})).filter(v=>v.t&&lkUrl(v.u)).sort((a,b)=>(a.o||0)-(b.o||0));
+        try{sessionStorage.setItem('iboOlC',JSON.stringify({t:Date.now(),r:OLX.items}))}catch(e){}
+      }
+    }catch(e){OLX.items=[]}
+    olShow();
+  }
+  function olEditOff(){
+    OLX.edit=null;
+    $('ol-t').value='';
+    $('ol-u').value='';
+    $('ol-d').value='';
+    $('ol-add').textContent='Keçidi əlavə et';
+    $('ol-cancel').hidden=true;
+  }
+  $('ol-add').onclick=async()=>{
+    const t=$('ol-t').value.trim().slice(0,80),u=lkUrl($('ol-u').value),d=$('ol-d').value.trim().slice(0,160),sc=olSec($('ol-s').value);
+    if(!t)return say('ol-msg','Başlığı yazın.');
+    if(!u)return say('ol-msg','Linki düzgün yazın (məs. site.az və ya https://site.az/səhifə).');
+    const b=$('ol-add');
+    b.disabled=true;
+    say('ol-msg','');
+    try{
+      if(OLX.edit){
+        const cur=OLX.items.find(v=>v.id===OLX.edit);
+        await setDoc(doc(db,'olinks',OLX.edit),{s:sc,t,u,d,o:cur&&cur.o?cur.o:Date.now()});
+        olEditOff();
+        say('ol-msg','Dəyişiklik saxlanıldı.',true);
+      }else{
+        await setDoc(doc(db,'olinks',rid(10)),{s:sc,t,u,d,o:Date.now()});
+        $('ol-t').value='';
+        $('ol-u').value='';
+        $('ol-d').value='';
+        say('ol-msg','Keçid əlavə olundu.',true);
+      }
+      await olLoad();
+    }catch(e){say('ol-msg',saWhy(e,'Əlavə olunmadı'))}
+    b.disabled=false;
+  };
+  $('ol-cancel').onclick=()=>{olEditOff();say('ol-msg','')};
+  $('ol-list').onclick=async e=>{
+    const b=e.target.closest('button[data-a]');
+    if(!b)return;
+    const a=b.dataset.a,id=b.dataset.id;
+    say('ol-msg','');
+    try{
+      if(a==='odel')return saSure(b,'Əminsiniz?',async()=>{
+        try{
+          if(OLX.edit===id)olEditOff();
+          await saCommit([['del',doc(db,'olinks',id)]]);
+          await olLoad();
+        }catch(err){say('ol-msg',saWhy(err,'Silinmədi'))}
+      });
+      if(a==='oed'){
+        const v=OLX.items.find(x=>x.id===id);
+        if(!v)return;
+        OLX.edit=id;
+        $('ol-s').value=olSec(v.s);
+        $('ol-t').value=v.t;
+        $('ol-u').value=v.u;
+        $('ol-d').value=v.d||'';
+        $('ol-add').textContent='Dəyişikliyi saxla';
+        $('ol-cancel').hidden=false;
+        $('ol-t').focus();
+        return;
+      }
+      if(a==='oup'||a==='odn'){
+        const cur=OLX.items.find(x=>x.id===id);
+        if(!cur)return;
+        const same=OLX.items.filter(x=>olSec(x.s)===olSec(cur.s)),i=same.findIndex(x=>x.id===id),j=a==='oup'?i-1:i+1;
+        if(i<0||j<0||j>=same.length)return;
+        const A2=same[i],B2=same[j],x=A2.o||0,y=B2.o||0,wb=writeBatch(db);
+        wb.update(doc(db,'olinks',A2.id),{o:y===x?y+(a==='oup'?-1:1):y});
+        wb.update(doc(db,'olinks',B2.id),{o:x});
+        await wb.commit();
+        await olLoad();
+      }
+    }catch(err){say('ol-msg',saWhy(err,'Alınmadı'))}
+  };
+  addEventListener('hashchange',()=>{if(here()==='olimp')olLoad()});
+  if(here()==='olimp')olLoad();
 
   /* ===== BLOK / ÇIXARMA =====
      admin yarış panelindən oyunçunu bu yarışdan çıxarır (games/PIN/kicked) və ya hesaba ümumi qadağa qoyur (bans);
