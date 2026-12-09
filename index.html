@@ -966,6 +966,9 @@ details.ol-c[open]{border-color:var(--gold)}
 .mz-an{flex:1 1 200px}
 .mz-ab{display:flex;gap:6px;flex-wrap:wrap}
 .mz-trow{display:flex;gap:12px;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}
+.mz-rh{flex:1 1 100%;display:flex;gap:8px;align-items:center}
+.mz-rb{font-size:.78rem;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.mz-rb.on{background:#e8f6ee;border-color:#2e9d62;color:#1f6f45}
 .mz-tcol{flex:1 1 320px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mz-tact{flex:0 0 190px;display:flex;flex-direction:column;gap:8px;justify-content:center}
 .mz-trow .yq-o input[type=checkbox],#mz-form .yq-o input[type=checkbox]{width:18px;height:18px;margin:0;padding:0;flex:none;accent-color:var(--gold)}
@@ -10002,14 +10005,14 @@ if(!FB.apiKey){
     if(MZ.ed&&!MZ.ed.cx)mzFormDraw();
   }
   function mzRowHtml(r,k){
-    return '<div class="mz-trow" data-k="'+k+'"><div class="mz-tcol"><label>Giriş (hər input() üçün bir sətir)<textarea class="mz-small" data-f="i" spellcheck="false">'+mzE(r.i)+'</textarea></label><label>Gözlənilən çıxış<textarea class="mz-small" data-f="o" spellcheck="false">'+mzE(r.o)+'</textarea></label></div><div class="mz-tact"><label class="yq-o"><input type="checkbox" data-f="s"'+(r.s?' checked':'')+'> Şagirdə göstər (giriş/çıxış hal)</label><button class="st-btn" type="button" data-a="trm">Testi sil</button></div></div>';
+    return '<div class="mz-trow" data-k="'+k+'"><div class="mz-rh"><b>Test '+(k+1)+'</b> <span class="mz-rb'+(r.s?' on':'')+'">'+(r.s?'Nümunə (şagirdə görünür)':'Gizli test')+'</span></div><div class="mz-tcol"><label>Giriş (hər input() üçün bir sətir)<textarea class="mz-small" data-f="i" spellcheck="false">'+mzE(r.i)+'</textarea></label><label>Gözlənilən çıxış<textarea class="mz-small" data-f="o" spellcheck="false">'+mzE(r.o)+'</textarea></label></div><div class="mz-tact"><label class="yq-o"><input type="checkbox" data-f="s"'+(r.s?' checked':'')+'> Nümunə kimi göstər</label><button class="st-btn" type="button" data-a="trm">Testi sil</button></div></div>';
   }
   function mzFormDraw(){
     const ed=MZ.ed,p=ed.p,cx=ed.cx;
     let h='<div class="yq-form"><h4 class="yq-h">'+(ed.id?'Məsələni dəyiş':'Yeni məsələ')+(cx?' (yarış: '+mzE(cx.t)+')':'')+'</h4>';
     h+='<div class="yq-row"><label>Başlıq<input type="text" id="mz-ft" maxlength="120" value="'+ea(p.t)+'"></label><label>Bal<input type="number" id="mz-fp" min="1" max="1000" value="'+(p.pt|0)+'"></label></div>';
     h+='<label>Şərt<textarea id="mz-fd" class="mz-small" maxlength="6000">'+mzE(p.d)+'</textarea></label>';
-    h+='<label>Qəbul olunan alternativ yazılışlar (istəyə görə)<textarea id="mz-fal" class="mz-small" maxlength="2000" spellcheck="false" placeholder="Bəli | Hə | Yes | Da&#10;Xeyr | No | Net">'+mzE((p.al||[]).join('\n'))+'</textarea></label><p class="muted sq-h">Hər sətir bir qrupdur, yazılışları | ilə ayırın. Şagirdin çıxışında bütöv bir sətir qrupdakı yazılışlardan birinə bərabərdirsə (böyük-kiçik hərf fərqi nəzərə alınmadan), qəbul olunur. Gözlənilən çıxışı qrupdakı istənilən yazılışla yaza bilərsiniz. Yalnız bütöv sətir üçün işləyir, sətrin içindəki söz üçün yox. Boş buraxsanız, çıxış hərfi-hərfinə müqayisə olunur.</p>';
+    h+='<label>Qəbul olunan alternativ yazılışlar (istəyə görə)<textarea id="mz-fal" class="mz-small" maxlength="2000" spellcheck="false" placeholder="Bəli | Hə | Yes | Da&#10;Xeyr | No | Net">'+mzE((p.al||[]).join('\n'))+'</textarea></label><p class="muted sq-h">Hər sətir bir qrupdur, yazılışları | ilə ayırın. Şagirdin çıxışında bütöv bir sətir qrupdakı yazılışlardan birinə bərabərdirsə (böyük-kiçik hərf fərqi nəzərə alınmadan), qəbul olunur. Gözlənilən çıxışı qrupdakı istənilən yazılışla yaza bilərsiniz. Yalnız bütöv sətir üçün işləyir, sətrin içindəki söz üçün yox. Boş buraxsanız, çıxış hərfi-hərfinə müqayisə olunur.</p><div class="yq-act"><button class="st-btn" type="button" data-a="alyn">Bəli / Xeyr yazılışlarını əlavə et</button></div>';
     h+='<div class="yq-row eq"><label>Giriş formatının izahı (istəyə görə)<textarea id="mz-ffi" class="mz-small" maxlength="2000" placeholder="məs. Hər sətirdə bir tam ədəd">'+mzE(p.fi)+'</textarea></label><label>Çıxış formatının izahı (istəyə görə)<textarea id="mz-ffo" class="mz-small" maxlength="2000" placeholder="məs. Bir tam ədəd">'+mzE(p.fo)+'</textarea></label></div>';
     h+='<div class="yq-row eq"><label>YouTube izahı (istəyə görə)<input type="text" id="mz-fy" maxlength="200" placeholder="https://youtu.be/..." value="'+ea(p.yt)+'"></label>'+(cx?'':'<label>Sıra nömrəsi<input type="number" id="mz-fn" min="0" max="9999" value="'+(p.n|0)+'"></label>')+'</div>';
     if(!cx){
@@ -10017,11 +10020,28 @@ if(!FB.apiKey){
       h+='<label class="yq-o"><input type="checkbox" id="mz-fv"'+(p.v?' checked':'')+'> Şagirdlərə görünsün</label>';
     }
     h+='<label>Etalon həll (Python, istəyə görə: çıxışları avtomatik doldurmaq üçün)<textarea id="mz-fsol" class="mz-code mz-small" spellcheck="false" maxlength="20000">'+mzE(ed.sol)+'</textarea></label>';
-    h+='<h4 class="yq-h">Testlər</h4><p class="muted sq-h">Hər test bir haldır: giriş və gözlənilən çıxışı yazın. Bir neçə ayrı ədədi yoxlamaq istəyirsinizsə, hər birini ayrıca test edin. Bir testin girişində bir neçə sətir varsa, şagirdin proqramı hamısını oxuyub bütün cavabları çap etməlidir. «Şagirdə göstər» seçilən 1 və ya 2 hal məsələdə «Giriş məlumatı / Çıxış məlumatı» kimi görünür və şagird onu «Nümunələri yoxla» ilə sına bilir. Qalanları gizli yoxlama testləridir: onların çıxışı şagirdlərə göstərilmir, bazada yalnız şifrələnmiş izi saxlanır. Etalon həll yazsanız, «Çıxışları doldur» düyməsi hər giriş üçün çıxışı özü hesablayır.</p>';
+    h+='<h4 class="yq-h">Testlər</h4><p class="muted sq-h"><b>Nümunə</b> ən çox 2 ola bilər: şagird onu məsələdə «Giriş məlumatı / Çıxış məlumatı» kimi görür və «Nümunələri yoxla» ilə sına bilir. <b>Gizli testlər</b> istənilən sayda ola bilər (cəmi 60-a qədər): onların çıxışı şagirdlərə göstərilmir, bazada yalnız şifrələnmiş izi saxlanır. Hamısı «Göndər və yoxla» zamanı yoxlanılır. Bir neçə ayrı ədədi yoxlamaq istəyirsinizsə, hər birini ayrıca test edin. Bir testin girişində bir neçə sətir varsa, şagirdin proqramı hamısını oxuyub bütün cavabları çap etməlidir. Etalon həll yazsanız, «Çıxışları doldur» düyməsi hər giriş üçün çıxışı özü hesablayır.</p>';
     h+='<div id="mz-rows">'+ed.rows.map(mzRowHtml).join('')+'</div>';
-    h+='<div class="yq-act"><button class="st-btn" type="button" data-a="tadd">Test əlavə et</button><button class="st-btn" type="button" data-a="tfill">Çıxışları doldur</button></div>';
+    h+='<div class="yq-act"><button class="st-btn" type="button" data-a="tads">Nümunə əlavə et</button><button class="st-btn" type="button" data-a="tadd">Gizli test əlavə et</button><button class="st-btn" type="button" data-a="tfill">Çıxışları doldur</button></div>';
     h+='<div class="yq-act"><button class="submit-btn" type="button" data-a="save">Yadda saxla</button><button class="st-btn" type="button" data-a="cancel">Ləğv et</button></div><p id="mz-fm" class="err" role="status"></p></div>';
     $('mz-form').innerHTML=h;
+    $('mz-rows').addEventListener('change',e=>{
+      const c=e.target;
+      if(!c||!c.matches||!c.matches('[data-f="s"]'))return;
+      const b=c.closest('.mz-trow').querySelector('.mz-rb');
+      b.textContent=c.checked?'Nümunə (şagirdə görünür)':'Gizli test';
+      b.classList.toggle('on',c.checked);
+    });
+  }
+  const MZ_YES='Bəli | Hə | Yes | Da | Да',MZ_NO='Xeyr | Xeyir | No | Net | Нет';
+  function mzAlYn(){
+    const ta=$('mz-fal'),have=new Set();
+    ta.value.replace(/\r/g,'').split('\n').forEach(l=>mzAlSplit(l).forEach(x=>have.add(mzLc(x))));
+    const add=[];
+    [MZ_YES,MZ_NO].forEach(g=>{if(!mzAlSplit(g).some(x=>have.has(mzLc(x))))add.push(g)});
+    if(!add.length)return mzFm('Bəli və Xeyr yazılışları artıq var.',true);
+    ta.value=(ta.value.trim()?ta.value.replace(/\s+$/,'')+'\n':'')+add.join('\n');
+    mzFm('Yazılışlar əlavə olundu. Yoxlayıb yadda saxlayın.',true);
   }
   function mzFormRead(){
     return Array.from(document.querySelectorAll('#mz-rows .mz-trow')).map(r=>({i:r.querySelector('[data-f="i"]').value.replace(/\r/g,''),o:r.querySelector('[data-f="o"]').value.replace(/\r/g,''),s:r.querySelector('[data-f="s"]').checked}));
@@ -10544,6 +10564,12 @@ if(!FB.apiKey){
       else if(a==='edit')mzEdit(b.dataset.id,here()==='progyaris'?KY.cur:null);
       else if(a==='cancel'){MZ.ed=null;$('mz-form').innerHTML=''}
       else if(a==='tadd'){MZ.ed.rows=mzFormRead();MZ.ed.rows.push({i:'',o:'',s:false});mzSyncRows()}
+      else if(a==='tads'){
+        MZ.ed.rows=mzFormRead();
+        if(MZ.ed.rows.filter(r=>r.s).length>=2)return mzFm('Nümunə ən çox 2 ola bilər. Əlavə halları «Gizli test əlavə et» ilə yazın.');
+        MZ.ed.rows.push({i:'',o:'',s:true});mzSyncRows();mzFm('');
+      }
+      else if(a==='alyn')mzAlYn();
       else if(a==='trm'){MZ.ed.rows=mzFormRead();MZ.ed.rows.splice(+b.closest('.mz-trow').dataset.k,1);mzSyncRows()}
       else if(a==='tfill')mzFill();
       else if(a==='save')mzSaveProblem();
