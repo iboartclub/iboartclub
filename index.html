@@ -894,10 +894,19 @@ label.st-btn{display:inline-block;cursor:pointer}
 .py-ln{flex:none;width:46px;padding:12px 8px 26px 0;text-align:right;overflow:hidden;background:var(--card);color:var(--muted);border-right:1px solid var(--line);font:14px/21px ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;user-select:none}
 .py-ln span{display:block;height:21px}
 .py-ln .er{background:var(--fr);color:#fff;border-radius:0 4px 4px 0}
-.py-ed textarea{flex:1;min-width:0;height:340px;min-height:200px;margin:0;border:0;border-radius:0;resize:vertical;padding:12px;font:14px/21px ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;white-space:pre;overflow:auto;tab-size:4;background:var(--bg);color:var(--ink)}
+.py-ed textarea{flex:1;min-width:0;height:340px;min-height:340px;margin:0;border:0;border-radius:0;resize:none;padding:12px;font:14px/21px ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;white-space:pre;overflow-x:auto;overflow-y:hidden;tab-size:4;background:var(--bg);color:var(--ink)}
 .py-k{font-size:.85rem;margin:6px 0 0}
+.py-sh{margin:6px 0 2px}
+.bgp-white{--cvbg:#fff;--obg:#fff;--blk:#fff;--bg:#fff;--card:#f4f7fc;--ink:#0b1f44;--muted:#52627f;--line:#dbe4f3;--fr:#dc2626;--fo:#ea580c;--fg:#15803d;--fb:#1d4ed8;--fv:#6d28d9;--fgr:#6b7280}
+.bgp-site{--cvbg:#032d6c;--obg:#032d6c;--blk:#0a4aa8;--bg:#032d6c;--card:#02235a;--ink:#fff;--muted:#b6c6e3;--line:#1f4a94;--fr:#f87171;--fo:#fdba74;--fg:#86efac;--fb:#93c5fd;--fv:#c4b5fd;--fgr:#cbd5e1}
+.bgp-dark{--cvbg:#0a192f;--obg:#0a192f;--blk:#112240;--bg:#0a192f;--card:#0f2038;--ink:#e6f1ff;--muted:#9fb3d1;--line:#233554;--fr:#f87171;--fo:#fb923c;--fg:#4ade80;--fb:#60a5fa;--fv:#a78bfa;--fgr:#9ca3af}
+
+.py-sh b{font-size:.9rem}
+.py-note{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0;padding:10px 14px;border:1px solid var(--gold);border-radius:10px;background:var(--card);font-size:.92rem}
+.py-note[hidden]{display:none}
 .py-h{margin:18px 0 6px;font-size:1.05rem}
-.py-out{margin:0;min-height:84px;max-height:320px;overflow:auto;padding:12px;background:#0b1220;color:#e6edf7;border-radius:12px;font:14px/1.5 ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;white-space:pre-wrap;word-break:break-word}
+.py-out{margin:0;min-height:60px;padding:12px;background:var(--obg,var(--card));color:var(--ink);border:1px solid var(--line);border-radius:12px;font:14px/1.5 ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;white-space:pre-wrap;word-break:break-word}
+.fc-box .py-out{padding:4px 0;min-height:36px;border:0;border-radius:0;background:transparent}
 .py-st{margin:8px 0;font-size:.92rem;white-space:pre-wrap}
 .py-st.bad,.py-cr.bad{color:var(--fr);font-weight:600}
 .py-st.ok,.py-cr.ok{color:var(--fg);font-weight:600}
@@ -909,7 +918,7 @@ label.st-btn{display:inline-block;cursor:pointer}
 .py-d label{display:block;margin:8px 0;font-size:.9rem}
 .py-cr{margin:8px 0 0}
 .fc-main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,1fr);gap:16px;align-items:start}
-.fc-cv{position:relative;overflow:auto;max-height:80vh;min-height:300px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:6px}
+.fc-cv{position:relative;overflow-x:auto;min-height:300px;border-radius:12px;background:var(--cvbg,var(--card));padding:6px}
 .fc-cv svg{display:block;margin:0 auto;max-width:none}
 .fc-rt{display:flex;flex-direction:column;gap:12px;min-width:0}
 .fc-cvw{min-width:0}
@@ -921,7 +930,7 @@ label.st-btn{display:inline-block;cursor:pointer}
 .fc-vars table{border-collapse:collapse;width:100%;font:13px ui-monospace,SFMono-Regular,Consolas,Menlo,monospace}
 .fc-vars td{border-bottom:1px solid var(--line);padding:3px 6px;word-break:break-all}
 .fc-vars td:first-child{font-weight:700;width:34%}
-.fc-py{margin:0 0 8px;padding:10px;max-height:260px;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,Menlo,monospace}
+.fc-py{margin:0 0 8px;padding:0;overflow-x:auto;background:transparent;font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,Menlo,monospace}
 #fc-form label{display:block;margin:8px 0;font-size:.88rem}
 #fc-form input,#fc-form select{margin-top:3px;padding:8px}
 .fc-fh{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -936,7 +945,7 @@ label.st-btn{display:inline-block;cursor:pointer}
 #fc-svg .fc-ln{fill:none;stroke:var(--muted);stroke-width:2}
 #fc-svg .fc-ahp{fill:var(--muted)}
 #fc-svg .fc-b{cursor:pointer}
-#fc-svg .fc-b path,#fc-svg .fc-b rect{fill:var(--card);stroke-width:2.2}
+#fc-svg .fc-b path,#fc-svg .fc-b rect{fill:var(--blk,var(--card));stroke-width:2.2}
 #fc-svg .fc-term{cursor:default}
 #fc-svg .fc-term rect{fill:var(--bg);stroke:var(--fgr)}
 #fc-svg .fc-in path,#fc-svg .fc-out path{stroke:var(--fv)}
@@ -949,12 +958,11 @@ label.st-btn{display:inline-block;cursor:pointer}
 #fc-svg .fc-bad path,#fc-svg .fc-bad rect{fill:rgba(220,38,38,.34)}
 #fc-svg .fc-slot{cursor:pointer;opacity:.6}
 #fc-svg .fc-slot:hover,#fc-svg .fc-slot:focus{opacity:1}
-#fc-svg .fc-slot circle{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+#fc-svg .fc-slot circle{fill:var(--blk,var(--card));stroke:var(--line);stroke-width:1.5}
 #fc-svg .fc-slot path{fill:none;stroke:var(--muted);stroke-width:2}
 @media(pointer:coarse){#fc-svg .fc-slot{opacity:.9}.py-ed textarea{font-size:16px}}
 @media(max-width:860px){
 .fc-main{grid-template-columns:1fr}
-.fc-cv{max-height:62vh}
 .fc-side{display:none}
 .fc-side.on{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;max-height:52vh;overflow:auto;border-radius:16px 16px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.32)}
 .fc-main.sel{padding-bottom:46vh}
@@ -1434,17 +1442,21 @@ label.st-btn{display:inline-block;cursor:pointer}
     <a class="back-link" href="#calc">← Alətlər</a>
     <h2>Python redaktoru</h2>
     <p class="muted">Kodu yazın və «İşə sal» düyməsinə basın. Proqram yalnız sizin brauzerinizdə işləyir, heç yerə göndərilmir. Kod bu cihazda saxlanır, sayt bazasında yer tutmur.</p>
+    <div class="py-note" id="py-note" hidden></div>
     <div class="py-bar">
       <button class="submit-btn" id="py-run" type="button">▶ İşə sal</button>
       <select id="py-ex" aria-label="Nümunə proqram"></select>
       <button class="st-btn" id="py-clear" type="button">Təmizlə</button>
-      <button class="st-btn" id="py-undo" type="button" hidden>↶ Əvvəlki kodu qaytar</button>
+      <button class="st-btn" id="py-undo" type="button" hidden title="Ctrl+Z">↶ Geri qaytar</button>
+      <button class="st-btn" id="py-redo" type="button" hidden title="Ctrl+Y">↷ Təkrar et</button>
       <button class="st-btn" id="py-cp" type="button">Kopyala</button>
       <button class="st-btn" id="py-dl" type="button">.py faylı kimi yüklə</button>
       <label class="st-btn">Fayl aç<input type="file" id="py-up" accept=".py,.txt,text/plain" hidden></label>
     </div>
-    <div class="py-ed"><div class="py-ln" id="py-ln" aria-hidden="true"></div><textarea id="py-code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Python kodu"></textarea></div>
-    <p class="muted py-k">Ctrl+Enter də proqramı işə salır. Tab düyməsi 4 boşluq qoyur.</p>
+    <div class="py-ed" id="py-ed"><div class="py-ln" id="py-ln" aria-hidden="true"></div><textarea id="py-code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Python kodu"></textarea></div>
+    <p class="muted py-k">Ctrl+Enter də proqramı işə salır. Tab düyməsi 4 boşluq qoyur. Ctrl+Z geri qaytarır, Ctrl+Y təkrar edir.</p>
+    <div class="py-bar py-sh"><b>Paylaş:</b><button class="st-btn" id="py-link" type="button">Kodu link kimi göndər</button><button class="st-btn" id="py-img" type="button">Şəkil kimi paylaş</button><button class="st-btn" id="py-png" type="button">PNG yüklə</button><label class="fc-sp">Fon<select id="py-bg" aria-label="Şəklin fonu"><option value="auto">Səhifənin rəngi</option><option value="white">Ağ</option><option value="site">Sayt rəngi (göy)</option><option value="dark">Tünd</option></select></label></div>
+    <p class="py-st" id="py-sh-st" role="status"></p>
     <h3 class="py-h">Nəticə</h3>
     <pre class="py-out" id="py-out" tabindex="0" aria-live="polite"></pre>
     <form class="py-inp" id="py-inp" hidden><label>Proqram giriş (input) gözləyir<input id="py-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="st-btn" type="submit">Göndər</button></form>
@@ -1464,7 +1476,8 @@ label.st-btn{display:inline-block;cursor:pointer}
   <section id="sxem" class="page">
     <a class="back-link" href="#calc">← Alətlər</a>
     <h2>Blok sxem</h2>
-    <p class="muted">Oxların üzərindəki «+» işarəsinə basıb blok əlavə edin, blokun üzərinə basıb məzmununu dəyişin. Sxem işləyəndə hər blok işıqlanır, dəyişənlərin qiyməti görünür və eyni zamanda Python kodu yazılır. Sxem yalnız bu cihazda saxlanır, sayt bazasında yer tutmur.</p>
+    <p class="muted">Oxların üzərindəki «+» işarəsinə basıb blok əlavə edin, blokun üzərinə basıb məzmununu dəyişin. Sxem işləyəndə hər blok işıqlanır, dəyişənlərin qiyməti görünür və eyni zamanda Python kodu yazılır. Sxem yalnız bu cihazda saxlanır, sayt bazasında yer tutmur. Ctrl+Z geri qaytarır, Ctrl+Y təkrar edir, Delete seçilmiş bloku silir.</p>
+    <div class="py-note" id="fc-note" hidden></div>
     <div class="py-bar">
       <button class="submit-btn" id="fc-run" type="button">▶ İşə sal</button>
       <button class="st-btn" id="fc-step" type="button">Addım</button>
@@ -1472,18 +1485,21 @@ label.st-btn{display:inline-block;cursor:pointer}
       <label class="fc-sp">Sürət<input type="range" id="fc-spd" min="0" max="4" value="2"></label>
       <select id="fc-ex" aria-label="Nümunə sxem"></select>
       <button class="st-btn" id="fc-new" type="button">Yeni sxem</button>
-      <button class="st-btn" id="fc-undo" type="button" hidden>↶ Əvvəlki sxemi qaytar</button>
+      <button class="st-btn" id="fc-undo" type="button" hidden title="Ctrl+Z">↶ Geri qaytar</button>
+      <button class="st-btn" id="fc-redo" type="button" hidden title="Ctrl+Y">↷ Təkrar et</button>
       <button class="st-btn" id="fc-dl" type="button">Faylı yüklə</button>
       <label class="st-btn">Fayl aç<input type="file" id="fc-up" accept=".json,application/json" hidden></label>
     </div>
+    <div class="py-bar py-sh"><b>Paylaş:</b><button class="st-btn" id="fc-link" type="button">Sxemi link kimi göndər</button><button class="st-btn" id="fc-img" type="button">Şəkil kimi paylaş</button><button class="st-btn" id="fc-png" type="button">PNG yüklə</button><label class="fc-sp">Fon<select id="fc-bg" aria-label="Şəklin fonu"><option value="auto">Səhifənin rəngi</option><option value="white">Ağ</option><option value="site">Sayt rəngi (göy)</option><option value="dark">Tünd</option></select></label></div>
+    <p class="py-st" id="fc-sh-st" role="status"></p>
     <div class="fc-main" id="fc-main">
       <div class="fc-cvw">
       <div class="fc-zm"><span class="muted">Miqyas</span><button class="st-btn" id="fc-zo" type="button" aria-label="Kiçilt">−</button><button class="st-btn" id="fc-zl" type="button" title="100% -ə qaytar">100%</button><button class="st-btn" id="fc-zi" type="button" aria-label="Böyüt">+</button></div>
       <div class="fc-cv" id="fc-cv">
         <svg id="fc-svg" role="img" aria-label="Blok sxem"></svg>
         <div class="fc-menu" id="fc-menu" hidden>
-          <button class="st-btn" type="button" data-t="in">Daxil et</button>
-          <button class="st-btn" type="button" data-t="out">Çıxış</button>
+          <button class="st-btn" type="button" data-t="in">Daxil et (input)</button>
+          <button class="st-btn" type="button" data-t="out">Çap et (print)</button>
           <button class="st-btn" type="button" data-t="set">Mənimsətmə</button>
           <button class="st-btn" type="button" data-t="if">Şərt (if)</button>
           <button class="st-btn" type="button" data-t="while">Dövr (while)</button>
@@ -4715,6 +4731,130 @@ function pyCompare(got,exp){
   return {ok:true};
 }
 function pyLines(s){var t=String(s).replace(/\r/g,'');return t===''?[]:t.replace(/\n$/,'').split('\n')}
+
+function shB64(u){var s='',i,n=u.length;for(i=0;i<n;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function shUnB64(t){var s,u,i;t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';s=atob(t);u=new Uint8Array(s.length);for(i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
+async function shPack(str){
+  var bytes=new TextEncoder().encode(str);
+  if(typeof CompressionStream==='function'){
+    try{
+      var cs=new CompressionStream('deflate-raw'),w=cs.writable.getWriter();
+      w.write(bytes);w.close();
+      var z=new Uint8Array(await new Response(cs.readable).arrayBuffer());
+      if(z.length<bytes.length)return 'z'+shB64(z);
+    }catch(e){}
+  }
+  return 'p'+shB64(bytes);
+}
+async function shUnpack(tok){
+  if(tok.length>120000||!/^[zp][\w-]+$/.test(tok))throw new Error('tok');
+  var raw=shUnB64(tok.slice(1));
+  if(tok[0]==='p'){if(raw.length>300000)throw new Error('big');return new TextDecoder().decode(raw)}
+  if(typeof DecompressionStream!=='function')throw new Error('nods');
+  var ds=new DecompressionStream('deflate-raw'),w=ds.writable.getWriter(),rd=ds.readable.getReader(),parts=[],n=0,r,all,o=0;
+  w.write(raw).catch(function(){});w.close().catch(function(){});
+  for(;;){
+    r=await rd.read();
+    if(r.done)break;
+    n+=r.value.length;
+    if(n>300000){rd.cancel();throw new Error('big')}
+    parts.push(r.value);
+  }
+  all=new Uint8Array(n);
+  parts.forEach(function(p){all.set(p,o);o+=p.length});
+  return new TextDecoder().decode(all);
+}
+var SH_PAL={white:{bg:'#ffffff',ink:'#0b1f44',mu:'#52627f'},site:{bg:'#032d6c',ink:'#ffffff',mu:'#b6c6e3'},dark:{bg:'#0a192f',ink:'#e6f1ff',mu:'#9fb3d1'}};
+function shPal(k){
+  if(SH_PAL[k])return SH_PAL[k];
+  var cs=getComputedStyle(document.documentElement);
+  return {bg:cs.getPropertyValue('--card').trim()||'#ffffff',ink:cs.getPropertyValue('--ink').trim()||'#0b1f44',mu:cs.getPropertyValue('--muted').trim()||'#52627f'};
+}
+function shBgApply(sel,key,els){
+  var v=sel.value;
+  els.forEach(function(e){e.className=e.className.replace(/\s*\bbgp-\w+\b/g,'');if(SH_PAL[v])e.className+=' bgp-'+v});
+  try{localStorage.setItem(key,v)}catch(e){}
+}
+function shBgInit(sel,key,els){
+  var v='auto';
+  try{v=localStorage.getItem(key)||'auto'}catch(e){}
+  if(v!=='auto'&&!SH_PAL[v])v='auto';
+  sel.value=v;
+  els.forEach(function(e){if(SH_PAL[v])e.className+=' bgp-'+v});
+  sel.addEventListener('change',function(){shBgApply(sel,key,els)});
+}
+function shCoarse(){return !!(window.matchMedia&&matchMedia('(pointer:coarse)').matches)}
+function shLink(url,btn){
+  var old=btn.textContent;
+  function ok(){btn.textContent='Link kopyalandı ✓';setTimeout(function(){btn.textContent=old},1900)}
+  function fb(){
+    var ta=document.createElement('textarea');
+    ta.value=url;ta.style.cssText='position:fixed;opacity:0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');ok()}catch(e){}
+    document.body.removeChild(ta);
+  }
+  if(shCoarse()&&navigator.share){
+    navigator.share({title:'iboArt Club',url:url}).catch(function(e){if(!e||e.name!=='AbortError')fb()});
+    return;
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(ok,fb);else fb();
+}
+function shDown(blob,name){
+  var a=document.createElement('a'),u=URL.createObjectURL(blob);
+  a.href=u;a.download=name;
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(u)},2000);
+}
+function shImage(blob,name,btn,forceDown){
+  var f=null,old=btn.textContent;
+  function ok(t){btn.textContent=t||'Şəkil hazırdır ✓';setTimeout(function(){btn.textContent=old},2200)}
+  try{f=new File([blob],name,{type:'image/png'})}catch(e){}
+  if(forceDown){shDown(blob,name);ok('PNG yükləndi ✓');return}
+  if(f&&shCoarse()&&navigator.canShare&&navigator.canShare({files:[f]})){
+    navigator.share({files:[f],title:'iboArt Club'}).then(function(){ok()},function(e){if(!e||e.name!=='AbortError'){shDown(blob,name);ok('PNG yükləndi ✓')}});
+    return;
+  }
+  if(navigator.clipboard&&navigator.clipboard.write&&window.ClipboardItem){
+    navigator.clipboard.write([new ClipboardItem({'image/png':blob})]).then(function(){ok('Şəkil kopyalandı ✓ Ctrl+V ilə yapışdırın')},function(){shDown(blob,name);ok('PNG yükləndi ✓')});
+    return;
+  }
+  shDown(blob,name);ok('PNG yükləndi ✓');
+}
+function shCodePng(text,outText,palKey){
+  return new Promise(function(res,rej){
+    var pal=shPal(palKey),bg=pal.bg,ink=pal.ink,mu=pal.mu,gold='#ffb900';
+    var lines=text.replace(/\r/g,'').replace(/\t/g,'    ').split('\n'),ol=outText?outText.replace(/\r/g,'').replace(/\n$/,'').split('\n'):[];
+    if(lines.length>400)lines=lines.slice(0,400).concat(['…']);
+    if(ol.length>60)ol=ol.slice(0,60).concat(['…']);
+    var lh=24,pad=24,f='15px ui-monospace,SFMono-Regular,Consolas,Menlo,monospace',c=document.createElement('canvas'),x=c.getContext('2d'),w=0,i,y;
+    x.font=f;
+    var gw=Math.ceil(x.measureText(String(lines.length)).width)+22;
+    lines.concat(ol).forEach(function(l){w=Math.max(w,x.measureText(l.slice(0,200)).width)});
+    var W=Math.min(2400,Math.max(520,Math.ceil(gw+w+pad*2+10))),H=pad*2+lines.length*lh+(ol.length?lh*(ol.length+2)+12:0)+22,sc=H*2>16000?1:2;
+    c.width=W*sc;c.height=H*sc;
+    x.scale(sc,sc);
+    x.fillStyle=bg;x.fillRect(0,0,W,H);
+    x.fillStyle=gold;x.fillRect(0,0,W,5);
+    x.font=f;x.textBaseline='alphabetic';
+    y=pad+lh-7;
+    x.strokeStyle=mu;x.globalAlpha=.35;x.beginPath();x.moveTo(pad+gw-8,pad-4);x.lineTo(pad+gw-8,pad+lines.length*lh);x.stroke();x.globalAlpha=1;
+    for(i=0;i<lines.length;i++){
+      x.fillStyle=mu;x.textAlign='right';x.fillText(String(i+1),pad+gw-16,y);
+      x.fillStyle=ink;x.textAlign='left';x.fillText(lines[i].slice(0,200),pad+gw,y);
+      y+=lh;
+    }
+    if(ol.length){
+      y+=12;
+      x.fillStyle=mu;x.globalAlpha=.35;x.fillRect(pad,y-lh+6,W-pad*2,1);x.globalAlpha=1;
+      x.font='bold '+f;x.fillStyle=mu;x.textAlign='left';x.fillText('Nəticə',pad,y+6);
+      x.font=f;y+=lh+6;
+      for(i=0;i<ol.length;i++){x.fillStyle=ink;x.fillText(ol[i].slice(0,200),pad,y);y+=lh}
+    }
+    x.font='12px sans-serif';x.fillStyle=mu;x.textAlign='right';x.fillText('iboartclub.az',W-pad,H-8);
+    c.toBlob(function(b){b?res(b):rej(new Error('png'))},'image/png');
+  });
+}
 (function(){
   var $=function(i){return document.getElementById(i)};
   var code=$('py-code'),ln=$('py-ln'),out=$('py-out'),form=$('py-inp'),inp=$('py-in'),typed=[],errLine=0,KEY='iboPyCode';
@@ -4725,10 +4865,43 @@ function pyLines(s){var t=String(s).replace(/\r/g,'');return t===''?[]:t.replace
     ln.scrollTop=code.scrollTop;
   }
   function save(){try{localStorage.setItem(KEY,code.value)}catch(e){}}
-  var prev=null;
-  function setCode(t,keep){
-    if(!keep&&code.value.trim()&&code.value!==t){prev=code.value;$('py-undo').hidden=false}
-    code.value=t;typed=[];errLine=0;lnDraw();save();out.textContent='';form.hidden=true;$('py-st').textContent='';
+  var st={v:'',s:0,e:0},HU=[],HR=[],lastT=0;
+  function hb(){$('py-undo').hidden=!HU.length;$('py-redo').hidden=!HR.length}
+  function fit(){
+    var n=code.value.split('\n').length;
+    code.style.height=Math.max(340,n*21+24+18)+'px';
+  }
+  function note(force){
+    var v=code.value;
+    if(v===st.v)return;
+    var now=Date.now();
+    if(force||!HU.length||now-lastT>900){HU.push(st);if(HU.length>300)HU.shift()}
+    HR=[];
+    lastT=now;
+    st={v:v,s:code.selectionStart,e:code.selectionEnd};
+    hb();
+  }
+  function apply(x){
+    code.value=x.v;
+    code.selectionStart=x.s;code.selectionEnd=x.e;
+    st={v:x.v,s:x.s,e:x.e};
+    typed=[];errLine=0;fit();lnDraw();save();hb();
+  }
+  function undo(){
+    if(!HU.length)return;
+    HR.push({v:code.value,s:code.selectionStart,e:code.selectionEnd});
+    apply(HU.pop());
+  }
+  function redo(){
+    if(!HR.length)return;
+    HU.push({v:code.value,s:code.selectionStart,e:code.selectionEnd});
+    apply(HR.pop());
+  }
+  function setCode(t){
+    code.value=t;
+    typed=[];errLine=0;
+    out.textContent='';form.hidden=true;$('py-st').textContent='';
+    note(true);fit();lnDraw();save();
   }
   function show(res,interactive){
     var t=res.out;
@@ -4754,7 +4927,6 @@ function pyLines(s){var t=String(s).replace(/\r/g,'');return t===''?[]:t.replace
       st.textContent='Proqram bitdi.';
     }
     lnDraw();
-    out.scrollTop=out.scrollHeight;
   }
   function run(){
     var base=pyLines($('py-stdin').value);
@@ -4767,13 +4939,8 @@ function pyLines(s){var t=String(s).replace(/\r/g,'');return t===''?[]:t.replace
     run();
   };
   $('py-clear').onclick=function(){setCode('')};
-  $('py-undo').onclick=function(){
-    if(prev===null)return;
-    var cur=code.value;
-    setCode(prev,true);
-    prev=cur;
-    $('py-undo').hidden=!cur.trim();
-  };
+  $('py-undo').onclick=undo;
+  $('py-redo').onclick=redo;
   $('py-ex').onchange=function(){
     var i=+this.value;
     if(i>=0)setCode(PY_EX[i].c);
@@ -4809,16 +4976,31 @@ function pyLines(s){var t=String(s).replace(/\r/g,'');return t===''?[]:t.replace
     if(c.ok){r.textContent='✓ Düzdür: nəticə gözlənilən ilə eynidir.';r.className='py-cr ok'}
     else{r.textContent='✗ Fərq var: '+c.line+'-ci sətirdə gözlənilən «'+c.exp+'», alınan «'+c.got+'».';r.className='py-cr bad'}
   };
-  code.addEventListener('input',function(){errLine=0;lnDraw();save()});
+  code.addEventListener('input',function(){errLine=0;note(false);fit();lnDraw();save()});
+  code.addEventListener('beforeinput',function(e){
+    if(e.inputType==='historyUndo'){e.preventDefault();undo()}
+    else if(e.inputType==='historyRedo'){e.preventDefault();redo()}
+  });
+  document.addEventListener('keydown',function(e){
+    if((location.hash||'').slice(1).split('?')[0]!=='python'||e.target===code)return;
+    var t=e.target,tag=t&&t.tagName;
+    if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT')return;
+    var mod=(e.ctrlKey||e.metaKey)&&!e.altKey,z=e.key==='z'||e.key==='Z';
+    if(mod&&z&&!e.shiftKey){e.preventDefault();undo()}
+    else if(mod&&(e.key==='y'||e.key==='Y'||(z&&e.shiftKey))){e.preventDefault();redo()}
+  });
   code.addEventListener('scroll',function(){ln.scrollTop=code.scrollTop});
   code.addEventListener('keydown',function(e){
     if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('py-run').click();return}
+    var mod=(e.ctrlKey||e.metaKey)&&!e.altKey,z=e.key==='z'||e.key==='Z';
+    if(mod&&z&&!e.shiftKey){e.preventDefault();undo();return}
+    if(mod&&(e.key==='y'||e.key==='Y'||(z&&e.shiftKey))){e.preventDefault();redo();return}
     if(e.key==='Tab'&&!e.ctrlKey&&!e.altKey&&!e.metaKey){
       e.preventDefault();
       var s=code.selectionStart,t=code.selectionEnd,v=code.value;
       code.value=v.slice(0,s)+'    '+v.slice(t);
       code.selectionStart=code.selectionEnd=s+4;
-      lnDraw();save();
+      note(true);fit();lnDraw();save();
       return;
     }
     if(e.key==='Enter'){
@@ -4827,14 +5009,66 @@ function pyLines(s){var t=String(s).replace(/\r/g,'');return t===''?[]:t.replace
       e.preventDefault();
       code.value=v2.slice(0,p)+'\n'+ind+v2.slice(code.selectionEnd);
       code.selectionStart=code.selectionEnd=p+1+ind.length;
-      lnDraw();save();
+      note(true);fit();lnDraw();save();
     }
   });
   var first='';
   try{first=localStorage.getItem(KEY)||''}catch(e){}
   code.value=first||PY_EX[0].c;
-  lnDraw();
+  st={v:code.value,s:0,e:0};
+  fit();lnDraw();
   window.pySetCode=function(t){setCode(t)};
+  var BAK='';
+  function note2(msg,restore){
+    var n=$('py-note');
+    n.innerHTML='';
+    var sp=document.createElement('span');sp.textContent=msg;n.appendChild(sp);
+    if(restore){
+      var b=document.createElement('button');
+      b.type='button';b.className='st-btn';b.textContent='Əvvəlki kodumu qaytar';
+      b.onclick=function(){setCode(BAK);n.hidden=true};
+      n.appendChild(b);
+    }
+    n.hidden=false;
+  }
+  var LT='';
+  async function fromHash(){
+    var m=/^#python\?(?:.*&)?c=([\w-]+)/.exec(location.hash||'');
+    if(!m||m[1]===LT)return;
+    LT=m[1];
+    try{
+      var t=await shUnpack(m[1]);
+      if(t.length>200000)throw new Error('big');
+      BAK=code.value;
+      setCode(t);
+      history.replaceState(null,'',location.pathname+location.search+'#python');
+      note2('Paylaşılan kod yükləndi. Proqram avtomatik işə düşmür, oxuyub «İşə sal» düyməsinə basın.',!!BAK.trim()&&BAK!==t);
+    }catch(e){
+      note2('Paylaşılan link oxunmadı: link tam kopyalanmayıb və ya zədəlidir.',false);
+    }
+  }
+  $('py-link').onclick=async function(){
+    var b=this,s2=$('py-sh-st');
+    s2.textContent='';
+    if(!code.value.trim()){s2.textContent='Paylaşmaq üçün əvvəlcə kod yazın.';return}
+    try{
+      var url=location.origin+location.pathname+'#python?c='+await shPack(code.value);
+      if(url.length>6000)s2.textContent='Link uzundur ('+url.length+' simvol). Bəzi mesajlaşma proqramları onu kəsə bilər, belə olsa şəkil kimi göndərin.';
+      shLink(url,b);
+    }catch(e){s2.textContent='Link hazırlanmadı.'}
+  };
+  shBgInit($('py-bg'),'iboPyBg',[$('py-ed'),out]);
+  async function pyPng(b,down){
+    var s2=$('py-sh-st');
+    s2.textContent='';
+    if(!code.value.trim()){s2.textContent='Paylaşmaq üçün əvvəlcə kod yazın.';return}
+    try{shImage(await shCodePng(code.value,out.textContent,$('py-bg').value),'python-kod.png',b,down)}
+    catch(e){s2.textContent='Şəkil hazırlanmadı.'}
+  }
+  $('py-img').onclick=function(){pyPng(this,false)};
+  $('py-png').onclick=function(){pyPng(this,true)};
+  window.addEventListener('hashchange',fromHash);
+  setTimeout(fromHash,0);
 })();
 
 /* ===== BLOK SXEM (#sxem) =====
@@ -4859,7 +5093,7 @@ var FC_DELAY=[700,350,140,40,0];
     var q=function(x,d){return x===''||x===undefined?d:x};
     switch(b.t){
       case 'in':return 'Daxil et: '+q(b.v,'?');
-      case 'out':return 'Çıxış: '+q(b.e,'?');
+      case 'out':return 'Çap et: '+q(b.e,'?');
       case 'set':return q(b.v,'?')+' = '+q(b.e,'?');
       case 'if':case 'while':return q(b.c,'?');
       case 'for':return q(b.v,'?')+' = '+q(b.a,'?')+' … '+q(b.z,'?')+(b.st&&b.st!=='1'?', addım '+b.st:'');
@@ -5114,7 +5348,7 @@ var FC_DELAY=[700,350,140,40,0];
     function mark(id){
     var svg=$('fc-svg'),o=svg.querySelector('.fc-act'),e;
     if(o)o.classList.remove('fc-act');
-    if(id){e=svg.querySelector('[data-id="'+id+'"]');if(e){e.classList.add('fc-act');var r=e.getBoundingClientRect(),c=$('fc-cv').getBoundingClientRect();if(r.top<c.top||r.bottom>c.bottom)e.scrollIntoView({block:'center',behavior:'auto'})}}
+    if(id){e=svg.querySelector('[data-id="'+id+'"]');if(e){e.classList.add('fc-act');var r=e.getBoundingClientRect(),c=$('fc-cv').getBoundingClientRect();if(r.top<70||r.bottom>window.innerHeight-20||r.left<c.left||r.right>c.right)e.scrollIntoView({block:'center',inline:'center',behavior:'auto'})}}
   }
   function vars(){
     var n=env?env.names():[];
@@ -5205,11 +5439,11 @@ var FC_DELAY=[700,350,140,40,0];
     var f=$('fc-form'),h='';
     function inp(k,lab,ph,extra){return '<label>'+lab+'<input type="text" data-f="'+k+'" value="'+esc2(b[k]===undefined?'':b[k])+'" placeholder="'+esc2(ph||'')+'" autocomplete="off" autocapitalize="off" spellcheck="false"'+(extra||'')+'></label>'}
     if(b.t==='in')h+=inp('v','Dəyişən adı','məs. n')+'<label>Növ<select data-f="ty"><option value="int"'+(b.ty==='int'?' selected':'')+'>Tam ədəd</option><option value="float"'+(b.ty==='float'?' selected':'')+'>Həqiqi ədəd</option><option value="str"'+(b.ty==='str'?' selected':'')+'>Mətn</option></select></label>';
-    if(b.t==='out')h+=inp('e','Nəyi çıxarmaq','məs. s və ya "Cəm = ", s')+'<p class="muted fc-h">Mətni dırnaq içində yazın. Bir neçə ifadəni vergüllə ayırın.</p>';
+    if(b.t==='out')h+=inp('e','Nəyi çap etmək','məs. s və ya "Cəm = ", s')+'<p class="muted fc-h">Mətni dırnaq içində yazın. Bir neçə ifadəni vergüllə ayırın.</p>';
     if(b.t==='set')h+=inp('v','Dəyişən','məs. s')+inp('e','Qiymət (ifadə)','məs. s + i');
     if(b.t==='if'||b.t==='while')h+=inp('c','Şərt','məs. n % 2 == 0')+'<p class="muted fc-h">Müqayisə: == != &lt; &gt; &lt;= &gt;= · məntiq: and or not · qalıq: % · tam bölmə: //</p>';
-    if(b.t==='for')h+=inp('v','Say dəyişəni','məs. i')+inp('a','Başlanğıc','məs. 1')+inp('z','Son (daxil olmaqla)','məs. n')+inp('st','Addım (tam ədəd)','1');
-    var names={in:'Daxil et',out:'Çıxış',set:'Mənimsətmə',if:'Şərt (if)',while:'Dövr (while)',for:'Say dövrü (for)'};
+    if(b.t==='for')h+=inp('v','Say dəyişəni','məs. i')+inp('a','Başlanğıc','məs. 1')+inp('z','Son (daxil olmaqla)','məs. n')+inp('st','Addım (tam ədəd)','1')+'<p class="muted fc-h">Son qiymət də daxildir: 1 … 10 yazsanız 10 da keçir. Python kodunda bu, range(1, 10 + 1) kimi yazılır, çünki Python-un range-i sonuncu ədədi daxil etmir.</p>';
+    var names={in:'Daxil et (input)',out:'Çap et (print)',set:'Mənimsətmə',if:'Şərt (if)',while:'Dövr (while)',for:'Say dövrü (for)'};
     f.innerHTML='<div class="fc-fh"><b>'+names[b.t]+'</b><button type="button" class="st-btn" data-x="close">Bağla</button></div>'+h
       +'<p class="fc-fe" id="fc-fe" role="alert"></p>'
       +'<div class="fc-fb"><button type="button" class="st-btn" data-x="up" aria-label="Yuxarı">↑</button><button type="button" class="st-btn" data-x="dn" aria-label="Aşağı">↓</button><button type="button" class="st-btn" data-x="del">Sil</button></div>';
@@ -5235,7 +5469,7 @@ var FC_DELAY=[700,350,140,40,0];
       m.hidden=false;
       var x=e.clientX-cr.left+$('fc-cv').scrollLeft+8,y=e.clientY-cr.top+$('fc-cv').scrollTop+8;
       m.style.left=Math.max(4,Math.min(x,$('fc-cv').scrollWidth-m.offsetWidth-4))+'px';
-      m.style.top=y+'px';
+      m.style.top=Math.max(4,Math.min(y,$('fc-cv').scrollHeight-m.offsetHeight-4))+'px';
       e.stopPropagation();
       return;
     }
@@ -5249,7 +5483,7 @@ var FC_DELAY=[700,350,140,40,0];
     if(!b)return;
     var l=listOf(this._c),nb;
     if(!l)return;
-    stop();
+    stop();snap();
     nb=blank(b.dataset.t);
     l.splice(this._i,0,nb);
     closeMenu();
@@ -5259,31 +5493,87 @@ var FC_DELAY=[700,350,140,40,0];
   $('fc-form').addEventListener('input',function(e){
     var k=e.target.dataset.f;
     if(!k||!M.sel||!BM[M.sel])return;
+    if(PRE!==null){push(PRE);PRE=null}
     BM[M.sel][k]=e.target.value;
     stop();
     render();
     errShow();
   });
+  var HU=[],HR=[],PRE=null;
+  function cur(){return JSON.stringify(toJson(M.prog))}
+  function hbtn(){$('fc-undo').hidden=!HU.length;$('fc-redo').hidden=!HR.length}
+  function push(c){
+    if(HU.length&&HU[HU.length-1]===c)return;
+    HU.push(c);
+    if(HU.length>80)HU.shift();
+    HR=[];
+    hbtn();
+  }
+  function snap(){push(cur())}
+  function restore(js){
+    stop();
+    M.uid=1;M.sel=null;
+    M.prog=fromJson(JSON.parse(js));
+    $('fc-out').textContent='';
+    status('');
+    render();form();vars();
+  }
+  function undo(){
+    if(!HU.length)return;
+    HR.push(cur());
+    restore(HU.pop());
+    hbtn();
+  }
+  function redo(){
+    if(!HR.length)return;
+    HU.push(cur());
+    restore(HR.pop());
+    hbtn();
+  }
+  $('fc-form').addEventListener('focusin',function(e){if(e.target.dataset&&e.target.dataset.f)PRE=cur()});
+  function delSel(){
+    var p=M.sel&&parentOf(M.sel);
+    if(!p)return;
+    stop();snap();
+    p.l.splice(p.i,1);
+    M.sel=null;render();form();
+  }
   $('fc-form').addEventListener('click',function(e){
     var b=e.target.closest('button[data-x]');
     if(!b||!M.sel)return;
     var p=parentOf(M.sel),x=b.dataset.x;
     if(x==='close'){M.sel=null;render();form();return}
     if(!p)return;
-    stop();
-    if(x==='del'){p.l.splice(p.i,1);M.sel=null;render();form();return}
+    if(x==='del'){delSel();return}
     var j=x==='up'?p.i-1:p.i+1;
     if(j<0||j>=p.l.length)return;
+    stop();snap();
     var t=p.l[p.i];p.l[p.i]=p.l[j];p.l[j]=t;
     render();
   });
-  var prevJ=null;
+  document.addEventListener('keydown',function(e){
+    if((location.hash||'').slice(1).split('?')[0]!=='sxem')return;
+    var t=e.target,tag=t&&t.tagName;
+    if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||(t&&t.isContentEditable))return;
+    if((e.key==='Delete'||e.key==='Backspace')&&M.sel&&BM[M.sel]&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+      e.preventDefault();
+      delSel();
+    }else if(e.key==='Escape'&&M.sel){
+      M.sel=null;render();form();
+    }else if((e.ctrlKey||e.metaKey)&&!e.altKey&&(e.key==='z'||e.key==='Z')&&!e.shiftKey){
+      e.preventDefault();
+      undo();
+    }else if((e.ctrlKey||e.metaKey)&&!e.altKey&&(e.key==='y'||e.key==='Y'||((e.key==='z'||e.key==='Z')&&e.shiftKey))){
+      e.preventDefault();
+      redo();
+    }
+  });
   function load(list,keep){
     stop();
     var old=M.prog,u0=M.uid,np;
     M.uid=1;
     try{np=fromJson(list)}catch(e){M.uid=u0;throw e}
-    if(!keep&&old.length){prevJ=JSON.stringify(toJson(old));$('fc-undo').hidden=false}
+    if(!keep)snap();
     M.sel=null;
     M.prog=np;
     $('fc-out').textContent='';
@@ -5312,13 +5602,8 @@ var FC_DELAY=[700,350,140,40,0];
   };
   $('fc-spd').oninput=function(){if(R&&!R.waitStep&&!R.waitIn){pump()}};
   $('fc-new').onclick=function(){load([])};
-  $('fc-undo').onclick=function(){
-    if(prevJ===null)return;
-    var cur=JSON.stringify(toJson(M.prog));
-    load(JSON.parse(prevJ),true);
-    prevJ=cur==='[]'?null:cur;
-    $('fc-undo').hidden=prevJ===null;
-  };
+  $('fc-undo').onclick=undo;
+  $('fc-redo').onclick=redo;
   $('fc-ex').innerHTML='<option value="-1">Nümunə seçin…</option>'+FC_EX.map(function(x,i){return '<option value="'+i+'">'+esc2(x.n)+'</option>'}).join('');
   $('fc-ex').onchange=function(){var i=+this.value;if(i>=0)load(FC_EX[i].p);this.value='-1'};
   $('fc-dl').onclick=function(){
@@ -5375,6 +5660,90 @@ var FC_DELAY=[700,350,140,40,0];
   try{load(Array.isArray(saved)&&saved.length?saved:FC_EX[1].p,true)}
   catch(e){M.prog=[];load(FC_EX[1].p,true)}
   window.fcDebug={model:function(){return toJson(M.prog)},gen:genPy,load:load};
+  function svgBlob(){
+    return new Promise(function(res,rej){
+      var svg=$('fc-svg'),W=VW,H=VH,i,saved=[],ns='http://www.w3.org/2000/svg',P=['fill','stroke','stroke-width','stroke-dasharray','font-size','font-family','font-weight','text-anchor','opacity'];
+      Array.prototype.forEach.call(svg.querySelectorAll('.fc-sel,.fc-act,.fc-err,.fc-bad'),function(el){
+        saved.push([el,el.getAttribute('class')]);
+        el.setAttribute('class',el.getAttribute('class').replace(/\bfc-(sel|act|err|bad)\b/g,'').trim());
+      });
+      var cl=svg.cloneNode(true),src=svg.querySelectorAll('*'),dst=cl.querySelectorAll('*');
+      for(i=0;i<src.length;i++){
+        var cs=getComputedStyle(src[i]),t='';
+        P.forEach(function(p){t+=p+':'+cs.getPropertyValue(p)+';'});
+        dst[i].setAttribute('style',t);
+      }
+      saved.forEach(function(x){x[0].setAttribute('class',x[1])});
+      Array.prototype.forEach.call(cl.querySelectorAll('.fc-slot,title'),function(el){el.parentNode.removeChild(el)});
+      var cvs=getComputedStyle($('fc-cv')),bg=cvs.backgroundColor||'#ffffff',mu=cvs.getPropertyValue('--muted').trim()||getComputedStyle(document.documentElement).getPropertyValue('--muted').trim()||'#52627f',r=document.createElementNS(ns,'rect');
+      r.setAttribute('width',W);r.setAttribute('height',H);r.setAttribute('fill',bg);
+      cl.insertBefore(r,cl.firstChild);
+      cl.setAttribute('xmlns',ns);cl.setAttribute('width',W);cl.setAttribute('height',H);
+      var xml=new XMLSerializer().serializeToString(cl),img=new Image(),sc=Math.min(2,8000/Math.max(W,H));
+      img.onload=function(){
+        var c=document.createElement('canvas'),x=c.getContext('2d');
+        c.width=Math.round(W*sc);c.height=Math.round(H*sc);
+        x.drawImage(img,0,0,c.width,c.height);
+        x.font=Math.round(12*sc)+'px sans-serif';x.fillStyle=mu;x.textAlign='right';
+        x.fillText('iboartclub.az',c.width-10*sc,c.height-8*sc);
+        c.toBlob(function(b){b?res(b):rej(new Error('png'))},'image/png');
+      };
+      img.onerror=function(){rej(new Error('svg'))};
+      img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);
+    });
+  }
+  var BAKJ='';
+  function note2(msg,restore){
+    var n=$('fc-note');
+    n.innerHTML='';
+    var sp=document.createElement('span');sp.textContent=msg;n.appendChild(sp);
+    if(restore){
+      var b=document.createElement('button');
+      b.type='button';b.className='st-btn';b.textContent='Əvvəlki sxemimi qaytar';
+      b.onclick=function(){try{load(JSON.parse(BAKJ))}catch(e){}n.hidden=true};
+      n.appendChild(b);
+    }
+    n.hidden=false;
+  }
+  var LT='';
+  async function fromHash(){
+    var m=/^#sxem\?(?:.*&)?d=([\w-]+)/.exec(location.hash||'');
+    if(!m||m[1]===LT)return;
+    LT=m[1];
+    try{
+      var txt=await shUnpack(m[1]),list=JSON.parse(txt),before=cur();
+      if(!Array.isArray(list))throw new Error('bad');
+      BAKJ=before;
+      load(list);
+      history.replaceState(null,'',location.pathname+location.search+'#sxem');
+      note2('Paylaşılan sxem yükləndi. Proqram avtomatik işə düşmür, «İşə sal» düyməsinə basın.',before!=='[]'&&before!==cur());
+    }catch(e){
+      note2('Paylaşılan link oxunmadı: link tam kopyalanmayıb və ya zədəlidir.',false);
+    }
+  }
+  $('fc-link').onclick=async function(){
+    var b=this,s2=$('fc-sh-st');
+    s2.textContent='';
+    if(!M.prog.length){s2.textContent='Paylaşmaq üçün əvvəlcə sxem qurun.';return}
+    try{
+      var url=location.origin+location.pathname+'#sxem?d='+await shPack(cur());
+      if(url.length>6000)s2.textContent='Link uzundur ('+url.length+' simvol). Bəzi mesajlaşma proqramları onu kəsə bilər, belə olsa şəkil kimi göndərin.';
+      shLink(url,b);
+    }catch(e){s2.textContent='Link hazırlanmadı.'}
+  };
+  shBgInit($('fc-bg'),'iboFcBg',[$('fc-cv')]);
+  async function fcPng(b,down){
+    var s2=$('fc-sh-st');
+    s2.textContent='';
+    if(!M.prog.length){s2.textContent='Paylaşmaq üçün əvvəlcə sxem qurun.';return}
+    try{shImage(await svgBlob(),'blok-sxem.png',b,down)}
+    catch(e){s2.textContent='Şəkil hazırlanmadı.'}
+  }
+  $('fc-img').onclick=function(){fcPng(this,false)};
+  $('fc-png').onclick=function(){fcPng(this,true)};
+  window.addEventListener('hashchange',fromHash);
+  fromHash();
+
 })();
 
 /* ===== YUXARI ZOLAQ VƏ MENYU: səhifə marşrutları =====
