@@ -5633,13 +5633,15 @@ var FC_DELAY=[700,350,140,40,0];
     }};
   }
   function layLoop(b){
-    var f=b.t==='for',s=tx(label(b),30),dw=Math.max(150,Math.min(300,tw(s)+(f?30:50))),dh=f?46:64,B=seq(b.b,b.id+':b',0,true),bw=Math.max(B.w,120),lane=34,ex=Math.max(dw/2,Math.max(B.cx,B.w-B.cx,60))+lane,W=ex*2,h=dh+B.h+32;
-    return {w:W,cx:ex,h:h,draw:function(x,y){
-      var c=x+ex,m=y+dh/2,yb=y+dh+B.h,g='';
-      g+=B.draw(c-B.cx,y+dh,0);
-      g+='<path class="fc-ln" d="M'+c+' '+yb+'V'+(yb+16)+'H'+(x+W-10)+'V'+m+'H'+(c+dw/2)+'" marker-end="url(#fc-ah)"/>';
-      g+='<path class="fc-ln" d="M'+(c-dw/2)+' '+m+'H'+(x+10)+'V'+(yb+32)+'H'+c+'"/>';
-      g+='<text class="fc-lb" x="'+(c+14)+'" y="'+(y+dh+18)+'">Hə</text><text class="fc-lb fc-le" x="'+(c-dw/2-6)+'" y="'+(m-6)+'">Yox</text>';
+    var f=b.t==='for',s=tx(label(b),30),dw=Math.max(150,Math.min(300,tw(s)+(f?30:50))),dh=f?46:64,B=seq(b.b,b.id+':b',0,true);
+    var L=dw/2+6,bo=Math.max(dw/2+26,46+B.cx),R=bo+Math.max(B.w-B.cx,14)+12,W=L+R,h=Math.max(dh+26,dh/2+B.h+22),ro=20;
+    return {w:W,cx:L,h:h,draw:function(x,y){
+      var c=x+L,m=y+dh/2,bx=c+bo,yb=m+B.h,rx=c+ro,yt=f?y+dh:y+dh-ro*dh/dw,g='';
+      g+=B.draw(bx-B.cx,m,0);
+      g+='<path class="fc-ln" d="M'+(c+dw/2)+' '+m+'H'+bx+'"/>';
+      g+='<path class="fc-ln" d="M'+bx+' '+yb+'H'+rx+'V'+yt+'" marker-end="url(#fc-ah)"/>';
+      g+='<path class="fc-ln" d="M'+c+' '+(y+dh)+'V'+(y+h)+'"/>';
+      g+='<text class="fc-lb" x="'+(c+dw/2+8)+'" y="'+(m-6)+'">Hə</text><text class="fc-lb fc-le" x="'+(c-8)+'" y="'+(y+dh+17)+'">Yox</text>';
       g+='<g class="fc-b fc-'+b.t+'" data-id="'+b.id+'">';
       if(f)g+='<path d="M'+(c-dw/2+16)+' '+y+'H'+(c+dw/2-16)+'L'+(c+dw/2)+' '+m+'L'+(c+dw/2-16)+' '+(y+dh)+'H'+(c-dw/2+16)+'L'+(c-dw/2)+' '+m+'Z"/>';
       else g+='<path d="M'+c+' '+y+'L'+(c+dw/2)+' '+m+'L'+c+' '+(y+dh)+'L'+(c-dw/2)+' '+m+'Z"/>';
