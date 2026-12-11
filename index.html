@@ -12030,18 +12030,26 @@ if(!FB.apiKey){
   }
 
   /* ---------- admin ---------- */
-  async function btDrawAdmin(my){
-    const box=$('bt-body');
-    box.innerHTML='<p class="muted">Yüklənir…</p>';
-    const [bs,ps,ss]=await Promise.all([getDocs(query(collection(db,'pbt'),limit(200))),getDocs(query(collection(db,'pbr'),limit(1000))),getDocs(query(collection(db,'sprint'),limit(1000)))]);
-    if(my!==BT.ver)return;
-    const rooms=bs.docs.map(d=>({id:d.id,...d.data()})),pl={},sp=ss.docs.map(d=>({id:d.id,...d.data()}));
-    ps.docs.forEach(d=>{const x=d.data();(pl[x.bid]=pl[x.bid]||[]).push(x)});
-    rooms.sort((a,b)=>((b.t&&b.t.toMillis?b.t.toMillis():0)-(a.t&&a.t.toMillis?a.t.toMillis():0)));
-    BT.adm={rooms,pl,sp};
+  async function btDrawAdmin(my,force){
+    const box=$('bt-body'),fresh=!!(BT.adm&&BT.admT&&Date.now()-BT.admT<9e5);
+    if(!force&&!fresh){
+      box.innerHTML='<h3 class="mz-h">Battle və sprint nəticələri</h3><p class="muted">Firebase-in pulsuz oxuma limitini qorumaq üçün bu siyahı özü yüklənmir. Düyməyə basanda yüklənir (bir dəfə təxminən 2000-ə qədər oxuma sayılır). Yüklənmiş siyahı 15 dəqiqə yadda qalır, bu müddətdə səhifəni yenidən açmaq oxuma sayılmır.</p><div class="yq-act"><button class="submit-btn" type="button" data-a="badmload">Nəticələri yüklə</button></div><p id="bt-am" class="muted" role="status"></p>';
+      return;
+    }
+    if(force||!fresh){
+      box.innerHTML='<p class="muted">Yüklənir…</p>';
+      const [bs,ps,ss]=await Promise.all([getDocs(query(collection(db,'pbt'),limit(200))),getDocs(query(collection(db,'pbr'),limit(1000))),getDocs(query(collection(db,'sprint'),limit(1000)))]);
+      if(my!==BT.ver)return;
+      const r0=bs.docs.map(d=>({id:d.id,...d.data()})),p0={},s0=ss.docs.map(d=>({id:d.id,...d.data()}));
+      ps.docs.forEach(d=>{const x=d.data();(p0[x.bid]=p0[x.bid]||[]).push(x)});
+      r0.sort((a,b)=>((b.t&&b.t.toMillis?b.t.toMillis():0)-(a.t&&a.t.toMillis?a.t.toMillis():0)));
+      BT.adm={rooms:r0,pl:p0,sp:s0};BT.admT=Date.now();
+    }
+    const rooms=BT.adm.rooms,pl=BT.adm.pl,sp=BT.adm.sp;
     const tm=r=>r.t&&r.t.toMillis?mzDt(r.t.toMillis()):'';
     const ord=a=>a.slice().sort((x,y)=>(y.n|0)-(x.n|0)||(y.pts|0)-(x.pts|0)||(x.ls|0)-(y.ls|0));
-    let h='<h3 class="mz-h">Battle otaqları ('+rooms.length+')</h3>';
+    let h='<div class="yq-act"><span class="muted">Yüklənmə vaxtı: '+mzE(mzDt(BT.admT))+'</span><button class="st-btn" type="button" data-a="badmload">Yenilə (oxuma sayılır)</button></div>';
+    h+='<h3 class="mz-h">Battle otaqları ('+rooms.length+')</h3>';
     h+=rooms.length?'<div class="mz-tw"><table class="mz-tb"><thead><tr><th>Kod</th><th>Ev sahibi</th><th>Dəq</th><th>Yaradılıb</th><th>Vəziyyət</th><th>Oyunçular (həll · bal)</th></tr></thead><tbody>'+rooms.map(r=>{
       const ph=btPhase(r),pp=ord(pl[r.id]||[]);
       return '<tr><td><a href="#battle?b='+ea(r.id)+'">'+mzE(r.id)+'</a></td><td>'+mzE(r.hn)+'</td><td>'+(r.du|0)+'</td><td>'+mzE(tm(r))+'</td><td>'+({wait:'Gözləyir',cd:'Başlayır',run:'Gedir',over:'Bitib'})[ph]+'</td><td>'+(pp.map((x,i)=>(i+1)+'. '+mzE(x.un)+' ('+(x.n|0)+' · '+(x.pts|0)+')').join('<br>')||'—')+'</td></tr>';
@@ -12133,13 +12141,14 @@ if(!FB.apiKey){
         await writeBatchDel([doc(db,'pbr',BT.code+'_'+MZ.u.uid)]);
         location.hash='#battle';
       }
+      else if(a==='badmload'){b.disabled=true;try{await btDrawAdmin(BT.ver,true)}catch(e){const m=$('bt-am');if(m)m.textContent='Yüklənmədi: '+saWhy(e,'xəta');b.disabled=false}}
       else if(a==='bcsvb'){b.disabled=true;const n=await btCsvB();b.disabled=false;$('bt-am').textContent=n?'Fayl yükləndi ('+n+' sətir).':'Nəticə yoxdur, fayl boşdur.'}
       else if(a==='bcsvs'){b.disabled=true;const n=await btCsvS();b.disabled=false;$('bt-am').textContent=n?'Fayl yükləndi ('+n+' sətir).':'Nəticə yoxdur, fayl boşdur.'}
       else if(a==='bclean'){
         if(two('3 gündən köhnə otaqları sil'))return;
         b.disabled=true;
         const n=await btClean();
-        await btDrawAdmin(BT.ver);
+        await btDrawAdmin(BT.ver,true);
         const m=$('bt-am');if(m)m.textContent=n+' köhnə otaq silindi.';
       }
       else if(a==='bclears'){
@@ -12147,7 +12156,7 @@ if(!FB.apiKey){
         b.disabled=true;
         const n=await btClearSp();
         BT.lbk={};
-        await btDrawAdmin(BT.ver);
+        await btDrawAdmin(BT.ver,true);
         const m=$('bt-am');if(m)m.textContent=n+' sprint nəticəsi silindi.';
       }
     }catch(err){btMsg(saWhy(err,'Əməliyyat alınmadı'))}
