@@ -1234,6 +1234,7 @@ details.ol-c[open]{border-color:var(--gold)}
 .mz-pm .yq-act{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
 .mz-pm .yq-act .wa-btn,.mz-pm .yq-act .submit-btn{width:auto;display:inline-block;padding:9px 18px}
 .mz-pmt{bottom:92px;background:#92400e}
+.mz-mil{bottom:162px;background:#1d4ed8}
 .pm-du{width:auto;min-width:110px}
 .yq-mc{margin:-2px 0 10px;padding:12px;border:1px dashed var(--line);border-radius:12px;background:var(--bg)}
 .yq-mc label{display:block;font-size:13px;margin:6px 0;color:var(--muted)}
@@ -1243,6 +1244,14 @@ details.ol-c[open]{border-color:var(--gold)}
 .yq-ck{display:flex;gap:8px;align-items:flex-start;margin:6px 0 10px;font-size:13px;color:var(--muted)}
 .yq-ck input{margin-top:3px;flex:none;width:auto}
 .yq-ck span{flex:1;min-width:0;white-space:normal;overflow-wrap:anywhere}
+
+.mz-pm .mz-dsc{font-size:1.05rem}
+.mz-c .mz-no{position:relative}
+.bol-gate{border:1px solid var(--gold);border-radius:12px;background:var(--card);padding:12px 14px;margin:14px 0;font-size:.95rem;line-height:1.5}
+.bol-gate a{font-weight:600}
+.bol-lk{font-size:.9rem;color:var(--muted)}
+.bol-ad{margin:14px 0}
+.bol-ad h4{margin:0 0 8px}
 .py-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
 .py-bar .submit-btn{display:inline-block;width:auto;padding:9px 20px;font-size:.95rem}
 .py-bar select{display:inline-block;width:auto;max-width:100%;margin:0;padding:7px 10px;font-size:.85rem}
@@ -1405,8 +1414,15 @@ label.st-btn{display:inline-block;cursor:pointer}
             <li><a href="#sxem">Blok sxem: qur və işə sal</a></li>
           </ul>
         </li>
-        <!-- ===== MENYU BƏNDİ: Materiallar ===== bölmə #materials -->
-        <li><a href="#materials">Materiallar</a></li>
+        <!-- ===== MENYU BƏNDİ: Materiallar ===== açılan siyahı: DİM Qəbul proqramı (#movzular), Mövzular (#materials) -->
+        <li class="has-sub">
+          <button class="sub-btn" type="button" data-grp="mat" aria-expanded="false" aria-haspopup="true">Materiallar</button>
+          <ul class="sub">
+            <li><a href="#movzular">DİM Qəbul proqramı</a></li>
+            <li><a href="#materials">Sosial şəbəkə paylaşımları</a></li>
+            <li><a href="#matpay">Material paylaşımı</a></li>
+          </ul>
+        </li>
         <!-- ===== MENYU BƏNDİ: Haqqımızda ===== bölmə #about -->
         <li><a href="#about">Haqqımızda</a></li>
       </ul>
@@ -1952,9 +1968,11 @@ label.st-btn{display:inline-block;cursor:pointer}
   <!-- ===== MÜƏLLİMLƏR ===== menyu: Müəllimlər · bölmə #teachers · məlumat TEACHERS siyahısındadır -->
   <!-- ===== İMTAHAN BÖLMƏLƏRİ ===== menyu: İmtahan və yarış → İmtahan bölmələri · bölmə #movzular · məlumat BOLMELER siyahısındadır -->
   <section id="movzular" class="page">
-    <a class="back-link" id="bol-bk" href="#materials">← Materiallar</a>
+    <a class="back-link" id="bol-bk" href="#hazirliq">← Ana səhifə</a>
     <h2 id="bol-h2">DİM Qəbul proqramı</h2>
-    <p class="muted" id="bol-intro">İnformatika üzrə qəbul imtahanında düşən 13 bölmə və onların mövzuları DİM-in 2026-cı il «İnformatika» test toplusuna əsasən verilib. Hər bölmənin yanında test toplusundakı səhifə nömrəsi göstərilir. Bölmənin üzərinə vurub həmin mövzuya aid testi həll edə bilərsiniz. Hər bölmədə bir neçə sual var; informasiyanın həcmi, say sistemləri, alqoritm, proqramlaşdırma və kompüter şəbəkələri bölmələrində suallar daha çoxdur. Suallar test toplusundakı tapşırıqlar əsasında dəyişdirilmiş formada hazırlanıb.</p>
+    <p class="muted" id="bol-intro">İnformatika üzrə qəbul imtahanında düşən 13 bölmə və onların mövzuları DİM-in 2026-cı il «İnformatika» test toplusuna əsasən verilib. Hər bölmənin yanında test toplusundakı səhifə nömrəsi göstərilir. Bölmələrin adlarını və sual saylarını hamı görə bilər; test suallarını isə yalnız müəllimin qrup kodu ilə qrupa qoşulan şagirdlər görüb həll edə bilər. Hər bölmədə bir neçə sual var; informasiyanın həcmi, say sistemləri, alqoritm, proqramlaşdırma və kompüter şəbəkələri bölmələrində suallar daha çoxdur. Suallar test toplusundakı tapşırıqlar əsasında dəyişdirilmiş formada hazırlanıb.</p>
+    <div class="bol-gate" id="bol-gate" hidden></div>
+    <div id="bol-adm"></div>
     <div class="bol" id="bol-list"></div>
     <p class="muted bol-n2" id="bol-n2">Test toplusunda 7 iyun 2026-cı il tarixində keçirilən blok imtahanında informatika fənnindən istifadə olunan test tapşırıqları da var (səh. 195).</p>
     <div id="bol-quiz" hidden></div>
@@ -1968,9 +1986,15 @@ label.st-btn{display:inline-block;cursor:pointer}
 
   <!-- ===== MATERİALLAR ===== menyu: Materiallar · bölmə #materials · məlumat MATERIALS siyahısındadır -->
   <section id="materials" class="page">
-    <h2>Materiallar</h2>
+    <h2>Sosial şəbəkə paylaşımları</h2>
     <p class="muted">Suallar, həllər və izahlar sosial şəbəkə səhifələrimizdə paylaşılır.</p>
     <div class="cards" id="mats"></div>
+  </section>
+
+  <!-- ===== MATERİAL PAYLAŞIMI ===== menyu: Materiallar → Material paylaşımı · bölmə #matpay · admin linkləri (links) və kodla açılan qrup PDF-ləri -->
+  <section id="matpay" class="page">
+    <h2>Material paylaşımı</h2>
+    <p class="muted">Faydalı linklər və qrupunuzun PDF materialları burada paylaşılır.</p>
     <!-- ===== MATERİAL LİNKLƏRİ ===== #materials səhifəsində admin başlıq + link əlavə edir (links kolleksiyası) -->
     <div id="lk" data-empty="1">
       <h3 class="gp-h">Linklər</h3>
@@ -6351,8 +6375,8 @@ var FC_DELAY=[700,350,140,40,0];
 /* ===== YUXARI ZOLAQ VƏ MENYU: səhifə marşrutları =====
    Yeni səhifə əlavə etmək üçün: 1) <section id="ad" class="page"> yarat,
    2) aşağıdakı ROUTES siyahısına "ad" yaz, 3) menyuya <a href="#ad"> əlavə et. */
-var ROUTES=['hazirliq','meseleler','progyaris','battle','sinaq','calc','calc-bal','calc-base','python','sxem','results','alumni','teachers','materials','elan','news','about','kabinet','yaris','olimp','stat','users','mesajlar','lqt','msi','movzular'];
-var PARENT={'elan':'nws','news':'nws','calc-bal':'calc','calc-base':'calc','python':'calc','sxem':'calc','results':'nat','alumni':'nat','sinaq':'onl','yaris':'onl','meseleler':'onl','progyaris':'onl','battle':'onl','lqt':'nat','msi':'nat'};
+var ROUTES=['hazirliq','meseleler','progyaris','battle','sinaq','calc','calc-bal','calc-base','python','sxem','results','alumni','teachers','materials','elan','news','about','kabinet','yaris','olimp','stat','users','mesajlar','lqt','msi','movzular','matpay'];
+var PARENT={'elan':'nws','news':'nws','calc-bal':'calc','calc-base':'calc','python':'calc','sxem':'calc','results':'nat','alumni':'nat','sinaq':'onl','yaris':'onl','meseleler':'onl','progyaris':'onl','battle':'onl','lqt':'nat','msi':'nat','materials':'mat','movzular':'mat','matpay':'mat'};
 var tb=document.getElementById('topbar'),burger=document.getElementById('burger');
 function closeMenus(){
   tb.classList.remove('open');burger.setAttribute('aria-expanded','false');
@@ -6387,7 +6411,7 @@ function showRoute(){
   var info=r==='hazirliq'&&/\?info\b/.test(location.hash);
   Array.prototype.forEach.call(document.querySelectorAll('[data-home]'),function(el){el.hidden=r!=='hazirliq'||(info&&!el.hasAttribute('data-info'))});
   Array.prototype.forEach.call(document.querySelectorAll('.menu a,.tb-cta'),function(a){
-    if(a.getAttribute('href')==='#'+r||(r==='movzular'&&a.getAttribute('href')==='#materials'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+    if(a.getAttribute('href')==='#'+r)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   });
   Array.prototype.forEach.call(document.querySelectorAll('.sub-btn'),function(b){b.classList.toggle('on',b.dataset.grp===r||b.dataset.grp===PARENT[r])});
   document.getElementById('hazirliq').classList.toggle('hzi',info);
@@ -6542,7 +6566,6 @@ const GROUPS=[
 /* ===== MATERİALLAR (#materials): məlumat MATERIALS =====
    Yeni sətir: {t:'başlıq',d:'qısa izah',u:'link'} */
 const MATERIALS=[
-  {t:'DİM Qəbul proqramı',d:'13 bölmə · 160-dan çox test sualı',u:'#movzular'},
   {t:'Sual və həllər',d:'Telegram kanalı',u:'https://t.me/iboartclub'},
   {t:'Video izahlar',d:'YouTube',u:'https://youtube.com/@iboartclub'},
   {t:'Qısa izahlar',d:'TikTok',u:'https://tiktok.com/@iboartclub'},
@@ -6598,10 +6621,12 @@ const BOLMELER=[
   {t:'Veb-proqramlaşdırma',p:181,s:[['Veb-proqramlaşdırma anlayışı. Saytın hazırlanma mərhələləri. HTML nişanlama dili. Siyahıların yaradılması',181],['HTML-də cədvəllərin yaradılması. Veb-səhifənin rəng sxemi. Veb-səhifəyə qrafik faylların yerləşdirilməsi. İstinadlardan istifadə',188]]}
 ];
 
-const BOLSUAL=[[{"q":"Aşağıdakılardan hansı informasiyanın xassəsi deyil?","o":["Obyektivlik","Aktuallıq","Diskretlik","Tamlıq","Etibarlılıq"],"a":2,"e":"Diskretlik alqoritmin xassəsidir: alqoritm ayrı-ayrı addımlardan ibarət olur. Obyektivlik, aktuallıq, tamlıq və etibarlılıq isə informasiyanın xassələridir."},{"q":"Hazırlanmış hesabatın elektron poçtla başqa şəhərə göndərilməsi informasiyanın hansı prosesinə aiddir?","o":["Toplanması","Saxlanması","Emalı","Axtarışı","Ötürülməsi"],"a":4,"e":"Məlumatın mənbədən qəbuledənə çatdırılması informasiyanın ötürülməsi prosesidir."},{"q":"Aşağıdakı proqramlardan hansı antivirus proqramı deyil?","o":["Paint","Kaspersky","Avast","Dr.Web","NOD32"],"a":0,"e":"Paint qrafik redaktordur. Kaspersky, Avast, Dr.Web və NOD32 zərərli proqramlardan qoruyan antivirus proqramlarıdır."},{"q":"Aşağıdakılardan hansı biometrik müdafiə üsuluna aid deyil?","o":["Barmaq izinə görə tanıma","Gözün qüzehli qişasına görə tanıma","Səsin tembrinə görə tanıma","Parolla daxil olma","Üzün təsvirinə görə tanıma"],"a":3,"e":"Biometrik müdafiə insanın fiziki və ya davranış xüsusiyyətlərinə əsaslanır. Parol isə istifadəçinin bildiyi məlumatdır, bədən xüsusiyyəti deyil."},{"q":"Sezar şifrələmə üsulunda k = 3 olarsa, \"data\" sözü şifrələnəndə hansı söz alınar? (Əlifba: abcdefghijklmnopqrstuvwxyz)","o":["fcvc","gdwd","hexe","ifyf","axqx"],"a":1,"e":"Hər hərf əlifbada 3 mövqe irəli sürüşdürülür: d→g, a→d, t→w, a→d. Nəticə: gdwd."}],[{"q":"Təsvirdə 256 müxtəlif rəngdən istifadə olunur. Hər pikselin rəngini kodlaşdırmaq üçün minimal neçə bit lazımdır?","o":["4 bit","6 bit","8 bit","16 bit","256 bit"],"a":2,"e":"2^8 = 256 olduğundan 256 rəngi kodlaşdırmaq üçün hər piksel 8 bit tələb edir."},{"q":"Mətn 64 simvollu əlifba ilə yazılıb və 200 simvoldan ibarətdir. Mətnin informasiya həcmi neçə bitdir?","o":["200 bit","1000 bit","1200 bit","1600 bit","12800 bit"],"a":2,"e":"64 = 2^6 olduğundan bir simvol 6 bit yer tutur. Həcm: 200 · 6 = 1200 bit."},{"q":"2^15 bayt neçə Kbaytdır?","o":["15 Kbayt","16 Kbayt","32 Kbayt","64 Kbayt","1024 Kbayt"],"a":2,"e":"1 Kbayt = 2^10 bayt. Deməli, 2^15 / 2^10 = 2^5 = 32 Kbayt."},{"q":"Kodun uzunluğu 4 elementdir və hər element 3 müxtəlif qiymətdən birini ala bilər. Maksimum neçə müxtəlif kod yaratmaq olar?","o":["12","27","64","81","243"],"a":3,"e":"Hər mövqedə 3 variant var: 3 · 3 · 3 · 3 = 3^4 = 81."},{"q":"Unicode sistemində hər simvol 2 bayt yer tutur. \"Alma\" sözünün informasiya həcmi neçə bitdir?","o":["4 bit","8 bit","32 bit","64 bit","128 bit"],"a":3,"e":"Söz 4 simvoldan ibarətdir. 4 · 2 bayt = 8 bayt = 8 · 8 = 64 bit."},{"q":"Əlifbası 32 simvoldan ibarət olan mətn 150 simvoldan ibarətdir. Mətnin informasiya həcmi neçə bitdir?","o":["150 bit","600 bit","750 bit","900 bit","1200 bit"],"a":2,"e":"32 = 2⁵ olduğundan hər simvol 5 bit tutur. Həcm: 150 · 5 = 750 bit."},{"q":"Çiçək adlı kitabın mətni 16 simvollu əlifba ilə yazılıb və 1024 simvoldan ibarətdir. Mətnin həcmi neçə baytdır?","o":["128 bayt","256 bayt","512 bayt","1024 bayt","4096 bayt"],"a":2,"e":"16 = 2⁴ olduğundan hər simvol 4 bit tutur. Həcm: 1024 · 4 = 4096 bit. 1 bayt = 8 bit olduğundan 4096 / 8 = 512 bayt."},{"q":"Təsvir 64×64 pikseldən ibarətdir və 256 rəngdən istifadə olunur. Təsvirin həcmi neçə Kbaytdır?","o":["2 Kbayt","4 Kbayt","8 Kbayt","32 Kbayt","64 Kbayt"],"a":1,"e":"256 = 2⁸ olduğundan hər piksel 8 bit (1 bayt) tutur. Piksellərin sayı 64 · 64 = 4096-dır. Həcm 4096 bayt = 4 Kbayt."},{"q":"Yalnız qara və ağ rəngdən ibarət 1024×512 ölçülü təsvirin həcmi neçə Kbaytdır?","o":["32 Kbayt","64 Kbayt","128 Kbayt","512 Kbayt","1024 Kbayt"],"a":1,"e":"İki rəng üçün hər piksel 1 bit tutur. Piksellərin sayı 1024 · 512 = 524288 bit-dir. 524288 / 8 = 65536 bayt = 64 Kbayt."},{"q":"8 rəngli 40×64 piksel ölçülü təsvirin həcmi neçə baytdır?","o":["960 bayt","1280 bayt","1920 bayt","2560 bayt","7680 bayt"],"a":0,"e":"8 = 2³ olduğundan hər piksel 3 bit tutur. Piksellərin sayı 40 · 64 = 2560. Həcm 2560 · 3 = 7680 bit = 960 bayt."},{"q":"3 Kbayt neçə bitdir?","o":["3000 bit","3072 bit","12288 bit","24000 bit","24576 bit"],"a":4,"e":"1 Kbayt = 1024 bayt, 1 bayt = 8 bit. Deməli, 3 · 1024 · 8 = 24576 bit."},{"q":"2¹³ bit neçə Kbaytdır?","o":["1 Kbayt","2 Kbayt","8 Kbayt","13 Kbayt","1024 Kbayt"],"a":0,"e":"2¹³ / 8 = 2¹³ / 2³ = 2¹⁰ bayt. 2¹⁰ bayt isə 1 Kbaytdır."},{"q":"0,5 Mbayt neçə Kbaytdır?","o":["5 Kbayt","256 Kbayt","500 Kbayt","512 Kbayt","1024 Kbayt"],"a":3,"e":"1 Mbayt = 1024 Kbayt olduğundan 0,5 Mbayt = 512 Kbayt."},{"q":"Dilək sözü Unicode ilə kodlaşdırılıb (hər simvol 16 bit). Sözün informasiya həcmi neçə baytdır?","o":["5 bayt","10 bayt","20 bayt","40 bayt","80 bayt"],"a":1,"e":"Sözdə 5 simvol var. 5 · 16 = 80 bit. 80 / 8 = 10 bayt."},{"q":"\"iboArt Club\" ifadəsi (boşluq da simvoldur) hər simvolu 8 bit olan kodla yazılıb. İfadənin həcmi neçə bitdir?","o":["11 bit","44 bit","80 bit","88 bit","176 bit"],"a":3,"e":"İfadədə boşluqla birlikdə 11 simvol var. 11 · 8 = 88 bit."},{"q":"Sinifdə 30 şagird var. Hər şagirdin nömrəsini eyni uzunluqlu ikilik kodla yazmaq üçün minimum neçə bit lazımdır?","o":["3 bit","4 bit","5 bit","6 bit","30 bit"],"a":2,"e":"2⁴ = 16 < 30 ≤ 32 = 2⁵ olduğundan minimum 5 bit lazımdır."},{"q":"Qutuda nömrələnmiş 64 şar var. Birinin çəkildiyi barədə məlumatın informasiya miqdarı neçə bitdir?","o":["4 bit","5 bit","6 bit","7 bit","8 bit"],"a":2,"e":"64 = 2⁶ olduğundan bu hadisə 6 bit informasiya daşıyır."},{"q":"Kitabda 50 səhifə var. Hər səhifədə 40 sətir, hər sətirdə 64 simvol yerləşir, 1 simvol 1 bayt tutur. Kitabın həcmi neçə Kbaytdır?","o":["128 Kbayt","125 Kbayt","125 Mbayt","100 Kbayt","1000 Kbayt"],"a":1,"e":"Simvolların sayı 50 · 40 · 64 = 128000. 128000 bayt / 1024 = 125 Kbayt."},{"q":"Aşağıdakılardan hansı ən böyük həcmə malikdir?","o":["1 Kbayt","9000 bit","1200 bayt","2¹² bit","1000 bayt"],"a":2,"e":"Hamısını bitə çevirək: 1 Kbayt = 8192 bit, 9000 bit, 1200 bayt = 9600 bit, 2¹² bit = 4096 bit, 1000 bayt = 8000 bit. Ən böyüyü 9600 bitdir."},{"q":"Mətnin həcmi 2 Kbaytdır. Hər simvol 16 bitlə kodlaşdırılıbsa, mətndə neçə simvol var?","o":["256","512","1024","2048","4096"],"a":2,"e":"2 Kbayt = 2 · 1024 · 8 = 16384 bit. 16384 / 16 = 1024 simvol."},{"q":"Mətn 128 simvollu əlifba ilə yazılıb, həcmi 350 bitdir. Mətndə neçə simvol var?","o":["35","44","50","175","350"],"a":2,"e":"128 = 2⁷ olduğundan hər simvol 7 bit tutur. 350 / 7 = 50 simvol."},{"q":"İkilik kodun uzunluğu 6 mövqedir (hər mövqedə 0 və ya 1). Neçə müxtəlif kod yaratmaq olar?","o":["12","32","36","64","128"],"a":3,"e":"Hər mövqedə 2 variant var. Müxtəlif kodların sayı 2⁶ = 64-dür."},{"q":"24 bitlik rəng kodlaşdırması istifadə olunan 10×10 piksel ölçülü təsvirin həcmi neçə baytdır?","o":["30 bayt","100 bayt","240 bayt","300 bayt","2400 bayt"],"a":3,"e":"24 bit = 3 bayt. Piksellərin sayı 100-dür. Həcm 100 · 3 = 300 bayt."}],[{"q":"10110₂ ədədinin onluq say sistemindəki qiymətini müəyyən edin.","o":["11","20","22","26","44"],"a":2,"e":"1·2⁴ + 0·2³ + 1·2² + 1·2¹ + 0·2⁰ = 16 + 4 + 2 = 22."},{"q":"45₁₀ ədədinin ikilik say sistemindəki yazılışını müəyyən edin.","o":["101011","110101","100101","101101","101111"],"a":3,"e":"45 = 32 + 8 + 4 + 1 = 2⁵ + 2³ + 2² + 2⁰, yəni 101101₂. Bölmə ilə yoxlama: 45 : 2 = 22 (qalıq 1), 22 : 2 = 11 (0), 11 : 2 = 5 (1), 5 : 2 = 2 (1), 2 : 2 = 1 (0), 1 (1). Qalıqlar tərsinə oxunur."},{"q":"A3₁₆ ədədinin onluq say sistemindəki qiymətini müəyyən edin.","o":["103","153","163","173","193"],"a":2,"e":"A = 10 olduğundan 10·16 + 3 = 163."},{"q":"Aşağıdakı yazılışlardan hansı yanlışdır?","o":["758₈","101₂","9F₁₆","2103₄","1A₁₁"],"a":0,"e":"Səkkizlik say sistemində yalnız 0–7 rəqəmləri işlədilir. 758₈ yazılışındakı 8 rəqəmi bu say sistemində yoxdur."},{"q":"1101₂ + 1011₂ əməlinin nəticəsini ikilik say sistemində yazın.","o":["10110₂","10111₂","11010₂","11100₂","11000₂"],"a":4,"e":"1101₂ = 13, 1011₂ = 11. 13 + 11 = 24 = 16 + 8 = 11000₂."},{"q":"1011011₂ ədədinin onluq say sistemindəki qiymətini müəyyən edin.","o":["27","89","91","93","109"],"a":2,"e":"2⁶ + 2⁴ + 2³ + 2¹ + 2⁰ = 64 + 16 + 8 + 2 + 1 = 91."},{"q":"77₁₀ ədədinin ikilik say sistemindəki yazılışını müəyyən edin.","o":["1001011","1001101","1001111","1011001","1101101"],"a":1,"e":"77 = 64 + 8 + 4 + 1 = 2⁶ + 2³ + 2² + 2⁰. Deməli, 77 = 1001101₂."},{"q":"345₈ ədədinin onluq say sistemindəki qiymətini müəyyən edin.","o":["45","197","229","233","543"],"a":2,"e":"3 · 8² + 4 · 8 + 5 = 192 + 32 + 5 = 229."},{"q":"100₁₀ ədədinin səkkizlik say sistemindəki yazılışını müəyyən edin.","o":["124₈","144₈","145₈","154₈","441₈"],"a":1,"e":"100 = 1 · 64 + 4 · 8 + 4, yəni 144₈."},{"q":"2F₁₆ ədədinin onluq say sistemindəki qiymətini müəyyən edin.","o":["37","45","47","57","215"],"a":2,"e":"F = 15 olduğundan 2 · 16 + 15 = 47."},{"q":"300₁₀ ədədinin on altılıq say sistemindəki yazılışını müəyyən edin.","o":["12B₁₆","13C₁₆","21C₁₆","C21₁₆","12C₁₆"],"a":4,"e":"300 = 1 · 256 + 2 · 16 + 12 və C = 12-dir. Deməli, 300 = 12C₁₆."},{"q":"11010111₂ ədədinin on altılıq say sistemindəki yazılışını müəyyən edin.","o":["D3₁₆","D7₁₆","B7₁₆","7D₁₆","C7₁₆"],"a":1,"e":"Ədədi dörd rəqəmli qruplara bölək: 1101 | 0111. 1101₂ = 13 = D, 0111₂ = 7. Nəticə: D7₁₆."},{"q":"3A₁₆ ədədinin ikilik say sistemindəki yazılışını müəyyən edin.","o":["011010","101010","110110","111001","111010"],"a":4,"e":"3 = 0011, A = 1010. Birləşdirsək 00111010, baş sıfırları atsaq 111010 alınır."},{"q":"1101110₂ ədədinin səkkizlik say sistemindəki yazılışını müəyyən edin.","o":["126₈","146₈","156₈","157₈","165₈"],"a":2,"e":"Sağdan üç rəqəmli qruplara bölək: 1 | 101 | 110. 1 = 1, 101 = 5, 110 = 6. Nəticə: 156₈."},{"q":"101101₂ + 11011₂ əməlinin nəticəsini ikilik say sistemində yazın.","o":["111000₂","1000000₂","1000100₂","1001000₂","1001001₂"],"a":3,"e":"101101₂ = 45, 11011₂ = 27. 45 + 27 = 72 = 64 + 8 = 1001000₂."},{"q":"110010₂ − 1011₂ əməlinin nəticəsini ikilik say sistemində yazın.","o":["100011₂","100101₂","100110₂","100111₂","101111₂"],"a":3,"e":"110010₂ = 50, 1011₂ = 11. 50 − 11 = 39 = 32 + 4 + 2 + 1 = 100111₂."},{"q":"1101₂ · 101₂ hasilini ikilik say sistemində yazın.","o":["100001₂","1000001₂","1000011₂","1010001₂","1100001₂"],"a":1,"e":"1101₂ = 13, 101₂ = 5. 13 · 5 = 65 = 64 + 1 = 1000001₂."},{"q":"3427 ədədi ən azı hansı əsaslı say sistemində yazıla bilər?","o":["4","5","7","8","10"],"a":3,"e":"Say sistemində yalnız 0-dan (əsas − 1)-dək rəqəmlər işlənir. Ədədin ən böyük rəqəmi 7-dir, deməli, əsas ən azı 8 olmalıdır."},{"q":"x əsaslı say sistemində yazılmış 132 ədədi onluq say sistemində 42-yə bərabərdir. x neçəyə bərabərdir?","o":["4","5","6","7","8"],"a":1,"e":"132 = 1 · x² + 3 · x + 2 = 42, yəni x² + 3x − 40 = 0. Buradan x = 5 alınır. Yoxlama: 25 + 15 + 2 = 42."},{"q":"255₁₀ ədədi ikilik say sistemində neçə rəqəmlə yazılır?","o":["7","8","9","10","255"],"a":1,"e":"255 = 2⁸ − 1 olduğundan ikilik yazılışı 11111111-dir, yəni 8 rəqəmdən ibarətdir."},{"q":"127₁₀ ədədinin ikilik yazılışında neçə vahid (1) rəqəmi var?","o":["5","6","7","8","127"],"a":2,"e":"127 = 2⁷ − 1 olduğundan ikilik yazılışı 1111111-dir. Burada 7 vahid var."},{"q":"Aşağıdakı ədədlərdən hansı ən böyükdür?","o":["1101₂","16₈","12₁₀","B₁₆","1010₂"],"a":1,"e":"Hamısını onluq sistemə çevirək: 1101₂ = 13, 16₈ = 14, 12₁₀ = 12, B₁₆ = 11, 1010₂ = 10. Ən böyüyü 14 = 16₈-dir."},{"q":"2F₁₆ + 1A₁₆ əməlinin nəticəsini on altılıq say sistemində yazın.","o":["45₁₆","4A₁₆","39₁₆","59₁₆","49₁₆"],"a":4,"e":"2F₁₆ = 47, 1A₁₆ = 26. 47 + 26 = 73 = 4 · 16 + 9. Nəticə: 49₁₆."},{"q":"Aşağıdakı ikilik ədədlərdən hansı cüt ədədə uyğundur?","o":["10111","1101","111001","10010","1011"],"a":3,"e":"İkilik yazılışı 0 ilə bitən ədəd cütdür, 1 ilə bitən ədəd isə təkdir. Yalnız 10010₂ sıfırla bitir və 18-ə bərabərdir."},{"q":"Neçə müxtəlif 4 rəqəmli ikilik kod (baş sıfırlar da daxil olmaqla) mövcuddur?","o":["4","8","15","16","32"],"a":3,"e":"Hər mövqedə 0 və ya 1 ola bilər. Kodların sayı 2⁴ = 16-dır (0000-dan 1111-dək)."},{"q":"777₈ ədədinin onluq say sistemindəki qiymətini müəyyən edin.","o":["343","441","511","512","777"],"a":2,"e":"7 · 64 + 7 · 8 + 7 = 448 + 56 + 7 = 511. Başqa üsul: 777₈ = 1000₈ − 1 = 512 − 1 = 511."}],[{"q":"Zamanla dəyişən prosesi əks etdirən model necə adlanır?","o":["Statik model","Maddi model","Dinamik model","Sözlü model","Cədvəl modeli"],"a":2,"e":"Zaman amilini nəzərə almaqla modellər statik (zamandan asılı olmayan) və dinamik (zamanla dəyişən) modellərə bölünür."},{"q":"Aşağıdakılardan hansı cədvəl informasiya modelinin elementi deyil?","o":["Sətir","Budaq","Sütun","Xana","Başlıq sətri"],"a":1,"e":"Budaq ağac informasiya modelinin elementidir. Cədvəl sətir, sütun və xanalardan ibarət olur."},{"q":"Qrafın təpələri A, B, C, D, E, tilləri isə A–B, A–C, B–D, C–D və D–E-dir. Qrafın qonşuluq matrisində neçə sıfır var?","o":["10","12","13","15","20"],"a":3,"e":"Matris 5×5 ölçüdədir, cəmi 25 xanası var. 5 til hər biri matrisdə 2 vahid verir: 10 vahid. Sıfırların sayı 25 − 10 = 15."},{"q":"A, B, C, D şəhərləri arasındakı yolların uzunluğu: A–B 4 km, A–C 2 km, B–C 1 km, B–D 5 km, C–D 8 km. A şəhərindən D şəhərinə ən qısa yolun uzunluğu neçə km-dir?","o":["6","8","9","10","12"],"a":1,"e":"Variantlar: A–C–B–D = 2+1+5 = 8, A–B–D = 4+5 = 9, A–C–D = 2+8 = 10. Ən qısası 8 km-dir."},{"q":"Yönlü qrafda yollar (yalnız ox istiqamətində): A→B, A→C, B→D, B→E, C→D, C→E, D→F, E→F. A təpəsindən F təpəsinə neçə müxtəlif yol var?","o":["3","4","5","6","8"],"a":1,"e":"Yollar: A–B–D–F, A–B–E–F, A–C–D–F, A–C–E–F. Cəmi 4 yol var."}],[{"q":"Aşağıdakılardan hansı daxiletmə qurğusudur?","o":["Monitor","Printer","Plotter","Proyektor","Skaner"],"a":4,"e":"Skaner kağızdakı təsviri kompüterə daxil edir. Monitor, printer, plotter və proyektor çıxarma qurğularıdır."},{"q":"Kompüter söndürüldükdə məlumatları silinən yaddaş hansıdır?","o":["Sərt disk (HDD)","Operativ yaddaş (RAM)","SSD","Fləş kart","Kompakt disk (CD)"],"a":1,"e":"Operativ yaddaş qısamüddətli yaddaşdır, enerji kəsiləndə məlumat itir. Digər qurğular məlumatı uzunmüddətli saxlayır."},{"q":"Böyük ölçülü çertyoj və xəritələrin çapı üçün hansı qurğudan istifadə olunur?","o":["Skaner","Modem","Mikrofon","Plotter","Klaviatura"],"a":3,"e":"Plotter (cizici) böyük formatlı çertyoj, xəritə və plakatları çap etmək üçün istifadə olunur."},{"q":"SSD-nin HDD-dən əsas fərqi nədir?","o":["SSD-də hərəkət edən mexaniki hissələr yoxdur və daha sürətli işləyir","SSD yalnız oxumaq üçündür","SSD operativ yaddaşdır, enerji kəsiləndə məlumat silinir","SSD yalnız çap üçün istifadə olunur","SSD-nin tutumu həmişə HDD-dən böyükdür"],"a":0,"e":"SSD flash yaddaş əsasında işləyir, fırlanan disk və başlıq yoxdur. Buna görə daha sürətli, səssiz və zərbəyə davamlıdır."},{"q":"Prosessorun takt tezliyinin ölçü vahidi hansıdır?","o":["Bayt","Piksel","Hers (Hz)","Vatt","Dyum"],"a":2,"e":"Takt tezliyi saniyədə təkrar olunan taktların sayıdır və hers (MHs, QHs) ilə ölçülür."}],[{"q":"Windows əməliyyat sistemində aşağıdakı simvollardan hansını fayl adında istifadə etmək olmaz?","o":["_","-","?",".","#"],"a":2,"e":"Fayl adında \\ / : * ? \" < > | simvolları işlənə bilməz. Alt xətt, defis, nöqtə və # isə icazəlidir."},{"q":"Faylın tam adını düzgün ardıcıllıqla göstərin: 1) hesabat  2) D:\\  3) .xlsx  4) Məktəb\\  5) Sənədlər\\","o":["2, 4, 5, 1, 3","5, 2, 4, 1, 3","2, 5, 4, 3, 1","1, 2, 5, 4, 3","2, 5, 4, 1, 3"],"a":4,"e":"Tam ad: disk, qovluqlar (xarici → daxili), fayl adı və uzantı ardıcıllığı ilə yazılır: D:\\Sənədlər\\Məktəb\\hesabat.xlsx."},{"q":"Aşağıdakılardan hansı əməliyyat sistemidir?","o":["Linux","Paint","WinRAR","Excel","Chrome"],"a":0,"e":"Linux əməliyyat sistemidir. Paint qrafik redaktor, WinRAR arxivator, Excel cədvəl prosessoru, Chrome isə brauzerdir."},{"q":"Faylları sıxmaq (arxivləşdirmək) üçün hansı proqramdan istifadə olunur?","o":["Paint","Excel","PowerPoint","WinRAR","Notepad"],"a":3,"e":"WinRAR xidməti proqramlar qrupuna aid arxivatordur: faylları sıxır və açır."},{"q":"Qrafik fayl uzantılarını seçin: 1) .docx  2) .png  3) .jpg  4) .mp3  5) .bmp  6) .xlsx","o":["1, 3, 5","2, 3, 5","2, 4, 5","3, 5, 6","1, 4, 6"],"a":1,"e":".png, .jpg və .bmp təsvir formatlarıdır. .docx mətn sənədi, .xlsx cədvəl, .mp3 isə səs faylıdır."}],[{"q":"Mətni kəsib mübadilə buferinə yerləşdirmək üçün hansı klaviş kombinasiyasından istifadə olunur?","o":["Ctrl + C","Ctrl + V","Ctrl + Z","Ctrl + X","Ctrl + A"],"a":3,"e":"Ctrl+X kəsir, Ctrl+C kopyalayır, Ctrl+V yerləşdirir, Ctrl+Z əməliyyatı geri qaytarır, Ctrl+A hamısını seçir."},{"q":"Mətn redaktorunda \"Salam\" sözü yazılıb və kursor sözün sonundadır. Backspace düyməsi 2 dəfə basılır, sonra \"ar\" yazılır. Nəticədə hansı söz alınar?","o":["Salar","Salamar","Saar","Alar","Salarm"],"a":0,"e":"Backspace kursordan solda olan simvolu silir: Salam → Sala → Sal. Sonra \"ar\" əlavə edilir: Salar."},{"q":"Mətnin altından xətt çəkmək üçün hansı düymədən istifadə olunur?","o":["B (Bold)","I (Italic)","Ctrl + A","Ctrl + S","U (Underline)"],"a":4,"e":"U düyməsi mətnin altından xətt çəkir, B qalın, I isə maili yazı üçündür."},{"q":"Mətn redaktorunda \"Informatika 2026\" yazılıb (boşluq da simvoldur). ASCII kodlaşdırması ilə mətnin həcmi neçə baytdır?","o":["12 bayt","15 bayt","16 bayt","17 bayt","128 bayt"],"a":2,"e":"\"Informatika\" 11 simvol, boşluq 1 simvol, \"2026\" 4 simvoldur. Cəmi 16 simvol olduğundan həcm 16 bayt olur."},{"q":"Hazır sənədi başqa adla saxlamaq üçün File menyusunda hansı əmrdən istifadə olunur?","o":["Save","Open","Save As","Print","New"],"a":2,"e":"Save As sənədi yeni adla və ya yeni yerdə saxlayır. Save isə mövcud faylı eyni adla yeniləyir."}],[{"q":"B2 xanasında =A1+$C$1 düsturu yazılıb. Bu düstur C3 xanasına köçürülsə hansı düstur alınar?","o":["=A1+$C$1","=B2+$C$1","=B2+C2","=B2+$D$2","=A1+C1"],"a":1,"e":"Köçürmədə nisbi ünvan (A1) bir sütun və bir sətir sürüşür: B2. Mütləq ünvan ($C$1) dəyişmir."},{"q":"D5 xanasında =B$2+$C5 düsturu yazılıb. Bu düstur F7 xanasına köçürülsə hansı düstur alınar?","o":["=B$2+$C5","=D$7+$C7","=D$2+$E7","=B$4+$C7","=D$2+$C7"],"a":4,"e":"F7 xanası D5-dən 2 sütun sağda və 2 sətir aşağıdadır. B$2-də sətir sabitdir, sütun B→D olur. $C5-də sütun sabitdir, sətir 5→7 olur."},{"q":"A1, A2, A3 xanalarında uyğun olaraq 4, 6, 8 ədədləri yazılıb. =SUM(A1:A3)*2-MAX(A1:A3) düsturunun nəticəsi neçədir?","o":["10","18","26","28","36"],"a":3,"e":"SUM(A1:A3) = 18, MAX(A1:A3) = 8. 18·2 − 8 = 36 − 8 = 28."},{"q":"A1=12, B1=5, A2=9, B2=20 olduqda =MAX(A1:B2)-MIN(A1:B2) düsturunun nəticəsi neçədir?","o":["7","8","11","15","25"],"a":3,"e":"A1:B2 diapazonunda ən böyük qiymət 20, ən kiçik qiymət 5-dir. 20 − 5 = 15."},{"q":"Aşağıdakılardan hansı mütləq ünvandır?","o":["B4","$B$4","$B4","B$4","B4:C5"],"a":1,"e":"Həm sütun, həm də sətir nömrəsinin qarşısında $ işarəsi olan ünvan mütləq ünvandır. $B4 və B$4 qarışıq ünvanlardır."}],[{"q":"Verilənlər bazası cədvəlində hər bir sütun necə adlanır?","o":["Yazı","Sorğu","Hesabat","Sahə","Forma"],"a":3,"e":"Cədvəlin sütunu sahə, sətri isə yazı (qeyd) adlanır."},{"q":"Cədvələ (Sinif = 10) AND (Bal >= 80) sorğusu tətbiq olunur. Sorğuya uyğun gələn yazıların ID nömrələrini göstərin.","o":["1, 4, 6","1, 4","1, 3, 4, 6","2, 4, 6","1, 2, 4, 6"],"a":0,"e":"AND əməliyyatında hər iki şərt ödənməlidir. Sinfi 10 olanlar: 1, 3, 4, 6. Onlardan balı 80 və daha çox olanlar: 1 (85), 4 (90), 6 (80). Üç yazı uyğun gəlir: 1, 4, 6.","t":[["ID","Ad","Sinif","Bal"],["1","Anar","10","85"],["2","Aysel","11","92"],["3","Bəhram","10","78"],["4","Cavid","10","90"],["5","Dilarə","11","70"],["6","Elçin","10","80"]]},{"q":"Cədvələ (Sinif = 11) OR (Bal >= 90) sorğusu tətbiq olunur. Sorğuya uyğun gələn yazıların ID nömrələrini göstərin.","o":["2, 5","2, 4","2, 4, 5","1, 2, 4, 5","4, 5"],"a":2,"e":"OR əməliyyatında şərtlərdən biri ödənsə kifayətdir. Sinfi 11 olanlar: 2, 5. Balı 90 və ya daha çox olanlar: 2 (92), 4 (90). Birləşmə: 2, 4, 5.","t":[["ID","Ad","Sinif","Bal"],["1","Anar","10","85"],["2","Aysel","11","92"],["3","Bəhram","10","78"],["4","Cavid","10","90"],["5","Dilarə","11","70"],["6","Elçin","10","80"]]},{"q":"Şagirdin imtahanda iştirak edib-etməməsini (bəli/xeyr) saxlamaq üçün hansı sahə tipi seçilməlidir?","o":["Text","Number","Yes/No (məntiqi)","Date/Time","Currency"],"a":2,"e":"Yalnız iki qiymət (bəli/xeyr) saxlanılan sahə üçün məntiqi Yes/No tipi seçilir."},{"q":"\"Siniflər\" və \"Şagirdlər\" cədvəllərində hər sinifdə çox şagird oxuyur, hər şagird isə yalnız bir sinifdə oxuyur. Cədvəllər arasında hansı əlaqə tipi qurulmalıdır?","o":["Birə-bir (One To One)","Çoxa-çox (Many To Many)","Əlaqə qurulmur","Birə-iki (One To Two)","Birə-çox (One To Many)"],"a":4,"e":"Bir sinfə çox şagird uyğun gəldiyindən əlaqə \"birə-çox\" tipindədir."}],[{"q":"Alqoritmin hər bir addımının dəqiq və birmənalı olması hansı xassəyə aiddir?","o":["Müəyyənlik","Diskretlik","Kütləvilik","Nəticəlilik","Tamlıq"],"a":0,"e":"Müəyyənlik xassəsinə görə alqoritmin hər addımı dəqiq və birmənalı yazılmalıdır, başqa cür başa düşülməməlidir."},{"q":"Hər hansı şərtin yoxlanmasından asılı olaraq addımlardan birinin yerinə yetirildiyi alqoritm necə adlanır?","o":["Xətti alqoritm","Dövri alqoritm","Sadə alqoritm","Budaqlanan alqoritm","Mürəkkəb alqoritm"],"a":3,"e":"Şərt yoxlanır və nəticəyə görə iki yoldan biri seçilir. Belə alqoritm budaqlanan alqoritmdir."},{"q":"a = 10 və b = 4 olduqda addımlar ardıcıl yerinə yetirilir: 1) a = a + b; 2) b = a − b; 3) c = (a + b) / 4. c dəyişəninin qiyməti neçə olar?","o":["4","5","6","7","8"],"a":2,"e":"1) a = 10 + 4 = 14. 2) b = 14 − 4 = 10. 3) c = (14 + 10) / 4 = 24 / 4 = 6."},{"q":"s = 0 və i = 1 qiymətləri ilə başlayan alqoritmdə i ≤ 5 şərti ödənildikcə s = s + i·i və i = i + 1 əmrləri yerinə yetirilir. Sonda s-in qiyməti neçə olar?","o":["15","30","45","55","91"],"a":3,"e":"s = 1 + 4 + 9 + 16 + 25 = 55 (i-nin 1-dən 5-dək kvadratlarının cəmi)."},{"q":"a = 6, b = 30 qiymətləri ilə başlayan alqoritmdə a ≤ b şərti ödənildikcə a = a + 4 və b = b + 1 əmrləri yerinə yetirilir. Dövr neçə dəfə təkrarlanır?","o":["7","8","9","10","11"],"a":2,"e":"Hər təkrarda fərq (b − a) 3 vahid azalır. Başlanğıcda b − a = 24: (a,b) cütləri 6/30, 10/31, 14/32, 18/33, 22/34, 26/35, 30/36, 34/37, 38/38 üçün şərt ödənir, 42/39 halında dayanır. Dövr 9 dəfə təkrarlanır."},{"q":"a = 84, b = 36 qiymətləri ilə başlayan alqoritmdə a ≠ b şərti ödənildikcə aşağıdakılar yerinə yetirilir: əgər a > b isə a = a − b, əks halda b = b − a. Sonda a-nın qiyməti neçə olar?","o":["6","12","24","36","48"],"a":1,"e":"(84, 36) → (48, 36) → (12, 36) → (12, 24) → (12, 12). a = b olduqda dövr dayanır və a = 12 olur. Bu, 84 və 36-nın ən böyük ortaq bölənidir."},{"q":"s = 0, k = 1 qiymətləri ilə başlayan alqoritmdə k ≤ 6 şərti ödənildikcə s = s + k·k və k = k + 1 əmrləri yerinə yetirilir. Sonda s-in qiyməti neçə olar?","o":["21","55","81","91","105"],"a":3,"e":"1 + 4 + 9 + 16 + 25 + 36 = 91."},{"q":"n = 90817 və s = 0 qiymətləri ilə başlayan alqoritmdə n > 0 şərti ödənildikcə s = s + (n mod 10) və n = n div 10 əmrləri yerinə yetirilir (mod — bölmənin qalığı, div — bölmənin tam hissəsi). Sonda s-in qiyməti neçə olar?","o":["17","24","25","26","90817"],"a":2,"e":"Alqoritm ədədin rəqəmlərini toplayır: 7 + 1 + 8 + 0 + 9 = 25."},{"q":"x = 100, c = 0 qiymətləri ilə başlayan alqoritmdə x > 1 şərti ödənildikcə x-ə onun yarısının tam hissəsi mənimsədilir (x = x // 2) və c bir vahid artırılır. Sonda c neçə olar?","o":["5","6","7","8","50"],"a":1,"e":"100 → 50 → 25 → 12 → 6 → 3 → 1. Dövr 6 dəfə təkrarlanır, c = 6."},{"q":"p = 1 qiyməti ilə başlayan alqoritmdə i dəyişəni 2-dən 8-dək 2 addımla dəyişir və hər dəfə p = p · i əmri yerinə yetirilir. Sonda p neçə olar?","o":["40","105","192","384","720"],"a":3,"e":"i = 2, 4, 6, 8 qiymətlərini alır. p = 2 · 4 · 6 · 8 = 384."},{"q":"a = 15, b = 22 olduqda: əgər a > b isə c = a − b, əks halda c = b − a; sonra əgər c cütdürsə c = c / 2. c-nin qiyməti neçə olar?","o":["3","7","14","22","37"],"a":1,"e":"a < b olduğundan c = 22 − 15 = 7. 7 təkdir, ona görə yarıya bölünmür və c = 7 qalır."},{"q":"i = 3 qiyməti ilə başlayan alqoritmdə i < 40 şərti ödənildikcə i = i · 2 əmri yerinə yetirilir. Dövrün gövdəsi neçə dəfə təkrarlanır?","o":["3","4","5","6","7"],"a":1,"e":"i ardıcıl olaraq 3 → 6 → 12 → 24 → 48 qiymətlərini alır. 48 ≥ 40 olduqda dövr dayanır. Əmr 4 dəfə yerinə yetirilib."},{"q":"x = 5, y = 2 olduqda ardıcıl yerinə yetirilir: 1) x = x + y; 2) y = x − y; 3) x = x − y. Sonda x və y-in qiymətləri neçə olar?","o":["x = 5, y = 2","x = 2, y = 5","x = 7, y = 5","x = 7, y = 2","x = 3, y = 7"],"a":1,"e":"1) x = 7; 2) y = 7 − 2 = 5; 3) x = 7 − 5 = 2. Beləliklə, x və y-in qiymətləri dəyişdi."},{"q":"s = 0, i = 0 qiymətləri ilə başlayan alqoritmdə s ≤ 50 şərti ödənildikcə i = i + 1 və s = s + i əmrləri yerinə yetirilir. Sonda i neçə olar?","o":["9","10","11","50","55"],"a":1,"e":"1-dən i-yədək ədədlərin cəmi 45-dən (i = 9) sonra 55-ə (i = 10) çatır. 55 > 50 olduqda dövr dayanır, i = 10."},{"q":"a = 1, b = 1 qiymətləri ilə başlayan alqoritmdə aşağıdakı əmrlər 5 dəfə təkrarlanır: c = a + b; a = b; b = c. Sonda b neçə olar?","o":["8","10","13","21","34"],"a":2,"e":"(a, b): (1, 1) → (1, 2) → (2, 3) → (3, 5) → (5, 8) → (8, 13). 5 təkrardan sonra b = 13."},{"q":"Blok-sxemdə şərtin yoxlanması hansı fiqurla göstərilir?","o":["Düzbucaqlı","Paraleloqram","Romb","Oval","Dairə"],"a":2,"e":"Şərt romb şəklində göstərilir. Düzbucaqlı hesablama əmri, paraleloqram giriş-çıxış, oval isə başlanğıc və son blokudur."},{"q":"Blok-sxemdə verilənlərin daxil edilməsi və ekrana çıxarılması hansı fiqurla göstərilir?","o":["Paraleloqram","Romb","Düzbucaqlı","Oval","Üçbucaq"],"a":0,"e":"Daxiletmə və çıxarma blokları paraleloqram şəklində çəkilir. Romb şərtin yoxlanması, düzbucaqlı hesablama, oval isə başlanğıc və son üçündür."},{"q":"Alqoritmin eyni tipli bütün məsələlərin həllinə tətbiq oluna bilməsi hansı xassəyə aiddir?","o":["Müəyyənlik","Diskretlik","Nəticəlilik","Kütləvilik","Anlaşıqlıq"],"a":3,"e":"Kütləvilik (ümumilik) xassəsi alqoritmin yalnız bir konkret verilənlər üçün deyil, eyni tipli bütün məsələlər üçün işləməsini bildirir."},{"q":"Alqoritmin sonlu sayda addımdan sonra nəticə verməsi hansı xassəyə aiddir?","o":["Kütləvilik","Nəticəlilik","Müəyyənlik","Diskretlik","Tamlıq"],"a":1,"e":"Nəticəlilik xassəsinə görə alqoritm sonlu sayda addımdan sonra mütləq nəticə verməlidir."},{"q":"Eyni əmrlərin müəyyən şərt ödənilənədək təkrar yerinə yetirildiyi alqoritm necə adlanır?","o":["Dövri alqoritm","Xətti alqoritm","Budaqlanan alqoritm","Sadə alqoritm","Köməkçi alqoritm"],"a":0,"e":"Dövri alqoritmdə əmrlər qrupu şərtdən asılı olaraq bir neçə dəfə təkrarlanır."},{"q":"Əmrlərin yazıldığı ardıcıllıqla, bir dəfə və şərtsiz yerinə yetirildiyi alqoritm necə adlanır?","o":["Dövri alqoritm","Budaqlanan alqoritm","Rekursiv alqoritm","Xətti alqoritm","Şərti alqoritm"],"a":3,"e":"Xətti (ardıcıl) alqoritmdə əmrlər yuxarıdan aşağı ardıcıllıqla bir dəfə yerinə yetirilir, şərt yoxlanması və təkrar olmur."}],[{"q":"Python dilində yazılmış proqramın nəticəsini müəyyən edin.","o":["formatik","formika","rmatika","formtika","orika"],"a":1,"e":"s[2:6] indeks 2-dən 5-dək simvolları verir: \"form\". s[-3:] sondakı 3 simvoldur: \"ika\". Birləşmə: formika.","c":"s = 'informatika'\nprint(s[2:6] + s[-3:])"},{"q":"Klaviaturadan 14 daxil edilərsə Python proqramı ekrana nə çap edər?","o":["42","19","14","7","28"],"a":3,"e":"14 > 10 olduğundan daxili şərtə baxılır. 14 cütdür, ona görə a = 14 // 2 = 7.","c":"a = int(input())\nif a > 10:\n    if a % 2 == 0:\n        a = a // 2\n    else:\n        a = a * 3\nelse:\n    a = a + 5\nprint(a)"},{"q":"Klaviaturadan 4729 daxil edilərsə Python proqramı ekrana nə çap edər?","o":["22","4729","9","20","24"],"a":0,"e":"Dövr ədədin rəqəmlərini sağdan sola toplayır: 9 + 2 + 7 + 4 = 22.","c":"n = int(input())\ns = 0\nwhile n > 0:\n    s = s + n % 10\n    n = n // 10\nprint(s)"},{"q":"Python dilində yazılmış proqramın nəticəsini müəyyən edin.","o":["6","7","8","9","10"],"a":2,"e":"1-dən 29-dək 3-ə bölünən ədədlər 9 ədəddir: 3, 6, 9, 12, 15, 18, 21, 24, 27. Onlardan 5-ə də bölünən yalnız 15-dir. 9 − 1 = 8.","c":"k = 0\nfor i in range(1, 30):\n    if i % 3 == 0 and i % 5 != 0:\n        k += 1\nprint(k)"},{"q":"Python dilində yazılmış proqramın nəticəsini müəyyən edin.","o":["[1, 3, 8, 9, 4]","[3, 8, 1, 9, 12]","[1, 3, 8, 9, 9]","[9, 8, 3, 1, 10]","[1, 3, 8, 9, 10]"],"a":4,"e":"Siyahı sıralanır: [1, 3, 8, 9]. Sonra a[0] + a[-1] = 1 + 9 = 10 sona əlavə olunur. Nəticə: [1, 3, 8, 9, 10].","c":"a = [3, 8, 1, 9]\na.sort()\na.append(a[0] + a[-1])\nprint(a)"},{"q":"Python dilində yazılmış proqramın nəticəsini müəyyən edin.","o":["3.4 2","3 2","3 5","0 2","3 3"],"a":1,"e":"17 // 5 tam hissəni (3), 17 % 5 isə qalığı (2) verir. Ekranda: 3 2.","c":"a = 17\nb = 5\nprint(a // b, a % b)"},{"q":"Python dilində yazılmış proqramın nəticəsini müəyyən edin.","o":["il 5","Dilə 5","ilək 5","ilə 4","ilə 5"],"a":4,"e":"s[1:4] indeks 1-dən 3-dək simvolları (ilə) verir. Sözdə 5 simvol var. Ekranda: ilə 5.","c":"s = \"Dilək\"\nprint(s[1:4], len(s))"},{"q":"Python dilində yazılmış proqramın nəticəsini müəyyən edin.","o":["2 4 6 8 10","3 6 9","2 5 8","2 5","258"],"a":2,"e":"range(2, 11, 3) 2-dən başlayır, 3 addımla 11-dən kiçik ədədləri verir: 2, 5, 8. Ekranda: 2 5 8.","c":"for i in range(2, 11, 3):\n    print(i, end=\" \")"},{"q":"Klaviaturadan 120 daxil edilərsə Python proqramı ekrana nə çap edər?","o":["3","21","1","2","021"],"a":1,"e":"Proqram ədədin rəqəmlərini sağdan sola yığır: 0, sonra 2, sonra 1 və r = 21 olur. Ekranda: 21.","c":"n = int(input())\nr = 0\nwhile n > 0:\n    r = r * 10 + n % 10\n    n = n // 10\nprint(r)"},{"q":"Python dilində yazılmış proqramın nəticəsini müəyyən edin.","o":["7 2 5","2 9 5","5 9 5","9 5 5","4 9 5"],"a":4,"e":"Əlavədən sonra siyahı [4, 9, 2, 7, 5], sıralamadan sonra [2, 4, 5, 7, 9] olur. a[1] = 4, a[-1] = 9, uzunluq 5-dir. Ekranda: 4 9 5.","c":"a = [4, 9, 2, 7]\na.append(5)\na.sort()\nprint(a[1], a[-1], len(a))"},{"q":"Proqram ekrana nə çap edəcək?","o":["10","15","14","16","6"],"a":0,"e":"Xarici dövrdə i = 1, 2, 3, 4. Daxili dövr i dəfə təkrarlanır: 1 + 2 + 3 + 4 = 10. Ekranda: 10.","c":"c = 0\nfor i in range(1, 5):\n    for j in range(i):\n        c += 1\nprint(c)"},{"q":"Proqram ekrana nə çap edəcək?","o":["55","27","37","25","127"],"a":2,"e":"3-ə bölünənlər continue ilə ötürülür, i = 11 olduqda break dövrü dayandırır. Cəm: 1 + 2 + 4 + 5 + 7 + 8 + 10 = 37. Ekranda: 37.","c":"s = 0\nfor i in range(1, 20):\n    if i % 3 == 0:\n        continue\n    if i > 10:\n        break\n    s += i\nprint(s)"},{"q":"Python dilində yazılmış proqramın nəticəsini müəyyən edin.","o":["1 IBO","2 Ibo","3 IBO","2 IBO","2 ibo"],"a":3,"e":"\"b\" hərfi sətirdə 2 dəfə işlənib (ibo və club). upper() hərfləri böyüdür, [:3] isə ilk 3 simvolu götürür. Ekranda: 2 IBO.","c":"s = \"ibo art club\"\nprint(s.count(\"b\"), s.upper()[:3])"},{"q":"Klaviaturadan 12 və 5 daxil edilərsə (hər biri ayrı sətirdə) proqram ekrana nə çap edər?","o":["17","512","1212","125","12 5"],"a":3,"e":"input() qiyməti sətir kimi qaytarır, ona görə + əməli sətirləri birləşdirir: \"12\" + \"5\" = \"125\". Ekranda: 125.","c":"x = input()\ny = input()\nprint(x + y)"},{"q":"Klaviaturadan 70 daxil edilərsə proqram ekrana nə çap edər?","o":["B","C","A","E","AB"],"a":0,"e":"70 ≥ 90 yalandır, 70 ≥ 70 isə doğrudur, ona görə \"B\" çap olunur. Ekranda: B.","c":"b = int(input())\nif b >= 90:\n    print(\"A\")\nelif b >= 70:\n    print(\"B\")\nelif b >= 50:\n    print(\"C\")\nelse:\n    print(\"D\")"},{"q":"Proqram ekrana nə çap edəcək?","o":["True True False","False True True","False False False","True True True","False True False"],"a":4,"e":"a > 5 doğrudur, b < 10 yalandır. \"and\" nəticəsi False, \"or\" nəticəsi True, \"not a > 5\" isə False-dur. Ekranda: False True False.","c":"a = 7\nb = 12\nprint(a > 5 and b < 10, a > 5 or b < 10, not a > 5)"},{"q":"Python dilində yazılmış proqramın nəticəsini müəyyən edin.","o":["3 3 1 8","3.5 3 1 8","3.5 3.5 1 8","3.5 3 1 6","3 3.5 1 8"],"a":1,"e":"7 / 2 = 3.5 (adi bölmə), 7 // 2 = 3 (tam hissə), 7 % 2 = 1 (qalıq), 2 ** 3 = 8 (qüvvət). Ekranda: 3.5 3 1 8.","c":"print(7 / 2, 7 // 2, 7 % 2, 2 ** 3)"},{"q":"Python dilində yazılmış proqramın nəticəsini müəyyən edin.","o":["3 Çiçək I","3 Dilək O","3 Dilək I","15 Dilək I","3 IBO I"],"a":2,"e":"split() sətri boşluqlara görə 3 sözə ayırır: [\"Çiçək\", \"Dilək\", \"IBO\"]. w[1] = \"Dilək\", w[-1][0] isə sonuncu sözün ilk hərfidir: \"I\". Ekranda: 3 Dilək I.","c":"s = \"Çiçək Dilək IBO\"\nw = s.split()\nprint(len(w), w[1], w[-1][0])"},{"q":"Python dilində yazılmış proqramın nəticəsini müəyyən edin.","o":["IBO Dilək Çiçək","Çiçək-Dilək-IBO","Dilək Çiçək","IBO Dilək","Çiçək Dilək IBO"],"a":4,"e":"split() sözlərin siyahısını verir, [::-1] siyahını tərsinə çevirir, join isə sözləri boşluqla birləşdirir. Ekranda: Çiçək Dilək IBO.","c":"s = \"IBO Dilək Çiçək\"\nprint(\" \".join(s.split()[::-1]))"},{"q":"Python dilində yazılmış proqramın nəticəsini müəyyən edin.","o":["128","81","243","100","300"],"a":2,"e":"x ardıcıl olaraq 1, 3, 9, 27, 81, 243 qiymətlərini alır. 81 < 100 olduğundan dövr davam edir, 243 ≥ 100 olduqda dayanır. Ekranda: 243.","c":"x = 1\nwhile x < 100:\n    x = x * 3\nprint(x)"},{"q":"Klaviaturadan 482915 daxil edilərsə proqram ekrana nə çap edər?","o":["3","6","2","4","5"],"a":0,"e":"Proqram ədədin cüt rəqəmlərini sayır. 482915 ədədində cüt rəqəmlər 4, 8 və 2-dir. Ekranda: 3.","c":"n = int(input())\nc = 0\nwhile n > 0:\n    if n % 2 == 0:\n        c += 1\n    n = n // 10\nprint(c)"},{"q":"Python dilində yazılmış proqramın nəticəsini müəyyən edin.","o":["[2, 3] [1, 3, 5] 21","[2, 3, 4] [2, 4, 6] 21","[2, 3, 4] [1, 3, 5] 6","[2, 3, 4] [1, 3, 5] 21","[1, 2, 3, 4] [1, 3, 5] 21"],"a":3,"e":"a[1:4] indeks 1, 2, 3-ü verir: [2, 3, 4]. a[::2] bir-bir buraxaraq götürür: [1, 3, 5]. Cəm 21-dir. Ekranda: [2, 3, 4] [1, 3, 5] 21.","c":"a = [1, 2, 3, 4, 5, 6]\nprint(a[1:4], a[::2], sum(a))"},{"q":"Python dilində yazılmış proqramın nəticəsini müəyyən edin.","o":["I-B-O-","II-BB-OO-","II BB OO","III-BBB-OOO-","II-BB-"],"a":1,"e":"Dövr \"IBO\" sətrinin hər simvolunu iki dəfə təkrarlayıb \"-\" ilə çap edir: II-, BB-, OO-. Ekranda: II-BB-OO-.","c":"for c in \"IBO\":\n    print(c * 2, end=\"-\")"},{"q":"Python dilində yazılmış proqramın nəticəsini müəyyən edin.","o":["11 3","5 3","11 8","11 -3","13 3"],"a":0,"e":"max(a) = 8, min(a) = −3. 8 − (−3) = 11, abs(−3) = 3. Ekranda: 11 3.","c":"a = [5, -3, 8, 0]\nprint(max(a) - min(a), abs(min(a)))"},{"q":"Python dilində yazılmış proqramın nəticəsini müəyyən edin.","o":["555 556","53 52","53 2","53 54","8 9"],"a":3,"e":"\"5\" + \"3\" sətirlərin birləşməsidir: \"53\". int(\"53\") + 1 = 54. Ekranda: 53 54.","c":"x = \"5\" + \"3\"\ny = int(x) + 1\nprint(x, y)"},{"q":"Aşağıdakılardan hansı Python-da düzgün dəyişən adıdır?","o":["2ad","ilk ad","ilk_ad","class","a-b"],"a":2,"e":"Dəyişən adı rəqəmlə başlaya bilməz, boşluq və defis ola bilməz, Python-un açar sözü (class) olmamalıdır. Yalnız ilk_ad uyğundur."},{"q":"Python-da aşağıdakı ifadələrdən hansı tam ədəd (int) tipli nəticə verir?","o":["7 / 2","7 // 2","7 * 1.0","\"7\" * 2","float(7)"],"a":1,"e":"// tam bölmə əməlidir və tam ədəd qaytarır (3). 7 / 2 və 7 * 1.0 həqiqi ədəd, \"7\" * 2 sətir, float(7) isə həqiqi ədəd verir."},{"q":"Python dilində yazılmış proqramın nəticəsini müəyyən edin.","o":["[3, 5, 8, 9] 3","[3, 5, 1, 9] 3","[3, 5, 1, 9] 1","[3, 8, 1, 9] 3","[3, 5, 1, 9] 4"],"a":1,"e":"insert(1, 5) siyahını [3, 5, 8, 1, 9] edir, remove(8) 8-i silir: [3, 5, 1, 9]. 9-un indeksi 3-dür. Ekranda: [3, 5, 1, 9] 3.","c":"a = [3, 8, 1, 9]\na.insert(1, 5)\na.remove(8)\nprint(a, a.index(9))"},{"q":"Python dilində yazılmış proqramın nəticəsini müəyyən edin.","o":["1 1 [2, 7, 4, 7]","2 2 [7, 4, 7, 1]","2 [2, 7, 4, 7] 1","2 1 [2, 7, 4, 7, 1]","2 1 [2, 7, 4, 7]"],"a":4,"e":"count(7) 7-nin sayını (2) verir. pop() sonuncu elementi (1) siyahıdan çıxarıb qaytarır. Ekranda: 2 1 [2, 7, 4, 7].","c":"a = [2, 7, 4, 7, 1]\nprint(a.count(7), a.pop(), a)"},{"q":"Python dilində yazılmış proqramın nəticəsini müəyyən edin.","o":["Inf 7 informotiko","Info 6 informotiko","Info 7 informotiko","Info 7 onformatoka","info 7 informotiko"],"a":2,"e":"s[0].upper() = \"I\", s[1:4] = \"nfo\" olduğundan \"Info\" alınır. \"t\" ilk dəfə 7-ci indeksdə rast gəlir. replace bütün \"a\" hərflərini \"o\" ilə əvəz edir. Ekranda: Info 7 informotiko.","c":"s = \"informatika\"\nprint(s[0].upper() + s[1:4], s.find(\"t\"), s.replace(\"a\", \"o\"))"},{"q":"Python dilində yazılmış proqramın nəticəsini müəyyən edin.","o":["10 0","5 10","10 10","5 20","5 9"],"a":1,"e":"Rəqəmlər: 1, 2, 3, 4, 5 (5 ədəd). Hərflər: Çiçək (5) və Dilək (5), yəni 10 ədəd. Boşluq nə hərfdir, nə rəqəm. Ekranda: 5 10.","c":"s = \"Çiçək123 Dilək45\"\nd = 0\nh = 0\nfor c in s:\n    if c.isdigit():\n        d += 1\n    elif c.isalpha():\n        h += 1\nprint(d, h)"}],[{"q":"Aşağıdakılardan hansı düzgün IPv4 ünvanı deyil?","o":["10.0.0.1","172.16.254.3","192.168.300.1","8.8.8.8","127.0.0.1"],"a":2,"e":"IPv4 ünvanının hər hissəsi 0–255 intervalında olmalıdır. 300 bu intervaldan kənardadır."},{"q":"ali.hesenov@mail.az elektron poçt ünvanında domen adı hansıdır?","o":["ali.hesenov","mail.az","@mail","az","hesenov@mail"],"a":1,"e":"@ işarəsindən əvvəl istifadəçi adı (ali.hesenov), sonra domen adı (mail.az) yazılır."},{"q":"IP-ünvanın ilk ədədi 172-dir. Bu ədədin ikilik say sistemindəki yazılışı hansıdır?","o":["10101010","10101101","10011100","11001100","10101100"],"a":4,"e":"172 = 128 + 32 + 8 + 4 = 2⁷ + 2⁵ + 2³ + 2², yəni 10101100₂."},{"q":"Axtarış sistemində \"Futbol\" sorğusu üzrə 2000, \"Voleybol\" üzrə 1500, \"Futbol OR Voleybol\" üzrə 3000 min səhifə tapılıb. \"Futbol AND Voleybol\" sorğusu üzrə neçə min səhifə tapılar?","o":["500","1000","1500","2000","3500"],"a":0,"e":"OR üzrə tapılanların sayı: 2000 + 1500 − AND. 3000 = 3500 − AND, buradan AND = 500 min səhifə."},{"q":"Kanalın sürəti 1024 bit/san-dir. 16 Kbayt informasiya neçə saniyəyə ötürülər?","o":["16 saniyə","64 saniyə","128 saniyə","256 saniyə","1024 saniyə"],"a":2,"e":"16 Kbayt = 16 · 1024 · 8 bit. Bunu 1024 bit/san sürətə bölürük: 16 · 8 = 128 saniyə."},{"q":"IP-ünvanın ikilik yazılışı 11000000.10101000.00000001.00001010 şəklindədir. Bu ünvanın onluq yazılışı hansıdır?","o":["192.168.1.5","192.186.1.10","172.168.1.10","192.168.10.1","192.168.1.10"],"a":4,"e":"Hər səkkizlik qrupu onluğa çevirək: 11000000₂ = 192, 10101000₂ = 168, 00000001₂ = 1, 00001010₂ = 10."},{"q":"IP-ünvanın ikinci ədədi 168-dir. Bu ədədin 8 rəqəmli ikilik yazılışı hansıdır?","o":["10001010","10100100","10101000","10101100","11010100"],"a":2,"e":"168 = 128 + 32 + 8 = 2⁷ + 2⁵ + 2³. 8 mövqedə vahidlər 1-ci, 3-cü və 5-ci mövqelərdə durur: 10101000."},{"q":"Aşağıdakılardan hansı düzgün IPv4 ünvanıdır?","o":["256.10.0.1","192.168.1","192.168.0.255","10.0.0.1.5","172.16.300.4"],"a":2,"e":"IPv4 ünvanı 4 ədəddən ibarətdir və hər ədəd 0–255 aralığında olmalıdır. Yalnız 192.168.0.255 bu şərtləri ödəyir."},{"q":"IPv4 ünvanı neçə bitdən ibarətdir?","o":["8 bit","16 bit","32 bit","64 bit","128 bit"],"a":2,"e":"IPv4 ünvanı 4 hissədən (oktetdən) ibarətdir, hər hissə 8 bitdir: 4 · 8 = 32 bit."},{"q":"Axtarış sistemində \"Python\" sorğusu üzrə 1800, \"Alqoritm\" sorğusu üzrə 1300, \"Python OR Alqoritm\" sorğusu üzrə 2500 səhifə tapılıb. \"Python AND Alqoritm\" sorğusu üzrə neçə səhifə tapılar?","o":["500","600","700","1800","3100"],"a":1,"e":"|A OR B| = |A| + |B| − |A AND B|. Buradan |A AND B| = 1800 + 1300 − 2500 = 600."},{"q":"\"Çiçək\" sorğusu üzrə 4000, \"Çiçək AND Dilək\" sorğusu üzrə 500, \"Çiçək OR Dilək\" sorğusu üzrə 6500 səhifə tapılıb. \"Dilək\" sorğusu üzrə neçə səhifə tapılıb?","o":["2000","2500","3000","3500","6000"],"a":2,"e":"|B| = |A OR B| − |A| + |A AND B| = 6500 − 4000 + 500 = 3000."},{"q":"Aşağıdakı sorğuları tapılan səhifələrin sayına görə artan sıra ilə düzün: 1) Python  2) Python OR Alqoritm  3) Python AND Alqoritm","o":["1, 2, 3","3, 1, 2","2, 1, 3","3, 2, 1","1, 3, 2"],"a":1,"e":"AND sorğusu nəticəni daraldır (ən az səhifə), OR sorğusu genişləndirir (ən çox səhifə). Deməli, artan sıra: Python AND Alqoritm ≤ Python ≤ Python OR Alqoritm, yəni 3, 1, 2."},{"q":"Həcmi 6 Mbayt olan fayl 2²⁰ bit/san sürətli kanalla ötürülür. Ötürülmə neçə saniyə çəkər?","o":["6 saniyə","12 saniyə","24 saniyə","48 saniyə","96 saniyə"],"a":3,"e":"6 Mbayt = 6 · 2²⁰ bayt = 6 · 2²³ bit. Zaman: 6 · 2²³ / 2²⁰ = 6 · 8 = 48 saniyə."},{"q":"Həcmi 40 Mbayt olan fayl arxivləşdirilərək 2 dəfə kiçildi və 2²¹ bit/san sürətli kanalla ötürüldü. Ötürülmə neçə saniyə çəkər?","o":["20 saniyə","40 saniyə","80 saniyə","160 saniyə","320 saniyə"],"a":2,"e":"Arxivdən sonra həcm 20 Mbayt = 20 · 2²³ bit olur. Zaman: 20 · 2²³ / 2²¹ = 20 · 4 = 80 saniyə."},{"q":"Modem 2¹² bit/san sürətlə məlumat ötürür. Mətn 16 simvollu əlifba ilə yazılıb. 40 saniyədə neçə simvol ötürülər?","o":["5120","10240","40960","81920","163840"],"a":2,"e":"16 = 2⁴ olduğundan hər simvol 4 bit tutur. 40 saniyədə 40 · 4096 = 163840 bit ötürülür. Simvolların sayı: 163840 / 4 = 40960."},{"q":"\"https://iboartclub.az/python/dim.html\" ünvanında domen adı hansıdır?","o":["https","python","dim.html","az","iboartclub.az"],"a":4,"e":"Ünvan protokoldan (https), domen adından (iboartclub.az), qovluqdan (python) və fayl adından (dim.html) ibarətdir."},{"q":"\"https://iboartclub.az/python/dim.html\" ünvanında fayl adı hansıdır?","o":["python","iboartclub.az","dim.html","https","python/dim"],"a":2,"e":"Ünvanın sonundakı hissə fayl adıdır: dim.html. Ondan əvvəl qovluq (python), domen (iboartclub.az) və protokol (https) gəlir."},{"q":"dilek@ibo.az elektron poçt ünvanında istifadəçi adı hansıdır?","o":["dilek","ibo.az","@ibo","az","ibo"],"a":0,"e":"@ işarəsindən əvvəlki hissə istifadəçi adıdır (dilek), sonrakı hissə isə poçt serverinin domenidir (ibo.az)."},{"q":"Veb-səhifələrin brauzerə ötürülməsi üçün hansı protokoldan istifadə olunur?","o":["FTP","SMTP","POP3","HTTP","DNS"],"a":3,"e":"HTTP (və onun təhlükəsiz variantı HTTPS) veb-səhifələrin ötürülməsi protokoludur. FTP fayl ötürür, SMTP poçt göndərir, POP3 poçt qəbul edir, DNS isə domen adını IP-ünvana çevirir."},{"q":"Fayl ötürmə protokolu hansıdır?","o":["HTTP","FTP","SMTP","DNS","POP3"],"a":1,"e":"FTP (File Transfer Protocol) kompüterlər arasında fayl ötürmək üçündür."},{"q":"Domen adını IP-ünvana çevirən xidmət hansıdır?","o":["DNS","FTP","HTTP","SMTP","URL"],"a":0,"e":"DNS (Domain Name System) insanın oxuya biləcəyi domen adını kompüterin başa düşdüyü IP-ünvana çevirir."},{"q":"Domen adının sonundakı \".gov\" hissəsi hansı təşkilat növünü göstərir?","o":["Təhsil müəssisələri","Kommersiya təşkilatları","Qeyri-hökumət təşkilatları","Dövlət qurumları","Şəbəkə provayderləri"],"a":3,"e":".gov dövlət qurumlarının domenidir. .edu təhsil, .com kommersiya, .org isə qeyri-kommersiya təşkilatları üçündür."},{"q":"Kanalın sürəti 2¹⁰ bit/san-dir. 64 Kbayt informasiya neçə saniyəyə ötürülər?","o":["64 saniyə","128 saniyə","256 saniyə","512 saniyə","1024 saniyə"],"a":3,"e":"64 Kbayt = 64 · 2¹⁰ bayt = 2⁶ · 2¹⁰ · 2³ bit = 2¹⁹ bit. Zaman: 2¹⁹ / 2¹⁰ = 2⁹ = 512 saniyə."}],[{"q":"Mətni qalın şriftlə göstərmək üçün hansı HTML teqindən istifadə olunur?","o":["<i>","<b>","<u>","<br>","<hr>"],"a":1,"e":"<b> mətni qalın, <i> maili, <u> isə altından xətt çəkilmiş göstərir. <br> sətir keçidi, <hr> üfüqi xəttdir."},{"q":"HTML-kod: <ol><li>Alma</li><li>Armud</li></ol><ul><li>Gilas</li><li>Heyva</li><li>Nar</li></ul>. Brauzerdə nömrələnmiş siyahı neçə sətirdən ibarət olacaq?","o":["1","2","3","4","5"],"a":1,"e":"<ol> nömrələnmiş siyahıdır və 2 elementi (Alma, Armud) var. <ul> işarələnmiş siyahıdır, 3 sətir göstərir."},{"q":"HTML cədvəlində yeni sətir yaratmaq üçün hansı teq istifadə olunur?","o":["<td>","<th>","<table>","<tr>","<li>"],"a":3,"e":"<tr> cədvəl sətridir. <td> adi xana, <th> başlıq xanası, <table> isə bütün cədvəldir."},{"q":"foto.jpg şəklini veb-səhifəyə əlavə etmək üçün hansı yazılış düzgündür?","o":["<img src=\"foto.jpg\">","<a src=\"foto.jpg\">","<image href=\"foto.jpg\">","<img link=\"foto.jpg\">","<pic src=\"foto.jpg\">"],"a":0,"e":"Şəkil <img> teqi və src atributu ilə əlavə olunur. Fayl adı src atributunun qiyməti kimi yazılır."},{"q":"<p><i>Python</i> və <b>HTML</b></p> kodu brauzerdə necə görünəcək?","o":["Python (qalın) və HTML (maili)","Python (altından xətt) və HTML (qalın)","Python (maili) və HTML (qalın)","Python və HTML (hər ikisi qalın)","Python və HTML (hər ikisi maili)"],"a":2,"e":"<i> teqi içindəki mətni maili, <b> teqi isə qalın göstərir. Deməli, Python maili, HTML qalın olacaq."}]];
+const BOLCNT=[5, 23, 26, 5, 5, 5, 5, 5, 5, 21, 31, 23, 5];
+const BOLX={acc:'load',admin:false,qs:{},cnt:BOLCNT};
+window.BOLX=BOLX;
 (function(){
   var L=document.getElementById('bol-list'),Q=document.getElementById('bol-quiz');
-  var HID=['bol-bk','bol-h2','bol-intro','bol-n2'];
+  var HID=['bol-bk','bol-h2','bol-intro','bol-n2','bol-adm'];
   function show(quiz){
     L.hidden=quiz;Q.hidden=!quiz;
     HID.forEach(function(id){document.getElementById(id).hidden=quiz});
@@ -6611,11 +6636,11 @@ const BOLSUAL=[[{"q":"Aşağıdakılardan hansı informasiyanın xassəsi deyil?
   function list(){
     show(false);
     L.innerHTML=BOLMELER.map(function(b,i){
-      var best=lsg(i),n=BOLSUAL[i].length,h='#movzular?b='+(i+1);
-      return '<div class="bol-c" data-b="'+(i+1)+'"><div class="bol-h"><span class="bol-k">'+(i+1)+'</span><h3><a href="'+h+'">'+esc(b.t)+'</a></h3></div>'+
+      var best=lsg(i),n=BOLCNT[i],ok=BOLX.acc==='ok',h='#movzular?b='+(i+1);
+      return '<div class="bol-c" data-b="'+(i+1)+'"><div class="bol-h"><span class="bol-k">'+(i+1)+'</span><h3>'+(ok?'<a href="'+h+'">'+esc(b.t)+'</a>':esc(b.t))+'</h3></div>'+
         (b.s.length?'<ul class="bol-s">'+b.s.map(function(x){return '<li>'+esc(x[0])+' <span class="muted">· səh. '+x[1]+'</span></li>'}).join('')+'</ul>':'')+
         '<p class="muted bol-p">Test toplusu, səh. '+b.p+'</p>'+
-        '<div class="bol-t"><a class="submit-btn" href="'+h+'">📝 '+n+' test həll et</a>'+(best!==null?'<span class="bol-b">Ən yaxşı nəticə: <b>'+(+best)+'/'+n+'</b></span>':'')+'</div></div>';
+        (ok?'<div class="bol-t"><a class="submit-btn" href="'+h+'">📝 '+n+' test həll et</a>'+(best!==null?'<span class="bol-b">Ən yaxşı nəticə: <b>'+(+best)+'/'+n+'</b></span>':'')+'</div>':'<div class="bol-t"><span class="bol-lk">🔒 '+n+' test sualı · yalnız qrup üzvləri üçün</span></div>')+'</div>';
     }).join('');
   }
   function tbl(t){
@@ -6623,7 +6648,7 @@ const BOLSUAL=[[{"q":"Aşağıdakılardan hansı informasiyanın xassəsi deyil?
   }
   function quiz(i){
     show(true);
-    var b=BOLMELER[i],qs=BOLSUAL[i],LT='ABCDE';
+    var b=BOLMELER[i],qs=BOLX.qs[i],LT='ABCDE';
     var h='<a class="back-link" href="#movzular">← DİM Qəbul proqramı</a><h3 class="bq-h"><span class="bol-k">'+(i+1)+'</span>'+esc(b.t)+'</h3>'+
       '<p class="muted">Test toplusunun səh. '+b.p+' və sonrakı səhifələrindəki mövzulara uyğun '+qs.length+' sual hazırlanıb. Hər sualın 5 variantı var, yalnız biri düzgündür.</p><ol class="bq">';
     qs.forEach(function(q,k){
@@ -6663,11 +6688,44 @@ const BOLSUAL=[[{"q":"Aşağıdakılardan hansı informasiyanın xassəsi deyil?
   L.addEventListener('click',function(e){
     if(e.target.closest('a'))return;
     var c=e.target.closest('.bol-c');
-    if(c)location.hash='#movzular?b='+c.getAttribute('data-b');
+    if(!c)return;
+    if(BOLX.acc!=='ok'){var g=document.getElementById('bol-gate');if(g)g.scrollIntoView({block:'center'});return}
+    location.hash='#movzular?b='+c.getAttribute('data-b');
   });
+  var GM={
+    guest:'Test suallarını görmək və həll etmək üçün <a href="#kabinet">hesabınıza daxil olun</a>, sonra «<a href="#matpay">Material paylaşımı</a>» bölməsində müəllimin verdiyi qrup kodunu yazıb qrupa qoşulun.',
+    nomem:'Siz hələ heç bir qrupa qoşulmamısınız. Test suallarını görmək və həll etmək üçün «<a href="#matpay">Material paylaşımı</a>» bölməsində müəllimin verdiyi qrup kodunu yazın.',
+    ban:'Bu hesabın qrup materiallarına girişi məhdudlaşdırılıb.',
+    err:'Giriş hüququ yoxlanılmadı. İnterneti yoxlayıb səhifəni yeniləyin.',
+    load:'Giriş hüququ yoxlanılır…'
+  };
+  function gate(){
+    var g=document.getElementById('bol-gate');
+    if(!g)return;
+    var a=BOLX.acc;
+    if(a==='ok'){g.hidden=true;g.innerHTML='';return}
+    g.hidden=false;
+    g.innerHTML='<b>🔒 Suallar yalnız qrup üzvləri üçündür.</b> Bölmələrin adlarını və hər bölmədəki sualların sayını hamı görə bilər, suallar isə yalnız müəllimin qrup kodu ilə qrupa qoşulanlara açılır.<br>'+(GM[a]||GM.guest);
+  }
+  setTimeout(function(){if(BOLX.acc==='load'){BOLX.acc='err';window.bolPaint()}},15000);
   window.bolPaint=function(){
     var m=/^#movzular\?b=(\d+)/.exec(location.hash||''),n=m?+m[1]:0;
-    if(n>=1&&n<=BOLMELER.length)quiz(n-1);else list();
+    gate();
+    if(n>=1&&n<=BOLMELER.length&&BOLX.acc==='ok'){
+      if(BOLX.qs[n-1])return quiz(n-1);
+      show(true);
+      Q.innerHTML='<a class="back-link" href="#movzular">← DİM Qəbul proqramı</a><p class="muted" id="bol-ld">Suallar yüklənir…</p>';
+      BOLX.fetch(n-1).then(function(s){
+        var m2=/^#movzular\?b=(\d+)/.exec(location.hash||'');
+        if(!m2||+m2[1]!==n)return;
+        if(s==='ok')return quiz(n-1);
+        var ld=document.getElementById('bol-ld');
+        if(ld)ld.textContent=s==='none'?'Bu bölmənin sualları hələ bazaya yüklənməyib. Müəllim «Sualları yüklə» düyməsi ilə yükləməlidir.':s==='denied'?'Suallara giriş icazəsi yoxdur. Qrupa qoşulduğunuzdan əmin olun və səhifəni yeniləyin.':'Suallar yüklənmədi. İnterneti yoxlayıb yenidən cəhd edin.';
+      });
+      return;
+    }
+    if(n>=1&&BOLX.acc==='load'){show(true);Q.innerHTML='<p class="muted">Yoxlanılır…</p>';return}
+    list();
   };
   window.bolPaint();
 })();
@@ -6946,7 +7004,7 @@ const MEZUN_SAYI='100+';
    SH_PAGES: bu səhifələrin yuxarısında "Linki paylaş" düyməsi görünür (yeni səhifə əlavə olunsa, adını bura yazın).
    Kartlardakı düymə data-sh="səhifə?açar=dəyər" ilə işləyir: xəbər və elan (k=), olimpiada (o=).
    Telefonda düymə paylaşma pəncərəsini (WhatsApp, Telegram və s.), kompüterdə linki kopyalayır. */
-var SH_PAGES=['meseleler','progyaris','battle','sinaq','calc','calc-bal','calc-base','python','sxem','results','alumni','teachers','materials','elan','news','about','yaris','olimp','lqt','msi'];
+var SH_PAGES=['meseleler','progyaris','battle','sinaq','calc','calc-bal','calc-base','python','sxem','results','alumni','teachers','materials','matpay','elan','news','about','yaris','olimp','lqt','msi'];
 (function(){
   function baseUrl(){return location.origin+location.pathname}
   function mark(b,txt){
@@ -7063,7 +7121,7 @@ if(!FB.apiKey){
 
   /* ===== SAYT STATİSTİKASI (#stat): ziyarət qeydi + admin səhifəsi ===== */
   $('st-gate').hidden=false;
-  const NAMES={lqt:'LQT nəticələri',msi:'MSİ nəticələri',hazirliq:'İnformatika hazırlığı',elan:'Elanlar',news:'Xəbərlər',results:'Sınaq imtahan nəticələri',alumni:'Qəbul imtahan nəticələri',teachers:'Müəllimlər',sinaq:'Sınaq əldə et',movzular:'DİM Qəbul proqramı',yaris:'Onlayn yarış',meseleler:'Python və blok sxem məsələləri',progyaris:'Python və blok sxem yarışı',battle:'Python Battle',kabinet:'Kabinet',calc:'Alətlər','calc-bal':'Bal hesablama','calc-base':'Say sistemləri',python:'Python redaktoru',sxem:'Blok sxem',materials:'Materiallar',about:'Haqqımızda'};
+  const NAMES={lqt:'LQT nəticələri',msi:'MSİ nəticələri',hazirliq:'İnformatika hazırlığı',elan:'Elanlar',news:'Xəbərlər',results:'Sınaq imtahan nəticələri',alumni:'Qəbul imtahan nəticələri',teachers:'Müəllimlər',sinaq:'Sınaq əldə et',movzular:'DİM Qəbul proqramı',yaris:'Onlayn yarış',meseleler:'Python və blok sxem məsələləri',progyaris:'Python və blok sxem yarışı',battle:'Python Battle',kabinet:'Kabinet',calc:'Alətlər','calc-bal':'Bal hesablama','calc-base':'Say sistemləri',python:'Python redaktoru',sxem:'Blok sxem',materials:'Sosial şəbəkə paylaşımları',matpay:'Material paylaşımı',movzular:'DİM Qəbul proqramı',about:'Haqqımızda'};
   const rid=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,x=>(x%36).toString(36)).join('')};
   const here=()=>{const r=location.hash.slice(1).split('?')[0];return ROUTES.indexOf(r)<0?'hazirliq':r};
   /* QADAĞA: bans/{uid} sənədində a = ümumi, y = yarış, s = sınaq, m = qrup materialları (köhnə sənədlərdə a yoxdursa ümumi sayılır) */
@@ -10568,7 +10626,7 @@ if(!FB.apiKey){
   function mzDrawList(){
     mzTabs('list');
     const kd=MZ.kd,ps=MZ.list.filter(p=>mzKd(p)===kd);
-    let h=mzPremBanner();
+    let h=mzPremBanner(kd);
     if(MZ.u&&!MZ.adm){
       const o=mzOwn(kd);
       h+='<div class="mz-me">Salam, <b>'+mzE(MZ.un||'şagird')+'</b>. Balınız: <b>'+o.p+'</b> · Həll etdiyiniz məsələ: <b>'+o.sv+'</b> / '+ps.length+' · Cəhdlərinizin sayı: <b>'+o.sb+'</b> <small class="muted">(cəhd sayını yalnız siz və müəllim görürsünüz)</small></div>';
@@ -10590,7 +10648,7 @@ if(!FB.apiKey){
       let sh=ps.filter(p=>!MZ.lv||mzLv(p)===MZ.lv);
       if(MZ.ho&&MZ.u&&!MZ.adm)sh=sh.filter(p=>!(mzMn()[p.id]||{}).ok);
       if(!sh.length)h+='<p class="muted">'+(MZ.ho?'Bu bölmədə həll etmədiyiniz məsələ qalmayıb. Əla!':'Bu səviyyədə məsələ yoxdur.')+'</p>';
-      else h+='<div class="mz-grid">'+sh.map(p=>'<a class="card mz-c" href="#meseleler?p='+ea(p.id)+'"><div class="mz-no">'+idx.get(p.id)+'</div><div class="mz-cb"><h3>'+mzE(p.t)+(MZ.adm&&!p.v?' <small class="muted">(gizli)</small>':'')+'</h3><div class="mz-chips"><span class="mz-chip">'+(p.pt|0)+' bal</span>'+(mzLv(p)?'<span class="mz-chip n">'+MZ_LVN[mzLv(p)]+'</span>':'')+mzStatus(p)+'</div></div></a>').join('')+'</div>';
+      else h+='<div class="mz-grid">'+sh.map(p=>'<a class="card mz-c" href="#meseleler?p='+ea(p.id)+'"><div class="mz-no">'+idx.get(p.id)+'</div><div class="mz-cb"><h3>'+(mzPremGate(p)?'🔒 Məsələ № '+idx.get(p.id)+' <small class="muted">(Premium)</small>':mzE(p.t))+(MZ.adm&&!p.v?' <small class="muted">(gizli)</small>':'')+'</h3><div class="mz-chips"><span class="mz-chip">'+(p.pt|0)+' bal</span>'+(mzLv(p)?'<span class="mz-chip n">'+MZ_LVN[mzLv(p)]+'</span>':'')+mzStatus(p)+'</div></div></a>').join('')+'</div>';
       h+='<p class="muted mz-note">Məsələlər sadədən çətinə doğru düzülüb. Yeni məsələ əlavə olunanda siyahı bir neçə dəqiqəyə yenilənir. <button type="button" class="st-btn" data-a="mref">Siyahını indi yenilə</button></p>';
     }
     $('mz-body').innerHTML=h;
@@ -10602,6 +10660,7 @@ if(!FB.apiKey){
     if(dock)MZ.kd=kd;
     else if(cx)kyTabs('l');else{MZ.kd=kd;mzTabs('list')}
     MZ.cur=p;MZ.pc=0;MZ.tc=0;MZ.sx=0;MZ.t0=0;
+    if(!cx&&mzPremGate(p)){mzPremLockDraw(p,kd,dock);return}
     const ex=p.ex||[],yt=mzYt(p.yt),back=cx?'#progyaris?c='+ea(cx.id):mzUrl({});
     MZ.ret=dock?null:{h:cx?'#progyaris?c='+ea(cx.id)+'&p='+ea(p.id):'#meseleler?p='+ea(p.id),t:p.t};
     const hd=(dock?'':'<h3 class="mz-t">'+mzE(p.t)+'</h3>')+'<div class="mz-chips" id="mz-pch">'+mzPch(p,kd)+'</div>';
@@ -10627,7 +10686,7 @@ if(!FB.apiKey){
     if(cx&&MZ.u&&!MZ.adm&&kyPh(cx)==='over')h+='<p class="err mz-gate">Yarış bitib, nəticə göndərmək olmur. Kodu yenə də yoxlaya bilərsiniz.</p>';
     const m=mzMn()[p.id];
     if(m&&m.ok&&!MZ.adm)h+='<p class="ok mz-gate">Bu məsələ həll olunub. Yenidən göndərmək yalnız yoxlama üçündür, bal və cəhd sayı dəyişmir.</p>';
-    if(!cx)h+=mzPremBanner();
+    if(!cx&&!dock)h+=mzPremBanner(kd);
     if(sx)h+='<div class="sxp-get"><button class="submit-btn" type="button" data-a="sx">⬇ Blok sxemdən götür</button>'+(dock?'<button class="st-btn sxp-jump" type="button" data-a="sxup">↑ Sxemə qayıt</button>':'<a class="st-btn" href="#sxem">Blok sxemi aç</a>')+'</div><p class="muted mz-note">Yalnız sxemdən gələn Python kodu yoxlanılır, pəncərəyə əl ilə yazmaq olmur.</p>';
     h+='<div class="mz-ed"><textarea id="mz-code" class="mz-code" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="20000" aria-label="'+(sx?'Blok sxemin Python kodu':'Python kodu')+'"'+(sx?' readonly':'')+' placeholder="'+(sx?'Blok sxemi qurub «Blok sxemdən götür» düyməsinə basın':'Kodunuzu bura yazın')+'"></textarea><div class="mz-hl" id="mz-hl" aria-hidden="true"></div></div><p class="err mz-er" id="mz-er" role="status" hidden></p>';
     const bTry=ex.length?'<button class="st-btn" type="button" data-a="try">Nümunələri yoxla</button>':'',bSub='<button class="submit-btn" type="button" id="mz-sub" data-a="sub">Göndər və yoxla</button>',bClr='<button class="st-btn" type="button" data-a="clr">Təmizlə</button>';
@@ -10637,6 +10696,7 @@ if(!FB.apiKey){
     h+=sx?'<p class="muted mz-note">Yoxlama çıxışı olduğu kimi müqayisə edir, ona görə sxemdəki «Daxil et» blokuna izahat mətni yazmayın.</p>':'<p class="muted mz-note">Kodu sınamaq üçün yuxarıdakı xanadan və ya <a href="#python">Python redaktorundan</a> istifadə edə bilərsiniz. Yoxlama çıxışı olduğu kimi müqayisə edir, ona görə input() içinə izahat mətni yazmayın.</p>';
     h+='<p id="mz-st" class="muted" role="status"></p><div id="mz-res"></div>';
     if(dock)h+='<details class="sxp-own"><summary>Öz girişinizlə sına</summary>'+own+'</details>';
+    if(!cx&&dock)h+=mzPremBanner(kd);
     if(!cx)h+=mzPromo();
     if(dock){
       const tp=$('sxp-top'),pn=$('sxp'),bk=$('sxp-bk');
@@ -10976,7 +11036,7 @@ if(!FB.apiKey){
     const p=MZ.cur,code=$('mz-code').value,b=$('mz-sub'),st=$('mz-st'),ts=p.ts||[];
     if(!code.trim()){st.textContent='Əvvəlcə kodu yazın.';return}
     if(!ts.length){st.textContent='Bu məsələ üçün test hazırlanmayıb.';return}
-    if(!MZ.cx&&mzPremGate(p)){st.textContent='Pulsuz limit dolub. Yeni həll göndərmək üçün Premium abunə lazımdır.';$('mz-res').innerHTML=mzPremBanner();return}
+    if(!MZ.cx&&mzPremGate(p)){st.textContent='Pulsuz limit dolub. Yeni həll göndərmək üçün Premium abunə lazımdır.';$('mz-res').innerHTML=mzPremBanner(mzKd(p));return}
     MZ.busy=true;b.disabled=true;$('mz-res').innerHTML='';
     let gr;
     try{gr=await mzGrade(p,code,false,(a,n)=>{st.textContent='Test '+a+' / '+n+' yoxlanır…'})}
@@ -11001,7 +11061,7 @@ if(!FB.apiKey){
     st.textContent='';
     if(res.saved&&$('mz-pch'))$('mz-pch').innerHTML=mzPch(p,MZ.cx?mzKd(MZ.cx):mzKd(p));
     $('mz-res').innerHTML=mzResHtml(res);
-    if(res.saved&&!MZ.cx){const pb=mzPremBanner();if(pb)$('mz-res').insertAdjacentHTML('beforeend',pb);mzPremToast()}
+    if(res.saved&&!MZ.cx){const pb=mzPremBanner(mzKd(p));if(pb)$('mz-res').insertAdjacentHTML('beforeend',pb);if(!mzPremToast(mzKd(p)))mzPremMile(mzKd(p))}
     $('mz-res').scrollIntoView({block:'nearest',behavior:'smooth'});
     MZ.busy=false;b.disabled=false;
   }
@@ -11346,7 +11406,7 @@ if(!FB.apiKey){
     const f=(n,u)=>n==null?'— '+u:n+' '+u;
     const dif=s7.p-sp.p;
     const cmp=(sp.p||s7.p)?(dif>0?'<span class="mz-up">▲ əvvəlki 7 gündən '+dif+' bal çox</span>':dif<0?'<span class="mz-dn">▼ əvvəlki 7 gündən '+(-dif)+' bal az</span>':'<span class="muted">əvvəlki 7 gün ilə eynidir</span>'):'';
-    let h='<h3 class="mz-h">Mənim nəticələrim · '+mzKN(kd)+'</h3>'+mzPremBanner();
+    let h='<h3 class="mz-h">Mənim nəticələrim · '+mzKN(kd)+'</h3>'+mzPremBanner(kd);
     if(!b||!(b.tot|0)){
       h+='<div class="mz-card"><div><b>Hələ bal qazanmamısınız.</b><p class="muted">Bu bölmədə məsələ həll etdikcə günlük fəaliyyətiniz, son 7 və 30 günün nəticəsi görünəcək.</p><a class="submit-btn" href="'+ea(mzUrl({}))+'">Məsələlərə keç</a></div></div>';
       h+=mzRozet(kd,b,bo);
@@ -13230,61 +13290,116 @@ if(!FB.apiKey){
       pr.ok=true;
     }catch(e){MZ.pr=pr;return}
     try{const s=await getDoc(doc(db,'premium',MZ.u.uid));pr.pm=s.exists()?s.data():null}catch(e){}
-    try{const s=await getDoc(doc(db,'prequests',MZ.u.uid));pr.rq=s.exists()}catch(e){}
+    try{const s=await getDoc(doc(db,'prequests',MZ.u.uid));pr.rq=s.exists();pr.rk=s.exists()&&s.data().k?String(s.data().k):''}catch(e){}
     MZ.pr=pr;
   }
-  function mzPS(){
+  const PM_DAT=['yanvara','fevrala','marta','aprelə','maya','iyuna','iyula','avqusta','sentyabra','oktyabra','noyabra','dekabra'];
+  const PM_ABL=['yanvardan','fevraldan','martdan','apreldən','maydan','iyundan','iyuldan','avqustdan','sentyabrdan','oktyabrdan','noyabrdan','dekabrdan'];
+  function pmPrice(c){
+    const d=/^\d{4}-\d{2}-\d{2}$/.test(String(c.dend||''))?c.dend:'2026-12-31',a=d.split('-').map(Number),y=a[0],m=a[1],dd=a[2];
+    const end=Date.UTC(y,m-1,dd+1,0,0,0)-4*36e5,nx=new Date(Date.UTC(y,m-1,dd+1));
+    const disc=String(c.price||'5 AZN'),reg=String(c.price2||'10 AZN'),why=c.dmsg===undefined?'Həmrəylik günü münasibətilə':String(c.dmsg||'');
+    const on=Date.now()<end,dl=dd+' '+PM_DAT[m-1],nl=nx.getUTCDate()+' '+PM_ABL[nx.getUTCMonth()];
+    return {on,now:on?disc:reg,disc,reg,
+      note:on?'<p class="mz-dsc"><b>Endirimli abunə: '+mzE(disc)+'</b> ('+(why?mzE(why)+', ':'')+dl+' qədər). '+nl+' etibarən Premium abunə <b>'+mzE(reg)+'</b> olacaq. Hər bölmə (Python və Blok sxem) üçün ayrıca.</p>'
+        :'<p class="mz-dsc">Premium abunə: <b>'+mzE(reg)+'</b> (hər bölmə üçün ayrıca).</p>'};
+  }
+  const pmVal=(d,kd)=>{
+    if(!d)return undefined;
+    const f=kd==='sx'?'sxu':'pyu';
+    if(typeof d.pyu==='number'||typeof d.sxu==='number')return typeof d[f]==='number'?d[f]:undefined;
+    return d.until===undefined?undefined:(+d.until||0);
+  };
+  const pmUntil=(d,kd)=>{const u=pmVal(d,kd);return u===undefined?{act:false,until:0}:{act:!u||u>Date.now(),until:u>0?u:0}};
+  function mzPS(kd){
+    kd=kd||MZ.kd||'py';
     const p=MZ.pr;
     if(!MZ.u||MZ.adm||!p||!p.ok)return {on:false};
-    const c=p.cfg||{},lim=(c.limit|0)>0?c.limit|0:300,sv=MZ.list.filter(q=>(MZ.mine[q.id]||{}).ok).length;
-    const pm=p.pm,until=pm&&+pm.until>0?+pm.until:0,act=!!pm&&(!until||until>Date.now());
-    return {on:c.on!==false,lim,sv,left:Math.max(0,lim-sv),act,until,rq:!!p.rq,price:String(c.price||'5 AZN'),info:String(c.info||'')};
+    const c=p.cfg||{},sx=kd==='sx',lim=sx?((c.slimit|0)>0?c.slimit|0:200):((c.limit|0)>0?c.limit|0:300);
+    const sv=MZ.list.filter(q=>mzKd(q)===kd&&(MZ.mine[q.id]||{}).ok).length,pr=pmPrice(c),u=pmUntil(p.pm,kd);
+    return {on:c.on!==false,kd,kn:mzKN(kd),lim,sv,left:Math.max(0,lim-sv),act:u.act,until:u.until,rq:!!p.rq,rk:String(p.rk||''),price:pr.now,note:pr.note,info:String(c.info||'')};
   }
-  const mzPremGate=p=>{const s=mzPS();return !!(s.on&&!s.act&&s.sv>=s.lim&&!((MZ.mine[p.id]||{}).ok))};
+  const mzPremGate=p=>{const s=mzPS(mzKd(p));return !!(s.on&&!s.act&&s.sv>=s.lim&&!((MZ.mine[p.id]||{}).ok))};
   function mzPremPay(s){
     const un=MZ.un?' İstifadəçi adım: @'+MZ.un+'.':'';
     let h='<p class="muted">'+mzE(PM_INFO)+'</p>'+(s.info?'<p class="muted">'+mzE(s.info)+'</p>':'');
-    h+='<div class="yq-act"><a class="wa-btn" target="_blank" rel="noopener" href="'+ea(wa('Salam, iboartclub saytında Premium abunə ('+s.price+') almaq istəyirəm.'+un))+'">WhatsApp-a yaz</a>';
-    if(s.rq)h+='</div><p class="ok">Sorğunuz göndərildi. Müəllim ödənişi təsdiq edəndən sonra Premium aktiv olacaq.</p><div class="yq-act"><button class="st-btn" type="button" data-a="prefresh">Vəziyyəti yenilə</button></div>';
-    else h+='<button class="submit-btn" type="button" data-a="premreq">Ödəniş etdim, təsdiq istə</button></div>';
+    h+='<div class="yq-act"><a class="wa-btn" target="_blank" rel="noopener" href="'+ea(wa('Salam, iboartclub saytında Premium abunə ('+s.kn+', '+s.price+') almaq istəyirəm.'+un))+'">WhatsApp-a yaz</a>';
+    if(s.rq)h+='</div><p class="ok">Sorğunuz göndərildi'+(s.rk?' ('+mzKN(s.rk)+')':'')+'. Müəllim ödənişi təsdiq edəndən sonra Premium aktiv olacaq.</p><div class="yq-act"><button class="st-btn" type="button" data-a="prefresh">Vəziyyəti yenilə</button></div>';
+    else h+='<button class="submit-btn" type="button" data-a="premreq" data-k="'+s.kd+'">Ödəniş etdim, təsdiq istə</button></div>';
     return h+'<p class="err" id="pm-msg" role="status"></p>';
   }
-  function mzPremBanner(){
-    const s=mzPS();
+  function mzPremBanner(kd){
+    const s=mzPS(kd);
     if(!s.on)return '';
     let h;
-    if(s.act)h='<div class="mz-pm ok"><b>⭐ Premium abunə aktivdir</b> · '+(s.until?pmDate(s.until)+' tarixinə qədər':'müddətsiz')+'. Həll etdiyiniz məsələ: <b>'+s.sv+'</b> (limit yoxdur).</div>';
+    if(s.act)h='<div class="mz-pm ok"><b>⭐ Premium abunə aktivdir ('+s.kn+')</b> · '+(s.until?pmDate(s.until)+' tarixinə qədər':'müddətsiz')+'. Həll etdiyiniz məsələ: <b>'+s.sv+'</b> (limit yoxdur).</div>';
     else{
       const pc=Math.min(100,Math.round(100*s.sv/s.lim)),bar='<div class="mz-pbar" aria-hidden="true"><i style="width:'+pc+'%"></i></div>';
-      if(s.sv>=s.lim)h='<div class="mz-pm bad"><h3>Pulsuz limit doldu</h3><p>Siz <b>'+s.sv+'</b> məsələ həll etmisiniz. Yeni məsələlərin həllini göndərmək üçün <b>Premium abunə</b> lazımdır: <b>'+mzE(s.price)+'</b>. Məsələlərə baxmaq, kodu işə salmaq və nümunələri yoxlamaq pulsuz qalır, əvvəl həll etdiyiniz məsələlərə də yenidən baxa bilərsiniz.</p>'+bar+mzPremPay(s)+'</div>';
-      else if(s.left<=30)h='<div class="mz-pm warn"><div><b>Diqqət:</b> pulsuz limitə <b>'+s.left+'</b> məsələ qalıb ('+s.sv+' / '+s.lim+'). Limit dolandan sonra yeni həll göndərmək üçün Premium abunə lazım olacaq: '+mzE(s.price)+'.</div>'+bar+'<details class="mz-pmd"><summary>Premium abunə necə alınır?</summary>'+mzPremPay(s)+'</details></div>';
-      else h='<div class="mz-pm"><div>Pulsuz limit: <b>'+s.sv+' / '+s.lim+'</b> həll olunmuş məsələ.</div>'+bar+'</div>';
+      if(s.sv>=s.lim)h='<div class="mz-pm bad"><h3>Pulsuz limit doldu ('+s.kn+')</h3><p class="mz-cg">🎉 <b>'+s.sv+' məsələ həll etdiniz, təbrik edirik!</b> Bu, çox yaxşı nəticədir.</p><p>Yeni '+s.kn+' məsələlərinin həllini göndərmək üçün (<b>'+azOrd(s.lim+1)+'</b> məsələdən başlayaraq) <b>Premium abunə</b> lazımdır. Bu məsələlərin şərti açılmır, siyahıda yalnız nömrələri görünür. Əvvəl həll etdiyiniz məsələlərə yenidən baxa bilərsiniz.</p>'+s.note+bar+mzPremPay(s)+'</div>';
+      else if(s.left<=30)h='<div class="mz-pm warn"><div><b>Diqqət:</b> pulsuz limitə <b>'+s.left+'</b> məsələ qalıb ('+s.sv+' / '+s.lim+', '+s.kn+'). Limit dolandan sonra yeni məsələlərin şərti açılmayacaq (yalnız nömrələri görünəcək) və Premium abunə lazım olacaq. Qalan məsələlərin hamısı pulsuzdur, onları həll edin!</div>'+s.note+bar+'<details class="mz-pmd"><summary>Premium abunə necə alınır?</summary>'+mzPremPay(s)+'</details></div>';
+      else h='<div class="mz-pm"><div>Pulsuz limit ('+s.kn+'): <b>'+s.sv+' / '+s.lim+'</b> həll olunmuş məsələ. '+(s.sv===0?'İlk məsələni həll edib başlayın!':pc<50?'Hər həll yeni bacarıqdır, belə davam edin!':'Yarıdan çoxunu keçmisiniz, əla gedirsiniz!')+'</div>'+bar+'</div>';
     }
     return '<div class="mz-pmw">'+h+'</div>';
+  }
+  function mzPremLockDraw(p,kd,dock){
+    const s=mzPS(kd),ps=MZ.list.filter(q=>mzKd(q)===kd),no=ps.findIndex(q=>q.id===p.id)+1,back=mzUrl({});
+    const chips='<div class="mz-chips"><span class="mz-chip">'+(p.pt|0)+' bal</span><span class="mz-chip n">'+mzKN(kd)+'</span>'+(mzLv(p)&&!p.cid?'<span class="mz-chip n">'+MZ_LVN[mzLv(p)]+'</span>':'')+'<span class="mz-chip y">🔒 Premium</span></div>';
+    const card='<div class="mz-pmw"><div class="mz-pm bad mz-lock"><h3>🔒 Bu məsələnin şərti Premium abunəçilər üçündür</h3><p>Siz <b>'+s.sv+'</b> '+s.kn+' məsələsi həll etmisiniz, pulsuz limit ('+s.lim+') doldu. Yeni məsələlərin şərti və həlli yalnız Premium abunəçilərə açılır. Əvvəl həll etdiyiniz məsələlər açıq qalır.</p>'+s.note+mzPremPay(s)+'</div></div>';
+    if(dock){
+      const tp=$('sxp-top'),pn=$('sxp'),bk=$('sxp-bk');
+      tp.innerHTML='';tp.hidden=true;
+      pn.innerHTML='<h3 class="mz-t">🔒 Məsələ № '+no+'</h3>'+chips+card;pn.hidden=false;
+      $('sxem').classList.add('sxp-on');
+      bk.href=back;bk.textContent='← Məsələlər';
+      $('sxp-h').textContent='Blok sxem məsələsi № '+no;
+    }else $('mz-body').innerHTML='<a class="back-link" href="'+back+'">← Məsələlər</a><h3 class="mz-t">🔒 Məsələ № '+no+'</h3>'+chips+card;
   }
   function mzPremRedraw(){
     const h=mzPremBanner();
     document.querySelectorAll('.mz-pmw').forEach(e=>{e.outerHTML=h||'<div class="mz-pmw"></div>'});
   }
-  function mzPremToast(){
-    const s=mzPS();
-    if(!s.on||s.act)return;
-    if(![30,20,10,5,3,2,1,0].includes(s.left)||MZ.pl===s.left)return;
-    MZ.pl=s.left;
+  function mzPremMile(kd){
+    try{
+      if(!MZ.u||MZ.adm)return;
+      kd=kd||MZ.kd||'py';
+      const sv=MZ.list.filter(q=>mzKd(q)===kd&&(MZ.mine[q.id]||{}).ok).length,s=mzPS(kd),key='iboMl_'+MZ.u.uid+'_'+kd;
+      if(![10,25,50,100,150,200,250].includes(sv)||(s.on&&!s.act&&sv>=s.lim))return;
+      if((+lsGet(key)||0)>=sv)return;
+      lsSet(key,String(sv));
+      let e=$('mz-mil');
+      if(!e){e=document.createElement('div');e.id='mz-mil';e.className='mz-mot mz-mil';e.setAttribute('role','status');document.body.appendChild(e)}
+      e.innerHTML='<div><b>🎉 '+sv+' məsələ həll etdiniz!</b><span>'+(s.on&&!s.act?'Pulsuz limitə '+s.left+' məsələ qalıb. Əla gedirsiniz, belə davam edin!':'Əla nəticədir, belə davam edin!')+'</span></div><button type="button" aria-label="Bağla">✕</button>';
+      e.hidden=false;
+      e.querySelector('button').onclick=()=>{e.hidden=true};
+      clearTimeout(MZ.mlt);
+      MZ.mlt=setTimeout(()=>{e.hidden=true},12000);
+    }catch(e){}
+  }
+  function mzPremToast(kd){
+    const s=mzPS(kd);
+    if(!s.on||s.act)return false;
+    if(![30,20,10,5,3,2,1,0].includes(s.left)||MZ.pl===s.kd+s.left)return false;
+    MZ.pl=s.kd+s.left;
     let e=$('mz-pmt');
     if(!e){e=document.createElement('div');e.id='mz-pmt';e.className='mz-mot mz-pmt';e.setAttribute('role','status');document.body.appendChild(e)}
-    e.innerHTML='<div><b>'+(s.left?'⚠️ Pulsuz limitə '+s.left+' məsələ qaldı':'🔒 Pulsuz limit doldu')+'</b><span>'+(s.left?'Limit dolandan sonra Premium abunə lazım olacaq ('+mzE(s.price)+').':'Yeni məsələlərin həlli üçün Premium abunə lazımdır ('+mzE(s.price)+').')+'</span></div><button type="button" aria-label="Bağla">✕</button>';
+    e.innerHTML='<div><b>'+(s.left?'⚠️ Pulsuz limitə '+s.left+' məsələ qaldı':'🔒 Pulsuz limit doldu')+'</b><span>'+s.kn+': '+(s.left?'Limit dolandan sonra Premium abunə lazım olacaq ('+mzE(s.price)+').':'Yeni məsələlərin həlli üçün Premium abunə lazımdır ('+mzE(s.price)+').')+'</span></div><button type="button" aria-label="Bağla">✕</button>';
     e.hidden=false;
     e.querySelector('button').onclick=()=>{e.hidden=true};
     clearTimeout(MZ.pmt);
     MZ.pmt=setTimeout(()=>{e.hidden=true},14000);
+    return true;
   }
   async function mzPremReq(b){
     if(!MZ.u||MZ.adm||!MZ.un)return;
     b.disabled=true;
+    const kd=b.dataset.k==='sx'?'sx':b.dataset.k==='py'?'py':(MZ.kd||'py');
     try{
-      await setDoc(doc(db,'prequests',MZ.u.uid),{uid:MZ.u.uid,un:MZ.un,t:serverTimestamp()});
-      MZ.pr.rq=true;
+      try{await setDoc(doc(db,'prequests',MZ.u.uid),{uid:MZ.u.uid,un:MZ.un,t:serverTimestamp(),k:kd})}
+      catch(e1){
+        if(!/permission/i.test(String(e1&&e1.code)))throw e1;
+        await setDoc(doc(db,'prequests',MZ.u.uid),{uid:MZ.u.uid,un:MZ.un,t:serverTimestamp()});
+      }
+      MZ.pr.rq=true;MZ.pr.rk=kd;
       mzPremRedraw();
     }catch(e){
       b.disabled=false;
@@ -13311,46 +13426,75 @@ if(!FB.apiKey){
       pm=p.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.un||'').localeCompare(String(b.un||'')));
     }catch(e){box.innerHTML='<p class="err">Premium məlumatı yüklənmədi. firestore.rules faylını yenilədiyinizi yoxlayın.</p>';return}
     const du=id=>'<select id="'+id+'" class="pm-du" aria-label="Müddət">'+PM_MONTHS.map(m=>'<option value="'+m[0]+'">'+m[1]+'</option>').join('')+'</select>';
-    let h='<p class="muted mz-note">Şagird 300 məsələ həll edəndən sonra yeni həll göndərmək üçün Premium lazım olur. Şagird ödəniş edib «Ödəniş etdim» düyməsini basanda sorğu burada görünür; müddəti seçib təsdiqləyin. Limit brauzerdə yoxlanılır.</p>';
-    h+='<div class="yq-row eq"><label class="sq-chk"><input type="checkbox" id="pm-on"'+(cfg.on===false?'':' checked')+'> Premium sistemi aktivdir</label><label>Pulsuz limit (məsələ sayı)<input type="number" id="pm-lim" min="1" max="5000" value="'+((cfg.limit|0)>0?cfg.limit|0:300)+'"></label></div>';
-    h+='<div class="yq-row eq"><label>Qiymət (yazı ilə)<input type="text" id="pm-pr" maxlength="40" value="'+ea(cfg.price||'5 AZN')+'"></label><label>Ödəniş haqqında əlavə mətn (istəyə görə)<input type="text" id="pm-info" maxlength="300" value="'+ea(cfg.info||'')+'"></label></div>';
+    const ks=(id,v)=>'<select id="'+id+'" class="pm-ks" aria-label="Bölmə">'+[['py','Python məsələləri'],['sx','Blok sxem məsələləri'],['both','Hər ikisi']].map(x=>'<option value="'+x[0]+'"'+(x[0]===v?' selected':'')+'>'+x[1]+'</option>').join('')+'</select>';
+    const pr=pmPrice(cfg);
+    let h='<p class="muted mz-note">Python üçün pulsuz limit 300, Blok sxem üçün 200 həll olunmuş məsələdir (aşağıdan dəyişmək olar). Limitdən sonra yeni məsələlərin şərti gizlənir (siyahıda yalnız nömrəsi görünür) və yeni həll göndərmək üçün həmin bölmə üzrə Premium lazım olur. Şagird ödəniş edib «Ödəniş etdim» düyməsini basanda sorğu burada görünür; bölməni və müddəti seçib giriş icazəsi verin. Limit brauzerdə yoxlanılır.</p>';
+    h+='<div class="yq-row eq"><label class="sq-chk"><input type="checkbox" id="pm-on"'+(cfg.on===false?'':' checked')+'> Premium sistemi aktivdir</label></div>';
+    h+='<div class="yq-row eq"><label>Python: pulsuz limit (məsələ sayı)<input type="number" id="pm-lim" min="1" max="5000" value="'+((cfg.limit|0)>0?cfg.limit|0:300)+'"></label><label>Blok sxem: pulsuz limit (məsələ sayı)<input type="number" id="pm-slim" min="1" max="5000" value="'+((cfg.slimit|0)>0?cfg.slimit|0:200)+'"></label></div>';
+    h+='<div class="yq-row eq"><label>Endirimli qiymət (yazı ilə)<input type="text" id="pm-pr" maxlength="40" value="'+ea(cfg.price||'5 AZN')+'"></label><label>Endirimin son günü<input type="date" id="pm-de" value="'+ea(/^\d{4}-\d{2}-\d{2}$/.test(String(cfg.dend||''))?cfg.dend:'2026-12-31')+'"></label></div>';
+    h+='<div class="yq-row eq"><label>Endirimdən sonrakı qiymət (avtomatik keçir)<input type="text" id="pm-pr2" maxlength="40" value="'+ea(cfg.price2||'10 AZN')+'"></label><label>Endirimin səbəbi (mətn, boş ola bilər)<input type="text" id="pm-dm" maxlength="80" value="'+ea(cfg.dmsg===undefined?'Həmrəylik günü münasibətilə':cfg.dmsg)+'"></label></div>';
+    h+='<div class="yq-row eq"><label>Ödəniş haqqında əlavə mətn (istəyə görə)<input type="text" id="pm-info" maxlength="300" value="'+ea(cfg.info||'')+'"></label></div>';
+    h+='<p class="muted mz-note">İndi şagirdlərə göstərilən qiymət: <b>'+mzE(pr.now)+'</b> ('+(pr.on?'endirim davam edir, sonra '+mzE(pr.reg):'endirim bitib')+'). Qiymət dəyişmə vaxtı Bakı vaxtı ilə son günün sonudur.</p>';
     h+='<div class="yq-act"><button class="st-btn" type="button" data-a="pmcfg">Ayarları saxla</button></div><p id="pm-cm" class="muted" role="status"></p>';
     h+='<h4 class="mz-h">Gözləyən sorğular ('+rq.length+')</h4>';
-    h+=rq.length?rq.map(r=>'<div class="yq-it"><div class="yq-b"><div class="yq-t">'+pmWho(r)+'</div><small class="muted">'+(r.t&&r.t.toMillis?mzDt(r.t.toMillis()):'')+'</small></div><div class="yq-a">'+du('pm-d-'+ea(r.id))+'<button class="st-btn" type="button" data-a="pmok" data-u="'+ea(r.id)+'" data-n="'+ea(r.un||'')+'">Təsdiqlə</button><button class="st-btn" type="button" data-a="pmno" data-u="'+ea(r.id)+'">Rədd et</button></div></div>').join(''):'<p class="muted">Gözləyən sorğu yoxdur.</p>';
+    h+=rq.length?rq.map(r=>'<div class="yq-it"><div class="yq-b"><div class="yq-t">'+pmWho(r)+'</div><small class="muted">'+(r.t&&r.t.toMillis?mzDt(r.t.toMillis()):'')+(r.k?' · istənilən bölmə: '+mzKN(r.k):'')+'</small></div><div class="yq-a">'+ks('pm-k-'+ea(r.id),r.k==='sx'?'sx':'py')+du('pm-d-'+ea(r.id))+'<button class="st-btn" type="button" data-a="pmok" data-u="'+ea(r.id)+'" data-n="'+ea(r.un||'')+'">Təsdiqlə, giriş icazəsi ver</button><button class="st-btn" type="button" data-a="pmno" data-u="'+ea(r.id)+'">Rədd et</button></div></div>').join(''):'<p class="muted">Gözləyən sorğu yoxdur.</p>';
     h+='<h4 class="mz-h">Premium istifadəçilər ('+pm.length+')</h4>';
-    h+=pm.length?pm.map(r=>{const u=+r.until>0?+r.until:0,on=!u||u>Date.now();return '<div class="yq-it"><div class="yq-b"><div class="yq-t">'+pmWho(r)+'</div><small class="'+(on?'ok':'err')+'">'+(u?(on?'Bitmə tarixi: ':'Müddəti bitib: ')+pmDate(u):'Müddətsiz')+'</small></div><div class="yq-a"><button class="st-btn" type="button" data-a="pmrm" data-u="'+ea(r.id)+'">Ləğv et</button></div></div>'}).join(''):'<p class="muted">Hələ Premium istifadəçi yoxdur.</p>';
-    h+='<h4 class="mz-h">Əl ilə Premium ver</h4><div class="yq-row eq"><label>İstifadəçi adı<input type="text" id="pm-un" maxlength="30" autocomplete="off" placeholder="məs. ali"></label><label>Müddət'+du('pm-dg')+'</label></div><div class="yq-act"><button class="st-btn" type="button" data-a="pmgv">Premium ver</button></div><p id="pm-gm" class="muted" role="status"></p>';
+    const st=(r,k)=>{const v=pmVal(r,k);if(v===undefined)return '';const on=!v||v>Date.now();return '<div class="yq-b"><small class="'+(on?'ok':'err')+'"><b>'+mzKN(k)+':</b> '+(v?(on?'bitmə tarixi ':'müddəti bitib: ')+pmDate(v):'müddətsiz')+'</small> <button class="st-btn" type="button" data-a="pmrm" data-u="'+ea(r.id)+'" data-k="'+k+'">Ləğv et</button></div>'};
+    h+=pm.length?pm.map(r=>'<div class="yq-it"><div class="yq-b"><div class="yq-t">'+pmWho(r)+'</div></div><div class="yq-a">'+st(r,'py')+st(r,'sx')+'</div></div>').join(''):'<p class="muted">Hələ Premium istifadəçi yoxdur.</p>';
+    h+='<h4 class="mz-h">Əl ilə Premium ver</h4><div class="yq-row eq"><label>İstifadəçi adı<input type="text" id="pm-un" maxlength="30" autocomplete="off" placeholder="məs. ali"></label><label>Bölmə'+ks('pm-kg','py')+'</label><label>Müddət'+du('pm-dg')+'</label></div><div class="yq-act"><button class="st-btn" type="button" data-a="pmgv">Premium ver</button></div><p id="pm-gm" class="muted" role="status"></p>';
     box.innerHTML=h;
   }
-  async function mzPremGrant(uid,un,months){
-    let until=0;
-    if(months>0){
-      let base=Date.now();
-      try{const s=await getDoc(doc(db,'premium',uid));if(s.exists()){const o=+s.data().until;if(o>base)base=o;else if(s.data().until===0)base=0}}catch(e){}
-      until=base?base+months*30*864e5:0;
-    }
+  const pmKs=v=>v==='both'?['py','sx']:v==='sx'?['sx']:['py'];
+  async function mzPremGrant(uid,un,months,kinds){
+    let o={};
+    try{const s=await getDoc(doc(db,'premium',uid));if(s.exists())o=s.data()}catch(e){}
+    const n={uid,un:un||o.un||'',t:serverTimestamp()};
+    ['py','sx'].forEach(k=>{
+      const cur=pmVal(o,k),f=k+'u';
+      if((kinds||['py']).includes(k)){
+        let u=0;
+        if(months>0){
+          let base=Date.now();
+          if(cur===0)base=0;else if(cur>base)base=cur;
+          u=base?base+months*30*864e5:0;
+        }
+        n[f]=u;
+      }else if(cur!==undefined)n[f]=cur;
+    });
     const wb=writeBatch(db);
-    wb.set(doc(db,'premium',uid),{uid,un:un||'',until,t:serverTimestamp()});
+    wb.set(doc(db,'premium',uid),n);
     wb.delete(doc(db,'prequests',uid));
+    await wb.commit();
+  }
+  async function mzPremRevoke(uid,kd){
+    let o={};
+    try{const s=await getDoc(doc(db,'premium',uid));if(s.exists())o=s.data()}catch(e){}
+    const n={uid,un:o.un||'',t:serverTimestamp()};
+    ['py','sx'].forEach(k=>{const cur=pmVal(o,k);if(k!==kd&&cur!==undefined)n[k+'u']=cur});
+    const wb=writeBatch(db);
+    if(typeof n.pyu!=='number'&&typeof n.sxu!=='number')wb.delete(doc(db,'premium',uid));else wb.set(doc(db,'premium',uid),n);
     await wb.commit();
   }
   async function mzPremAdminClick(a,b,two){
     const m=t=>{const e=$('pm-cm');if(e)e.textContent=t};
     if(a==='pmcfg'){
       const lim=parseInt($('pm-lim').value,10);
-      if(!(lim>=1&&lim<=5000))return m('Limit 1 ilə 5000 arasında olmalıdır.');
+      const slim=parseInt($('pm-slim').value,10),de=$('pm-de').value;
+      if(!(lim>=1&&lim<=5000&&slim>=1&&slim<=5000))return m('Limit 1 ilə 5000 arasında olmalıdır.');
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(de))return m('Endirimin son gününü seçin.');
       b.disabled=true;
       try{
-        await setDoc(doc(db,'pcfg','main'),{on:$('pm-on').checked,limit:lim,price:$('pm-pr').value.trim().slice(0,40)||'5 AZN',info:$('pm-info').value.trim().slice(0,300),t:serverTimestamp()});
+        await setDoc(doc(db,'pcfg','main'),{on:$('pm-on').checked,limit:lim,slimit:slim,price:$('pm-pr').value.trim().slice(0,40)||'5 AZN',dend:de,price2:$('pm-pr2').value.trim().slice(0,40)||'10 AZN',dmsg:$('pm-dm').value.trim().slice(0,80),info:$('pm-info').value.trim().slice(0,300),t:serverTimestamp()});
         m('Saxlanıldı.');
+        await mzPremAdmin();
       }catch(e){m(saWhy(e,'Saxlanmadı'))}
       b.disabled=false;
       return;
     }
     if(a==='pmok'){
-      const uid=b.dataset.u,sel=document.getElementById('pm-d-'+uid),mo=sel?parseInt(sel.value,10)||0:1;
+      const uid=b.dataset.u,sel=document.getElementById('pm-d-'+uid),mo=sel?parseInt(sel.value,10)||0:1,ksel=document.getElementById('pm-k-'+uid);
       b.disabled=true;
-      try{await mzPremGrant(uid,b.dataset.n,mo);await mzPremAdmin()}catch(e){b.disabled=false;const c=$('pm-cm');if(c)c.textContent=saWhy(e,'Təsdiq alınmadı')}
+      try{await mzPremGrant(uid,b.dataset.n,mo,pmKs(ksel?ksel.value:'py'));await mzPremAdmin()}catch(e){b.disabled=false;const c=$('pm-cm');if(c)c.textContent=saWhy(e,'Təsdiq alınmadı')}
       return;
     }
     if(a==='pmno'){
@@ -13362,7 +13506,7 @@ if(!FB.apiKey){
     if(a==='pmrm'){
       if(two('Ləğv et'))return;
       b.disabled=true;
-      try{const wb=writeBatch(db);wb.delete(doc(db,'premium',b.dataset.u));await wb.commit();await mzPremAdmin()}catch(e){b.disabled=false}
+      try{await mzPremRevoke(b.dataset.u,b.dataset.k==='sx'?'sx':'py');await mzPremAdmin()}catch(e){b.disabled=false}
       return;
     }
     if(a==='pmgv'){
@@ -13372,12 +13516,126 @@ if(!FB.apiKey){
       try{
         const s=await getDoc(doc(db,'usernames',un));
         if(!s.exists()){g.textContent='Belə istifadəçi tapılmadı.';b.disabled=false;return}
-        await mzPremGrant(s.data().uid,un,mo);
+        await mzPremGrant(s.data().uid,un,mo,pmKs($('pm-kg').value));
         await mzPremAdmin();
         const g2=$('pm-gm');if(g2)g2.textContent='Premium verildi: @'+un;
       }catch(e){g.textContent=saWhy(e,'Alınmadı');b.disabled=false}
     }
   }
+/* ===== DİM TEST SUALLARI: yalnız qrup kodu ilə qoşulanlar =====
+   bolq/b01…b13 = bölmənin sualları (yalnız qrup üzvü və admin oxuyur); bolacc/{uid} = üzvün giriş qeydi (qaydalar üzvlüyü yoxlayır).
+   Bölmə adları və sual sayları səhifədədir (hamıya açıqdır), sualların özü saytın kodunda yoxdur. */
+(function(){
+  const X=window.BOLX;
+  if(!X)return;
+  const key=i=>'b'+String(i+1).padStart(2,'0');
+  const paint=()=>{if(here()==='movzular'&&window.bolPaint)window.bolPaint()};
+  let seq=0;
+  async function check(u){
+    const my=++seq;
+    let r='guest',adm=false;
+    if(u){
+      try{
+        if((await getDoc(doc(db,'admins',u.uid))).exists()){r='ok';adm=true}
+        else{
+          await banLoad(u);
+          if(banHit(BAN,'m'))r='ban';
+          else{
+            const s=await getDocs(query(collection(db,'gmembers'),where('uid','==',u.uid)));
+            const gs=s.docs.map(d=>d.data().g);
+            if(!gs.length)r='nomem';
+            else{
+              let cur='';
+              try{const a=await getDoc(doc(db,'bolacc',u.uid));if(a.exists())cur=a.data().g}catch(e){}
+              if(gs.indexOf(cur)<0)await setDoc(doc(db,'bolacc',u.uid),{g:gs[0],t:serverTimestamp()});
+              r='ok';
+            }
+          }
+        }
+      }catch(e){r='err'}
+    }
+    if(my!==seq)return;
+    X.acc=r;
+    X.admin=adm;
+    if(r!=='ok')X.qs={};
+  }
+  X.fetch=async function(i){
+    if(X.qs[i])return 'ok';
+    try{
+      const r=await getDoc(doc(db,'bolq',key(i)));
+      if(!r.exists())return 'none';
+      const qs=JSON.parse(r.data().j);
+      if(!Array.isArray(qs)||!qs.length)return 'none';
+      X.qs[i]=qs;
+      return 'ok';
+    }catch(e){return String(e&&e.code).indexOf('permission')>=0?'denied':'err'}
+  };
+  const strs=(a,n,m)=>Array.isArray(a)&&a.length===n&&a.every(x=>typeof x==='string'&&x.length<=m);
+  function qOk(q){
+    if(!q||typeof q.q!=='string'||!q.q||q.q.length>1500)return false;
+    if(!strs(q.o,5,300)||!Number.isInteger(q.a)||q.a<0||q.a>4)return false;
+    if(typeof q.e!=='string'||q.e.length>1500)return false;
+    if(q.c!==undefined&&(typeof q.c!=='string'||q.c.length>3000))return false;
+    if(q.t!==undefined&&!(Array.isArray(q.t)&&q.t.length<=40&&q.t.every(r=>Array.isArray(r)&&r.length<=12&&r.every(c=>typeof c==='string'&&c.length<=200))))return false;
+    return true;
+  }
+  async function status(){
+    const e=$('bol-as');
+    if(!e)return;
+    try{
+      const s=await getDocs(collection(db,'bolq'));
+      let n=0,c=0;
+      s.docs.forEach(d=>{n++;c+=+d.data().c||0});
+      e.textContent=n?'Bazada: '+n+' / '+X.cnt.length+' bölmə, cəmi '+c+' sual.':'Bazada hələ sual yoxdur. dim_suallar.json faylını seçib yükləyin.';
+      e.className=n===X.cnt.length?'ok':'muted';
+    }catch(err){e.textContent='Baza yoxlanılmadı. firestore.rules faylını Firebase-də yenidən Publish edin.';e.className='err'}
+  }
+  async function upload(){
+    const f=$('bol-f').files[0],m='bol-am',b=$('bol-up');
+    if(!f)return say(m,'Əvvəlcə dim_suallar.json faylını seçin.');
+    let d;
+    try{d=JSON.parse(await f.text())}catch(e){return say(m,'Fayl oxunmadı: JSON deyil.')}
+    if(!d||d.format!=='ibo-dim-1'||!Array.isArray(d.sections)||d.sections.length!==X.cnt.length)return say(m,'Fayl formatı uyğun deyil ('+X.cnt.length+' bölmə olmalıdır).');
+    const ops=[];
+    let total=0;
+    for(let i=0;i<d.sections.length;i++){
+      const qs=d.sections[i]&&d.sections[i].qs;
+      if(!Array.isArray(qs)||!qs.length||qs.length>80||!qs.every(qOk))return say(m,(i+1)+'-ci bölmədə xəta var: sual, 5 variant, düzgün cavab və izah tələb olunur.');
+      const j=JSON.stringify(qs);
+      if(j.length>400000)return say(m,(i+1)+'-ci bölmə çox böyükdür.');
+      total+=qs.length;
+      ops.push(['set',doc(db,'bolq',key(i)),{b:i+1,c:qs.length,j}]);
+    }
+    b.disabled=true;
+    say(m,'Yüklənir…',true);
+    try{
+      await saCommit(ops);
+      X.qs={};
+      say(m,'Yükləndi: '+ops.length+' bölmə, '+total+' sual.',true);
+      status();
+    }catch(e){say(m,'Alınmadı'+(e&&e.code==='permission-denied'?'. firestore.rules faylını Firebase-də yenidən Publish edin və admin hesabı ilə daxil olun.':'. İnterneti yoxlayıb yenidən cəhd edin.'))}
+    b.disabled=false;
+  }
+  function adm(){
+    const b=$('bol-adm');
+    if(!b)return;
+    if(!X.admin){b.innerHTML='';return}
+    b.innerHTML='<div class="card bol-ad"><h4>Test suallarını idarə et (admin)</h4><p class="muted" id="bol-as">Baza yoxlanılır…</p><label class="sq-up">dim_suallar.json faylını seçin<input type="file" id="bol-f" accept="application/json,.json"></label><div class="yq-act"><button class="st-btn" type="button" id="bol-up">Sualları bazaya yüklə</button></div><p class="muted" id="bol-am"></p></div>';
+    $('bol-up').onclick=upload;
+    status();
+  }
+  async function run(u){
+    X.acc='load';
+    paint();
+    await check(u);
+    adm();
+    paint();
+  }
+  onAuthStateChanged(auth,u=>{run(u)});
+  addEventListener('hashchange',()=>{
+    if(here()==='movzular'&&auth.currentUser&&(X.acc==='nomem'||X.acc==='err'))run(auth.currentUser);
+  });
+})();
   kyPill();
   mzGo();
 
@@ -13455,10 +13713,10 @@ if(!FB.apiKey){
     GP.adm=false;
     if(u){try{GP.adm=(await getDoc(doc(db,'admins',u.uid))).exists()}catch(e){}}
     $('gp').hidden=false;
-    if(here()==='materials')gpLoad();else gpDraw();
+    if(here()==='matpay')gpLoad();else gpDraw();
   });
-  addEventListener('hashchange',()=>{if(here()==='materials')gpOpen()});
-  if(here()==='materials')gpOpen();
+  addEventListener('hashchange',()=>{if(here()==='matpay')gpOpen()});
+  if(here()==='matpay')gpOpen();
 
   $('gp-go').onclick=async()=>{
     const c=gpNorm($('gp-code').value),b=$('gp-go');
@@ -13744,8 +14002,8 @@ if(!FB.apiKey){
     lkShow();
     olSync();
   });
-  addEventListener('hashchange',()=>{if(here()==='materials')lkLoad()});
-  if(here()==='materials')lkLoad();
+  addEventListener('hashchange',()=>{if(here()==='matpay')lkLoad()});
+  if(here()==='matpay')lkLoad();
 
   /* ===== OLİMPİADALAR: əlavə keçidlər (admin əlavə edir) =====
      #olimp səhifəsində hər bölmənin altında kart kimi görünür (olinks kolleksiyası).
@@ -14376,7 +14634,7 @@ if(!FB.apiKey){
      admin Qeydiyyatdan keçənlər səhifəsində üzvlükdən çıxarır */
   const KG={u:null,my:[]};
   function kgDraw(){
-    $('kg-list').innerHTML=KG.my.map(x=>`<div class="yq-it"><div class="yq-b"><div class="yq-t">✓ ${esc(x.name)}</div><small class="muted">Üzvsünüz. Qrupun materialları <a href="#materials">Materiallar</a> bölməsindədir.</small></div><div class="yq-a"><button class="st-btn" type="button" data-kg="${ea(x.id)}">Qrupdan çıx</button></div></div>`).join('');
+    $('kg-list').innerHTML=KG.my.map(x=>`<div class="yq-it"><div class="yq-b"><div class="yq-t">✓ ${esc(x.name)}</div><small class="muted">Üzvsünüz. Qrupun materialları <a href="#matpay">Material paylaşımı</a> bölməsindədir.</small></div><div class="yq-a"><button class="st-btn" type="button" data-kg="${ea(x.id)}">Qrupdan çıx</button></div></div>`).join('');
     $('kg-st').textContent=KG.my.length?'':'Hələ qrupa üzv deyilsiniz.';
   }
   async function kgLoad(){
