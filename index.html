@@ -1252,6 +1252,8 @@ details.ol-c[open]{border-color:var(--gold)}
 .bol-lk{font-size:.9rem;color:var(--muted)}
 .bol-ad{margin:14px 0}
 .bol-ad h4{margin:0 0 8px}
+.bol-sb{margin-top:10px}
+.bol-sh{font-size:.85rem;padding:6px 10px}
 .py-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
 .py-bar .submit-btn{display:inline-block;width:auto;padding:9px 20px;font-size:.95rem}
 .py-bar select{display:inline-block;width:auto;max-width:100%;margin:0;padding:7px 10px;font-size:.85rem}
@@ -1970,7 +1972,7 @@ label.st-btn{display:inline-block;cursor:pointer}
   <section id="movzular" class="page">
     <a class="back-link" id="bol-bk" href="#hazirliq">← Ana səhifə</a>
     <h2 id="bol-h2">DİM Qəbul proqramı</h2>
-    <p class="muted" id="bol-intro">İnformatika üzrə qəbul imtahanında düşən 13 bölmə və onların mövzuları DİM-in 2026-cı il «İnformatika» test toplusuna əsasən verilib. Hər bölmənin yanında test toplusundakı səhifə nömrəsi göstərilir. Bölmələrin adlarını və sual saylarını hamı görə bilər; test suallarını isə yalnız müəllimin qrup kodu ilə qrupa qoşulan şagirdlər görüb həll edə bilər. Hər bölmədə bir neçə sual var; informasiyanın həcmi, say sistemləri, alqoritm, proqramlaşdırma və kompüter şəbəkələri bölmələrində suallar daha çoxdur. Suallar test toplusundakı tapşırıqlar əsasında dəyişdirilmiş formada hazırlanıb.</p>
+    <p class="muted" id="bol-intro">İnformatika üzrə qəbul imtahanında düşən 13 bölmə və onların mövzuları DİM-in 2026-cı il «İnformatika» test toplusuna əsasən verilib. Hər bölmənin yanında test toplusundakı səhifə nömrəsi göstərilir. Bölmələrin adlarını və sual saylarını hamı görə bilər; test suallarını isə yalnız müəllimin qrup kodu ilə qrupa qoşulan şagirdlər görüb həll edə bilər. Hər bölmədə ən azı 30 test sualı var. Suallar test toplusundakı tapşırıqlar əsasında, şərtləri və variantları dəyişdirilmiş formada hazırlanıb.</p>
     <div class="bol-gate" id="bol-gate" hidden></div>
     <div id="bol-adm"></div>
     <div class="bol" id="bol-list"></div>
@@ -6621,7 +6623,7 @@ const BOLMELER=[
   {t:'Veb-proqramlaşdırma',p:181,s:[['Veb-proqramlaşdırma anlayışı. Saytın hazırlanma mərhələləri. HTML nişanlama dili. Siyahıların yaradılması',181],['HTML-də cədvəllərin yaradılması. Veb-səhifənin rəng sxemi. Veb-səhifəyə qrafik faylların yerləşdirilməsi. İstinadlardan istifadə',188]]}
 ];
 
-const BOLCNT=[5, 23, 26, 5, 5, 5, 5, 5, 5, 21, 31, 23, 5];
+const BOLCNT=[36,  33,  31,  35,  33,  31,  31,  44,  46,  39,  31,  50,  43];
 const BOLX={acc:'load',admin:false,qs:{},cnt:BOLCNT};
 window.BOLX=BOLX;
 (function(){
@@ -6640,7 +6642,7 @@ window.BOLX=BOLX;
       return '<div class="bol-c" data-b="'+(i+1)+'"><div class="bol-h"><span class="bol-k">'+(i+1)+'</span><h3>'+(ok?'<a href="'+h+'">'+esc(b.t)+'</a>':esc(b.t))+'</h3></div>'+
         (b.s.length?'<ul class="bol-s">'+b.s.map(function(x){return '<li>'+esc(x[0])+' <span class="muted">· səh. '+x[1]+'</span></li>'}).join('')+'</ul>':'')+
         '<p class="muted bol-p">Test toplusu, səh. '+b.p+'</p>'+
-        (ok?'<div class="bol-t"><a class="submit-btn" href="'+h+'">📝 '+n+' test həll et</a>'+(best!==null?'<span class="bol-b">Ən yaxşı nəticə: <b>'+(+best)+'/'+n+'</b></span>':'')+'</div>':'<div class="bol-t"><span class="bol-lk">🔒 '+n+' test sualı · yalnız qrup üzvləri üçün</span></div>')+'</div>';
+        (ok?'<div class="bol-t"><a class="submit-btn" href="'+h+'">📝 '+n+' test həll et</a>'+(best!==null?'<span class="bol-b">Ən yaxşı nəticə: <b>'+(+best)+'/'+n+'</b></span>':'')+'</div>':'<div class="bol-t"><span class="bol-lk">🔒 '+n+' test sualı · yalnız qrup üzvləri üçün</span></div>')+'<div class="bol-sb"><button type="button" class="st-btn bol-sh" data-sh="movzular?b='+(i+1)+'">🔗 Bölmənin linkini paylaş</button></div></div>';
     }).join('');
   }
   function tbl(t){
@@ -6686,7 +6688,7 @@ window.BOLX=BOLX;
     document.getElementById('bq-rs').onclick=function(){quiz(i);window.scrollTo({top:0,behavior:'instant'})};
   }
   L.addEventListener('click',function(e){
-    if(e.target.closest('a'))return;
+    if(e.target.closest('a,button'))return;
     var c=e.target.closest('.bol-c');
     if(!c)return;
     if(BOLX.acc!=='ok'){var g=document.getElementById('bol-gate');if(g)g.scrollIntoView({block:'center'});return}
@@ -7004,7 +7006,7 @@ const MEZUN_SAYI='100+';
    SH_PAGES: bu səhifələrin yuxarısında "Linki paylaş" düyməsi görünür (yeni səhifə əlavə olunsa, adını bura yazın).
    Kartlardakı düymə data-sh="səhifə?açar=dəyər" ilə işləyir: xəbər və elan (k=), olimpiada (o=).
    Telefonda düymə paylaşma pəncərəsini (WhatsApp, Telegram və s.), kompüterdə linki kopyalayır. */
-var SH_PAGES=['meseleler','progyaris','battle','sinaq','calc','calc-bal','calc-base','python','sxem','results','alumni','teachers','materials','matpay','elan','news','about','yaris','olimp','lqt','msi'];
+var SH_PAGES=['movzular','meseleler','progyaris','battle','sinaq','calc','calc-bal','calc-base','python','sxem','results','alumni','teachers','materials','matpay','elan','news','about','yaris','olimp','lqt','msi'];
 (function(){
   function baseUrl(){return location.origin+location.pathname}
   function mark(b,txt){
@@ -7037,7 +7039,15 @@ var SH_PAGES=['meseleler','progyaris','battle','sinaq','calc','calc-bal','calc-b
   document.addEventListener('click',function(e){
     var b=e.target.closest('[data-sh]');
     if(!b)return;
-    var url=baseUrl()+'#'+b.dataset.sh,host=b.closest('.card,.ol-c,.page'),h=host&&host.querySelector('h3,h2,summary b'),title=(h?h.textContent.trim():document.title)+' · iboArt Club';
+    var h0=b.dataset.sh;
+    if(b.classList.contains('sh-btn')){
+      var cur=(location.hash||'').slice(1).split('?');
+      if(cur[0]===h0&&cur[1]){
+        var q=cur[1].split('&').filter(function(x){return x&&x!=='a=1'&&x!=='info'});
+        if(q.length)h0+='?'+q.join('&');
+      }
+    }
+    var url=baseUrl()+'#'+h0,host=b.closest('.card,.ol-c,.page'),h=host&&host.querySelector('h3,h2,summary b'),title=(h?h.textContent.trim():document.title)+' · iboArt Club';
     function cp(){copyText(url,function(){mark(b,'Link kopyalandı ✓')},function(){mark(b,'Kopyalanmadı')})}
     if(navigator.share&&window.matchMedia&&matchMedia('(pointer:coarse)').matches){
       navigator.share({title:title,url:url}).catch(function(x){if(!x||x.name!=='AbortError')cp()});
@@ -10542,7 +10552,7 @@ if(!FB.apiKey){
   /* ---------- məsələlər ---------- */
   const MZ_CK='iboMzBank1',MZ_TTL=1200000;
   async function mzLoad(force){
-    const my=++MZ.lk;
+    const my=++MZ.lk,u0=MZ.u?MZ.u.uid:'';
     let list=[],err=false,mine={},hit=false;
     if(MZ.adm){try{localStorage.removeItem(MZ_CK)}catch(e){}}
     if(!MZ.adm&&!force){
@@ -10563,7 +10573,7 @@ if(!FB.apiKey){
       try{const s=await getDocs(query(collection(db,'psol'),where('uid','==',MZ.u.uid)));s.docs.forEach(d=>{mine[d.data().pid]=d.data()})}catch(e){}
     }
     try{await mzPremLoad()}catch(e){MZ.pr=null}
-    if(my!==MZ.lk)return;
+    if(my!==MZ.lk||(MZ.u?MZ.u.uid:'')!==u0)return;
     MZ.list=list;MZ.err=err;MZ.mine=mine;
     MZ.lt=Date.now();MZ.fh=hit;
     MZ.ready=true;
@@ -11036,7 +11046,7 @@ if(!FB.apiKey){
     const p=MZ.cur,code=$('mz-code').value,b=$('mz-sub'),st=$('mz-st'),ts=p.ts||[];
     if(!code.trim()){st.textContent='Əvvəlcə kodu yazın.';return}
     if(!ts.length){st.textContent='Bu məsələ üçün test hazırlanmayıb.';return}
-    if(!MZ.cx&&mzPremGate(p)){st.textContent='Pulsuz limit dolub. Yeni həll göndərmək üçün Premium abunə lazımdır.';$('mz-res').innerHTML=mzPremBanner(mzKd(p));return}
+    if(!MZ.cx&&mzPremGate(p)){st.textContent='Bu məsələ Premium abunəçilər üçündür. Həll göndərmək üçün Premium abunə lazımdır.';$('mz-res').innerHTML=mzPremBanner(mzKd(p));return}
     MZ.busy=true;b.disabled=true;$('mz-res').innerHTML='';
     let gr;
     try{gr=await mzGrade(p,code,false,(a,n)=>{st.textContent='Test '+a+' / '+n+' yoxlanır…'})}
@@ -13272,7 +13282,7 @@ if(!FB.apiKey){
       if(btMin(t.value))t.closest('.bt-mins').querySelectorAll('button').forEach(x=>x.classList.remove('on'));
     }
   });
-  /* ===== PREMIUM ABUNƏ (məsələlər): pulsuz limit, ödəniş sorğusu, müəllim təsdiqi =====
+  /* ===== PREMIUM ABUNƏ (məsələlər): pulsuz məsələlər (ilk N nömrə), ödəniş sorğusu, müəllim təsdiqi =====
    pcfg/main        : {on, limit, price, info}  hamı oxuyur, yalnız admin yazır (yoxdursa: aktiv, limit 300, 5 AZN)
    premium/{uid}    : {uid, un, until, t}  until = bitmə vaxtı (ms), 0 = müddətsiz; yalnız admin yazır, özü oxuyur
    prequests/{uid}  : {uid, un, t}  şagirdin «Ödəniş etdim» sorğusu; admin təsdiq edəndə premium yazılır, sorğu silinir
@@ -13282,15 +13292,17 @@ if(!FB.apiKey){
   const pmDate=ms=>{try{return new Date(ms).toLocaleDateString('az-AZ',{day:'2-digit',month:'2-digit',year:'numeric'})}catch(e){return String(new Date(ms).toDateString())}};
   async function mzPremLoad(){
     MZ.pr=null;
-    if(!MZ.u||MZ.adm)return;
+    if(MZ.adm)return;
     const pr={ok:false,cfg:{},pm:null,rq:false};
     try{
       const c=await getDoc(doc(db,'pcfg','main'));
       pr.cfg=c.exists()?c.data():{};
       pr.ok=true;
     }catch(e){MZ.pr=pr;return}
-    try{const s=await getDoc(doc(db,'premium',MZ.u.uid));pr.pm=s.exists()?s.data():null}catch(e){}
-    try{const s=await getDoc(doc(db,'prequests',MZ.u.uid));pr.rq=s.exists();pr.rk=s.exists()&&s.data().k?String(s.data().k):''}catch(e){}
+    if(MZ.u){
+      try{const s=await getDoc(doc(db,'premium',MZ.u.uid));pr.pm=s.exists()?s.data():null}catch(e){}
+      try{const s=await getDoc(doc(db,'prequests',MZ.u.uid));pr.rq=s.exists();pr.rk=s.exists()&&s.data().k?String(s.data().k):''}catch(e){}
+    }
     MZ.pr=pr;
   }
   const PM_DAT=['yanvara','fevrala','marta','aprelə','maya','iyuna','iyula','avqusta','sentyabra','oktyabra','noyabra','dekabra'];
@@ -13314,14 +13326,20 @@ if(!FB.apiKey){
   function mzPS(kd){
     kd=kd||MZ.kd||'py';
     const p=MZ.pr;
-    if(!MZ.u||MZ.adm||!p||!p.ok)return {on:false};
+    if(MZ.adm||!p||!p.ok)return {on:false};
     const c=p.cfg||{},sx=kd==='sx',lim=sx?((c.slimit|0)>0?c.slimit|0:200):((c.limit|0)>0?c.limit|0:300);
-    const sv=MZ.list.filter(q=>mzKd(q)===kd&&(MZ.mine[q.id]||{}).ok).length,pr=pmPrice(c),u=pmUntil(p.pm,kd);
-    return {on:c.on!==false,kd,kn:mzKN(kd),lim,sv,left:Math.max(0,lim-sv),act:u.act,until:u.until,rq:!!p.rq,rk:String(p.rk||''),price:pr.now,note:pr.note,info:String(c.info||'')};
+    const ps=MZ.list.filter(q=>mzKd(q)===kd),dn=q=>!!(MZ.mine[q.id]||{}).ok,sv=ps.filter(dn).length,fr=ps.filter((q,i)=>i<lim&&dn(q)).length,pr=pmPrice(c),u=pmUntil(p.pm,kd);
+    return {on:c.on!==false,kd,kn:mzKN(kd),lim,sv,fr,tot:ps.length,left:Math.max(0,Math.min(lim,ps.length)-fr),act:u.act,until:u.until,rq:!!p.rq,rk:String(p.rk||''),price:pr.now,note:pr.note,info:String(c.info||'')};
   }
-  const mzPremGate=p=>{const s=mzPS(mzKd(p));return !!(s.on&&!s.act&&s.sv>=s.lim&&!((MZ.mine[p.id]||{}).ok))};
+  function mzPremNo(p){
+    const L=MZ.list;
+    if(MZ.pnL!==L){MZ.pnL=L;MZ.pnM={};const c={};L.forEach(q=>{const k=mzKd(q);c[k]=(c[k]||0)+1;MZ.pnM[q.id]=c[k]})}
+    return MZ.pnM[p.id]||0;
+  }
+  const mzPremGate=p=>{const s=mzPS(mzKd(p));return !!(s.on&&!s.act&&mzPremNo(p)>s.lim&&!((MZ.mine[p.id]||{}).ok))};
   function mzPremPay(s){
     const un=MZ.un?' İstifadəçi adım: @'+MZ.un+'.':'';
+    if(!MZ.u)return '<p class="muted">Premium abunə almaq üçün əvvəlcə <a href="#kabinet">Kabinetdən daxil olun</a>, sonra ödəniş sorğusu göndərə bilərsiniz.</p>'+(s.info?'<p class="muted">'+mzE(s.info)+'</p>':'')+'<div class="yq-act"><a class="wa-btn" target="_blank" rel="noopener" href="'+ea(wa('Salam, iboartclub saytında Premium abunə ('+s.kn+', '+s.price+') almaq istəyirəm.'))+'">WhatsApp-a yaz</a></div>';
     let h='<p class="muted">'+mzE(PM_INFO)+'</p>'+(s.info?'<p class="muted">'+mzE(s.info)+'</p>':'');
     h+='<div class="yq-act"><a class="wa-btn" target="_blank" rel="noopener" href="'+ea(wa('Salam, iboartclub saytında Premium abunə ('+s.kn+', '+s.price+') almaq istəyirəm.'+un))+'">WhatsApp-a yaz</a>';
     if(s.rq)h+='</div><p class="ok">Sorğunuz göndərildi'+(s.rk?' ('+mzKN(s.rk)+')':'')+'. Müəllim ödənişi təsdiq edəndən sonra Premium aktiv olacaq.</p><div class="yq-act"><button class="st-btn" type="button" data-a="prefresh">Vəziyyəti yenilə</button></div>';
@@ -13334,17 +13352,17 @@ if(!FB.apiKey){
     let h;
     if(s.act)h='<div class="mz-pm ok"><b>⭐ Premium abunə aktivdir ('+s.kn+')</b> · '+(s.until?pmDate(s.until)+' tarixinə qədər':'müddətsiz')+'. Həll etdiyiniz məsələ: <b>'+s.sv+'</b> (limit yoxdur).</div>';
     else{
-      const pc=Math.min(100,Math.round(100*s.sv/s.lim)),bar='<div class="mz-pbar" aria-hidden="true"><i style="width:'+pc+'%"></i></div>';
-      if(s.sv>=s.lim)h='<div class="mz-pm bad"><h3>Pulsuz limit doldu ('+s.kn+')</h3><p class="mz-cg">🎉 <b>'+s.sv+' məsələ həll etdiniz, təbrik edirik!</b> Bu, çox yaxşı nəticədir.</p><p>Yeni '+s.kn+' məsələlərinin həllini göndərmək üçün (<b>'+azOrd(s.lim+1)+'</b> məsələdən başlayaraq) <b>Premium abunə</b> lazımdır. Bu məsələlərin şərti açılmır, siyahıda yalnız nömrələri görünür. Əvvəl həll etdiyiniz məsələlərə yenidən baxa bilərsiniz.</p>'+s.note+bar+mzPremPay(s)+'</div>';
-      else if(s.left<=30)h='<div class="mz-pm warn"><div><b>Diqqət:</b> pulsuz limitə <b>'+s.left+'</b> məsələ qalıb ('+s.sv+' / '+s.lim+', '+s.kn+'). Limit dolandan sonra yeni məsələlərin şərti açılmayacaq (yalnız nömrələri görünəcək) və Premium abunə lazım olacaq. Qalan məsələlərin hamısı pulsuzdur, onları həll edin!</div>'+s.note+bar+'<details class="mz-pmd"><summary>Premium abunə necə alınır?</summary>'+mzPremPay(s)+'</details></div>';
-      else h='<div class="mz-pm"><div>Pulsuz limit ('+s.kn+'): <b>'+s.sv+' / '+s.lim+'</b> həll olunmuş məsələ. '+(s.sv===0?'İlk məsələni həll edib başlayın!':pc<50?'Hər həll yeni bacarıqdır, belə davam edin!':'Yarıdan çoxunu keçmisiniz, əla gedirsiniz!')+'</div>'+bar+'</div>';
+      const pc=Math.min(100,Math.round(100*s.fr/s.lim)),bar='<div class="mz-pbar" aria-hidden="true"><i style="width:'+pc+'%"></i></div>',lk=s.tot>s.lim?'<b>'+azOrd(s.lim+1)+'</b> və sonrakı '+s.kn+' məsələlərinin şərti Premium abunəçilər üçündür (siyahıda yalnız nömrələri görünür).':'';
+      if(MZ.u&&s.fr>=s.lim)h='<div class="mz-pm bad"><h3>Pulsuz məsələlərin hamısını həll etdiniz ('+s.kn+')</h3><p class="mz-cg">🎉 <b>İlk '+s.lim+' məsələni həll etdiniz, təbrik edirik!</b> Bu, çox yaxşı nəticədir.</p><p>'+azOrd(s.lim+1)+' və sonrakı '+s.kn+' məsələlərinin şərti və həlli üçün <b>Premium abunə</b> lazımdır. Əvvəl həll etdiyiniz məsələlərə yenidən baxa bilərsiniz.</p>'+s.note+bar+mzPremPay(s)+'</div>';
+      else if(!MZ.u)h='<div class="mz-pm"><div>Pulsuz məsələlər ('+s.kn+'): <b>1-dən '+azOrd(s.lim)+' məsələyə qədər</b>.'+(lk?' '+lk:'')+'</div>'+(lk?s.note+'<details class="mz-pmd"><summary>Premium abunə necə alınır?</summary>'+mzPremPay(s)+'</details>':'')+'</div>';
+      else h='<div class="mz-pm"><div>Pulsuz məsələlər ('+s.kn+'): <b>1-dən '+azOrd(s.lim)+' məsələyə qədər</b>. Həll etdiyiniz: <b>'+s.fr+' / '+s.lim+'</b>. '+(s.fr===0?'İlk məsələni həll edib başlayın!':pc<50?'Hər həll yeni bacarıqdır, belə davam edin!':'Yarıdan çoxunu keçmisiniz, əla gedirsiniz!')+(lk?' '+lk:'')+'</div>'+(lk?s.note:'')+bar+(lk?'<details class="mz-pmd"><summary>Premium abunə necə alınır?</summary>'+mzPremPay(s)+'</details>':'')+'</div>';
     }
     return '<div class="mz-pmw">'+h+'</div>';
   }
   function mzPremLockDraw(p,kd,dock){
     const s=mzPS(kd),ps=MZ.list.filter(q=>mzKd(q)===kd),no=ps.findIndex(q=>q.id===p.id)+1,back=mzUrl({});
     const chips='<div class="mz-chips"><span class="mz-chip">'+(p.pt|0)+' bal</span><span class="mz-chip n">'+mzKN(kd)+'</span>'+(mzLv(p)&&!p.cid?'<span class="mz-chip n">'+MZ_LVN[mzLv(p)]+'</span>':'')+'<span class="mz-chip y">🔒 Premium</span></div>';
-    const card='<div class="mz-pmw"><div class="mz-pm bad mz-lock"><h3>🔒 Bu məsələnin şərti Premium abunəçilər üçündür</h3><p>Siz <b>'+s.sv+'</b> '+s.kn+' məsələsi həll etmisiniz, pulsuz limit ('+s.lim+') doldu. Yeni məsələlərin şərti və həlli yalnız Premium abunəçilərə açılır. Əvvəl həll etdiyiniz məsələlər açıq qalır.</p>'+s.note+mzPremPay(s)+'</div></div>';
+    const card='<div class="mz-pmw"><div class="mz-pm bad mz-lock"><h3>🔒 Bu məsələnin şərti Premium abunəçilər üçündür</h3><p>'+s.kn+' məsələlərindən <b>1-dən '+azOrd(s.lim)+' məsələyə qədər</b> pulsuzdur. Bu, <b>'+azOrd(no)+'</b> məsələdir. '+azOrd(s.lim+1)+' və sonrakı məsələlərin şərti və həlli yalnız Premium abunəçilərə açılır. Əvvəl həll etdiyiniz məsələlər açıq qalır.</p>'+s.note+mzPremPay(s)+'</div></div>';
     if(dock){
       const tp=$('sxp-top'),pn=$('sxp'),bk=$('sxp-bk');
       tp.innerHTML='';tp.hidden=true;
@@ -13363,32 +13381,19 @@ if(!FB.apiKey){
       if(!MZ.u||MZ.adm)return;
       kd=kd||MZ.kd||'py';
       const sv=MZ.list.filter(q=>mzKd(q)===kd&&(MZ.mine[q.id]||{}).ok).length,s=mzPS(kd),key='iboMl_'+MZ.u.uid+'_'+kd;
-      if(![10,25,50,100,150,200,250].includes(sv)||(s.on&&!s.act&&sv>=s.lim))return;
+      if(![10,25,50,100,150,200,250].includes(sv))return;
       if((+lsGet(key)||0)>=sv)return;
       lsSet(key,String(sv));
       let e=$('mz-mil');
       if(!e){e=document.createElement('div');e.id='mz-mil';e.className='mz-mot mz-mil';e.setAttribute('role','status');document.body.appendChild(e)}
-      e.innerHTML='<div><b>🎉 '+sv+' məsələ həll etdiniz!</b><span>'+(s.on&&!s.act?'Pulsuz limitə '+s.left+' məsələ qalıb. Əla gedirsiniz, belə davam edin!':'Əla nəticədir, belə davam edin!')+'</span></div><button type="button" aria-label="Bağla">✕</button>';
+      e.innerHTML='<div><b>🎉 '+sv+' məsələ həll etdiniz!</b><span>'+(s.on&&!s.act&&s.left>0?'Pulsuz məsələlərdən '+s.left+' qalıb. Əla gedirsiniz, belə davam edin!':'Əla nəticədir, belə davam edin!')+'</span></div><button type="button" aria-label="Bağla">✕</button>';
       e.hidden=false;
       e.querySelector('button').onclick=()=>{e.hidden=true};
       clearTimeout(MZ.mlt);
       MZ.mlt=setTimeout(()=>{e.hidden=true},12000);
     }catch(e){}
   }
-  function mzPremToast(kd){
-    const s=mzPS(kd);
-    if(!s.on||s.act)return false;
-    if(![30,20,10,5,3,2,1,0].includes(s.left)||MZ.pl===s.kd+s.left)return false;
-    MZ.pl=s.kd+s.left;
-    let e=$('mz-pmt');
-    if(!e){e=document.createElement('div');e.id='mz-pmt';e.className='mz-mot mz-pmt';e.setAttribute('role','status');document.body.appendChild(e)}
-    e.innerHTML='<div><b>'+(s.left?'⚠️ Pulsuz limitə '+s.left+' məsələ qaldı':'🔒 Pulsuz limit doldu')+'</b><span>'+s.kn+': '+(s.left?'Limit dolandan sonra Premium abunə lazım olacaq ('+mzE(s.price)+').':'Yeni məsələlərin həlli üçün Premium abunə lazımdır ('+mzE(s.price)+').')+'</span></div><button type="button" aria-label="Bağla">✕</button>';
-    e.hidden=false;
-    e.querySelector('button').onclick=()=>{e.hidden=true};
-    clearTimeout(MZ.pmt);
-    MZ.pmt=setTimeout(()=>{e.hidden=true},14000);
-    return true;
-  }
+  function mzPremToast(kd){return false}
   async function mzPremReq(b){
     if(!MZ.u||MZ.adm||!MZ.un)return;
     b.disabled=true;
@@ -13428,9 +13433,9 @@ if(!FB.apiKey){
     const du=id=>'<select id="'+id+'" class="pm-du" aria-label="Müddət">'+PM_MONTHS.map(m=>'<option value="'+m[0]+'">'+m[1]+'</option>').join('')+'</select>';
     const ks=(id,v)=>'<select id="'+id+'" class="pm-ks" aria-label="Bölmə">'+[['py','Python məsələləri'],['sx','Blok sxem məsələləri'],['both','Hər ikisi']].map(x=>'<option value="'+x[0]+'"'+(x[0]===v?' selected':'')+'>'+x[1]+'</option>').join('')+'</select>';
     const pr=pmPrice(cfg);
-    let h='<p class="muted mz-note">Python üçün pulsuz limit 300, Blok sxem üçün 200 həll olunmuş məsələdir (aşağıdan dəyişmək olar). Limitdən sonra yeni məsələlərin şərti gizlənir (siyahıda yalnız nömrəsi görünür) və yeni həll göndərmək üçün həmin bölmə üzrə Premium lazım olur. Şagird ödəniş edib «Ödəniş etdim» düyməsini basanda sorğu burada görünür; bölməni və müddəti seçib giriş icazəsi verin. Limit brauzerdə yoxlanılır.</p>';
+    let h='<p class="muted mz-note">Python-da ilk 300, Blok sxemdə ilk 200 məsələ pulsuzdur (siyahıdakı nömrəyə görə; aşağıdan dəyişmək olar). Bundan sonrakı nömrələrin (Python 301-ci, Blok sxem 201-ci və s.) şərti gizlənir (siyahıda yalnız nömrəsi görünür) və həll göndərmək üçün həmin bölmə üzrə Premium lazım olur. Premium olmayan şagird əvvəl həll etdiyi məsələlərə baxa bilər. Şagird ödəniş edib «Ödəniş etdim» düyməsini basanda sorğu burada görünür; bölməni və müddəti seçib giriş icazəsi verin. Limit brauzerdə yoxlanılır.</p>';
     h+='<div class="yq-row eq"><label class="sq-chk"><input type="checkbox" id="pm-on"'+(cfg.on===false?'':' checked')+'> Premium sistemi aktivdir</label></div>';
-    h+='<div class="yq-row eq"><label>Python: pulsuz limit (məsələ sayı)<input type="number" id="pm-lim" min="1" max="5000" value="'+((cfg.limit|0)>0?cfg.limit|0:300)+'"></label><label>Blok sxem: pulsuz limit (məsələ sayı)<input type="number" id="pm-slim" min="1" max="5000" value="'+((cfg.slimit|0)>0?cfg.slimit|0:200)+'"></label></div>';
+    h+='<div class="yq-row eq"><label>Python: pulsuz məsələ sayı (ilk N nömrə)<input type="number" id="pm-lim" min="1" max="5000" value="'+((cfg.limit|0)>0?cfg.limit|0:300)+'"></label><label>Blok sxem: pulsuz məsələ sayı (ilk N nömrə)<input type="number" id="pm-slim" min="1" max="5000" value="'+((cfg.slimit|0)>0?cfg.slimit|0:200)+'"></label></div>';
     h+='<div class="yq-row eq"><label>Endirimli qiymət (yazı ilə)<input type="text" id="pm-pr" maxlength="40" value="'+ea(cfg.price||'5 AZN')+'"></label><label>Endirimin son günü<input type="date" id="pm-de" value="'+ea(/^\d{4}-\d{2}-\d{2}$/.test(String(cfg.dend||''))?cfg.dend:'2026-12-31')+'"></label></div>';
     h+='<div class="yq-row eq"><label>Endirimdən sonrakı qiymət (avtomatik keçir)<input type="text" id="pm-pr2" maxlength="40" value="'+ea(cfg.price2||'10 AZN')+'"></label><label>Endirimin səbəbi (mətn, boş ola bilər)<input type="text" id="pm-dm" maxlength="80" value="'+ea(cfg.dmsg===undefined?'Həmrəylik günü münasibətilə':cfg.dmsg)+'"></label></div>';
     h+='<div class="yq-row eq"><label>Ödəniş haqqında əlavə mətn (istəyə görə)<input type="text" id="pm-info" maxlength="300" value="'+ea(cfg.info||'')+'"></label></div>';
