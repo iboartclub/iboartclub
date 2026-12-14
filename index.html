@@ -2058,20 +2058,20 @@ label.st-btn{display:inline-block;cursor:pointer}
         <div id="lk-list"></div>
       </div>
     </div>
-    <!-- ===== PYTHON ANİMASİYA DƏRSLƏRİ ===== Material paylaşımı səhifəsində kart kimi görünür · admin tək .html animasiya faylı yükləyir və ya link yazır (pyl və pylh kolleksiyaları) -->
+    <!-- ===== PYTHON ANİMASİYA DƏRSLƏRİ ===== Material paylaşımı səhifəsində kart kimi görünür · admin bir və ya bir neçə .html animasiya faylı yükləyir və ya link yazır (pyl və pylh kolleksiyaları) -->
     <div id="pyl" data-empty="1">
       <h3 class="gp-h">Python animasiya dərsləri</h3>
       <p class="muted">Python mövzularını addım-addım göstərən qısa animasiya dərsləri. Kartı açın və animasiyanı izləyin.</p>
       <div class="lk-grid" id="pyl-grid"></div>
       <div class="vd-adm" id="pyl-adm" hidden>
         <h4 class="yq-h">Animasiya dərsi əlavə et (admin)</h4>
-        <p class="muted sq-h">Animasiyanı tək .html faylı kimi yükləyin (hər şey bir faylın içində olsun, 900 KB-a qədər) və ya video/səhifə linki yazın. Sıranı ↑ ↓ ilə dəyişə bilərsiniz.</p>
+        <p class="muted sq-h">Hər animasiya tək .html faylı olmalıdır (hər şey faylın içində, hər biri 900 KB-a qədər). Bir neçə faylı birdən seçə bilərsiniz: başlıq və izah faylın özündən götürülür, dərslər fayl adına görə sıralanır. Ya da video/səhifə linki yazın. Sıranı ↑ ↓ ilə dəyişə bilərsiniz.</p>
         <div class="yq-row eq">
-          <label>Başlıq<input type="text" id="pyl-t" maxlength="80" placeholder="məs. while dövrü addım-addım" autocomplete="off"></label>
+          <label>Başlıq (fayl seçəndə boş qala bilər)<input type="text" id="pyl-t" maxlength="80" placeholder="məs. while dövrü addım-addım" autocomplete="off"></label>
           <label>Qısa izah (istəyə görə)<input type="text" id="pyl-d" maxlength="160" autocomplete="off"></label>
         </div>
         <div class="yq-row eq">
-          <label class="sq-up">Animasiya faylı (.html)<input type="file" id="pyl-f" accept=".html,.htm,text/html"></label>
+          <label class="sq-up">Animasiya faylları (.html, bir neçəsini birdən seçə bilərsiniz)<input type="file" id="pyl-f" accept=".html,.htm,text/html" multiple></label>
           <label>və ya link<input type="text" id="pyl-u" placeholder="məs. youtube.com/watch?v=..." autocomplete="off" autocapitalize="off"></label>
         </div>
         <p class="muted sq-h" id="pyl-fi"></p>
@@ -14324,10 +14324,17 @@ if(!FB.apiKey){
     }catch(err){say('lk-msg',saWhy(err,'Alınmadı'))}
   };
   /* ===== MATERİALLAR: Python animasiya dərsləri =====
-     Material paylaşımı səhifəsində kart kimi görünür. Admin tək .html animasiya faylı yükləyir (pylh kolleksiyası, ayrıca sənəd) və ya link yazır; siyahı pyl kolleksiyasındadır.
+     Material paylaşımı səhifəsində kart kimi görünür. Admin bir və ya bir neçə .html animasiya faylı yükləyir (pylh kolleksiyası, ayrıca sənəd) və ya link yazır; siyahı pyl kolleksiyasındadır.
      Animasiya sandbox="allow-scripts" iframe-də açılır: sayta və giriş məlumatlarına çıxışı yoxdur. */
   const PL={adm:false,items:[],edit:null};
-  const PL_MAX=900000;
+  const PL_MAX=900000,PL_MANY=20,PL_SUM=4000000;
+  const plFiles=()=>[...$('pyl-f').files].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+  function plMeta(h){
+    try{
+      const x=new DOMParser().parseFromString(h,'text/html'),m=x.querySelector('meta[name="description"]');
+      return {t:(x.title||'').trim(),d:m?(m.getAttribute('content')||'').trim():''};
+    }catch(e){return {t:'',d:''}}
+  }
   function plShow(){
     $('pyl-adm').hidden=!PL.adm;
     if(PL.items.length||PL.adm)$('pyl').removeAttribute('data-empty');else $('pyl').setAttribute('data-empty','1');
@@ -14357,47 +14364,68 @@ if(!FB.apiKey){
     $('pyl-cancel').hidden=true;
   }
   $('pyl-f').onchange=()=>{
-    const f=$('pyl-f').files[0];
-    $('pyl-fi').textContent=f?f.name+' ('+sqMb(f.size)+')':'';
+    const fs=plFiles();
+    $('pyl-fi').textContent=fs.length>1?fs.length+' fayl seçildi (fayl adına görə sıralanacaq): '+fs.map(f=>f.name).join(', '):fs.length?fs[0].name+' ('+sqMb(fs[0].size)+')':'';
   };
   $('pyl-add').onclick=async()=>{
-    const t=$('pyl-t').value.trim().slice(0,80),d=$('pyl-d').value.trim().slice(0,160),u=$('pyl-u').value.trim(),f=$('pyl-f').files[0],cur=PL.edit?PL.items.find(v=>v.id===PL.edit):null,b=$('pyl-add');
-    if(!t)return say('pyl-msg','Başlığı yazın.');
-    if(f&&u)return say('pyl-msg','Ya fayl seçin, ya da link yazın. İkisini birlikdə yox.');
-    if(!f&&!u&&!cur)return say('pyl-msg','Animasiya faylını (.html) seçin və ya link yazın.');
-    let h='',lu='';
-    if(f){
-      if(!/\.html?$/i.test(f.name))return say('pyl-msg','Yalnız .html faylı seçin.');
-      try{h=await sqReadText(f)}catch(e){return say('pyl-msg','Fayl oxunmadı.')}
+    const t0=$('pyl-t').value.trim().slice(0,80),d0=$('pyl-d').value.trim().slice(0,160),u=$('pyl-u').value.trim(),fs=plFiles(),cur=PL.edit?PL.items.find(v=>v.id===PL.edit):null,b=$('pyl-add');
+    if(fs.length&&u)return say('pyl-msg','Ya fayl seçin, ya da link yazın. İkisini birlikdə yox.');
+    if(fs.length>1&&cur)return say('pyl-msg','Dərsi dəyişəndə yalnız bir fayl seçin.');
+    if(fs.length>1&&(t0||d0))return say('pyl-msg','Bir neçə fayl seçəndə başlıq və izah faylların özündən götürülür. Başlıq və izah xanalarını boş buraxın.');
+    if(fs.length>PL_MANY)return say('pyl-msg','Bir dəfəyə ən çox '+PL_MANY+' fayl yükləyin.');
+    if(!fs.length&&!t0)return say('pyl-msg','Başlığı yazın.');
+    if(!fs.length&&!u&&!cur)return say('pyl-msg','Animasiya fayllarını (.html) seçin və ya link yazın.');
+    const items=[];
+    let sum=0,lu='';
+    for(const f of fs){
+      if(!/\.html?$/i.test(f.name))return say('pyl-msg',f.name+': yalnız .html faylı seçin.');
+      let h='';
+      try{h=await sqReadText(f)}catch(e){return say('pyl-msg',f.name+': fayl oxunmadı.')}
       const n=new Blob([h]).size;
-      if(n>PL_MAX)return say('pyl-msg','Fayl çox böyükdür ('+sqMb(n)+'). Şəkil və kitabxanaları da içinə yazılmış, 900 KB-dan kiçik tək fayl hazırlayın.');
-      if(!/<[a-z!]/i.test(h))return say('pyl-msg','Fayl HTML kimi görünmür.');
-    }else if(u){
+      if(n>PL_MAX)return say('pyl-msg',f.name+': fayl çox böyükdür ('+sqMb(n)+'). Şəkil və kitabxanaları da içinə yazılmış, 900 KB-dan kiçik tək fayl hazırlayın.');
+      if(!/<[a-z!]/i.test(h))return say('pyl-msg',f.name+': fayl HTML kimi görünmür.');
+      sum+=n;
+      const m=plMeta(h),one=fs.length===1;
+      items.push({h,n,t:(one&&t0?t0:m.t||f.name.replace(/\.html?$/i,'').replace(/[_-]+/g,' ').trim()).slice(0,80),d:(one&&d0?d0:m.d).slice(0,160)});
+    }
+    if(sum>PL_SUM)return say('pyl-msg','Fayllar birlikdə çox böyükdür ('+sqMb(sum)+'). Bir dəfəyə 4 MB-dan çox yükləməyin, qalanını ikinci dəfə yükləyin.');
+    if(!fs.length&&u){
       lu=lkUrl(u);
       if(!lu)return say('pyl-msg','Linki düzgün yazın (məs. youtube.com/watch?v=...).');
     }
-    const id=cur?cur.id:rid(10),o=cur&&cur.o?cur.o:Date.now(),ops=[];
-    let k=cur?cur.k:(f?'html':'link'),n=cur?(cur.n||0):0,uu=cur?(cur.u||''):'';
-    if(f){
-      k='html';
-      n=new Blob([h]).size;
-      uu='';
-      ops.push(['set',doc(db,'pylh',id),{h}]);
-    }else if(u){
-      k='link';
-      n=0;
-      uu=lu;
-      if(cur&&cur.k==='html')ops.push(['del',doc(db,'pylh',id)]);
+    const ops=[];
+    let msg='Dərs əlavə olundu.';
+    if(!cur&&items.length){
+      const o0=Date.now();
+      items.forEach((it,i)=>{
+        const id=rid(10);
+        ops.push(['set',doc(db,'pylh',id),{h:it.h}],['set',doc(db,'pyl',id),{t:it.t,d:it.d,k:'html',u:'',n:it.n,o:o0+i}]);
+      });
+      if(items.length>1)msg=items.length+' dərs əlavə olundu.';
+    }else{
+      const it=items[0],t=t0||(it?it.t:''),d=it&&!d0?it.d:d0,id=cur?cur.id:rid(10),o=cur&&cur.o?cur.o:Date.now();
+      let k=cur?cur.k:'link',n=cur?(cur.n||0):0,uu=cur?(cur.u||''):'';
+      if(it){
+        k='html';
+        n=it.n;
+        uu='';
+        ops.push(['set',doc(db,'pylh',id),{h:it.h}]);
+      }else if(u){
+        k='link';
+        n=0;
+        uu=lu;
+        if(cur&&cur.k==='html')ops.push(['del',doc(db,'pylh',id)]);
+      }
+      ops.unshift(['set',doc(db,'pyl',id),{t,d,k,u:uu,n,o}]);
+      if(cur)msg='Dəyişiklik saxlanıldı.';
     }
-    ops.unshift(['set',doc(db,'pyl',id),{t,d,k,u:uu,n,o}]);
     b.disabled=true;
     say('pyl-msg','Saxlanılır…',true);
     try{
       await saCommit(ops);
       try{sessionStorage.removeItem('iboPlC')}catch(e){}
-      const was=!!cur;
       plEditOff();
-      say('pyl-msg',was?'Dəyişiklik saxlanıldı.':'Dərs əlavə olundu.',true);
+      say('pyl-msg',msg,true);
       await plLoad();
     }catch(err){say('pyl-msg',saWhy(err,'Saxlanmadı'))}
     b.disabled=false;
