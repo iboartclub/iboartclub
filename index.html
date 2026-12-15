@@ -1086,6 +1086,14 @@ details.ol-c[open]{border-color:var(--gold)}
 .sq-gr{font-weight:700;font-size:.86rem;color:#b42318;text-align:center;align-self:center}
 :root[data-theme="dark"] #sq-tl.sq-late,:root[data-theme="dark"] .sq-gr{color:#ff8a80}
 @keyframes lgPl{0%{box-shadow:0 0 0 0 rgba(255,193,7,.95)}100%{box-shadow:0 0 0 16px rgba(255,193,7,0)}}
+.sq-cb{margin:10px 0;padding:10px 12px;border:1px dashed #9db4e6;border-radius:12px;background:rgba(80,120,255,.07)}
+.sq-cb b{display:block;margin-bottom:2px}
+.sq-cb p{margin:0 0 6px}
+.sq-cf{margin:10px 0;padding:12px;border:2px solid #e8a317;border-radius:12px;background:#fff8e1;color:#4a3300}
+.sq-cf p{margin:0 0 8px}
+.sq-cf .muted{color:inherit;opacity:.8}
+:root[data-theme="dark"] .sq-cb{border-color:#4d6aa8;background:rgba(120,150,255,.12)}
+:root[data-theme="dark"] .sq-cf{background:#3a2f0c;border-color:#b8962e;color:#ffe9a8}
 .mz-bests{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
 .mz-best{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:linear-gradient(135deg,#fff7d6,#ffe9a8);border:1px solid #e8c44d;color:#3a2b00;min-width:0}
 .mz-best small{display:block;font-size:.74rem;font-weight:700;opacity:.85}
@@ -1711,8 +1719,8 @@ label.st-btn{display:inline-block;cursor:pointer}
           <div class="fg full"><label>Qısa izah (istəyə görə)<textarea id="se-desc" rows="2" maxlength="300"></textarea></label></div>
           <div class="fg full"><label>Fənn (məs. İnformatika, Riyaziyyat, Fizika)<input type="text" id="se-subj" list="se-subjs" maxlength="40" autocomplete="off"></label><datalist id="se-subjs"><option value="İnformatika"><option value="Riyaziyyat"><option value="Fizika"><option value="Kimya"><option value="Biologiya"><option value="Azərbaycan dili"><option value="İngilis dili"><option value="Tarix"><option value="Coğrafiya"></datalist></div>
           <div class="fg full"><label>Forma<select id="se-fmt"><option value="online">Onlayn sınaq (suallar saytda)</option><option value="pdf">Yalnız PDF (şagird yükləyir)</option><option value="both">PDF + onlayn cavab vərəqi</option></select></label></div>
-          <div class="fg full"><label>Bal hesablama<select id="se-sc"><option value="">Sadə: 100 bal (çəkiləri özünüz yazırsınız)</option><option value="inf">İnformatika, blok balı (100 bal)</option><option value="mat">Riyaziyyat, blok balı (150 bal)</option><option value="fiz">Fizika, blok balı (100 bal)</option><option value="kim">Kimya, blok balı (100 bal)</option><option value="ri">I qrup · B variantı (Rİ): Riyaziyyat, Fizika, İnformatika</option><option value="rk">I qrup · A variantı (RK): Riyaziyyat, Fizika, Kimya</option><option value="g2">II qrup: Riyaziyyat, Coğrafiya, Tarix</option><option value="dt">III qrup (DT): Azərbaycan dili, Tarix, Ədəbiyyat</option><option value="tc">III qrup (TC): Azərbaycan dili, Tarix, Coğrafiya</option><option value="g4">IV qrup: Biologiya, Kimya, Fizika</option><option value="one">Tək fənn (100 bal)</option></select></label></div>
-          <p class="muted sq-h" id="se-scnote" hidden>Bal kalkulyatordakı Blok imtahanı ilə eyni hesablanır: qapalıda 4 səhv 1 düzü aparır, kodlaşdırılan (açıq və uyğunluq) hər sual 1, yazılı tapşırıq (İnformatikada Python və Alqoritm kod tapşırığı da) iki dəfə sayılır. Məsələn, 22 qapalı, 5 kodlaşdırılan və 3 yazılı tapşırıqlı fənndə (cəmi 100 bal) qapalı və kodlaşdırılan sualların hər biri 3,03, yazılı tapşırığın hər biri 6,06 bal edir. Tək fənn sınağında İnformatika, Fizika və Kimya 100, Riyaziyyat 150 baldır. I qrup variantlarında fənn balı 100-lük şkaladadır, ilk iki fənn ×1,5, üçüncü ×1 ilə toplanır (cəmi 400). Hər sualın fənnini aşağıda seçin.</p>
+          <div class="fg full"><label>Bal hesablama<select id="se-sc"><option value="">Sadə: 100 bal (çəkiləri özünüz yazırsınız)</option><option value="inf">İnformatika, blok balı (100 bal)</option><option value="mat">Riyaziyyat, blok balı (150 bal)</option><option value="fiz">Fizika, blok balı (150 bal)</option><option value="kim">Kimya, blok balı (100 bal)</option><option value="ri">I qrup · B variantı (Rİ): Riyaziyyat, Fizika, İnformatika</option><option value="rk">I qrup · A variantı (RK): Riyaziyyat, Fizika, Kimya</option><option value="g2">II qrup: Riyaziyyat, Coğrafiya, Tarix</option><option value="dt">III qrup (DT): Azərbaycan dili, Tarix, Ədəbiyyat</option><option value="tc">III qrup (TC): Azərbaycan dili, Tarix, Coğrafiya</option><option value="g4">IV qrup: Biologiya, Kimya, Fizika</option><option value="one">Tək fənn (100 bal)</option></select></label></div>
+          <p class="muted sq-h" id="se-scnote" hidden>Bal kalkulyatordakı Blok imtahanı ilə eyni hesablanır: qapalıda 4 səhv 1 düzü aparır, kodlaşdırılan (açıq və uyğunluq) hər sual 1, yazılı tapşırıq (İnformatikada Python və Alqoritm kod tapşırığı da) iki dəfə sayılır. Məsələn, 22 qapalı, 5 kodlaşdırılan və 3 yazılı tapşırıqlı fənndə (cəmi 100 bal) qapalı və kodlaşdırılan sualların hər biri 3,03, yazılı tapşırığın hər biri 6,06 bal edir. Tək fənn sınağında İnformatika və Kimya 100, Riyaziyyat və Fizika 150 baldır. I qrup variantlarında fənn balı 100-lük şkaladadır, ilk iki fənn ×1,5, üçüncü ×1 ilə toplanır (cəmi 400). Hər sualın fənnini aşağıda seçin.</p>
           <div class="yq-row eq">
             <label>Növ<select id="se-kind"><option value="free">Pulsuz</option><option value="paid">Ödənişli</option></select></label>
             <label>Qiymət (yazı ilə)<input type="text" id="se-price" maxlength="30" placeholder="məs. 5 AZN" disabled></label>
@@ -7069,7 +7077,7 @@ const BG={
   g4:{n:'IV qrup: Biologiya, Kimya, Fizika',s:[blk('Biologiya',1.5),blk('Kimya',1.5),blk('Fizika',1)]},
   inf:{n:'İnformatika (tək fənn, 100 bal)',ex:1,s:[blk('İnformatika',1)]},
   mat:{n:'Riyaziyyat (tək fənn, 150 bal)',ex:1,s:[blk('Riyaziyyat',1.5)]},
-  fiz:{n:'Fizika (tək fənn, 100 bal)',ex:1,s:[blk('Fizika',1)]},
+  fiz:{n:'Fizika (tək fənn, 150 bal)',ex:1,s:[blk('Fizika',1.5)]},
   kim:{n:'Kimya (tək fənn, 100 bal)',ex:1,s:[blk('Kimya',1)]},
   one:{n:'Tək fənn (100 bal)',s:[blk('Fənn',1)]}
 };
@@ -9002,7 +9010,7 @@ if(!FB.apiKey){
 
   /* ===== SINAQ ƏLDƏ ET (#sinaq): şagird tərəfi =====
    sınaq siyahısı, PDF yükləmə, imtahan, nəticə */
-  const ODENIS_MELUMAT='Ödəniş məlumatlarını almaq üçün WhatsApp-a yazın. Ödənişi etdikdən sonra "Ödəniş etdim, giriş istə" düyməsini basın. Təsdiqdən sonra sınaq açılacaq.';
+  const ODENIS_MELUMAT='Ödənişi kart məlumatlarını aldıqdan sonra edin. Ödənişi etdikdən sonra "Ödəniş etdim, giriş istə" düyməsini basın. Təsdiqdən sonra sınaq açılacaq.';
   const SQ={u:null,adm:false,exams:[],gr:{},rq:{},at:{},tab:'free',subj:'',run:null};
   const sqGrp=x=>x&&x.sc&&typeof BG!=='undefined'&&BG[x.sc]?BG[x.sc]:null;
   const sqW=x=>sqGrp(x)?{m:1,o:1,u:1,w:1}:({m:x&&x.wm,o:x&&x.wo,w:x&&x.ww,u:x&&x.wu,c:x&&x.wc});
@@ -9029,7 +9037,7 @@ if(!FB.apiKey){
       getDocs(query(collection(db,'attempts'),where('uid','==',uid)))
     ]);
     SQ.exams=ex.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ord||0)-(a.ord||0));
-    SQ.gr={};SQ.rq={};SQ.at={};
+    SQ.gr={};SQ.rq={};SQ.at={};SQ.cf={};
     gr.docs.forEach(d=>{SQ.gr[d.data().eid]=1});
     rq.docs.forEach(d=>{SQ.rq[d.data().eid]=1});
     at.docs.forEach(d=>{SQ.at[d.data().eid]=d.data()});
@@ -9041,7 +9049,8 @@ if(!FB.apiKey){
     const pay=()=>{
       const un=(SQ.me&&SQ.me.username)?' İstifadəçi adım: @'+SQ.me.username+'.':'';
       const info=fm==='pdf'?ODENIS_MELUMAT.replace('sınaq açılacaq','PDF yükləmək mümkün olacaq'):fm==='both'?ODENIS_MELUMAT.replace('sınaq açılacaq','sınaq açılacaq və PDF yükləmək mümkün olacaq'):ODENIS_MELUMAT;
-      return `<p class="muted">${esc(info)}</p><div class="yq-act"><a class="wa-btn" target="_blank" href="${ea(wa('Salam, "'+x.title+'" '+(fm==='pdf'?'materialı':'sınağı')+' üçün ödəniş etmək istəyirəm.'+un))}">WhatsApp-a yaz</a><button class="submit-btn sq-b" type="button" data-a="req" data-e="${x.id}">Ödəniş etdim, giriş istə</button></div>`;
+      if(SQ.cf&&SQ.cf[x.id])return `<div class="sq-cf" role="alertdialog" aria-live="polite"><p><b>Ödəniş etdiyinizdən əminsinizmi?</b></p><p class="muted">Ödəniş edilməyibsə, sorğu göndərməyin. Müəllim ödənişi yoxlayıb təsdiq edəcək.</p><div class="yq-act"><button class="submit-btn sq-b" type="button" data-a="reqy" data-e="${x.id}">Bəli, ödəniş etmişəm</button><button class="st-btn" type="button" data-a="reqn" data-e="${x.id}">Xeyr, hələ etməmişəm</button></div></div>`;
+      return `<div class="sq-cb"><b>💳 Kart məlumatları</b><p class="muted">Ödənişi etməzdən əvvəl ödəniş kartının məlumatlarını müəllimdən alın.</p><a class="wa-btn" target="_blank" rel="noopener" href="${ea(wa('Salam, "'+x.title+'" '+(fm==='pdf'?'materialı':'sınağı')+' üçün ödəniş kartının məlumatlarını istəyirəm.'+un))}">Kart məlumatları istəyirəm</a></div><p class="muted">${esc(info)}</p><div class="yq-act"><button class="submit-btn sq-b" type="button" data-a="req" data-e="${x.id}">Ödəniş etdim, giriş istə</button></div>`;
     };
     let btn='',msg='';
     if(pdfAcc)btn+=`<button class="submit-btn sq-b" type="button" data-a="pdf" data-e="${x.id}">PDF yüklə</button>`;
@@ -9106,10 +9115,24 @@ if(!FB.apiKey){
     if(a==='res')return sqReview(id);
     if(a==='pdf')return sqPdf(id,b);
     if(a==='req'){
+      SQ.cf=SQ.cf||{};
+      SQ.cf[id]=1;
+      sqList();
+      const c=$('sq-list').querySelector('.sq-cf button[data-e="'+id+'"]');
+      if(c){try{c.scrollIntoView({block:'nearest'})}catch(err){}}
+      return;
+    }
+    if(a==='reqn'){
+      if(SQ.cf)delete SQ.cf[id];
+      sqList();
+      return;
+    }
+    if(a==='reqy'){
       b.disabled=true;
       try{
         await setDoc(doc(db,'requests',sqId(id)),{eid:id,uid:SQ.u.uid,t:serverTimestamp()});
         SQ.rq[id]=1;
+        if(SQ.cf)delete SQ.cf[id];
         sqList();
       }catch(err){b.disabled=false;say('sq-msg',await banWhy(SQ.u,'s','Sorğu göndərilmədi. Bir az sonra yenidən cəhd edin.'))}
     }
@@ -9672,7 +9695,26 @@ if(!FB.apiKey){
     $('sa-edit').hidden=true;
     $('sa-res').hidden=true;
     $('sa-listbox').hidden=false;
-    $('sa-list').innerHTML=SQ.exams.length?SQ.exams.map(x=>`<div class="yq-it"><div class="yq-b">${x.subj?'<span class="bd sq-sj">'+esc(x.subj)+'</span> ':''}<span class="bd ${x.kind==='paid'?'sc':'nw-x'}">${x.kind==='paid'?'Ödənişli'+(x.price?' · '+esc(x.price):''):'Pulsuz'}</span> <small class="muted">${saMeta(x)} · ${x.open?'Açıq':'Bağlı'}</small><div class="yq-t">${esc(x.title)}</div></div><div class="yq-a"><button class="st-btn" type="button" data-a="tg" data-e="${x.id}">${x.open?'Bağla':'Aç'}</button><button class="st-btn" type="button" data-a="ed" data-e="${x.id}">Redaktə</button>${(x.fmt||'online')==='pdf'?'':`<button class="st-btn" type="button" data-a="rs" data-e="${x.id}">Nəticələr</button>`}${x.dur&&(x.fmt||'online')!=='pdf'?`<button class="st-btn" type="button" data-a="xt" data-m="5" data-e="${x.id}">+5 dəq</button><button class="st-btn" type="button" data-a="xt" data-m="10" data-e="${x.id}">+10 dəq</button>${x.ext>0?`<button class="st-btn" type="button" data-a="xt" data-m="0" data-e="${x.id}">Əlavəni sıfırla</button>`:''}`:''}<button class="st-btn" type="button" data-a="rm" data-e="${x.id}">Sil</button></div></div>`).join(''):'<p class="muted">Hələ sınaq yaratmamısınız.</p>';
+    $('sa-list').innerHTML=SQ.exams.length?SQ.exams.map(x=>`<div class="yq-it"><div class="yq-b">${x.subj?'<span class="bd sq-sj">'+esc(x.subj)+'</span> ':''}<span class="bd ${x.kind==='paid'?'sc':'nw-x'}">${x.kind==='paid'?'Ödənişli'+(x.price?' · '+esc(x.price):''):'Pulsuz'}</span> <small class="muted">${saMeta(x)} · ${x.open?'Açıq':'Bağlı'}</small><div class="yq-t">${esc(x.title)}</div></div><div class="yq-a"><button class="st-btn" type="button" data-a="tg" data-e="${x.id}">${x.open?'Bağla':'Aç'}</button><button class="st-btn" type="button" data-a="ed" data-e="${x.id}">Redaktə</button>${(x.fmt||'online')==='pdf'?'':`<button class="st-btn" type="button" data-a="xp" data-e="${x.id}">Endir (JSON)</button>`}${(x.fmt||'online')==='pdf'?'':`<button class="st-btn" type="button" data-a="rs" data-e="${x.id}">Nəticələr</button>`}${x.dur&&(x.fmt||'online')!=='pdf'?`<button class="st-btn" type="button" data-a="xt" data-m="5" data-e="${x.id}">+5 dəq</button><button class="st-btn" type="button" data-a="xt" data-m="10" data-e="${x.id}">+10 dəq</button>${x.ext>0?`<button class="st-btn" type="button" data-a="xt" data-m="0" data-e="${x.id}">Əlavəni sıfırla</button>`:''}`:''}<button class="st-btn" type="button" data-a="rm" data-e="${x.id}">Sil</button></div></div>`).join(''):'<p class="muted">Hələ sınaq yaratmamısınız.</p>';
+  }
+
+  async function saExport(id){
+    const x=sqEx(id);
+    const [qs,k]=await Promise.all([getDocs(collection(db,'exams',id,'qs')),getDoc(doc(db,'keys',id))]);
+    const key=k.exists()?k.data():{a:{},s:{},t:{},r:{}};
+    const L=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.n||0)-(b.n||0)).map(q=>{
+      const o={type:q.type,text:q.text||'',sub:+q.sub||0};
+      if(q.img)o.img=q.img;
+      if(q.type==='mcq'){o.opts=[0,1,2,3,4].map(i=>(q.opts||[])[i]||'');o.ans=key.a&&key.a[q.id]!=null?key.a[q.id]:''}
+      else if(sqCode(q)){o.tests=(key.t&&key.t[q.id])||[];o.ref=(key.r&&key.r[q.id])||'';o.exn=(q.ex||[]).length}
+      else if(!sqMan(q)&&q.type!=='file')o.ans=key.a&&key.a[q.id]!=null?key.a[q.id]:'';
+      if(key.s&&key.s[q.id])o.sol=key.s[q.id];
+      return o;
+    });
+    const E={title:x.title||'',desc:x.desc||'',subj:x.subj||'',sc:x.sc||'',kind:x.kind||'free',price:x.price||'',dur:x.dur||0,pg:!!x.pg,open:!!x.open,wm:x.wm==null?1:x.wm,wo:x.wo==null?1:x.wo,wu:x.wu==null?1:x.wu,ww:x.ww==null?0:x.ww,wc:x.wc==null?1:x.wc,qs:L};
+    const nm=String(x.title||'sinaq').replace(/ə/gi,'e').replace(/ı/g,'i').replace(/İ/g,'I').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    mzDlText('sinaq-'+mzFile(nm).replace(/-+/g,'-').replace(/^-|-$/g,'')+'-'+mzStamp()+'.json',JSON.stringify(E),'application/json');
+    return L.length;
   }
 
   async function saDelete(id){
@@ -9720,6 +9762,11 @@ if(!FB.apiKey){
         saList();
         say('sa-msg',n?'Əlavə vaxt: +'+n+' dəq. Sınağı yazan şagirdlərin taymerinə bir neçə saniyəyə əlavə olunur.':'Əlavə vaxt sıfırlandı.',true);
       }catch(err){say('sa-msg','Əlavə vaxt yazılmadı. İnterneti yoxlayın.')}
+      return;
+    }
+    if(a==='xp'){
+      try{const n=await saExport(id);say('sa-msg','Fayl yükləndi ('+n+' sual).',true)}
+      catch(err){say('sa-msg','Sınaq endirilmədi. İnterneti yoxlayın.')}
       return;
     }
     if(a==='ed')saEdit(id);
