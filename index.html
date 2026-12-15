@@ -1086,6 +1086,11 @@ details.ol-c[open]{border-color:var(--gold)}
 .sq-gr{font-weight:700;font-size:.86rem;color:#b42318;text-align:center;align-self:center}
 :root[data-theme="dark"] #sq-tl.sq-late,:root[data-theme="dark"] .sq-gr{color:#ff8a80}
 @keyframes lgPl{0%{box-shadow:0 0 0 0 rgba(255,193,7,.95)}100%{box-shadow:0 0 0 16px rgba(255,193,7,0)}}
+.sq-rc{margin:6px 0 2px}
+.sq-rcb{display:inline-block;cursor:pointer}
+.sq-rch{font-size:.82rem;margin:4px 0 8px}
+.sq-rci{display:block;max-width:100%;max-height:420px;margin:8px 0 4px;border-radius:8px;border:1px solid var(--line)}
+#mz-su{flex:1 1 200px;min-width:0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;font:inherit}
 .sq-cb{margin:10px 0;padding:10px 12px;border:1px dashed #9db4e6;border-radius:12px;background:rgba(80,120,255,.07)}
 .sq-cb b{display:block;margin-bottom:2px}
 .sq-cb p{margin:0 0 6px}
@@ -9037,7 +9042,7 @@ if(!FB.apiKey){
       getDocs(query(collection(db,'attempts'),where('uid','==',uid)))
     ]);
     SQ.exams=ex.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ord||0)-(a.ord||0));
-    SQ.gr={};SQ.rq={};SQ.at={};SQ.cf={};
+    SQ.gr={};SQ.rq={};SQ.at={};SQ.cf={};SQ.rc=SQ.rc||{};
     gr.docs.forEach(d=>{SQ.gr[d.data().eid]=1});
     rq.docs.forEach(d=>{SQ.rq[d.data().eid]=1});
     at.docs.forEach(d=>{SQ.at[d.data().eid]=d.data()});
@@ -9049,8 +9054,8 @@ if(!FB.apiKey){
     const pay=()=>{
       const un=(SQ.me&&SQ.me.username)?' İstifadəçi adım: @'+SQ.me.username+'.':'';
       const info=fm==='pdf'?ODENIS_MELUMAT.replace('sınaq açılacaq','PDF yükləmək mümkün olacaq'):fm==='both'?ODENIS_MELUMAT.replace('sınaq açılacaq','sınaq açılacaq və PDF yükləmək mümkün olacaq'):ODENIS_MELUMAT;
-      if(SQ.cf&&SQ.cf[x.id])return `<div class="sq-cf" role="alertdialog" aria-live="polite"><p><b>Ödəniş etdiyinizdən əminsinizmi?</b></p><p class="muted">Ödəniş edilməyibsə, sorğu göndərməyin. Müəllim ödənişi yoxlayıb təsdiq edəcək.</p><div class="yq-act"><button class="submit-btn sq-b" type="button" data-a="reqy" data-e="${x.id}">Bəli, ödəniş etmişəm</button><button class="st-btn" type="button" data-a="reqn" data-e="${x.id}">Xeyr, hələ etməmişəm</button></div></div>`;
-      return `<div class="sq-cb"><b>💳 Kart məlumatları</b><p class="muted">Ödənişi etməzdən əvvəl ödəniş kartının məlumatlarını müəllimdən alın.</p><a class="wa-btn" target="_blank" rel="noopener" href="${ea(wa('Salam, "'+x.title+'" '+(fm==='pdf'?'materialı':'sınağı')+' üçün ödəniş kartının məlumatlarını istəyirəm.'+un))}">Kart məlumatları istəyirəm</a></div><p class="muted">${esc(info)}</p><div class="yq-act"><button class="submit-btn sq-b" type="button" data-a="req" data-e="${x.id}">Ödəniş etdim, giriş istə</button></div>`;
+      if(SQ.cf&&SQ.cf[x.id])return `<div class="sq-cf" role="alertdialog" aria-live="polite"><p><b>Ödəniş etdiyinizdən əminsinizmi?</b></p><p class="muted">Ödəniş edilməyibsə, sorğu göndərməyin. Ödənişi yoxlayıb təsdiq edəcəyik.</p><div class="sq-rc"><label class="st-btn sq-rcb"><input type="file" class="sq-rcf" data-e="${x.id}" accept="image/*" hidden>📎 Çekin şəklini əlavə et</label> <span class="muted sq-rcn" data-e="${x.id}">${SQ.rc&&SQ.rc[x.id]?'Çek əlavə olundu ✓':'İstəyə bağlıdır'}</span></div><p class="muted sq-rch">Şəkil kiçildilərək göndərilir. İstəsəniz çeki WhatsApp-dan da yaza bilərsiniz.</p><div class="yq-act"><button class="submit-btn sq-b" type="button" data-a="reqy" data-e="${x.id}">Bəli, ödəniş etmişəm</button><button class="st-btn" type="button" data-a="reqn" data-e="${x.id}">Xeyr, hələ etməmişəm</button></div></div>`;
+      return `<div class="sq-cb"><b>💳 Kart məlumatları</b><p class="muted">Ödənişi etməzdən əvvəl ödəniş kartının məlumatları üçün bizə yazın.</p><a class="wa-btn" target="_blank" rel="noopener" href="${ea(wa('Salam, "'+x.title+'" '+(fm==='pdf'?'materialı':'sınağı')+' üçün ödəniş kartının məlumatlarını istəyirəm.'+un))}">Kart məlumatları istəyirəm</a></div><p class="muted">${esc(info)}</p><div class="yq-act"><button class="submit-btn sq-b" type="button" data-a="req" data-e="${x.id}">Ödəniş etdim, giriş istə</button></div>`;
     };
     let btn='',msg='';
     if(pdfAcc)btn+=`<button class="submit-btn sq-b" type="button" data-a="pdf" data-e="${x.id}">PDF yüklə</button>`;
@@ -9107,6 +9112,23 @@ if(!FB.apiKey){
   $('sq-t-paid').onclick=()=>{SQ.tab='paid';sqList()};
   $('sq-sj').onclick=e=>{const b=e.target.closest('button[data-s]');if(b){SQ.subj=b.dataset.s;sqList()}};
 
+  $('sq-list').onchange=async e=>{
+    const i=e.target.closest('input.sq-rcf');
+    if(!i)return;
+    const id=i.dataset.e,f=i.files[0],n=$('sq-list').querySelector('.sq-rcn[data-e="'+id+'"]');
+    if(!f)return;
+    SQ.rc=SQ.rc||{};
+    if(f.type&&f.type.indexOf('image/')!==0){if(n)n.textContent='Yalnız şəkil seçin.';i.value='';return}
+    if(n)n.textContent='Hazırlanır…';
+    try{
+      SQ.rc[id]=await sfPhoto(f,150000,[[1000,.7],[900,.6],[800,.5],[700,.4],[600,.35]]);
+      if(n)n.textContent='Çek əlavə olundu ✓ ('+Math.round(SQ.rc[id].length*0.75/1024)+' KB)';
+    }catch(err){
+      delete SQ.rc[id];
+      if(n)n.textContent='Şəkil oxunmadı. Başqa şəkil seçin və ya çeki WhatsApp-dan yazın.';
+    }
+    i.value='';
+  };
   $('sq-list').onclick=async e=>{
     const b=e.target.closest('button[data-a]');
     if(!b)return;
@@ -9132,8 +9154,13 @@ if(!FB.apiKey){
       try{
         await setDoc(doc(db,'requests',sqId(id)),{eid:id,uid:SQ.u.uid,t:serverTimestamp()});
         SQ.rq[id]=1;
+        const had=!!(SQ.rc&&SQ.rc[id]);
+        let rcOk=false;
+        if(had){try{await setDoc(doc(db,'rcpt',sqId(id)),{eid:id,uid:SQ.u.uid,b:SQ.rc[id],t:serverTimestamp()});rcOk=true}catch(err){rcOk=false}}
+        if(SQ.rc)delete SQ.rc[id];
         if(SQ.cf)delete SQ.cf[id];
         sqList();
+        if(had)say('sq-msg',rcOk?'Sorğu və çek göndərildi.':'Sorğu göndərildi, amma çek yüklənmədi. Çeki WhatsApp-dan göndərin.',rcOk);
       }catch(err){b.disabled=false;say('sq-msg',await banWhy(SQ.u,'s','Sorğu göndərilmədi. Bir az sonra yenidən cəhd edin.'))}
     }
   };
@@ -9737,6 +9764,7 @@ if(!FB.apiKey){
       ops.push(['del',doc(db,'keys',id)]);
       ops.push(['del',doc(db,'exams',id)]);
       await saCommit(ops);
+      try{await saCommit(rq.docs.map(d=>['del',doc(db,'rcpt',d.id)]))}catch(err){}
       await sqLoad();
       sqList();
       saList();
@@ -10390,7 +10418,7 @@ if(!FB.apiKey){
 
   const SQ_MGT=[
     ['Ödəniş təsdiqləndi','Sizin ödənişiniz təsdiqləndi və imtahana başlaya bilərsiniz.'],
-    ['Əvvəl ödəniş etməlisiniz','İmtahana başlamaq üçün əvvəlcə ödəniş etməlisiniz. Ödəniş etdikdən sonra imtahana başlaya bilərsiniz.'],
+    ['Əvvəl ödəniş etməlisiniz','Salam. İmtahana başlamaq üçün əvvəlcə ödəniş etməlisiniz. Ödəniş etdiyiniz təsdiqləndikdən sonra imtahana başlaya bilərsiniz.'],
     ['Öz mətnim','']
   ];
   function sqMgOpen(b){
@@ -10456,7 +10484,7 @@ if(!FB.apiKey){
     $('sa-t-ac').textContent='Giriş sorğuları'+(reqs.length?' ('+reqs.length+')':'');
     rqBadge(reqs.length);
     const paid=SQ.exams.filter(x=>x.kind==='paid');
-    $('sa-ac').innerHTML=`<label class="yq-ck"><input type="checkbox" id="sa-am"${lsGet('iboSaAm')==='1'?' checked':''}><span>Təsdiq edərkən «ödənişiniz təsdiqləndi» mesajı da avtomatik göndərilsin</span></label><h4 class="yq-h">Gözləyən sorğular (${reqs.length})</h4>${reqs.length?reqs.map(r=>`<div class="yq-it"><div class="yq-b"><div class="yq-t">${who(r.uid)}</div><small class="muted">${esc(saTitle(r.eid))}</small></div><div class="yq-a"><button class="st-btn" type="button" data-a="ok" data-u="${ea(r.uid)}" data-e="${ea(r.eid)}">Təsdiq et</button><button class="st-btn" type="button" data-a="mg" data-u="${ea(r.uid)}" data-e="${ea(r.eid)}">✉ Mesaj</button><button class="st-btn" type="button" data-a="no" data-id="${ea(r.id)}">Rədd et</button></div></div>`).join(''):'<p class="muted">Gözləyən sorğu yoxdur.</p>'}<h4 class="yq-h">Əl ilə giriş ver</h4><div class="yq-row eq"><label>Sınaq<select id="sa-gx">${paid.map(x=>`<option value="${ea(x.id)}">${esc(x.title)}</option>`).join('')}</select></label><label>İstifadəçi adı<input type="text" id="sa-gu" maxlength="20" placeholder="məs. ali_123" autocapitalize="none"></label></div><div class="yq-act"><button class="submit-btn" type="button" data-a="gv">Giriş ver</button></div><p id="sa-gm" class="err"></p><h4 class="yq-h">Ödənişli sınağı kim alıb və işləyib</h4>${paid.length?`<div class="yq-row eq"><label>Sınaq<select id="sa-bx">${paid.map(x=>`<option value="${ea(x.id)}">${esc(x.title)}</option>`).join('')}</select></label></div><div class="yq-act"><button class="st-btn" type="button" data-a="by">Cədvəli göstər</button></div><div id="sa-by"></div>`:'<p class="muted">Ödənişli sınaq yoxdur.</p>'}<h4 class="yq-h">Verilmiş girişlər (${grs.length})</h4>${grs.length?grs.map(g=>`<div class="yq-it"><div class="yq-b"><div class="yq-t">${who(g.uid)}</div><small class="muted">${esc(saTitle(g.eid))}</small></div><div class="yq-a"><button class="st-btn" type="button" data-a="mg" data-u="${ea(g.uid)}" data-e="${ea(g.eid)}">✉ Mesaj</button><button class="st-btn" type="button" data-a="rv" data-id="${ea(g.id)}">Ləğv et</button></div></div>`).join(''):'<p class="muted">Hələ giriş verilməyib.</p>'}`;
+    $('sa-ac').innerHTML=`<label class="yq-ck"><input type="checkbox" id="sa-am"${lsGet('iboSaAm')==='1'?' checked':''}><span>Təsdiq edərkən «ödənişiniz təsdiqləndi» mesajı da avtomatik göndərilsin</span></label><h4 class="yq-h">Gözləyən sorğular (${reqs.length})</h4>${reqs.length?reqs.map(r=>`<div class="yq-it"><div class="yq-b"><div class="yq-t">${who(r.uid)}</div><small class="muted">${esc(saTitle(r.eid))}</small><div class="sq-rcv" data-id="${ea(r.id)}"></div></div><div class="yq-a"><button class="st-btn" type="button" data-a="ok" data-u="${ea(r.uid)}" data-e="${ea(r.eid)}">Təsdiq et</button><button class="st-btn" type="button" data-a="rc" data-u="${ea(r.uid)}" data-e="${ea(r.eid)}">📎 Çek</button><button class="st-btn" type="button" data-a="mg" data-u="${ea(r.uid)}" data-e="${ea(r.eid)}">✉ Mesaj</button><button class="st-btn" type="button" data-a="no" data-id="${ea(r.id)}">Rədd et</button></div></div>`).join(''):'<p class="muted">Gözləyən sorğu yoxdur.</p>'}<h4 class="yq-h">Əl ilə giriş ver</h4><div class="yq-row eq"><label>Sınaq<select id="sa-gx">${paid.map(x=>`<option value="${ea(x.id)}">${esc(x.title)}</option>`).join('')}</select></label><label>İstifadəçi adı<input type="text" id="sa-gu" maxlength="20" placeholder="məs. ali_123" autocapitalize="none"></label></div><div class="yq-act"><button class="submit-btn" type="button" data-a="gv">Giriş ver</button></div><p id="sa-gm" class="err"></p><h4 class="yq-h">Ödənişli sınağı kim alıb və işləyib</h4>${paid.length?`<div class="yq-row eq"><label>Sınaq<select id="sa-bx">${paid.map(x=>`<option value="${ea(x.id)}">${esc(x.title)}</option>`).join('')}</select></label></div><div class="yq-act"><button class="st-btn" type="button" data-a="by">Cədvəli göstər</button></div><div id="sa-by"></div>`:'<p class="muted">Ödənişli sınaq yoxdur.</p>'}<h4 class="yq-h">Verilmiş girişlər (${grs.length})</h4>${grs.length?grs.map(g=>`<div class="yq-it"><div class="yq-b"><div class="yq-t">${who(g.uid)}</div><small class="muted">${esc(saTitle(g.eid))}</small></div><div class="yq-a"><button class="st-btn" type="button" data-a="mg" data-u="${ea(g.uid)}" data-e="${ea(g.eid)}">✉ Mesaj</button><button class="st-btn" type="button" data-a="rv" data-id="${ea(g.id)}">Ləğv et</button></div></div>`).join(''):'<p class="muted">Hələ giriş verilməyib.</p>'}`;
   }
 
   const saBuyD=ms=>ms?ylDate({toMillis:()=>ms}):'';
@@ -10496,13 +10524,25 @@ if(!FB.apiKey){
       if(a==='mg')return sqMgOpen(b);
       if(a==='mgc'){const c=b.closest('.yq-mc');if(c)c.remove();return}
       if(a==='mgs')return sqMgSend(b);
+      if(a==='rc'){
+        const id=b.dataset.u+'_'+b.dataset.e,box=$('sa-ac').querySelector('.sq-rcv[data-id="'+id+'"]');
+        if(!box)return;
+        if(box.innerHTML){box.innerHTML='';return}
+        box.innerHTML='<small class="muted">Yüklənir…</small>';
+        try{
+          const sn=await getDoc(doc(db,'rcpt',id)),v=sn.exists()?sn.data().b:'';
+          box.innerHTML=typeof v==='string'&&v.indexOf('data:image/jpeg;base64,')===0?'<img class="sq-rci" alt="Ödəniş çeki" src="'+ea(v)+'"><small class="muted">Təsdiq və ya rədd edəndə çek avtomatik silinir.</small>':'<small class="err">Çek göndərilməyib. Ödənişi bankdan və ya WhatsApp-dan yoxlayın.</small>';
+        }catch(err){box.innerHTML='<small class="err">Çek oxunmadı.</small>'}
+        return;
+      }
       if(a==='ok'){
         const u=b.dataset.u,x=b.dataset.e;
         await saCommit([['set',doc(db,'grants',u+'_'+x),{eid:x,uid:u,t:serverTimestamp()}],['del',doc(db,'requests',u+'_'+x)]]);
+        try{await saCommit([['del',doc(db,'rcpt',u+'_'+x)]])}catch(err){}
         await sqMgAuto(u,x);
         return saAccess();
       }
-      if(a==='no')return saSure(b,'Əminsiniz?',async()=>{await saCommit([['del',doc(db,'requests',b.dataset.id)]]);saAccess()});
+      if(a==='no')return saSure(b,'Əminsiniz?',async()=>{await saCommit([['del',doc(db,'requests',b.dataset.id)]]);try{await saCommit([['del',doc(db,'rcpt',b.dataset.id)]])}catch(err){}saAccess()});
       if(a==='by')return saBuyers();
       if(a==='byc')return saBuyersCsv();
       if(a==='rv')return saSure(b,'Əminsiniz?',async()=>{await saCommit([['del',doc(db,'grants',b.dataset.id)]]);saAccess()});
@@ -10514,6 +10554,7 @@ if(!FB.apiKey){
         if(!s.exists())return say('sa-gm','Belə istifadəçi tapılmadı.');
         const u=s.data().uid;
         await saCommit([['set',doc(db,'grants',u+'_'+x),{eid:x,uid:u,t:serverTimestamp()}],['del',doc(db,'requests',u+'_'+x)]]);
+        try{await saCommit([['del',doc(db,'rcpt',u+'_'+x)]])}catch(err){}
         await sqMgAuto(u,x);
         return saAccess();
       }
@@ -11928,11 +11969,14 @@ if(!FB.apiKey){
     const ps=MZ.list.filter(p=>mzKd(p)===MZ.kd);
     let h='<h3 class="mz-h">'+mzKN(MZ.kd)+' məsələləri</h3><div id="mz-alist">'+mzProbRows(ps,null)+'</div><div class="yq-act"><button class="submit-btn" type="button" data-a="new">Yeni məsələ</button></div><div id="mz-form"></div>';
     h+=mzBankHtml();
-    h+='<h3 class="mz-h">Şagirdlərin göndərmələri</h3><div class="yq-act"><select id="mz-sp" aria-label="Məsələ">'+ps.map(p=>'<option value="'+ea(p.id)+'">'+mzE(p.t)+'</option>').join('')+'</select><button class="st-btn" type="button" data-a="subs">Göstər</button></div><div id="mz-subs"></div>';
+    h+='<h3 class="mz-h">Şagirdlərin göndərmələri</h3><div class="yq-act"><select id="mz-sp" aria-label="Məsələ">'+ps.map((p,i)=>'<option value="'+ea(p.id)+'">№'+(i+1)+' · '+mzE(p.t)+' ('+(p.pt|0)+' bal)</option>').join('')+'</select><button class="st-btn" type="button" data-a="subs">Göstər</button></div><div id="mz-subs"></div>';
+    h+='<h3 class="mz-h">Şagird üzrə işlədikləri məsələlər</h3><div class="yq-act"><input type="text" id="mz-su" maxlength="20" placeholder="Ləqəb, məs. ali_123" autocapitalize="none" aria-label="Şagirdin ləqəbi"><button class="st-btn" type="button" data-a="subu">Göstər</button></div><div id="mz-sus"></div>';
     h+='<h3 class="mz-h">Rozetlər</h3><p class="muted mz-note">Qaydalar: Alqoritm üçün gündə 15, 30 və 50 məsələ, 10 gün ardıcıl fəaliyyət, günün ən çox məsələ həll edəni; Python üçün hər səviyyədən 5 məsələ; birgə rozet üçün bir gündə hərəsindən 10 məsələ. Bu düymə reytinqdəki bütün şagirdlər üçün rozetləri yoxlayıb yazır. Mövcud rozetlər silinmir, bal və reytinq yeri dəyişmir. Həll olunmuş məsələ qeydləri oxunur, Firebase Spark planında gündə 50 000 oxuma limiti var.</p><div class="yq-act"><button class="st-btn" type="button" data-a="rzall">Rozetləri hamı üçün yenilə</button></div><p class="muted mz-note" id="mz-rzm" role="status"></p>';
     h+='<h3 class="mz-h">Premium abunə</h3><div id="mz-prem"><p class="muted">Yüklənir…</p></div>';
     h+='<h3 class="mz-h">Məlumatı endir ('+mzKN(MZ.kd)+')</h3><div class="yq-act"><button class="st-btn" type="button" data-a="csvs">Göndərmələr (CSV)</button><button class="st-btn" type="button" data-a="csvr">Reytinq (CSV)</button><button class="st-btn" type="button" data-a="svfix">Reytinqdə həll sayını bərpa et</button></div><div class="yq-act"><button class="st-btn" type="button" data-a="bkj">Məsələ bankını endir (JSON)</button><button class="st-btn" type="button" data-a="bkc">Məsələ bankını endir (CSV, Excel üçün)</button></div><p class="muted mz-note">Bank faylına Python və Blok sxem məsələlərinin hamısı daxildir: şərt, nümunələr, gizli testlərin gözlənilən çıxışları və etalon həll (siz redaktə etdiyiniz halda da). JSON faylı «Hazır məsələ bankı» idxalında olduğu kimi işləyir, ona görə ehtiyat nüsxə kimi saxlaya bilərsiniz; öz yazdığınız məsələlər «own» hissəsində ayrıca saxlanır. CSV Excel-də oxumaq üçündür. Fayl üçün bütün açarlar (~1200 sənəd) oxunur, ona görə Firebase-in günlük limitini nəzərə alıb gündə bir dəfədən çox yükləməyin. Şagirdlərin nəticələri üçün yuxarıdakı «Göndərmələr» və «Reytinq» düymələrindən istifadə edin.</p><p class="muted mz-note">Həll sayı yazılmamış köhnə reytinq sətirləri üçün: şagirdlərin həll olunmuş məsələləri sayılıb reytinqə yazılır (bal dəyişmir). Bir dəfə basmaq kifayətdir.</p><p class="muted mz-note">Fayl Excel-də açılır. Göndərmələrdə hər şagirdin hər məsələ üzrə cəhd sayı, balı, həll olunub-olunmaması, yapışdırma faizi və vaxtı var.</p>';
     $('mz-body').innerHTML=h;
+    const mzSuI=$('mz-su');
+    if(mzSuI)mzSuI.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();const bb=$('mz-body').querySelector('button[data-a="subu"]');if(bb)bb.click()}};
     mzPremAdmin();
     if(MZ.ed&&!MZ.ed.cx)mzFormDraw();
   }
@@ -12185,11 +12229,32 @@ if(!FB.apiKey){
       const rows=s.docs.map(d=>d.data()).sort((a,b)=>(b.best|0)-(a.best|0));
       const pf=await mzProf(rows.map(r=>r.uid));
       if(!rows.length){box.innerHTML='<p class="muted">Bu məsələ üzrə hələ göndərmə yoxdur.</p>';return}
-      box.innerHTML='<div class="mz-tw"><table class="mz-tb"><thead><tr><th>Ləqəb</th><th>Ad Soyad</th><th>Sinif</th><th>Cəhd</th><th>Bal</th><th>Həll</th><th>İlk cəhd</th><th>Yapışdırma</th><th>Vaxt</th><th>Tarix</th><th>Kod</th></tr></thead><tbody>'+rows.map(r=>{
+      const pl=isC?[]:MZ.list.filter(q=>mzKd(q)===MZ.kd),pi=pl.findIndex(q=>q.id===pid),pp=pi>=0?pl[pi]:null;
+      box.innerHTML=(pp?'<p class="mz-note"><b>№'+(pi+1)+'</b> · '+mzE(pp.t)+' · <b>'+(pp.pt|0)+' bal</b></p>':'')+'<div class="mz-tw"><table class="mz-tb"><thead><tr><th>Ləqəb</th><th>Ad Soyad</th><th>Sinif</th><th>Cəhd</th><th>Bal</th><th>Həll</th><th>İlk cəhd</th><th>Yapışdırma</th><th>Vaxt</th><th>Tarix</th><th>Kod</th></tr></thead><tbody>'+rows.map(r=>{
         const p=pf[r.uid],t=r.t&&r.t.toDate?r.t.toDate().toLocaleString('az-AZ'):'';
         return '<tr><td>'+mzE(r.un)+'</td><td>'+(p?mzE((p.ad||'')+' '+(p.soyad||'')):'')+'</td><td>'+(p?mzE(p.sinif):'')+'</td><td>'+(r.att|0)+'</td><td>'+(r.best|0)+'</td><td>'+(r.ok?'✓':'')+'</td><td>'+(r.cl?'✓':'')+'</td><td>'+(r.pr|0)+'%</td><td>'+mzFmtMs(r.ms|0)+'</td><td>'+mzE(t)+'</td><td><details><summary>Kod</summary><pre class="mz-pre">'+mzE(r.code)+'</pre></details></td></tr>';
       }).join('')+'</tbody></table></div><p class="muted mz-note">«Yapışdırma»: kodun neçə faizinin yapışdırılaraq daxil edildiyi, «Vaxt»: ilk yazıdan göndərməyə qədər keçən müddət. Bunlar yalnız köməkçi göstəricidir, sübut deyil. Kodu özünüz oxuyub qiymətləndirin.</p>';
     }catch(e){box.innerHTML='<p class="err">'+mzE(saWhy(e,'Göndərmələr yüklənmədi'))+'</p>'}
+  }
+  async function mzSubU(v){
+    const box=$('mz-sus'),un=String(v||'').trim().toLowerCase().replace(/^@/,'');
+    if(!un){box.innerHTML='<p class="err">Ləqəbi yazın.</p>';return}
+    box.innerHTML='<p class="muted">Yüklənir…</p>';
+    try{
+      const us=await getDoc(doc(db,'usernames',un));
+      if(!us.exists()){box.innerHTML='<p class="err">Belə ləqəb tapılmadı.</p>';return}
+      const uid=us.data().uid,kd=MZ.kd,pm={};
+      MZ.list.filter(q=>mzKd(q)===kd).forEach((q,i)=>{pm[q.id]={q,n:i+1}});
+      const sn=await getDocs(query(collection(db,'psol'),where('uid','==',uid))),all=sn.docs.map(d=>d.data());
+      const rows=all.filter(r=>pm[r.pid]).sort((a,b)=>pm[a.pid].n-pm[b.pid].n),pf=await mzProf([uid]),p0=pf[uid];
+      const hd='<p class="mz-note"><b>'+mzE(p0?((p0.ad||'')+' '+(p0.soyad||'')).trim():un)+'</b> @'+mzE(un)+(p0&&p0.sinif?' · '+mzE(p0.sinif)+' sinif':'')+' · '+mzKN(kd)+'</p>';
+      if(!rows.length){box.innerHTML=hd+'<p class="muted">Bu bölmədə göndərmə yoxdur.'+(all.length?' Başqa bölmədə və ya silinmiş məsələlər üzrə '+all.length+' göndərmə var.':'')+'</p>';return}
+      const hl=rows.filter(r=>r.ok),tb=rows.reduce((t,r)=>t+(r.best|0),0),mx=rows.reduce((t,r)=>t+(pm[r.pid].q.pt|0),0);
+      box.innerHTML=hd+'<p class="mz-note">İşlədiyi nömrələr: <b>'+rows.map(r=>pm[r.pid].n).join(', ')+'</b><br>Həll etdikləri: <b>'+(hl.length?hl.map(r=>pm[r.pid].n).join(', '):'yoxdur')+'</b><br>Cəmi: <b>'+rows.length+'</b> məsələ işləyib, <b>'+hl.length+'</b> həll edib, <b>'+tb+'</b> bal toplayıb (işlədiyi məsələlərin maksimum balı: '+mx+').</p><div class="mz-tw"><table class="mz-tb"><thead><tr><th>№</th><th>Məsələ</th><th>Maks. bal</th><th>Aldığı bal</th><th>Həll</th><th>Cəhd</th><th>İlk cəhd</th><th>Tarix</th><th>Kod</th></tr></thead><tbody>'+rows.map(r=>{
+        const z=pm[r.pid],t=r.t&&r.t.toDate?r.t.toDate().toLocaleString('az-AZ'):'';
+        return '<tr><td>'+z.n+'</td><td>'+mzE(z.q.t)+'</td><td>'+(z.q.pt|0)+'</td><td>'+(r.best|0)+'</td><td>'+(r.ok?'✓':'')+'</td><td>'+(r.att|0)+'</td><td>'+(r.cl?'✓':'')+'</td><td>'+mzE(t)+'</td><td><details><summary>Kod</summary><pre class="mz-pre">'+mzE(r.code)+'</pre></details></td></tr>';
+      }).join('')+'</tbody></table></div>';
+    }catch(e){box.innerHTML='<p class="err">'+mzE(saWhy(e,'Şagirdin məsələləri yüklənmədi'))+'</p>'}
   }
   async function mzRemoveUser(uid){
     const kd=MZ.kd,ids=new Set(MZ.list.filter(p=>mzKd(p)===kd).map(p=>p.id)),s=await getDocs(query(collection(db,'psol'),where('uid','==',uid))),wb=writeBatch(db);
@@ -12205,9 +12270,9 @@ if(!FB.apiKey){
     const s=await getDocs(collection(db,'psol')),rows=s.docs.map(d=>d.data()).filter(r=>pm[r.pid]);
     const pf=await mzProf(rows.map(r=>r.uid));
     rows.sort((a,b)=>String(a.un).localeCompare(String(b.un))||ord[a.pid]-ord[b.pid]);
-    mzDownload('mesele-gondermeleri-'+(kd==='sx'?'blok-sxem':'python')+'-'+mzStamp()+'.csv',['Ləqəb','Ad','Soyad','Sinif','Məsələ','Maks. bal','Bal','Cəhd sayı','Həll olunub','İlk cəhddə','Yapışdırma %','Yazı vaxtı (dəq)','Tarix'],rows.map(r=>{
+    mzDownload('mesele-gondermeleri-'+(kd==='sx'?'blok-sxem':'python')+'-'+mzStamp()+'.csv',['Ləqəb','Ad','Soyad','Sinif','№','Məsələ','Maks. bal','Bal','Cəhd sayı','Həll olunub','İlk cəhddə','Yapışdırma %','Yazı vaxtı (dəq)','Tarix'],rows.map(r=>{
       const p=pf[r.uid]||{},t=r.t&&r.t.toDate?r.t.toDate().toLocaleString('az-AZ'):'';
-      return [r.un,p.ad||'',p.soyad||'',p.sinif||'',pm[r.pid].t,pm[r.pid].pt|0,r.best|0,r.att|0,r.ok?'Bəli':'Xeyr',r.cl?'Bəli':'Xeyr',r.pr|0,Math.round((r.ms|0)/60000),t];
+      return [r.un,p.ad||'',p.soyad||'',p.sinif||'',ord[r.pid]+1,pm[r.pid].t,pm[r.pid].pt|0,r.best|0,r.att|0,r.ok?'Bəli':'Xeyr',r.cl?'Bəli':'Xeyr',r.pr|0,Math.round((r.ms|0)/60000),t];
     }));
     return rows.length;
   }
@@ -12886,6 +12951,7 @@ if(!FB.apiKey){
         }
       }
       else if(a==='subs')mzSubs($('mz-sp').value,false);
+      else if(a==='subu'){b.disabled=true;try{await mzSubU($('mz-su').value)}finally{b.disabled=false}}
       else if(a==='ysubs')mzSubs($('mz-sp').value,true);
       else if(a==='csvs'){b.disabled=true;const n=await mzCsvSubs();b.disabled=false;mzMsg(n?'Fayl yükləndi ('+n+' sətir).':'Göndərmə yoxdur, fayl boşdur.',!!n)}
       else if(a==='svfix'){b.disabled=true;try{const go=Date.now()<(MZ.fxw||0),r=await mzFixSv(go);if(r[2].length&&!go){MZ.fxw=Date.now()+120000;mzMsg('Bankda olmayan '+r[2].length+' bank məsələsi üçün şagird nəticəsi var (məs. '+r[2].slice(0,4).join(', ')+'). Bank yarımçıq ola bilər: əvvəlcə bank faylını idxal edin və yenidən basın. Bu məsələlər bankdan bilərəkdən silinibsə, 2 dəqiqə ərzində düyməni bir də basın: onlar sayılmadan yazılacaq. Hələ heç nə yazılmadı.',false)}else{MZ.fxw=0;mzMsg(r[0]+' reytinq sətrində həll sayı yazıldı (cəmi '+r[1]+' sətir).'+(r[2].length?' Bankda olmayan '+r[2].length+' məsələ sayılmadı.':''),true)}}finally{b.disabled=false}}
@@ -13877,7 +13943,7 @@ if(!FB.apiKey){
     const id=++PMX.n,pk=pmxPk();
     if(!pk.some(x=>x.m===PMX.m&&x.ok))PMX.m=1;
     let h='<div class="pm-buy">';
-    h+='<p><b>Premium abunə necə alınır?</b></p><ol class="pm-st"><li>Bölməni və paketi seçin.</li><li>«WhatsApp-a yaz» düyməsi ilə müəllimə yazın və ödəniş məlumatlarını alın.</li><li>Ödənişi etdikdən sonra «Ödəniş etdim, təsdiq istə» düyməsini basın.</li><li>Müəllim təsdiq edəndən sonra Premium avtomatik aktiv olacaq və sizə bildirəcək.</li></ol>';
+    h+='<p><b>Premium abunə necə alınır?</b></p><ol class="pm-st"><li>Bölməni və paketi seçin.</li><li>«WhatsApp-a yaz» düyməsi ilə bizə yazın və ödəniş məlumatlarını alın.</li><li>Ödənişi etdikdən sonra «Ödəniş etdim, təsdiq istə» düyməsini basın.</li><li>Müəllim təsdiq edəndən sonra Premium avtomatik aktiv olacaq və sizə bildirəcək.</li></ol>';
     h+='<fieldset class="pm-fs"><legend>Bölmə</legend>'+['py','sx','both'].map(k=>'<label class="pm-o"><input type="radio" name="pmk'+id+'" value="'+k+'"'+(PMX.k===k?' checked':'')+'><span>'+PM_KN[k]+'</span></label>').join('')+'</fieldset>';
     h+='<fieldset class="pm-fs"><legend>Paket</legend>'+pk.map(x=>'<label class="pm-o'+(x.ok?'':' off')+'"><input type="radio" name="pmm'+id+'" value="'+x.m+'"'+(PMX.m===x.m?' checked':'')+(x.ok?'':' disabled')+'><span>'+mzE(x.n)+'</span><b data-pc="'+x.m+'">'+pmxCost(PMX.k,x)+'</b>'+(x.ok?'':'<small>(1 yanvardan)</small>')+'</label>').join('')+'</fieldset>';
     const sel=pk.find(y=>y.m===PMX.m)||pk[0];
