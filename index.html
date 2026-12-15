@@ -9691,7 +9691,7 @@ if(!FB.apiKey){
     const qs=[];
     for(let i=0;i<L.length;i++){
       const z=L[i]||{},t=String(z.type||''),no=azOrd(i+1)+' sual: ';
-      if(['mcq','open','match'].indexOf(t)<0)return say('sa-msg',no+'növü tanınmadı.');
+      if(['mcq','open','match','py','alg'].indexOf(t)<0)return say('sa-msg',no+'növü tanınmadı.');
       const q={id:rid(8),type:t,text:String(z.text||'').slice(0,2000),img:'',opts:['','','','',''],ans:'',sol:String(z.sol||'').slice(0,1500),sub:0};
       if(!q.text.trim())return say('sa-msg',no+'mətn boşdur.');
       if(typeof z.img==='string'&&z.img){
@@ -9705,6 +9705,17 @@ if(!FB.apiKey){
       }else if(t==='open'){
         q.ans=[].concat(z.ans==null?[]:z.ans).map(x=>String(x).trim()).filter(Boolean);
         if(!q.ans.length)return say('sa-msg',no+'düzgün cavab yoxdur.');
+      }else if(t==='py'||t==='alg'){
+        const TL=Array.isArray(z.tests)?z.tests:[],rows=[];
+        if(!TL.length||TL.length>12)return say('sa-msg',no+'testlərin sayı 1–12 olmalıdır.');
+        for(const x of TL){
+          const r={i:String(x&&x.i!=null?x.i:'').replace(/\r/g,''),o:String(x&&x.o!=null?x.o:'').replace(/\r/g,'')};
+          if(r.i.length>2000||r.o.length>2000||!pyNorm(r.o).join('\n').trim())return say('sa-msg',no+'test yararsızdır (giriş və ya çıxış çox uzundur, ya da çıxış boşdur).');
+          rows.push(r);
+        }
+        q.tests=sqTestsTxt(rows);
+        q.ref=String(z.ref||'').replace(/\r/g,'').slice(0,5000);
+        q.exn=Math.min(rows.length,2,Math.max(0,parseInt(z.exn,10)||0));
       }else{
         q.ans=String(z.ans||'').trim();
         const m=sqMatchMap(q.ans),k=Object.keys(m);
@@ -12066,11 +12077,12 @@ if(!FB.apiKey){
     }));
     return rows.length;
   }
-  async function mzFixSv(){
+  async function mzFixSv(go){
     const kd={};
     MZ.list.forEach(p=>{kd[p.id]=mzKd(p)});
-    const s=await getDocs(collection(db,'psol')),cnt={py:{},sx:{}};
-    s.docs.forEach(d=>{const r=d.data(),k=kd[r.pid];if(k&&r.ok)cnt[k][r.uid]=(cnt[k][r.uid]||0)+1});
+    const s=await getDocs(collection(db,'psol')),cnt={py:{},sx:{}},miss=new Set();
+    s.docs.forEach(d=>{const r=d.data(),k=kd[r.pid];if(k&&r.ok)cnt[k][r.uid]=(cnt[k][r.uid]||0)+1;else if(!k&&r.ok&&MZ_BID.test(String(r.pid)))miss.add(r.pid)});
+    if(miss.size&&!go)return [0,0,[...miss].sort()];
     let fixed=0,all=0;
     for(const k of ['py','sx']){
       const bs=await getDocs(collection(db,mzCol(k))),todo=[];
@@ -12083,7 +12095,7 @@ if(!FB.apiKey){
       fixed+=todo.length;
     }
     MZ.bd={};
-    return [fixed,all];
+    return [fixed,all,[...miss].sort()];
   }
   async function mzCsvRank(){
     const kd=MZ.kd;
@@ -12697,7 +12709,7 @@ if(!FB.apiKey){
       else if(a==='subs')mzSubs($('mz-sp').value,false);
       else if(a==='ysubs')mzSubs($('mz-sp').value,true);
       else if(a==='csvs'){b.disabled=true;const n=await mzCsvSubs();b.disabled=false;mzMsg(n?'Fayl yükləndi ('+n+' sətir).':'Göndərmə yoxdur, fayl boşdur.',!!n)}
-      else if(a==='svfix'){b.disabled=true;try{const r=await mzFixSv();mzMsg(r[0]+' reytinq sətrində həll sayı yazıldı (cəmi '+r[1]+' sətir).',true)}finally{b.disabled=false}}
+      else if(a==='svfix'){b.disabled=true;try{const go=Date.now()<(MZ.fxw||0),r=await mzFixSv(go);if(r[2].length&&!go){MZ.fxw=Date.now()+120000;mzMsg('Bankda olmayan '+r[2].length+' bank məsələsi üçün şagird nəticəsi var (məs. '+r[2].slice(0,4).join(', ')+'). Bank yarımçıq ola bilər: əvvəlcə bank faylını idxal edin və yenidən basın. Bu məsələlər bankdan bilərəkdən silinibsə, 2 dəqiqə ərzində düyməni bir də basın: onlar sayılmadan yazılacaq. Hələ heç nə yazılmadı.',false)}else{MZ.fxw=0;mzMsg(r[0]+' reytinq sətrində həll sayı yazıldı (cəmi '+r[1]+' sətir).'+(r[2].length?' Bankda olmayan '+r[2].length+' məsələ sayılmadı.':''),true)}}finally{b.disabled=false}}
       else if(a==='csvr'){b.disabled=true;const n=await mzCsvRank();b.disabled=false;mzMsg(n?'Fayl yükləndi ('+n+' sətir).':'Reytinq boşdur, fayl boşdur.',!!n)}
       else if(a==='ynew'){KY.ed=true;$('ky-form').innerHTML=kyFormHtml(null)}
       else if(a==='ycancel'){KY.ed=null;$('ky-form').innerHTML=''}
