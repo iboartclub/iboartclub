@@ -2420,6 +2420,7 @@ label.st-btn{display:inline-block;cursor:pointer}
           <div class="yq-act"><button class="st-btn" id="ms-nt-clr" type="button">Hamısını təmizlə</button></div>
         </div>
         <h3 class="gp-h">Mesaj göndər (admin)</h3>
+        <p class="muted sq-h"><a href="#mesajlar" id="ms-jump">↓ Göndərilənlərə və oxuyanlara keç</a></p>
         <p class="muted sq-h">Qrupa, hamıya və ya seçdiyiniz istifadəçilərə mesaj, link və sual göndərə bilərsiniz. Hər kəsin mesajı oxuyub-oxumadığı və cavabı aşağıda görünür.</p>
         <div class="yq-form">
           <div class="yq-row eq">
@@ -2442,7 +2443,7 @@ label.st-btn{display:inline-block;cursor:pointer}
           <div class="yq-act"><button class="submit-btn" id="ms-send" type="button">Göndər</button><button class="st-btn" id="ms-cancel" type="button" hidden>Düzəlişi ləğv et</button></div>
           <p id="ms-smsg" class="err" role="status"></p>
         </div>
-        <h3 class="gp-h">Göndərilənlər</h3>
+        <h3 class="gp-h" id="ms-sent-h">Göndərilənlər</h3>
         <div id="ms-sent"></div>
         <div id="ms-det"></div>
       </div>
@@ -9778,7 +9779,7 @@ if(!FB.apiKey){
     try{
       const r=await getDocs(collection(db,'requests'));
       $('sa-t-ac').textContent='Giriş sorğuları'+(r.size?' ('+r.size+')':'');
-      rqBadge(r.size);
+      rqBadge(r.size,undefined,rqUns(r.docs));
     }catch(e){}
   }
 
@@ -10505,6 +10506,7 @@ if(!FB.apiKey){
       ['set',doc(db,'msgs',id),{t:serverTimestamp(),ti,tx:String(tx).slice(0,500),to:'@'+(us.username||u),n:1}],
       ['set',doc(db,'inbox',u+'_'+id),{uid:u,m:id,t:serverTimestamp(),ti,r:false,n:sqName(us),u:us.username||'',e:String(x),tx:String(tx).slice(0,500)}]
     ]);
+    return id;
   }
   async function sqMgSend(b){
     const c=b.closest('.yq-mc');
@@ -10515,9 +10517,15 @@ if(!FB.apiKey){
     m.className='muted mg-m';
     m.textContent='Göndərilir…';
     try{
-      await sqMgPut(c.dataset.u,c.dataset.e,tx);
+      const mid=await sqMgPut(c.dataset.u,c.dataset.e,tx);
       m.className='ok mg-m';
-      m.textContent='Göndərildi. Şagird saytda olanda yuxarıda bildiriş görəcək, mesaj həm də onun sınaq kartında «Sistem tərəfindən mesajınız var» kimi görünəcək. Oxuyub-oxumadığını «Mesajlar» bölməsində görə bilərsiniz.';
+      m.textContent='Göndərildi. Şagird saytda olanda yuxarıda bildiriş görəcək, mesaj həm də onun sınaq kartında «Sistem tərəfindən mesajınız var» kimi görünəcək. Oxuyub-oxumadığını «Mesajlar» bölməsində görə bilərsiniz. ';
+      const lk=document.createElement('a');
+      lk.href='#mesajlar';
+      lk.className='st-btn mg-go';
+      lk.textContent='Oxuyub-oxumadığına bax';
+      lk.onclick=()=>{MS.go=mid};
+      m.appendChild(lk);
     }catch(err){m.className='err mg-m';m.textContent=saWhy(err,'Göndərilmədi')}
     b.disabled=false;
   }
@@ -10546,7 +10554,8 @@ if(!FB.apiKey){
     const reqs=rq.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>saMs(a.t)-saMs(b.t));
     const grs=gr.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>saMs(b.t)-saMs(a.t)).slice(0,200);
     $('sa-t-ac').textContent='Giriş sorğuları'+(reqs.length?' ('+reqs.length+')':'');
-    rqBadge(reqs.length);
+    rqMark(rq.docs);
+    rqBadge(reqs.length,undefined,0);
     const paid=SQ.exams.filter(x=>x.kind==='paid');
     $('sa-ac').innerHTML=`<label class="yq-ck"><input type="checkbox" id="sa-am"${lsGet('iboSaAm')==='1'?' checked':''}><span>Təsdiq edərkən «ödənişiniz təsdiqləndi» mesajı da avtomatik göndərilsin</span></label><h4 class="yq-h">Gözləyən sorğular (${reqs.length})</h4>${reqs.length?reqs.map(r=>`<div class="yq-it"><div class="yq-b"><div class="yq-t">${who(r.uid)}</div><small class="muted">${esc(saTitle(r.eid))}</small><div class="sq-rcv" data-id="${ea(r.id)}"></div></div><div class="yq-a"><button class="st-btn" type="button" data-a="ok" data-u="${ea(r.uid)}" data-e="${ea(r.eid)}">Təsdiq et</button><button class="st-btn" type="button" data-a="rc" data-u="${ea(r.uid)}" data-e="${ea(r.eid)}">📎 Çek</button><button class="st-btn" type="button" data-a="mg" data-u="${ea(r.uid)}" data-e="${ea(r.eid)}">✉ Mesaj</button><button class="st-btn" type="button" data-a="no" data-id="${ea(r.id)}">Rədd et</button></div></div>`).join(''):'<p class="muted">Gözləyən sorğu yoxdur.</p>'}<h4 class="yq-h">Əl ilə giriş ver</h4><div class="yq-row eq"><label>Sınaq<select id="sa-gx">${paid.map(x=>`<option value="${ea(x.id)}">${esc(x.title)}</option>`).join('')}</select></label><label>İstifadəçi adı<input type="text" id="sa-gu" maxlength="20" placeholder="məs. ali_123" autocapitalize="none"></label></div><div class="yq-act"><button class="submit-btn" type="button" data-a="gv">Giriş ver</button></div><p id="sa-gm" class="err"></p><h4 class="yq-h">Ödənişli sınağı kim alıb və işləyib</h4>${paid.length?`<div class="yq-row eq"><label>Sınaq<select id="sa-bx">${paid.map(x=>`<option value="${ea(x.id)}">${esc(x.title)}</option>`).join('')}</select></label></div><div class="yq-act"><button class="st-btn" type="button" data-a="by">Cədvəli göstər</button></div><div id="sa-by"></div>`:'<p class="muted">Ödənişli sınaq yoxdur.</p>'}<h4 class="yq-h">Verilmiş girişlər (${grs.length})</h4>${grs.length?grs.map(g=>`<div class="yq-it"><div class="yq-b"><div class="yq-t">${who(g.uid)}</div><small class="muted">${esc(saTitle(g.eid))}</small></div><div class="yq-a"><button class="st-btn" type="button" data-a="mg" data-u="${ea(g.uid)}" data-e="${ea(g.eid)}">✉ Mesaj</button><button class="st-btn" type="button" data-a="rv" data-id="${ea(g.id)}">Ləğv et</button></div></div>`).join(''):'<p class="muted">Hələ giriş verilməyib.</p>'}`;
   }
@@ -10810,19 +10819,24 @@ if(!FB.apiKey){
 
   /* ===== ADMİN BİLDİRİŞİ: gözləyən giriş sorğuları =====
    admin daxil olanda avatarın üstündə qırmızı say, hesab menyusunda keçid görünür */
-  const RQ={adm:false,n:0,j:0,timer:0},ACT={t:Date.now()},ACT_IDLE=900000;
+  const RQ={adm:false,n:0,j:0,u:0,timer:0},ACT={t:Date.now()},ACT_IDLE=900000;
   ['pointerdown','keydown','touchstart','wheel','mousemove'].forEach(ev=>addEventListener(ev,()=>{
     const idle=Date.now()-ACT.t>ACT_IDLE;
     ACT.t=Date.now();
     if(idle){rqLoad();msUnread()}
   },{passive:true}));
-  function rqBadge(n,j){
+  const rqKey=d=>{const t=d.data().t;return d.id+'@'+(t&&t.toMillis?t.toMillis():0)};
+  const rqSeen=()=>{try{const a=JSON.parse(lsGet('iboRqSeen')||'[]');return new Set(Array.isArray(a)?a:[])}catch(e){return new Set()}};
+  const rqUns=docs=>{const z=rqSeen();return docs.filter(d=>!z.has(rqKey(d))).length};
+  const rqMark=docs=>{lsSet('iboRqSeen',JSON.stringify(docs.map(rqKey).slice(-300)))};
+  function rqBadge(n,j,u){
     if(n!==undefined&&n!==null)RQ.n=n||0;
     if(j!==undefined&&j!==null)RQ.j=j||0;
-    const t=RQ.n+RQ.j+(RQ.a||0);
+    if(u!==undefined&&u!==null)RQ.u=u||0;
+    const t=RQ.u+RQ.j+(RQ.a||0);
     $('acct-rq').hidden=!t;
     $('acct-rq').textContent=t>99?'99+':String(t);
-    $('acct-rqm').textContent='Giriş sorğuları'+(RQ.n?' ('+RQ.n+')':'')+' (admin)';
+    $('acct-rqm').textContent='Giriş sorğuları'+(RQ.n?' ('+RQ.n+(RQ.u&&RQ.u<RQ.n?', '+RQ.u+' yeni':'')+')':'')+' (admin)';
     $('acct-rj').hidden=!RQ.adm||!RQ.j;
     $('acct-rj').textContent='Qayıdış sorğuları ('+RQ.j+') (admin)';
   }
@@ -10830,13 +10844,13 @@ if(!FB.apiKey){
     if(!RQ.adm)return;
     if(!force&&Date.now()-(RQ.lt||0)<180000)return;
     RQ.lt=Date.now();
-    try{const s=await getDocs(query(collection(db,'requests'),limit(100)));rqBadge(s.size)}catch(e){}
+    try{const s=await getDocs(query(collection(db,'requests'),limit(100)));rqBadge(s.size,undefined,rqUns(s.docs))}catch(e){}
     try{const s=await getDocs(query(collection(db,'removed'),where('q','==',true),limit(100)));rqBadge(undefined,s.docs.filter(d=>d.data().st==='r').length)}catch(e){}
   }
   onAuthStateChanged(auth,async u=>{
     clearInterval(RQ.timer);
     RQ.adm=false;
-    rqBadge(0,0);
+    rqBadge(0,0,0);
     if(u){try{RQ.adm=(await admChk(u.uid))}catch(e){}}
     $('acct-rqm').hidden=!RQ.adm;
     if(RQ.adm){
@@ -15953,7 +15967,7 @@ if(!FB.apiKey){
   /* ===== MESAJLAR (#mesajlar) =====
      admin qrupa, hamıya və ya seçilmişlərə mesaj, link və sorğu (poll) göndərir; kimin oxuduğunu və cavabını görür.
      msgs/{id} mesajın özü (admin düzəldə bilər) · inbox/{uid_id} hər alıcı üçün bir sənəd (oxundu, cavab; cavab bir dəfə verilir) */
-  const MS={u:null,adm:false,groups:[],pick:{},sent:[],items:[],cache:{},det:null,edit:null,unread:0,last:0,nt:[],ntN:0,timer:0};
+  const MS={go:0,u:null,adm:false,groups:[],pick:{},sent:[],items:[],cache:{},det:null,edit:null,unread:0,last:0,nt:[],ntN:0,timer:0};
   const msId=()=>Date.now().toString(36)+rid(4);
   const msAns=a=>a?String(a).split('\n').filter(Boolean):[];
   function msBadge(n){
@@ -16238,7 +16252,8 @@ if(!FB.apiKey){
     }catch(e){MS.sent=[];say('ms-smsg',saWhy(e,'Göndərilənlər yüklənmədi'))}
     msSentDraw();
   }
-  async function msDetail(id){
+  const msGoDet=()=>{const e=$('ms-det');if(e&&e.firstElementChild)try{e.scrollIntoView({behavior:'smooth',block:'start'})}catch(x){e.scrollIntoView()}};
+  async function msDetail(id,go){
     const m=MS.sent.find(x=>x.id===id);
     if(!m)return;
     $('ms-det').innerHTML='<p class="muted">Yüklənir…</p>';
@@ -16250,6 +16265,7 @@ if(!FB.apiKey){
     let us={};
     try{us=await saUsers()}catch(e){}
     MS.det={id,rows,us};
+    if(go)setTimeout(msGoDet,120);
     const rd=rows.filter(x=>x.r).length,voters=rows.filter(x=>x.a).length,ops=Array.isArray(m.qo)?m.qo:[];
     let sum='',btn='';
     if(m.q&&ops.length){
@@ -16276,11 +16292,12 @@ if(!FB.apiKey){
     };
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,fb);else fb();
   }
+  $('ms-jump').addEventListener('click',e=>{e.preventDefault();const h=$('ms-sent-h');if(h)try{h.scrollIntoView({behavior:'smooth',block:'start'})}catch(x){h.scrollIntoView()}});
   $('ms-sent').addEventListener('click',e=>{
     const b=e.target.closest('button[data-a]');
     if(!b)return;
     const id=b.dataset.id;
-    if(b.dataset.a==='view')return msDetail(id);
+    if(b.dataset.a==='view')return msDetail(id,true);
     if(b.dataset.a==='edit')return msEditStart(id);
     if(b.dataset.a==='del')saSure(b,'Əminsiniz?',async()=>{
       try{
@@ -16380,7 +16397,7 @@ if(!FB.apiKey){
     if([...$('ms-to').options].some(o=>o.value===cur))$('ms-to').value=cur;
     if(!MS.edit)$('ms-pickbox').hidden=$('ms-to').value!=='#';
     if($('ms-to').value==='#'&&!MS.edit)msPickDraw();
-    msSentLoad();
+    msSentLoad().then(()=>{if(MS.go){const g=MS.go;MS.go=0;msDetail(g,true)}});
   }
   function msGate(){
     $('ms-gate').hidden=!!MS.u;
