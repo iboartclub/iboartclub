@@ -844,7 +844,7 @@ html.pr-on,html.pr-on body{background:#fff!important}
 .pm-bd{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:var(--gold);color:var(--navy);font-size:.78rem;font-weight:700}
 .kb-al{border:2px solid #b42318}
 .pl-q{width:100%;max-width:380px;margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
-.pl-lk{margin:12px 0;padding:12px 14px;border:2px solid var(--gold);border-radius:var(--r);background:var(--card)}
+.pl-lk{scroll-margin-top:80px;margin:12px 0;padding:12px 14px;border:2px solid var(--gold);border-radius:var(--r);background:var(--card)}
 .yt-box{margin-top:30px}
 .yt-fc{position:relative;display:block;width:100%;max-width:720px;aspect-ratio:16/9;margin:0 0 12px;padding:0;border:0;border-radius:var(--r);background:#111 center/cover no-repeat;cursor:pointer}
 .yt-pb{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:14px;background:#f03;color:#fff;font-size:1.5rem;line-height:48px;text-align:center}
@@ -1091,13 +1091,24 @@ details.ol-c[open]{border-color:var(--gold)}
 .sq-rch{font-size:.82rem;margin:4px 0 8px}
 .sq-rci{display:block;max-width:100%;max-height:420px;margin:8px 0 4px;border-radius:8px;border:1px solid var(--line)}
 #mz-su{flex:1 1 200px;min-width:0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;font:inherit}
-.sq-cb{margin:10px 0;padding:10px 12px;border:1px dashed #9db4e6;border-radius:12px;background:rgba(80,120,255,.07)}
-.sq-cb b{display:block;margin-bottom:2px}
-.sq-cb p{margin:0 0 6px}
+.sq-kb{margin:10px 0;padding:10px 12px;border:1px dashed #9db4e6;border-radius:12px;background:rgba(80,120,255,.07)}
+.sq-kb b{display:block;margin-bottom:2px}
+.sq-kb p{margin:0 0 6px}
+.sq-mg{margin:10px 0;padding:10px 12px;border:1px solid #7cc4a0;border-radius:12px;background:#eefaf3;color:#12402a}
+.sq-mg b{display:block;margin-bottom:3px}
+.sq-mg p{margin:0 0 4px;white-space:pre-line}
+.sq-mg .muted{color:inherit;opacity:.8}
+:root[data-theme="dark"] .sq-mg{background:#14301f;border-color:#2f7a52;color:#cdeedb}
+.ky-bk{margin:12px 0;padding:10px 12px;border:1px dashed #9db4e6;border-radius:12px;background:rgba(80,120,255,.07)}
+.ky-bk b{display:block;margin-bottom:2px}
+.ky-bk p{margin:0 0 6px}
+#ky-bn{flex:1 1 200px;min-width:0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;font:inherit}
+.ky-bkl{margin-top:8px;max-height:320px;overflow:auto}
+:root[data-theme="dark"] .ky-bk{border-color:#4d6aa8;background:rgba(120,150,255,.12)}
 .sq-cf{margin:10px 0;padding:12px;border:2px solid #e8a317;border-radius:12px;background:#fff8e1;color:#4a3300}
 .sq-cf p{margin:0 0 8px}
 .sq-cf .muted{color:inherit;opacity:.8}
-:root[data-theme="dark"] .sq-cb{border-color:#4d6aa8;background:rgba(120,150,255,.12)}
+:root[data-theme="dark"] .sq-kb{border-color:#4d6aa8;background:rgba(120,150,255,.12)}
 :root[data-theme="dark"] .sq-cf{background:#3a2f0c;border-color:#b8962e;color:#ffe9a8}
 .mz-bests{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
 .mz-best{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:linear-gradient(135deg,#fff7d6,#ffe9a8);border:1px solid #e8c44d;color:#3a2b00;min-width:0}
@@ -2117,12 +2128,12 @@ label.st-btn{display:inline-block;cursor:pointer}
       <h3 class="gp-h">Animasiya dərsləri</h3>
       <p class="muted">Python mövzularını sətir-sətir göstərən animasiya dərsləri. Kartı açın, «Addım» düyməsi ilə irəliləyin və hər addımda dəyişənlərin necə dəyişdiyini izləyin.</p>
       <p class="pl-pm" id="pyl-pm" role="status"></p>
+      <div class="pl-lk" id="pyl-lk" role="status" hidden></div>
       <div class="pm-box" id="pyl-buy" hidden><h4 class="pm-h">🔒 Bütün dərsləri açmaq üçün Premium abunə</h4><div class="pmx" data-c="an"></div></div>
       <input type="search" class="pl-q" id="pyl-q" placeholder="Mövzu axtar (məs. while, break, iç-içə)" aria-label="Dərslərdə axtar" autocomplete="off" hidden>
       <div class="lk-grid" id="pyl-grid"></div>
       <p class="muted" id="pyl-none" hidden>Dərslər tezliklə əlavə olunacaq.</p>
       <p class="muted" id="pyl-nf" hidden>Bu sözə uyğun dərs tapılmadı.</p>
-      <div class="pl-lk" id="pyl-lk" role="status" hidden></div>
       <div class="vd-adm" id="pyl-adm" hidden>
         <h4 class="yq-h">Animasiya dərsi əlavə et (admin)</h4>
         <p class="muted sq-h">Hər animasiya tək .html faylı olmalıdır (hər şey faylın içində, hər biri 900 KB-a qədər). Bir neçə faylı (32 dərsin hamısını birdən) seçə bilərsiniz: başlıq və izah faylın özündən götürülür, dərslər fayl adına görə sıralanır. Siyahıdakı ilk 10 html dərs hamıya pulsuzdur, 11-ci və sonrakılar Premium abunəçilər üçündür (başlıqları hamıya görünür). Ya da video/səhifə linki yazın. Sıranı ↑ ↓ ilə dəyişə bilərsiniz.</p>
@@ -2271,6 +2282,8 @@ label.st-btn{display:inline-block;cursor:pointer}
   <section id="about" class="page">
     <h2>Haqqımızda</h2>
     <p class="muted">iboArt Club İnformatika üzrə DİM abituriyent hazırlığı və proqramlaşdırma təlimləri təqdim edən tədris mərkəzidir. Alqoritmlər, blok sxemlər və imtahan simulyasiyaları ilə şagirdləri real imtahana hazırlayırıq.</p>
+    <h3>Saytın xüsusi imkanları</h3>
+    <p class="muted">iboartclub.az yalnız məlumat saytı deyil, hazırlığın özünü də onlayn aparmağa imkan verən platformadır. Python və blok sxem məsələ bankında həllinizi yazıb dərhal yoxlaya, reytinq və rozetlər qazana, yarışlarda və döyüşlərdə iştirak edə bilərsiniz. Animasiyalı Python dərsləri alqoritmin hər addımını göz önündə göstərir. DİM formatında hazırlanmış onlayn sınaqlarda nəticə avtomatik hesablanır, proqramlaşdırma tapşırıqlarının kodu isə sistem tərəfindən yoxlanılır. Bal kalkulyatoru, say sistemləri hesablayıcısı, Python redaktoru və blok sxem qurucusu da eyni saytdadır. Şagird kabinetində nəticələrinizi, qrup materiallarınızı və mesajlarınızı izləyə bilərsiniz.</p>
     <h3>Tez-tez verilən suallar</h3>
     <details><summary>Dərslər necə keçirilir?</summary><p class="muted">Qrup halında (15-17 nəfər), ənənəvi və onlayn qaydada. Həftədə 2 dəfə, 1,5 saat, ayda 8 dərs.</p></details>
     <details><summary>Ödəniş nə qədərdir?</summary><p class="muted">Ödəniş hər 8 dərsin əvvəlində edilir. Ənənəvi dərslər 120 AZN, onlayn dərslər 100 AZN-dir.</p></details>
@@ -2924,7 +2937,7 @@ loadNews();
    {ad:'Ad Soyad',ixtisas:'İnformatika müəllimi',sekil:'ad.jpg',haqqinda:'Qısa tanışlıq mətni',melumat:[['Təhsil','...'],['Təcrübə','...']]}
    sekil: şəkli repo-ya yüklə, adı boşluqsuz və ingilis hərfləri ilə olsun. Boş qalsa, adın baş hərfləri göstərilir. */
 const TEACHERS=[
-  {ad:'Zəka İbrahimov',ixtisas:'İnformatika müəllimi',sekil:'zeka.jpg',haqqinda:"Akademik Zərifə Əliyeva adına liseydə informatika müəllimi və 2021-ci ildən İKT üzrə direktor müavini vəzifəsində çalışır. Pedaqoji fəaliyyətlə 2011-ci ildən məşğuldur.\n\nƏmək fəaliyyətinə müxtəlif özəl liseylərdə və tədris mərkəzlərində müəllim, direktor müavini, İT mütəxəssisi və təlimçi kimi başlayıb. Müxtəlif illərdə “Ümid Məktəblilərə Pedaqoji-Psixoloji Xidmət Mərkəzi”ndə tədris işləri üzrə direktor müavini, “Təhsilə Dəstək” Əlavə Təhsil Mərkəzində isə İT mütəxəssisi-dizayner vəzifələrində işləyib.\n\nŞagirdlərin informatika, robototexnika və STEAM istiqamətləri üzrə bilik və bacarıqlarının inkişafına xüsusi diqqət yetirir. Onun rəhbərliyi ilə hazırlanan şagirdlər Respublika fənn olimpiadalarında, fənn müsabiqələrində, “Sabahın Alimləri” Respublika müsabiqəsində, Dünya Robot Olimpiadasında və müxtəlif beynəlxalq layihə və elm müsabiqələrində müxtəlif dərəcəli medallar qazanaraq yüksək nəticələr göstəriblər.\n\n“ECDL” Beynəlxalq Kompüter Savadlılığı Proqramı üzrə təlimçidir. iboArt Club layihəsinin müəllifidir: abituriyentlər üçün informatika üzrə Dövlət İmtahan Mərkəzinin (DİM) imtahanlarına hazırlıq materialları, alqoritm izahları, blok sxemlər və sınaq imtahanları hazırlayır. Pedaqoji fəaliyyətini müasir təhsil texnologiyalarının tətbiqi, informatika və robototexnika sahəsində innovativ yanaşmaların inkişafı və şagirdlərin beynəlxalq müsabiqələrə hazırlanması istiqamətlərində davam etdirir.",melumat:[["İş yeri", "Akademik Zərifə Əliyeva adına lisey"], ["Vəzifə", "İnformatika müəllimi, İKT üzrə direktor müavini (2021-ci ildən)"], ["Pedaqoji fəaliyyət", "2011-ci ildən"], ["Təlimçi", "“ECDL” Beynəlxalq Kompüter Savadlılığı Proqramı"], ["Layihə", "iboArt Club"]],iller:[["2019–2020", ["Azərbaycan Respublikasının Təhsil İnstitutu və Beynəlxalq Təlim və Layihə Mərkəzinin birgə təşkil etdiyi “Orta məktəblərdə İnformatika fənninə dəstək” layihəsində mentor kimi fəaliyyət göstərib."]], ["2019–2022", ["Azərbaycan Robototexnika Mühəndisliyi Akademiyasında robototexnika üzrə dərslər tədris edib."]], ["2021", ["Onlayn formatda keçirilən Dünya Robot Olimpiadasının Azərbaycan finalında rəhbərlik etdiyi komandalar “Robomission” kateqoriyası üzrə I, II və VII yerləri tutub.", "“RVG – Robot Virtual Games” olimpiadasında komandaları ölkə üzrə I və II yerlərə layiq görülüb.", "“SAF – STEAM Azərbaycan Festivalı”nda robot kateqoriyası üzrə baş hakim olub."]], ["2022", ["Dünya Robot Olimpiadasının Azərbaycan finalında rəhbərlik etdiyi komanda “Robomission” kateqoriyası üzrə I yerin sahibi olub.", "Beynəlxalq STEAM Azərbaycan Festivalında “Survivor” kateqoriyası üzrə jüri üzvü olub.", "Almaniyanın Frankfurt şəhərində keçirilən STEM Olimpiadasının Qrand Finalında şagirdləri ilə iştirak edib. Şagirdləri Riyaziyyat və Proqramlaşdırma kateqoriyaları üzrə yüksək nəticə göstərərək qaliblər sırasında yer alıblar."]], ["2023", ["“İnnovativ Məktəb” layihəsi çərçivəsində İsraildə keçirilən beynəlxalq təlim proqramını (13 noyabr – 1 dekabr) uğurla başa vurub.", "Beynəlxalq STEAM Azərbaycan Festivalında “FLL – First Lego League” kateqoriyası üzrə jüri üzvü olub.", "Azərbaycan Təhsil İşçiləri Azad Həmkarlar İttifaqı Yasamal Rayon Komitəsi tərəfindən fəxri fərmanla təltif edilib.", "Fransanın Paris şəhərində təşkil olunan STEM Olimpiadasının Qrand Finalında şagirdləri ilə iştirak edib. Şagirdləri Riyaziyyat və Proqramlaşdırma kateqoriyalarında uğurlu nəticələr əldə ediblər."]], ["2024", ["“Sabahın Alimləri” Respublika müsabiqəsində şagirdi bürünc medal qazanıb.", "Təhsildə İnkişaf və İnnovasiyalar üzrə VII qrant müsabiqəsində “Gəl robotu birlikdə öyrənək” layihəsi ilə qalib olub.", "Çeçenistanda müəllimlər üçün təşkil edilən “Yay məktəbi” təlim proqramında iştirak edib."]], ["2025", ["Beynəlxalq robot yarışmasında hakim, respublika səviyyəsində keçirilən Dünya Robot Olimpiadasında isə “Robomission” kateqoriyası üzrə baş hakim olub.", "Beynəlxalq STEAM Azərbaycan Festivalında “RoboGames” kateqoriyasının hakimi olub.", "“Estoniya və Finlandiya təcrübəsinin araşdırılması” layihəsi çərçivəsində bu ölkələrə təşkil olunan bir həftəlik təhsil səfərində iştirak edib.", "İspaniyanın Barselona şəhərində keçirilən STEM Olimpiadasının Qrand Finalına şagirdləri ilə qatılıb. Şagirdləri Riyaziyyat və Proqramlaşdırma kateqoriyaları üzrə yüksək nəticələr əldə edərək qalibiyyət qazanıblar."]], ["2026", ["İtaliyanın Roma şəhərində təşkil olunan STEM Olimpiadasının Qrand Finalında şagirdləri ilə iştirak edib. Şagirdləri əvvəlki illərdə olduğu kimi Riyaziyyat və Proqramlaşdırma kateqoriyalarında uğurlu nəticələr göstəriblər."]]]}
+  {ad:'Zəka İbrahimov',ixtisas:'İnformatika müəllimi',sekil:'zeka.jpg',haqqinda:"iboartclub.az saytının təsisçisidir. Akademik Zərifə Əliyeva adına liseydə informatika müəllimi və 2021-ci ildən İKT üzrə direktor müavini vəzifəsində çalışır. Pedaqoji fəaliyyətlə 2011-ci ildən məşğuldur.\n\nƏmək fəaliyyətinə müxtəlif özəl liseylərdə və tədris mərkəzlərində müəllim, direktor müavini, İT mütəxəssisi və təlimçi kimi başlayıb. Müxtəlif illərdə “Ümid Məktəblilərə Pedaqoji-Psixoloji Xidmət Mərkəzi”ndə tədris işləri üzrə direktor müavini, “Təhsilə Dəstək” Əlavə Təhsil Mərkəzində isə İT mütəxəssisi-dizayner vəzifələrində işləyib.\n\nŞagirdlərin informatika, robototexnika və STEAM istiqamətləri üzrə bilik və bacarıqlarının inkişafına xüsusi diqqət yetirir. Onun rəhbərliyi ilə hazırlanan şagirdlər Respublika fənn olimpiadalarında, fənn müsabiqələrində, “Sabahın Alimləri” Respublika müsabiqəsində, Dünya Robot Olimpiadasında və müxtəlif beynəlxalq layihə və elm müsabiqələrində müxtəlif dərəcəli medallar qazanaraq yüksək nəticələr göstəriblər.\n\n“ECDL” Beynəlxalq Kompüter Savadlılığı Proqramı üzrə təlimçidir. iboArt Club layihəsinin müəllifidir: abituriyentlər üçün informatika üzrə Dövlət İmtahan Mərkəzinin (DİM) imtahanlarına hazırlıq materialları, alqoritm izahları, blok sxemlər və sınaq imtahanları hazırlayır. Pedaqoji fəaliyyətini müasir təhsil texnologiyalarının tətbiqi, informatika və robototexnika sahəsində innovativ yanaşmaların inkişafı və şagirdlərin beynəlxalq müsabiqələrə hazırlanması istiqamətlərində davam etdirir.\n\niboartclub.az saytında abituriyentlər üçün Python və blok sxem məsələ bankı (avtomatik yoxlama, reytinq, rozetlər, yarış və döyüşlər), animasiyalı Python dərsləri, DİM formatında pulsuz və ödənişli onlayn sınaqlar (nəticə və proqramlaşdırma tapşırıqlarının kodu sistem tərəfindən yoxlanılır), blok balı kalkulyatoru, say sistemləri hesablayıcısı, Python redaktoru, blok sxem qurucusu, sınaq nəticələri, qrup materialları və şagird kabineti bir yerdə toplanıb.",melumat:[["İş yeri", "Akademik Zərifə Əliyeva adına lisey"], ["Vəzifə", "İnformatika müəllimi, İKT üzrə direktor müavini (2021-ci ildən)"], ["Pedaqoji fəaliyyət", "2011-ci ildən"], ["Təlimçi", "“ECDL” Beynəlxalq Kompüter Savadlılığı Proqramı"], ["Layihə", "iboArt Club"], ["Təsisçi", "iboartclub.az saytının təsisçisi"]],iller:[["2019–2020", ["Azərbaycan Respublikasının Təhsil İnstitutu və Beynəlxalq Təlim və Layihə Mərkəzinin birgə təşkil etdiyi “Orta məktəblərdə İnformatika fənninə dəstək” layihəsində mentor kimi fəaliyyət göstərib."]], ["2019–2022", ["Azərbaycan Robototexnika Mühəndisliyi Akademiyasında robototexnika üzrə dərslər tədris edib."]], ["2021", ["Onlayn formatda keçirilən Dünya Robot Olimpiadasının Azərbaycan finalında rəhbərlik etdiyi komandalar “Robomission” kateqoriyası üzrə I, II və VII yerləri tutub.", "“RVG – Robot Virtual Games” olimpiadasında komandaları ölkə üzrə I və II yerlərə layiq görülüb.", "“SAF – STEAM Azərbaycan Festivalı”nda robot kateqoriyası üzrə baş hakim olub."]], ["2022", ["Dünya Robot Olimpiadasının Azərbaycan finalında rəhbərlik etdiyi komanda “Robomission” kateqoriyası üzrə I yerin sahibi olub.", "Beynəlxalq STEAM Azərbaycan Festivalında “Survivor” kateqoriyası üzrə jüri üzvü olub.", "Almaniyanın Frankfurt şəhərində keçirilən STEM Olimpiadasının Qrand Finalında şagirdləri ilə iştirak edib. Şagirdləri Riyaziyyat və Proqramlaşdırma kateqoriyaları üzrə yüksək nəticə göstərərək qaliblər sırasında yer alıblar."]], ["2023", ["“İnnovativ Məktəb” layihəsi çərçivəsində İsraildə keçirilən beynəlxalq təlim proqramını (13 noyabr – 1 dekabr) uğurla başa vurub.", "Beynəlxalq STEAM Azərbaycan Festivalında “FLL – First Lego League” kateqoriyası üzrə jüri üzvü olub.", "Azərbaycan Təhsil İşçiləri Azad Həmkarlar İttifaqı Yasamal Rayon Komitəsi tərəfindən fəxri fərmanla təltif edilib.", "Fransanın Paris şəhərində təşkil olunan STEM Olimpiadasının Qrand Finalında şagirdləri ilə iştirak edib. Şagirdləri Riyaziyyat və Proqramlaşdırma kateqoriyalarında uğurlu nəticələr əldə ediblər."]], ["2024", ["“Sabahın Alimləri” Respublika müsabiqəsində şagirdi bürünc medal qazanıb.", "Təhsildə İnkişaf və İnnovasiyalar üzrə VII qrant müsabiqəsində “Gəl robotu birlikdə öyrənək” layihəsi ilə qalib olub.", "Çeçenistanda müəllimlər üçün təşkil edilən “Yay məktəbi” təlim proqramında iştirak edib."]], ["2025", ["Beynəlxalq robot yarışmasında hakim, respublika səviyyəsində keçirilən Dünya Robot Olimpiadasında isə “Robomission” kateqoriyası üzrə baş hakim olub.", "Beynəlxalq STEAM Azərbaycan Festivalında “RoboGames” kateqoriyasının hakimi olub.", "“Estoniya və Finlandiya təcrübəsinin araşdırılması” layihəsi çərçivəsində bu ölkələrə təşkil olunan bir həftəlik təhsil səfərində iştirak edib.", "İspaniyanın Barselona şəhərində keçirilən STEM Olimpiadasının Qrand Finalına şagirdləri ilə qatılıb. Şagirdləri Riyaziyyat və Proqramlaşdırma kateqoriyaları üzrə yüksək nəticələr əldə edərək qalibiyyət qazanıblar."]], ["2026", ["İtaliyanın Roma şəhərində təşkil olunan STEM Olimpiadasının Qrand Finalında şagirdləri ilə iştirak edib. Şagirdləri əvvəlki illərdə olduğu kimi Riyaziyyat və Proqramlaşdırma kateqoriyalarında uğurlu nəticələr göstəriblər."]]]}
 ];
 function initials(n){return n.split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w.charAt(0)}).join('').toLocaleUpperCase('az')}
 function avatar(t,lg){return '<span class="av'+(lg?' lg':'')+'"><span>'+esc(initials(t.ad))+'</span>'+(t.sekil?'<img src="'+esc(t.sekil)+'" alt="" onerror="this.remove()">':'')+'</span>'}
@@ -7789,7 +7802,7 @@ if(!FB.apiKey){
       h='Hesabınız sistemdən çıxarılıb';
       let sent=!!me.rm.q;
       if(!sent){try{await updateDoc(doc(db,'removed',u.uid),{q:true,qt:serverTimestamp()});me.rm.q=true;sent=true}catch(e){}}
-      p=sent?'Bu hesab müəllim tərəfindən sistemdən çıxarılıb. Yenidən qoşulmaq üçün sorğunuz müəllimə göndərildi. Təsdiq olunsa, bu səhifədə profilinizi yenidən yarada biləcəksiniz.':'Bu hesab müəllim tərəfindən sistemdən çıxarılıb. Sorğunu göndərmək alınmadı, müəllimlə əlaqə saxlayın.';
+      p=sent?'Bu hesab müəllim tərəfindən sistemdən çıxarılıb. Yenidən qoşulmaq üçün sorğunuz göndərildi. Sistem tərəfindən təsdiq gözlənilir. Təsdiq olunsa, bu səhifədə profilinizi yenidən yarada biləcəksiniz.':'Bu hesab müəllim tərəfindən sistemdən çıxarılıb. Sorğunu göndərmək alınmadı, müəllimlə əlaqə saxlayın.';
     }else if(st==='x'){
       f=false;
       h='Giriş bağlanıb';
@@ -9046,6 +9059,37 @@ if(!FB.apiKey){
     gr.docs.forEach(d=>{SQ.gr[d.data().eid]=1});
     rq.docs.forEach(d=>{SQ.rq[d.data().eid]=1});
     at.docs.forEach(d=>{SQ.at[d.data().eid]=d.data()});
+    await sqMgLoad(uid);
+  }
+  async function sqMgLoad(uid){
+    SQ.mg={};
+    try{
+      if(!SQ.mgRaw||SQ.mgU!==uid||Date.now()-(SQ.mgT||0)>60000){
+        const ib=await getDocs(query(collection(db,'inbox'),where('uid','==',uid)));
+        SQ.mgRaw=ib.docs.map(d=>{const v=d.data();return {id:d.id,m:v.m,e:v.e||'',ti:v.ti||'',tx:String(v.tx||''),r:!!v.r,t:ylMs(v.t)}});
+        SQ.mgU=uid;SQ.mgT=Date.now();
+      }
+      const ids={},ti={};
+      SQ.exams.forEach(x=>{ids[x.id]=1;ti[('Sınaq: '+(x.title||x.id)).slice(0,120)]=x.id});
+      SQ.mgRaw.forEach(m=>{
+        const e=m.e?(ids[m.e]?m.e:''):(ti[m.ti]||'');
+        if(e&&!SQ.at[e])(SQ.mg[e]=SQ.mg[e]||[]).push(m);
+      });
+      const need=[];
+      Object.keys(SQ.mg).forEach(e=>{
+        SQ.mg[e]=SQ.mg[e].sort((a,b)=>b.t-a.t).slice(0,3);
+        SQ.mg[e].forEach(m=>{if(!m.tx)need.push(m)});
+      });
+      await Promise.all(need.map(async m=>{
+        try{const s=await getDoc(doc(db,'msgs',m.m));if(s.exists())m.tx=String(s.data().tx||'')}catch(e){}
+      }));
+    }catch(e){SQ.mg={}}
+  }
+  function sqMgRead(list){
+    const a=[];
+    list.forEach(x=>{(SQ.mg&&SQ.mg[x.id]||[]).forEach(m=>{if(!m.r&&m.tx){m.r=true;a.push(m)}})});
+    if(!a.length)return;
+    Promise.all(a.map(m=>updateDoc(doc(db,'inbox',m.id),{r:true,rt:serverTimestamp()}).catch(()=>{}))).then(()=>{try{msUnread(true)}catch(e){}});
   }
 
   function sqCard(x){
@@ -9055,7 +9099,7 @@ if(!FB.apiKey){
       const un=(SQ.me&&SQ.me.username)?' İstifadəçi adım: @'+SQ.me.username+'.':'';
       const info=fm==='pdf'?ODENIS_MELUMAT.replace('sınaq açılacaq','PDF yükləmək mümkün olacaq'):fm==='both'?ODENIS_MELUMAT.replace('sınaq açılacaq','sınaq açılacaq və PDF yükləmək mümkün olacaq'):ODENIS_MELUMAT;
       if(SQ.cf&&SQ.cf[x.id])return `<div class="sq-cf" role="alertdialog" aria-live="polite"><p><b>Ödəniş etdiyinizdən əminsinizmi?</b></p><p class="muted">Ödəniş edilməyibsə, sorğu göndərməyin. Ödənişi yoxlayıb təsdiq edəcəyik.</p><div class="sq-rc"><label class="st-btn sq-rcb"><input type="file" class="sq-rcf" data-e="${x.id}" accept="image/*" hidden>📎 Çekin şəklini əlavə et</label> <span class="muted sq-rcn" data-e="${x.id}">${SQ.rc&&SQ.rc[x.id]?'Çek əlavə olundu ✓':'İstəyə bağlıdır'}</span></div><p class="muted sq-rch">Şəkil kiçildilərək göndərilir. İstəsəniz çeki WhatsApp-dan da yaza bilərsiniz.</p><div class="yq-act"><button class="submit-btn sq-b" type="button" data-a="reqy" data-e="${x.id}">Bəli, ödəniş etmişəm</button><button class="st-btn" type="button" data-a="reqn" data-e="${x.id}">Xeyr, hələ etməmişəm</button></div></div>`;
-      return `<div class="sq-cb"><b>💳 Kart məlumatları</b><p class="muted">Ödənişi etməzdən əvvəl ödəniş kartının məlumatları üçün bizə yazın.</p><a class="wa-btn" target="_blank" rel="noopener" href="${ea(wa('Salam, "'+x.title+'" '+(fm==='pdf'?'materialı':'sınağı')+' üçün ödəniş kartının məlumatlarını istəyirəm.'+un))}">Kart məlumatları istəyirəm</a></div><p class="muted">${esc(info)}</p><div class="yq-act"><button class="submit-btn sq-b" type="button" data-a="req" data-e="${x.id}">Ödəniş etdim, giriş istə</button></div>`;
+      return `<div class="sq-kb"><b>💳 Kart məlumatları</b><p class="muted">Ödənişi etməzdən əvvəl ödəniş kartının məlumatları üçün bizə yazın.</p><a class="wa-btn" target="_blank" rel="noopener" href="${ea(wa('Salam, "'+x.title+'" '+(fm==='pdf'?'materialı':'sınağı')+' üçün ödəniş kartının məlumatlarını istəyirəm.'+un))}">Kart məlumatları istəyirəm</a></div><p class="muted">${esc(info)}</p><div class="yq-act"><button class="submit-btn sq-b" type="button" data-a="req" data-e="${x.id}">Ödəniş etdim, giriş istə</button></div>`;
     };
     let btn='',msg='';
     if(pdfAcc)btn+=`<button class="submit-btn sq-b" type="button" data-a="pdf" data-e="${x.id}">PDF yüklə</button>`;
@@ -9063,14 +9107,16 @@ if(!FB.apiKey){
       if(at)btn+=`<button class="submit-btn sq-b" type="button" data-a="res" data-e="${x.id}">Nəticəni gör</button>`;
       else if(!x.open)msg='<p class="muted">Sınaq hazırda bağlıdır.</p>';
       else if(!paid||gr){btn+=`<button class="submit-btn sq-b" type="button" data-a="go" data-e="${x.id}">${lsGet(sqDraftKey(x.id))?'Davam et':'Başla'}</button>`;msg='<p class="lg-note">⚠ Sınaq zamanı başqa səhifəyə, tətbiqə keçmək və ya ekranı aşağı salmaq sistem tərəfindən qeydə alınır.</p>'}
-      else if(SQ.rq[x.id])msg='<p class="ok">Sorğunuz göndərildi. Ödəniş təsdiqlənəndən sonra sınaq açılacaq'+(fm==='both'?' və PDF-i yükləyə biləcəksiniz':'')+'.</p>';
+      else if(SQ.rq[x.id])msg='<p class="ok">Sorğunuz göndərildi. Sistem tərəfindən təsdiq gözlənilir. Ödəniş təsdiqlənəndən sonra sınaq açılacaq'+(fm==='both'?' və PDF-i yükləyə biləcəksiniz':'')+'.</p>';
       else msg=pay();
     }else if(!pdfAcc){
       if(!x.open)msg='<p class="muted">Hazırda əlçatan deyil.</p>';
-      else if(SQ.rq[x.id])msg='<p class="ok">Sorğunuz göndərildi. Ödəniş təsdiqlənəndən sonra PDF-i yükləyə biləcəksiniz.</p>';
+      else if(SQ.rq[x.id])msg='<p class="ok">Sorğunuz göndərildi. Sistem tərəfindən təsdiq gözlənilir. Ödəniş təsdiqlənəndən sonra PDF-i yükləyə biləcəksiniz.</p>';
       else msg=pay();
     }
-    const act=(btn?'<div class="yq-act">'+btn+'</div>':'')+msg;
+    const mgs=!at&&SQ.mg&&SQ.mg[x.id]?SQ.mg[x.id]:null;
+    const mgH=mgs?'<div class="sq-mg" role="status"><b>✉ Sistem tərəfindən mesajınız var</b>'+mgs.map(m=>m.tx?'<p>'+esc(m.tx)+'</p>':'<p class="muted">Mesajı «Mesajlar» bölməsində oxuya bilərsiniz.</p>').join('')+'</div>':'';
+    const act=mgH+(btn?'<div class="yq-act">'+btn+'</div>':'')+msg;
     const meta=fm==='pdf'?'PDF'+(x.pdfSize?' · '+sqMb(x.pdfSize):''):(x.qn||0)+' sual'+(sqGrp(x)?' · '+sqGrp(x).n.split(':')[0]:'')+(fm==='both'?' · PDF':'')+(x.dur?' · '+x.dur+' dəq':'');
     const fb=fm==='pdf'?'<span class="bd nw-x">PDF</span>':fm==='both'?'<span class="bd nw-x">PDF + onlayn</span>':'';
     return `<div class="card sq-card"><h3>${esc(x.title)}</h3><div class="sq-meta">${x.subj?`<span class="bd sq-sj">${esc(x.subj)}</span>`:''}${fb}<span class="bd ${paid?'sc':'nw-x'}">${paid?'Ödənişli'+(x.price?' · '+esc(x.price):''):'Pulsuz'}</span><small class="muted">${meta}</small></div>${x.desc?`<p class="muted">${esc(x.desc)}</p>`:''}${act}</div>`;
@@ -9086,6 +9132,7 @@ if(!FB.apiKey){
     $('sq-sj').hidden=subs.length<2;
     $('sq-sj').innerHTML=subs.length<2?'':'<button type="button" class="st-btn'+(SQ.subj?'':' on')+'" data-s="">Hamısı</button>'+subs.map(x=>'<button type="button" class="st-btn'+(SQ.subj===x?' on':'')+'" data-s="'+ea(x)+'">'+esc(x)+'</button>').join('');
     $('sq-list').innerHTML=list.length?list.map(sqCard).join(''):'<p class="muted">Hələ sınaq yoxdur.</p>';
+    sqMgRead(list);
   }
 
   function sqView(v){
@@ -10439,7 +10486,7 @@ if(!FB.apiKey){
     const id=msId();
     await saCommit([
       ['set',doc(db,'msgs',id),{t:serverTimestamp(),ti,tx:String(tx).slice(0,500),to:'@'+(us.username||u),n:1}],
-      ['set',doc(db,'inbox',u+'_'+id),{uid:u,m:id,t:serverTimestamp(),ti,r:false,n:sqName(us),u:us.username||''}]
+      ['set',doc(db,'inbox',u+'_'+id),{uid:u,m:id,t:serverTimestamp(),ti,r:false,n:sqName(us),u:us.username||'',e:String(x),tx:String(tx).slice(0,500)}]
     ]);
   }
   async function sqMgSend(b){
@@ -10453,7 +10500,7 @@ if(!FB.apiKey){
     try{
       await sqMgPut(c.dataset.u,c.dataset.e,tx);
       m.className='ok mg-m';
-      m.textContent='Göndərildi. Şagird saytda olanda yuxarıda bildiriş görəcək. Oxuyub-oxumadığını «Mesajlar» bölməsində görə bilərsiniz.';
+      m.textContent='Göndərildi. Şagird saytda olanda yuxarıda bildiriş görəcək, mesaj həm də onun sınaq kartında «Sistem tərəfindən mesajınız var» kimi görünəcək. Oxuyub-oxumadığını «Mesajlar» bölməsində görə bilərsiniz.';
     }catch(err){m.className='err mg-m';m.textContent=saWhy(err,'Göndərilmədi')}
     b.disabled=false;
   }
@@ -12200,6 +12247,7 @@ if(!FB.apiKey){
       const id=ed.id||(cx?cx.id+'p'+rid(6):'m'+rid(8)),pd={t,d:$('mz-fd').value.trim(),fi:$('mz-ffi').value.trim(),fo:$('mz-ffo').value.trim(),yt:mzYt(yt),pt,n,ex,ts,al:alr,dp,fx:$('mz-ffx').checked?1:0};
       if(cx){pd.cid=cx.id;pd.v=true}
       else{pd.v=$('mz-fv').checked;pd.k=$('mz-fk').value==='sx'?'sx':'py';pd.lv=Math.min(4,Math.max(0,parseInt($('mz-flv').value,10)||0))}
+      if(cx&&ed.p&&ed.p.bk)pd.bk=ed.p.bk;
       if(JSON.stringify(pd).length>700000)throw new Error('big');
       const wb=writeBatch(db);
       wb.set(doc(db,cx?'cprob':'problems',id),pd);
@@ -12727,11 +12775,80 @@ if(!FB.apiKey){
     let h=kyHead(c)+kyTabsHtml(c,'a');
     h+='<p class="muted">Hazırda: <b>'+kyPhT[kyPh(c)]+'</b> · '+(c.v?'elan olunub, şagirdlər görür':'gizlidir, yalnız siz görürsünüz')+'.</p>';
     h+='<div id="ky-set">'+kyFormHtml(c)+'</div>';
-    h+='<h3 class="mz-h">Yarışın məsələləri</h3><div id="mz-alist">'+mzProbRows(KY.probs,c)+'</div><div class="yq-act"><button class="submit-btn" type="button" data-a="new">Yeni məsələ</button></div><div id="mz-form"></div>';
+    h+='<h3 class="mz-h">Yarışın məsələləri</h3><div id="mz-alist">'+mzProbRows(KY.probs,c)+'</div>'+kyBankBox(c)+'<div class="yq-act"><button class="submit-btn" type="button" data-a="new">Yeni məsələ</button></div><div id="mz-form"></div>';
     h+='<h3 class="mz-h">Nəticələr və endirmə</h3><div class="yq-act"><button class="st-btn" type="button" data-a="yres">Nəticələri göstər</button><button class="st-btn" type="button" data-a="ycsv">Nəticələri yüklə (CSV)</button></div><div id="ky-res"></div>';
     h+='<h3 class="mz-h">Göndərilən kodlar</h3><div class="yq-act"><select id="mz-sp" aria-label="Məsələ">'+KY.probs.map(p=>'<option value="'+ea(p.id)+'">'+mzE(p.t)+'</option>').join('')+'</select><button class="st-btn" type="button" data-a="ysubs">Göstər</button></div><div id="mz-subs"></div>';
     $('ky-body').innerHTML=h;
+    const kbn=$('ky-bn');
+    if(kbn)kbn.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();const bb=$('ky-body').querySelector('button[data-a="ybk"]');if(bb)bb.click()}};
     if(MZ.ed&&MZ.ed.cx)mzFormDraw();
+  }
+  function kyBankBox(c){
+    const kd=mzKd(c);
+    return '<div class="ky-bk"><b>📚 Bankdan məsələ əlavə et</b><p class="muted">'+mzKN(kd)+' məsələ bankındakı nömrələri yazın (məsələn: 3, 7, 12-15). Seçilən məsələlər yarışa avtomatik kopyalanır. Sonra onları yuxarıdakı siyahıdan redaktə edə, silə və ya «Yeni məsələ» ilə özünüz də əlavə edə bilərsiniz. Bankdakı məsələ dəyişmir.</p><div class="yq-act"><input type="text" id="ky-bn" maxlength="160" placeholder="Məs.: 3, 7, 12-15" autocomplete="off" aria-label="Bank məsələlərinin nömrələri"><button class="st-btn" type="button" data-a="ybk">Yarışa əlavə et</button><button class="st-btn" type="button" data-a="ybl">Bank siyahısı</button></div><p id="ky-bm" class="muted" role="status"></p><div id="ky-bl"></div></div>';
+  }
+  function kyBkParse(str,max){
+    const nums=[],seen={};
+    const parts=String(str||'').split(/[\s,;]+/).filter(Boolean);
+    if(!parts.length)return {err:'Bank nömrələrini yazın, məsələn: 3, 7, 12-15.'};
+    for(const t of parts){
+      const m=/^(\d{1,4})(?:[-–—](\d{1,4}))?$/.exec(t);
+      if(!m)return {err:'«'+t+'» düzgün deyil. Nömrələri vergüllə, aralığı isə tire ilə yazın: 3, 7, 12-15.'};
+      const a=+m[1],b=m[2]?+m[2]:a;
+      if(a<1||b<1||a>max||b>max)return {err:'Bankda bu növdən '+max+' məsələ var. «'+t+'» nömrəsi bu aralıqdan kənardadır.'};
+      if(b<a)return {err:'«'+t+'» aralığı düzgün deyil: birinci nömrə kiçik olmalıdır.'};
+      for(let n=a;n<=b;n++){if(!seen[n]){seen[n]=1;nums.push(n)}}
+      if(nums.length>30)return {err:'Bir dəfəyə ən çox 30 məsələ əlavə etmək olar.'};
+    }
+    return {nums};
+  }
+  async function kyBankList(){
+    const box=$('ky-bl'),c=KY.cur;
+    if(!box||!c)return;
+    if(box.innerHTML){box.innerHTML='';return}
+    if(!MZ.ready||Date.now()-MZ.lt>300000){box.innerHTML='<p class="muted">Yüklənir…</p>';await mzLoad()}
+    const kd=mzKd(c),ps=MZ.list.filter(p=>mzKd(p)===kd),have=new Set((KY.probs||[]).map(x=>x.bk).filter(Boolean));
+    box.innerHTML=ps.length?'<div class="mz-al ky-bkl">'+ps.map((p,i)=>'<div class="mz-ar"><span class="mz-no">'+(i+1)+'</span><span class="mz-an">'+mzE(p.t)+' <small class="muted">('+(p.pt|0)+' bal'+(have.has(p.id)?', yarışda var':'')+')</small></span></div>').join('')+'</div>':'<p class="muted">Bankda '+mzKN(kd)+' məsələsi yoxdur.</p>';
+  }
+  async function kyBankAdd(){
+    const c=KY.cur,m=$('ky-bm'),b=$('ky-body').querySelector('button[data-a="ybk"]');
+    if(!c||!m)return;
+    const out=(t,ok)=>{m.textContent=t;m.className=ok?'ok':'err'};
+    out('');
+    b.disabled=true;
+    try{
+      if(!MZ.ready||Date.now()-MZ.lt>300000){m.className='muted';m.textContent='Bank yüklənir…';await mzLoad()}
+      const kd=mzKd(c),ps=MZ.list.filter(p=>mzKd(p)===kd);
+      if(!ps.length)return out('Bankda '+mzKN(kd)+' məsələsi yoxdur.');
+      const r=kyBkParse($('ky-bn').value,ps.length);
+      if(r.err)return out(r.err);
+      const have=new Set((KY.probs||[]).map(x=>x.bk).filter(Boolean)),add=[],dup=[];
+      r.nums.forEach(n=>{const p=ps[n-1];if(have.has(p.id))dup.push(n);else add.push(p)});
+      if(!add.length)return out('Seçilən məsələlər artıq yarışdadır: '+dup.join(', ')+'.');
+      if((c.pids||[]).length+add.length>60)return out('Yarışda ən çox 60 məsələ ola bilər.');
+      m.className='muted';m.textContent='Əlavə olunur…';
+      const ks=await Promise.all(add.map(async p=>{try{const s=await getDoc(doc(db,'pkeys',p.id));return s.exists()?s.data():null}catch(e){return null}}));
+      const wb=writeBatch(db),pids=(c.pids||[]).slice();
+      add.forEach((p,i)=>{
+        const id=c.id+'p'+rid(6),pd={bk:p.id};
+        ['t','d','fi','fo','yt','pt','ex','ts','al','dp','fx'].forEach(f=>{if(p[f]!==undefined)pd[f]=p[f]});
+        pd.n=0;pd.cid=c.id;pd.v=true;
+        wb.set(doc(db,'cprob',id),pd);
+        if(ks[i])wb.set(doc(db,'pkeys',id),{o:ks[i].o||[],sol:ks[i].sol||''});
+        pids.push(id);
+      });
+      const mx=(KY.probs||[]).reduce((a,x)=>a+(x.pt|0),0)+add.reduce((a,p)=>a+(p.pt|0),0);
+      wb.update(doc(db,'contests',c.id),{pids,mx});
+      await wb.commit();
+      const nk=ks.filter(k=>!k).length;
+      await kyReload(c.id);
+      kyDrawAdminContest();
+      mzMsg(add.length+' məsələ bankdan yarışa əlavə olundu'+(dup.length?'. Artıq yarışda olduğu üçün keçilənlər: '+dup.join(', '):'')+(nk?'. '+nk+' məsələnin gizli cavab faylı bankda tapılmadı: onlar yarışda işləyir, amma redaktə etmək üçün gözlənilən çıxışları yenidən yazmalısınız':'')+(kyPh(c)!=='wait'?'. Yarış artıq başlayıb: şagirdlər yeni məsələləri səhifəni yeniləyəndən sonra görəcək':'')+'.',true);
+    }catch(e){
+      out(saWhy(e,'Əlavə olunmadı'));
+    }finally{
+      if(b)b.disabled=false;
+    }
   }
   async function kySave(id){
     const t=$('ky-ft').value.trim(),st=new Date($('ky-fs').value).getTime(),du=parseInt($('ky-fu').value,10);
@@ -12986,6 +13103,8 @@ if(!FB.apiKey){
         await kyLoad();kyDrawAdminList();
         mzMsg('Yarış, onun məsələləri və nəticələri silindi.',true);
       }
+      else if(a==='ybk')kyBankAdd();
+      else if(a==='ybl')kyBankList();
       else if(a==='yres')kyShowRes();
       else if(a==='ycsv'){b.disabled=true;const n=await kyCsv();b.disabled=false;mzMsg(n?'Fayl yükləndi ('+n+' sətir).':'Hələ nəticə yoxdur, fayl yalnız başlıqdan ibarətdir.',!!n)}
       else if(a==='yref')kyDrawRank(true);
@@ -13898,7 +14017,7 @@ if(!FB.apiKey){
    premium/{uid}    : {uid, un, until, t}  until = bitmə vaxtı (ms), 0 = müddətsiz; yalnız admin yazır, özü oxuyur
    prequests/{uid}  : {uid, un, t}  şagirdin «Ödəniş etdim» sorğusu; admin təsdiq edəndə premium yazılır, sorğu silinir
    Limit brauzerdə yoxlanılır (müəllim kodu serverdə işlətmir), bildirişlər və sayğac şagirdə həmişə görünür. */
-  const PM_INFO='Ödəniş məlumatlarını almaq üçün WhatsApp-a yazın. Ödənişi etdikdən sonra «Ödəniş etdim, təsdiq istə» düyməsini basın. Müəllim təsdiq edəndən sonra Premium aktiv olacaq.';
+  const PM_INFO='Ödəniş məlumatlarını almaq üçün WhatsApp-a yazın. Ödənişi etdikdən sonra «Ödəniş etdim, təsdiq istə» düyməsini basın. Sistem tərəfindən təsdiq edildikdən sonra Premium aktiv olacaq.';
   const PM_MONTHS=[[1,'1 ay'],[3,'3 ay'],[6,'6 ay'],[12,'12 ay'],[0,'Müddətsiz']];
   const pmDate=ms=>{try{return new Date(ms).toLocaleDateString('az-AZ',{day:'2-digit',month:'2-digit',year:'numeric'})}catch(e){return String(new Date(ms).toDateString())}};
 
@@ -13943,7 +14062,7 @@ if(!FB.apiKey){
     const id=++PMX.n,pk=pmxPk();
     if(!pk.some(x=>x.m===PMX.m&&x.ok))PMX.m=1;
     let h='<div class="pm-buy">';
-    h+='<p><b>Premium abunə necə alınır?</b></p><ol class="pm-st"><li>Bölməni və paketi seçin.</li><li>«WhatsApp-a yaz» düyməsi ilə bizə yazın və ödəniş məlumatlarını alın.</li><li>Ödənişi etdikdən sonra «Ödəniş etdim, təsdiq istə» düyməsini basın.</li><li>Müəllim təsdiq edəndən sonra Premium avtomatik aktiv olacaq və sizə bildirəcək.</li></ol>';
+    h+='<p><b>Premium abunə necə alınır?</b></p><ol class="pm-st"><li>Bölməni və paketi seçin.</li><li>«WhatsApp-a yaz» düyməsi ilə bizə yazın və ödəniş məlumatlarını alın.</li><li>Ödənişi etdikdən sonra «Ödəniş etdim, təsdiq istə» düyməsini basın.</li><li>Sistem tərəfindən təsdiq edildikdən sonra Premium avtomatik aktiv olacaq və sizə bildiriləcək.</li></ol>';
     h+='<fieldset class="pm-fs"><legend>Bölmə</legend>'+['py','sx','both'].map(k=>'<label class="pm-o"><input type="radio" name="pmk'+id+'" value="'+k+'"'+(PMX.k===k?' checked':'')+'><span>'+PM_KN[k]+'</span></label>').join('')+'</fieldset>';
     h+='<fieldset class="pm-fs"><legend>Paket</legend>'+pk.map(x=>'<label class="pm-o'+(x.ok?'':' off')+'"><input type="radio" name="pmm'+id+'" value="'+x.m+'"'+(PMX.m===x.m?' checked':'')+(x.ok?'':' disabled')+'><span>'+mzE(x.n)+'</span><b data-pc="'+x.m+'">'+pmxCost(PMX.k,x)+'</b>'+(x.ok?'':'<small>(1 yanvardan)</small>')+'</label>').join('')+'</fieldset>';
     const sel=pk.find(y=>y.m===PMX.m)||pk[0];
@@ -13966,7 +14085,7 @@ if(!FB.apiKey){
     else if(st.html)h+='<div class="mz-pm bad"><b>Premium müddətiniz bitib.</b>'+st.html+'</div>';
     if(PMX.rq){
       const q=PMX.rq,x=pmxPk().find(y=>y.m===q.pk),kn=PM_KN[q.k]||'';
-      return h+'<p class="ok">Sorğunuz göndərildi'+(kn||x?' ('+(kn?mzE(kn):'')+(kn&&x?', ':'')+(x?mzE(x.n)+' paket':'')+')':'')+'. Müəllim ödənişi təsdiq edəndən sonra Premium avtomatik aktiv olacaq.</p><div class="yq-act"><button class="st-btn" type="button" '+(ctx==='mz'?'data-a="prefresh"':'data-pm="rf"')+'>Vəziyyəti yenilə</button></div>';
+      return h+'<p class="ok">Sorğunuz göndərildi'+(kn||x?' ('+(kn?mzE(kn):'')+(kn&&x?', ':'')+(x?mzE(x.n)+' paket':'')+')':'')+'. Sistem tərəfindən ödənişin təsdiqi gözlənilir. Təsdiq edildikdən sonra Premium avtomatik aktiv olacaq.</p><div class="yq-act"><button class="st-btn" type="button" '+(ctx==='mz'?'data-a="prefresh"':'data-pm="rf"')+'>Vəziyyəti yenilə</button></div>';
     }
     const f=pmxForm(ctx)+(info?'<p class="muted">'+mzE(info)+'</p>':'');
     return h+(st.any?'<details class="mz-pmd"><summary>Müddəti uzat və ya digər bölməni əlavə et</summary>'+f+'</details>':f);
@@ -14965,7 +15084,7 @@ if(!FB.apiKey){
     const e=$('pyl-lk');
     e.innerHTML='<b>🔒 «'+esc(v.t)+'»</b> dərsi Premium abunəçilər üçündür. İlk '+PL_FREE+' dərs hamıya açıqdır. Abunə olmaq üçün aşağıdakı addımları izləyin.';
     e.hidden=false;
-    try{$('pyl-buy').scrollIntoView({block:'nearest',behavior:'smooth'})}catch(x){}
+    try{e.scrollIntoView({block:'start',behavior:'smooth'})}catch(x){}
   }
   async function plPrem(u){
     PL.u=u||null;PL.prem=false;PL.free=false;
