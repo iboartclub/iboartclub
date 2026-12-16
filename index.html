@@ -1099,6 +1099,16 @@ details.ol-c[open]{border-color:var(--gold)}
 .sq-mg p{margin:0 0 4px;white-space:pre-line}
 .sq-mg .muted{color:inherit;opacity:.8}
 :root[data-theme="dark"] .sq-mg{background:#14301f;border-color:#2f7a52;color:#cdeedb}
+.yq-row[hidden]{display:none}
+.ky-kd,.ky-jn{margin:12px 0;padding:12px 14px;border:1px solid #9db4e6;border-radius:12px;background:rgba(80,120,255,.07)}
+.ky-kd b,.ky-jn b{display:block;margin-bottom:4px}
+.ky-kd p,.ky-jn p{margin:6px 0}
+.ky-kc{font:700 2.3rem/1.1 ui-monospace,Consolas,monospace;letter-spacing:.18em;margin:6px 0 10px;word-break:break-all}
+.ky-jn input{flex:1 1 180px;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;font:inherit;letter-spacing:.12em}
+.ky-ov{position:fixed;inset:0;z-index:10000;background:#0b2a66;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;gap:16px}
+.ky-ov .ky-ot{font-size:clamp(1rem,3vw,1.6rem);opacity:.92}
+.ky-ov .ky-oc{font:800 clamp(3rem,17vw,12rem)/1 ui-monospace,Consolas,monospace;letter-spacing:.1em;color:#ffb800;word-break:break-all}
+:root[data-theme="dark"] .ky-kd,:root[data-theme="dark"] .ky-jn{border-color:#4d6aa8;background:rgba(120,150,255,.12)}
 .ky-bk{margin:12px 0;padding:10px 12px;border:1px dashed #9db4e6;border-radius:12px;background:rgba(80,120,255,.07)}
 .ky-bk b{display:block;margin-bottom:2px}
 .ky-bk p{margin:0 0 6px}
@@ -2097,7 +2107,7 @@ label.st-btn{display:inline-block;cursor:pointer}
   <section id="movzular" class="page">
     <a class="back-link" id="bol-bk" href="#hazirliq">← Ana səhifə</a>
     <h2 id="bol-h2">DİM Qəbul proqramı</h2>
-    <p class="muted" id="bol-intro">İnformatika üzrə qəbul imtahanında düşən 13 bölmə və onların mövzuları DİM-in 2026-cı il «İnformatika» test toplusuna əsasən verilib. Hər bölmənin yanında test toplusundakı səhifə nömrəsi göstərilir. Bölmələrin adlarını və sual saylarını hamı görə bilər; test suallarını isə yalnız müəllimin qrup kodu ilə qrupa qoşulan şagirdlər görüb həll edə bilər. Hər bölmədə ən azı 30 test sualı var. Suallar test toplusundakı tapşırıqlar əsasında, şərtləri və variantları dəyişdirilmiş formada hazırlanıb.</p>
+    <p class="muted" id="bol-intro">İnformatika üzrə qəbul imtahanında düşən 13 bölmə və onların mövzuları DİM-in 2026-cı il «İnformatika» test toplusuna əsasən verilib. Hər bölmənin yanında test toplusundakı səhifə nömrəsi göstərilir. Bölmələrin adlarını və sual saylarını hamı görə bilər; test suallarını isə yalnız qrup kodu ilə qrupa qoşulan şagirdlər görüb həll edə bilər. Hər bölmədə ən azı 30 test sualı var. Suallar test toplusundakı tapşırıqlar əsasında, şərtləri və variantları dəyişdirilmiş formada hazırlanıb.</p>
     <div class="bol-gate" id="bol-gate" hidden></div>
     <div id="bol-adm"></div>
     <div class="bol" id="bol-list"></div>
@@ -2199,7 +2209,7 @@ label.st-btn{display:inline-block;cursor:pointer}
       <h3 class="gp-h">Qrup materialları (PDF)</h3>
       <p class="muted" id="gp-login">Qrup materiallarını görmək üçün <a href="#kabinet">kabinetə daxil olun</a>.</p>
       <div id="gp-user" hidden>
-        <p class="muted">Müəllimin verdiyi qrup kodunu bir dəfə yazın, qrupun PDF materialları burada görünəcək.</p>
+        <p class="muted">Sizə təqdim edilən qrup kodunu bir dəfə yazın, qrupun PDF materialları burada görünəcək.</p>
         <div class="gp-join">
           <input type="text" id="gp-code" placeholder="Qrup kodu" autocomplete="off" autocapitalize="off" maxlength="24" aria-label="Qrup kodu">
           <button class="submit-btn" id="gp-go" type="button">Qoşul</button>
@@ -2227,7 +2237,7 @@ label.st-btn{display:inline-block;cursor:pointer}
   <!-- ===== MƏSƏLƏLƏR ===== menyu: İmtahan və yarış → Məsələlər · bölmə #meseleler · həmişə açıq məsələ bazası, Python və blok sxem ayrıca · məsələlər problems, reytinq pb və pbx kolleksiyasındadır -->
   <section id="meseleler" class="page">
     <h2>Python və blok sxem məsələləri</h2>
-    <p class="muted">Məsələni seçin, Python kodu yazın və ya blok sxem qurun. Həlliniz avtomatik yoxlanılır, balınız reytinq cədvəlinə düşür. Cəhd sayınızı və kodlarınızı yalnız siz və müəllim görürsünüz. Reytinqdə isə hamı ləqəbləri, hər kəsin neçə məsələ həll etdiyini və neçə bal topladığını görür.</p>
+    <p class="muted">Məsələni seçin, Python kodu yazın və ya blok sxem qurun. Həlliniz avtomatik yoxlanılır, balınız reytinq cədvəlinə düşür. Cəhd sayınızı və kodlarınızı yalnız siz və administrator görürsünüz. Reytinqdə isə hamı ləqəbləri, hər kəsin neçə məsələ həll etdiyini və neçə bal topladığını görür.</p>
     <div class="mz-kinds" id="mz-kinds" role="group" aria-label="Növ">
       <button type="button" data-a="kd" data-v="py" class="on">Python</button>
       <button type="button" data-a="kd" data-v="sx">Blok sxem</button>
@@ -2259,7 +2269,7 @@ label.st-btn{display:inline-block;cursor:pointer}
   <!-- ===== PROQRAMLAŞDIRMA YARIŞI ===== menyu: İmtahan və yarış → Proqramlaşdırma yarışı · bölmə #progyaris · yarışlar contests, məsələlər cprob, nəticələr csol, reytinq cb kolleksiyasındadır · başlama vaxtı və müddət müəllim tərəfindən verilir -->
   <section id="progyaris" class="page">
     <h2>Python və blok sxem yarışı</h2>
-    <p class="muted">Müəllimin elan etdiyi vaxtda başlayan yarışlar (Python və ya blok sxem). Yarışın qalan vaxtı ekranın küncündə görünür, vaxt bitəndən sonra 1 dəqiqə ərzində göndərmək olar. Yarışın nəticələrini yalnız müəllim görür.</p>
+    <p class="muted">Elan olunan vaxtda başlayan yarışlar (Python və ya blok sxem). Yarışın qalan vaxtı ekranın küncündə görünür, vaxt bitəndən sonra 1 dəqiqə ərzində göndərmək olar. Kodlu yarışlara qoşulmaq üçün yarışın kodunu yazmaq lazımdır. Yarışın nəticələrini yalnız administrator görür.</p>
     <nav class="mz-tabs" id="ky-tabs" aria-label="Bölmələr">
       <a data-t="l" href="#progyaris">Yarışlar</a>
       <a data-t="a" href="#progyaris?a=1" hidden>İdarə (admin)</a>
@@ -2366,7 +2376,7 @@ label.st-btn{display:inline-block;cursor:pointer}
             <h4>iboArt Club qrupları</h4>
             <p class="muted" id="kg-st"></p>
             <div id="kg-list"></div>
-            <p class="muted">Müəllimin verdiyi kodu yazıb qrupa üzv olun (məsələn, iboArt Club 2026–2027 qrupu). Bir neçə qrupa üzv ola bilərsiniz. Üzv olduqdan sonra qrupun PDF materialları Materiallar bölməsində açılır.</p>
+            <p class="muted">Sizə təqdim edilən kodu yazıb qrupa üzv olun (məsələn, iboArt Club 2026–2027 qrupu). Bir neçə qrupa üzv ola bilərsiniz. Üzv olduqdan sonra qrupun PDF materialları Materiallar bölməsində açılır.</p>
             <div class="gp-join">
               <input type="text" id="kg-code" placeholder="Qrup kodu" autocomplete="off" autocapitalize="off" maxlength="24" aria-label="Qrup kodu">
               <button class="submit-btn" id="kg-go" type="button">Üzv ol</button>
@@ -6902,8 +6912,8 @@ window.BOLX=BOLX;
     location.hash='#movzular?b='+c.getAttribute('data-b');
   });
   var GM={
-    guest:'Test suallarını görmək və həll etmək üçün <a href="#kabinet">hesabınıza daxil olun</a>, sonra «<a href="#matpay">Material paylaşımı</a>» bölməsində müəllimin verdiyi qrup kodunu yazıb qrupa qoşulun.',
-    nomem:'Siz hələ heç bir qrupa qoşulmamısınız. Test suallarını görmək və həll etmək üçün «<a href="#matpay">Material paylaşımı</a>» bölməsində müəllimin verdiyi qrup kodunu yazın.',
+    guest:'Test suallarını görmək və həll etmək üçün <a href="#kabinet">hesabınıza daxil olun</a>, sonra «<a href="#matpay">Material paylaşımı</a>» bölməsində sizə təqdim edilən qrup kodunu yazıb qrupa qoşulun.',
+    nomem:'Siz hələ heç bir qrupa qoşulmamısınız. Test suallarını görmək və həll etmək üçün «<a href="#matpay">Material paylaşımı</a>» bölməsində sizə təqdim edilən qrup kodunu yazın.',
     ban:'Bu hesabın qrup materiallarına girişi məhdudlaşdırılıb.',
     err:'Giriş hüququ yoxlanılmadı. İnterneti yoxlayıb səhifəni yeniləyin.',
     load:'Giriş hüququ yoxlanılır…'
@@ -6914,7 +6924,7 @@ window.BOLX=BOLX;
     var a=BOLX.acc;
     if(a==='ok'){g.hidden=true;g.innerHTML='';return}
     g.hidden=false;
-    g.innerHTML='<b>🔒 Suallar yalnız qrup üzvləri üçündür.</b> Bölmələrin adlarını və hər bölmədəki sualların sayını hamı görə bilər, suallar isə yalnız müəllimin qrup kodu ilə qrupa qoşulanlara açılır.<br>'+(GM[a]||GM.guest);
+    g.innerHTML='<b>🔒 Suallar yalnız qrup üzvləri üçündür.</b> Bölmələrin adlarını və hər bölmədəki sualların sayını hamı görə bilər, suallar isə yalnız qrup kodu ilə qrupa qoşulanlara açılır.<br>'+(GM[a]||GM.guest);
   }
   setTimeout(function(){if(BOLX.acc==='load'){BOLX.acc='err';window.bolPaint()}},15000);
   window.bolPaint=function(){
@@ -6930,7 +6940,7 @@ window.BOLX=BOLX;
         if(s==='ok')return quiz(n-1);
         if(s==='none'&&BOLX.admin&&BOLX.ed){BOLX.qs[n-1]=[];return quiz(n-1)}
         var ld=document.getElementById('bol-ld');
-        if(ld)ld.textContent=s==='none'?'Bu bölmənin sualları hələ bazaya yüklənməyib. Müəllim «Sualları yüklə» düyməsi ilə yükləməlidir.':s==='denied'?'Suallara giriş icazəsi yoxdur. Qrupa qoşulduğunuzdan əmin olun və səhifəni yeniləyin.':'Suallar yüklənmədi. İnterneti yoxlayıb yenidən cəhd edin.';
+        if(ld)ld.textContent=s==='none'?'Bu bölmənin sualları hələ bazaya yüklənməyib. Sistem administratoru «Sualları yüklə» düyməsi ilə yükləməlidir.':s==='denied'?'Suallara giriş icazəsi yoxdur. Qrupa qoşulduğunuzdan əmin olun və səhifəni yeniləyin.':'Suallar yüklənmədi. İnterneti yoxlayıb yenidən cəhd edin.';
       });
       return;
     }
@@ -7317,7 +7327,7 @@ const ERR={
   'auth/invalid-credential':'Email və ya şifrə yanlışdır.',
   'auth/too-many-requests':'Çox cəhd edildi, bir az sonra yenidən yoxlayın.',
   'auth/network-request-failed':'İnternet bağlantısını yoxlayın.',
-  'permission-denied':'Qeydiyyat mümkün olmadı. Bu ad və soyadla artıq başqa rolda (şagird, məzun və ya müəllim) qeydiyyat var, ya da bu şəxsin qeydiyyatı bağlanıb. Məlumat üçün müəllimlə əlaqə saxlayın.'
+  'permission-denied':'Qeydiyyat mümkün olmadı. Bu ad və soyadla artıq başqa rolda (şagird, məzun və ya müəllim) qeydiyyat var, ya da bu şəxsin qeydiyyatı bağlanıb. Məlumat üçün bizə yazın.'
 };
 const msg=e=>ERR[e.code]||'Xəta baş verdi. Yenidən cəhd edin.';
 document.addEventListener('click',e=>{
@@ -7358,7 +7368,7 @@ if(!FB.apiKey){
     Object.assign(BAN,b);
     return BAN;
   }
-  const banMsg=c=>BAN.a?'Hesabınıza ümumi qadağa qoyulub. Məlumat üçün müəllimlə əlaqə saxlayın.':'Hesabınıza '+(BANW[c]||'bu bölməyə')+' giriş qadağası qoyulub. Məlumat üçün müəllimlə əlaqə saxlayın.';
+  const banMsg=c=>BAN.a?'Hesabınıza ümumi qadağa qoyulub. Məlumat üçün bizə yazın.':'Hesabınıza '+(BANW[c]||'bu bölməyə')+' giriş qadağası qoyulub. Məlumat üçün bizə yazın.';
   async function banWhy(u,c,def){await banLoad(u);return banHit(BAN,c)?banMsg(c):def}
   const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
   const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
@@ -7802,14 +7812,14 @@ if(!FB.apiKey){
       h='Hesabınız sistemdən çıxarılıb';
       let sent=!!me.rm.q;
       if(!sent){try{await updateDoc(doc(db,'removed',u.uid),{q:true,qt:serverTimestamp()});me.rm.q=true;sent=true}catch(e){}}
-      p=sent?'Bu hesab müəllim tərəfindən sistemdən çıxarılıb. Yenidən qoşulmaq üçün sorğunuz göndərildi. Sistem tərəfindən təsdiq gözlənilir. Təsdiq olunsa, bu səhifədə profilinizi yenidən yarada biləcəksiniz.':'Bu hesab müəllim tərəfindən sistemdən çıxarılıb. Sorğunu göndərmək alınmadı, müəllimlə əlaqə saxlayın.';
+      p=sent?'Bu hesab sistemdən çıxarılıb. Yenidən qoşulmaq üçün sorğunuz göndərildi. Sistem tərəfindən təsdiq gözlənilir. Təsdiq olunsa, bu səhifədə profilinizi yenidən yarada biləcəksiniz.':'Bu hesab sistemdən çıxarılıb. Sorğunu göndərmək alınmadı, bizə yazın.';
     }else if(st==='x'){
       f=false;
       h='Giriş bağlanıb';
-      p='Bu hesaba sistemdə birdəfəlik qadağa qoyulub. Məlumat üçün müəllimlə əlaqə saxlayın.';
+      p='Bu hesaba sistemdə birdəfəlik qadağa qoyulub. Məlumat üçün bizə yazın.';
     }else if(st==='ok'){
       h='Qayıdışınız təsdiqləndi';
-      p='Müəllim yenidən qoşulmanıza icazə verdi. Profil məlumatlarını yazıb qeydiyyatı tamamlayın.';
+      p='Yenidən qoşulmanıza icazə verildi. Profil məlumatlarını yazıb qeydiyyatı tamamlayın.';
     }
     $('kf-h').textContent=h;
     $('kf-p').textContent=p;
@@ -8108,7 +8118,7 @@ if(!FB.apiKey){
     yrForget();
     Object.assign(yr,{pin:null,g:null,rec:0,ans:{},key:null,un:null,up:null,had:false});
     $('yr-join').hidden=true;
-    $('yr-box').innerHTML='<div class="card"><h3>Yarışdan çıxarıldınız</h3><p class="muted">Müəllim sizi bu yarışdan çıxarıb.</p><button class="submit-btn gap" id="yr-again" type="button">Yeni yarışa qoşul</button></div>';
+    $('yr-box').innerHTML='<div class="card"><h3>Yarışdan çıxarıldınız</h3><p class="muted">Siz bu yarışdan çıxarılmısınız.</p><button class="submit-btn gap" id="yr-again" type="button">Yeni yarışa qoşul</button></div>';
   }
   function leave(){
     yrForget();
@@ -8167,7 +8177,7 @@ if(!FB.apiKey){
       try{
         if(err&&err.code==='permission-denied'){
           if(banHit(await banLoad(u),'y'))m=banMsg('y');
-          else if((await getDoc(doc(db,'games',pin,'kicked',u.uid))).exists())m='Müəllim sizi bu yarışdan çıxarıb.';
+          else if((await getDoc(doc(db,'games',pin,'kicked',u.uid))).exists())m='Siz bu yarışdan çıxarılmısınız.';
         }
       }catch(e2){}
       if(auto)$('yr-pin').value=pin;
@@ -9261,8 +9271,8 @@ if(!FB.apiKey){
     }else if(q.type==='open')h+=`<input class="sq-in" type="text" data-q="${q.id}" maxlength="80" placeholder="Cavabı yazın" autocomplete="off">`;
     else if(q.type==='match')h+=`<input class="sq-in" type="text" data-q="${q.id}" maxlength="40" placeholder="Məs: 1a2bc3e" autocomplete="off" autocapitalize="none"><p class="muted sq-h">Cavabı rəqəm və hərflə yazın: 1a2bc3e</p>`;
     else if(sqCode(q))h+=sqCodeHtml(q);
-    else if(q.type==='file')h+=`<div class="sq-wr"><label class="sq-up">Fayl seç<input type="file" data-wf="${q.id}"></label><div class="sq-wp" id="sq-wp-${q.id}"></div><p class="muted sq-h">Şəkil, PDF, .py və ya .txt faylı yükləyin (300 KB-a qədər). Faylı müəllim yoxlayacaq.</p></div>`;
-    else h+=`<div class="sq-wr"><input class="sq-in" type="text" data-w="${q.id}" maxlength="200" placeholder="Son nəticə (cavab)" autocomplete="off"><label class="sq-up">Həllin şəkli<input type="file" accept="image/*" data-wf="${q.id}"></label><div class="sq-wp" id="sq-wp-${q.id}"></div><p class="muted sq-h">Həll yolunu dəftərdə yazın, şəklini yükləyin və son nəticəni yuxarıdakı xanaya yazın. Müəllim həll yolunu və nəticəni yoxlayıb bal verəcək.</p></div>`;
+    else if(q.type==='file')h+=`<div class="sq-wr"><label class="sq-up">Fayl seç<input type="file" data-wf="${q.id}"></label><div class="sq-wp" id="sq-wp-${q.id}"></div><p class="muted sq-h">Şəkil, PDF, .py və ya .txt faylı yükləyin (300 KB-a qədər). Fayl yoxlanılıb bal veriləcək.</p></div>`;
+    else h+=`<div class="sq-wr"><input class="sq-in" type="text" data-w="${q.id}" maxlength="200" placeholder="Son nəticə (cavab)" autocomplete="off"><label class="sq-up">Həllin şəkli<input type="file" accept="image/*" data-wf="${q.id}"></label><div class="sq-wp" id="sq-wp-${q.id}"></div><p class="muted sq-h">Həll yolunu dəftərdə yazın, şəklini yükləyin və son nəticəni yuxarıdakı xanaya yazın. Həll yolu və nəticə yoxlanılıb bal veriləcək.</p></div>`;
     return h+'</div>';
   };
 
@@ -9325,7 +9335,7 @@ if(!FB.apiKey){
     try{
       const s=await getDocs(collection(db,'exams',eid,'qs'));
       qs=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.n||0)-(b.n||0));
-    }catch(e){if(x&&x.kind==='paid'&&!SQ.gr[eid]&&/permission/i.test(String(e&&e.code)))alAdd('exam',eid);return say('sq-msg',await banWhy(SQ.u,'s',x&&x.kind==='paid'?'Bu sınağa giriş icazəniz yoxdur və ya sınaq üçün ayrılan vaxt bitib. Müəllimlə əlaqə saxlayın.':'Bu sınağa giriş icazəniz yoxdur.'))}
+    }catch(e){if(x&&x.kind==='paid'&&!SQ.gr[eid]&&/permission/i.test(String(e&&e.code)))alAdd('exam',eid);return say('sq-msg',await banWhy(SQ.u,'s',x&&x.kind==='paid'?'Bu sınağa giriş icazəniz yoxdur və ya sınaq üçün ayrılan vaxt bitib. Bizə yazın.':'Bu sınağa giriş icazəniz yoxdur.'))}
     if(!qs.length)return say('sq-msg','Bu sınaqda hələ sual yoxdur.');
     say('sq-msg','');
     let d={};
@@ -9373,7 +9383,7 @@ if(!FB.apiKey){
           if(!sn.exists())return;
           const n=Math.max(0,Math.min(20,sn.data().ext|0)),e=sqEx(R.eid);
           if(e)e.ext=n;
-          if(R.xe!==null&&n>R.xe)mzToast('⏱ Əlavə vaxt','Müəllim sınağa '+(n-R.xe)+' dəqiqə əlavə vaxt verdi.');
+          if(R.xe!==null&&n>R.xe)mzToast('⏱ Əlavə vaxt','Sınağa '+(n-R.xe)+' dəqiqə əlavə vaxt verildi.');
           R.xe=n;
         },()=>{});
       }catch(e){}
@@ -9669,12 +9679,12 @@ if(!FB.apiKey){
         h+=`<p>Sizin cavab: <b>${mine?esc(mine):'-'}</b></p>`;
         if(s!=='ok')h+=`<p>Düzgün cavab: <b>${esc(sqAnsText(q,key.a&&key.a[q.id]))}</b></p>`;
       }
-      if(s==='na'&&wOn&&gd&&gd.c&&gd.c[q.id])h+=`<p><b>Müəllimin qeydi:</b> ${esc(gd.c[q.id])}</p>`;
+      if(s==='na'&&wOn&&gd&&gd.c&&gd.c[q.id])h+=`<p><b>Qeyd:</b> ${esc(gd.c[q.id])}</p>`;
       const sol=key.s&&key.s[q.id];
       if(sol)h+=`<p class="sq-qt muted"><b>Həll:</b> ${esc(sol)}</p>`;
       return h+'</div>';
     }).join('');
-    $('sq-run').innerHTML=`<div class="card sq-res"><h3>${esc(x.title)}</h3><div class="sq-big">${r.bal}<small> / ${r.top||100}</small></div>${sqSubs(r)}<p>Düz: <b>${r.ok}</b> · Səhv: <b>${r.bad}</b> · Boş: <b>${r.blank}</b></p>${r.pend?'<p class="sq-pend"><b>Yazılı hissə hələ yoxlanılmayıb.</b> Bu bal yazılı tapşırıqlar nəzərə alınmadan hesablanıb. Müəllim yoxladıqdan sonra bal yenilənəcək. Bir azdan bu səhifəyə yenidən baxın.</p>':''}${wOn&&r.wr&&!r.pend?`<p>Yazılı hissə: <b>${Math.round(10*r.wrPts)/10}</b> / ${Math.round(10*r.wrMax)/10} bal</p>`:''}<p class="muted">Test sualında hər səhv cavab 1/4 düz cavabı aparır.${wOn?'':' Yazılı məsələlər bala daxil deyil, həlləri aşağıda göstərilir.'}</p></div>${cards}<button class="back" type="button" id="sq-back">← Sınaq siyahısına qayıt</button>`;
+    $('sq-run').innerHTML=`<div class="card sq-res"><h3>${esc(x.title)}</h3><div class="sq-big">${r.bal}<small> / ${r.top||100}</small></div>${sqSubs(r)}<p>Düz: <b>${r.ok}</b> · Səhv: <b>${r.bad}</b> · Boş: <b>${r.blank}</b></p>${r.pend?'<p class="sq-pend"><b>Yazılı hissə hələ yoxlanılmayıb.</b> Bu bal yazılı tapşırıqlar nəzərə alınmadan hesablanıb. Yoxlanıldıqdan sonra bal yenilənəcək. Bir azdan bu səhifəyə yenidən baxın.</p>':''}${wOn&&r.wr&&!r.pend?`<p>Yazılı hissə: <b>${Math.round(10*r.wrPts)/10}</b> / ${Math.round(10*r.wrMax)/10} bal</p>`:''}<p class="muted">Test sualında hər səhv cavab 1/4 düz cavabı aparır.${wOn?'':' Yazılı məsələlər bala daxil deyil, həlləri aşağıda göstərilir.'}</p></div>${cards}<button class="back" type="button" id="sq-back">← Sınaq siyahısına qayıt</button>`;
     scrollTo(0,0);
   }
 
@@ -10961,7 +10971,7 @@ if(!FB.apiKey){
    cb/{cid_uid}   : yarış reytinqi (ləqəb un, bal tot, son artımın vaxtı t); bərabər xalda t kiçik olan yuxarıdadır
    Yoxlama brauzerdə, saytın öz Python mühərriki (PY) ilə aparılır; qaydalar yalnız yazılan dəyərlərin ağlabatan olmasını və yarış vaxtını (bitəndən 1 dəqiqə sonra yazmaq olmur) yoxlayır. */
   const MZ={u:null,adm:false,un:'',ban:false,list:[],mine:{},cmine:{},bd:{},bt:{},me:{},lt:0,ready:false,err:false,per:'all',lim:10,lv:0,ho:0,kd:'py',ed:null,busy:false,pc:0,tc:0,sx:0,t0:0,cur:null,cx:null,ret:null,off:0,synced:false,pf:{},lk:0};
-  const KY={list:[],ready:false,err:false,lt:0,cur:null,probs:[],pk:'',denied:false,bd:null,bt:0,ph:'',act:null,ed:null,tab:'p',lk:0};
+  const KY={list:[],ready:false,err:false,lt:0,cur:null,probs:[],pk:'',denied:false,bd:null,bt:0,ph:'',act:null,ed:null,tab:'p',lk:0,kcode:{}};
   const MZ_STEPS=10000000;
   const mzE=s=>esc(String(s==null?'':s));
   const mzPre=t=>'<pre class="mz-pre">'+mzE(t)+'</pre>';
@@ -11181,11 +11191,11 @@ if(!FB.apiKey){
     let h=mzPremBanner(kd);
     if(MZ.u&&!MZ.adm){
       const o=mzOwn(kd);
-      h+='<div class="mz-me">Salam, <b>'+mzE(MZ.un||'şagird')+'</b>. Balınız: <b>'+o.p+'</b> · Həll etdiyiniz məsələ: <b>'+o.sv+'</b> / '+ps.length+' · Cəhdlərinizin sayı: <b>'+o.sb+'</b> <small class="muted">(cəhd sayını yalnız siz və müəllim görürsünüz)</small></div>';
+      h+='<div class="mz-me">Salam, <b>'+mzE(MZ.un||'şagird')+'</b>. Balınız: <b>'+o.p+'</b> · Həll etdiyiniz məsələ: <b>'+o.sv+'</b> / '+ps.length+' · Cəhdlərinizin sayı: <b>'+o.sb+'</b> <small class="muted">(cəhd sayını yalnız siz və administrator görürsünüz)</small></div>';
     }else if(!MZ.u){
       h+='<p class="muted mz-gate">Məsələlərə baxa bilərsiniz. Həllinizi göndərmək və reytinqə düşmək üçün <a href="#kabinet">Kabinetdən daxil olun</a>.</p>';
     }
-    if(MZ.err)h+='<p class="err">Məsələlər yüklənmədi. İnterneti yoxlayın; problem davam edərsə, müəllim firestore.rules faylını yeniləməlidir.</p>';
+    if(MZ.err)h+='<p class="err">Məsələlər yüklənmədi. İnterneti yoxlayın; problem davam edərsə, bizə yazın.</p>';
     else if(!ps.length)h+='<p class="muted">Hələ '+(kd==='sx'?'blok sxem':'Python')+' məsələsi əlavə olunmayıb.</p>';
     else{
       const cnt={},dn={};
@@ -11235,7 +11245,7 @@ if(!FB.apiKey){
     else h+='<h4 class="mz-h">Həlliniz (Python)</h4>';
     if(!MZ.u)h+='<p class="muted mz-gate">Həlli yoxlaya bilərsiniz, amma nəticənin yazılması və reytinq üçün <a href="#kabinet">Kabinetdən daxil olun</a>.</p>';
     else if(MZ.adm)h+='<p class="muted mz-gate">Müəllim hesabı: yoxlama nəticəsi yazılmır və reytinqə təsir etmir.</p>';
-    else if(MZ.ban)h+='<p class="err mz-gate">Hesabınıza qadağa qoyulub. Məlumat üçün müəllimlə əlaqə saxlayın.</p>';
+    else if(MZ.ban)h+='<p class="err mz-gate">Hesabınıza qadağa qoyulub. Məlumat üçün bizə yazın.</p>';
     if(cx&&MZ.u&&!MZ.adm&&kyPh(cx)==='over')h+='<p class="err mz-gate">Yarış bitib, nəticə göndərmək olmur. Kodu yenə də yoxlaya bilərsiniz.</p>';
     const m=mzMn()[p.id];
     if(m&&m.ok&&!MZ.adm)h+='<p class="ok mz-gate">Bu məsələ həll olunub. Yenidən göndərmək yalnız yoxlama üçündür, bal və cəhd sayı dəyişmir.</p>';
@@ -11609,7 +11619,7 @@ if(!FB.apiKey){
       try{
         const sv=await mzSave(p,pass,total,pts,full,code,old);
         Object.assign(res,sv,{saved:true});
-      }catch(e){res.note=saWhy(e,'Nəticə yazılmadı');if(/permission/i.test(String(e&&e.code)))res.note=MZ.cx?'Nəticə yazılmadı: vaxt bitmiş ola bilər və ya Firebase icazə vermir. Müəllim firestore.rules faylını yenilədiyini yoxlasın.':'Nəticə yazılmadı: Firebase icazə vermir. Müəllim firestore.rules faylını yeniləməlidir.'}
+      }catch(e){res.note=saWhy(e,'Nəticə yazılmadı');if(/permission/i.test(String(e&&e.code)))res.note=MZ.cx?'Nəticə yazılmadı: vaxt bitmiş ola bilər və ya icazə verilmir. Problem davam edərsə, bizə yazın.':'Nəticə yazılmadı: icazə verilmir. Problem davam edərsə, bizə yazın.'}
     }
     st.textContent='';
     if(res.saved&&$('mz-pch'))$('mz-pch').innerHTML=mzPch(p,MZ.cx?mzKd(MZ.cx):mzKd(p));
@@ -11711,7 +11721,7 @@ if(!FB.apiKey){
     $('mz-body').innerHTML='<p class="muted">Reytinq yüklənir…</p>';
     mzTabs('rank');
     try{await mzBoard(MZ.kd);mzPaintRank()}
-    catch(e){$('mz-body').innerHTML='<p class="err">Reytinq yüklənmədi. İnterneti yoxlayın; problem davam edərsə, müəllim firestore.rules faylını yeniləməlidir.</p>'}
+    catch(e){$('mz-body').innerHTML='<p class="err">Reytinq yüklənmədi. İnterneti yoxlayın; problem davam edərsə, bizə yazın.</p>'}
   }
 
   /* ---------- nəticələrim (həftəlik / aylıq fəaliyyət) ---------- */
@@ -12014,12 +12024,12 @@ if(!FB.apiKey){
   function mzDrawAdmin(){
     mzTabs('adm');
     const ps=MZ.list.filter(p=>mzKd(p)===MZ.kd);
-    let h='<h3 class="mz-h">'+mzKN(MZ.kd)+' məsələləri</h3><div id="mz-alist">'+mzProbRows(ps,null)+'</div><div class="yq-act"><button class="submit-btn" type="button" data-a="new">Yeni məsələ</button></div><div id="mz-form"></div>';
+    let h='<h3 class="mz-h">Premium abunə</h3><div id="mz-prem"><p class="muted">Yüklənir…</p></div>';
+    h+='<h3 class="mz-h">'+mzKN(MZ.kd)+' məsələləri</h3><div id="mz-alist">'+mzProbRows(ps,null)+'</div><div class="yq-act"><button class="submit-btn" type="button" data-a="new">Yeni məsələ</button></div><div id="mz-form"></div>';
     h+=mzBankHtml();
     h+='<h3 class="mz-h">Şagirdlərin göndərmələri</h3><div class="yq-act"><select id="mz-sp" aria-label="Məsələ">'+ps.map((p,i)=>'<option value="'+ea(p.id)+'">№'+(i+1)+' · '+mzE(p.t)+' ('+(p.pt|0)+' bal)</option>').join('')+'</select><button class="st-btn" type="button" data-a="subs">Göstər</button></div><div id="mz-subs"></div>';
     h+='<h3 class="mz-h">Şagird üzrə işlədikləri məsələlər</h3><div class="yq-act"><input type="text" id="mz-su" maxlength="20" placeholder="Ləqəb, məs. ali_123" autocapitalize="none" aria-label="Şagirdin ləqəbi"><button class="st-btn" type="button" data-a="subu">Göstər</button></div><div id="mz-sus"></div>';
     h+='<h3 class="mz-h">Rozetlər</h3><p class="muted mz-note">Qaydalar: Alqoritm üçün gündə 15, 30 və 50 məsələ, 10 gün ardıcıl fəaliyyət, günün ən çox məsələ həll edəni; Python üçün hər səviyyədən 5 məsələ; birgə rozet üçün bir gündə hərəsindən 10 məsələ. Bu düymə reytinqdəki bütün şagirdlər üçün rozetləri yoxlayıb yazır. Mövcud rozetlər silinmir, bal və reytinq yeri dəyişmir. Həll olunmuş məsələ qeydləri oxunur, Firebase Spark planında gündə 50 000 oxuma limiti var.</p><div class="yq-act"><button class="st-btn" type="button" data-a="rzall">Rozetləri hamı üçün yenilə</button></div><p class="muted mz-note" id="mz-rzm" role="status"></p>';
-    h+='<h3 class="mz-h">Premium abunə</h3><div id="mz-prem"><p class="muted">Yüklənir…</p></div>';
     h+='<h3 class="mz-h">Məlumatı endir ('+mzKN(MZ.kd)+')</h3><div class="yq-act"><button class="st-btn" type="button" data-a="csvs">Göndərmələr (CSV)</button><button class="st-btn" type="button" data-a="csvr">Reytinq (CSV)</button><button class="st-btn" type="button" data-a="svfix">Reytinqdə həll sayını bərpa et</button></div><div class="yq-act"><button class="st-btn" type="button" data-a="bkj">Məsələ bankını endir (JSON)</button><button class="st-btn" type="button" data-a="bkc">Məsələ bankını endir (CSV, Excel üçün)</button></div><p class="muted mz-note">Bank faylına Python və Blok sxem məsələlərinin hamısı daxildir: şərt, nümunələr, gizli testlərin gözlənilən çıxışları və etalon həll (siz redaktə etdiyiniz halda da). JSON faylı «Hazır məsələ bankı» idxalında olduğu kimi işləyir, ona görə ehtiyat nüsxə kimi saxlaya bilərsiniz; öz yazdığınız məsələlər «own» hissəsində ayrıca saxlanır. CSV Excel-də oxumaq üçündür. Fayl üçün bütün açarlar (~1200 sənəd) oxunur, ona görə Firebase-in günlük limitini nəzərə alıb gündə bir dəfədən çox yükləməyin. Şagirdlərin nəticələri üçün yuxarıdakı «Göndərmələr» və «Reytinq» düymələrindən istifadə edin.</p><p class="muted mz-note">Həll sayı yazılmamış köhnə reytinq sətirləri üçün: şagirdlərin həll olunmuş məsələləri sayılıb reytinqə yazılır (bal dəyişmir). Bir dəfə basmaq kifayətdir.</p><p class="muted mz-note">Fayl Excel-də açılır. Göndərmələrdə hər şagirdin hər məsələ üzrə cəhd sayı, balı, həll olunub-olunmaması, yapışdırma faizi və vaxtı var.</p>';
     $('mz-body').innerHTML=h;
     const mzSuI=$('mz-su');
@@ -12396,7 +12406,7 @@ if(!FB.apiKey){
   }
   async function kyLoad(){
     const my=++KY.lk;
-    let list=[],err=false,mine={};
+    let list=[],err=false,mine={},jn={};
     try{
       const q=MZ.adm?collection(db,'contests'):query(collection(db,'contests'),where('v','==',true));
       const s=await getDocs(q);
@@ -12404,17 +12414,19 @@ if(!FB.apiKey){
     }catch(e){err=true}
     if(MZ.u&&!MZ.adm){
       try{const s=await getDocs(query(collection(db,'csol'),where('uid','==',MZ.u.uid)));s.docs.forEach(d=>{mine[d.data().pid]=d.data()})}catch(e){}
+      try{const s=await getDocs(query(collection(db,'yqos'),where('uid','==',MZ.u.uid)));s.docs.forEach(d=>{jn[d.data().cid]={x:!!d.data().x}})}catch(e){}
     }
     if(my!==KY.lk)return;
-    KY.list=list;KY.err=err;MZ.cmine=mine;
+    KY.list=list;KY.err=err;MZ.cmine=mine;MZ.cjn=jn;
     KY.lt=Date.now();
     KY.ready=true;
   }
   async function kyLoadProbs(c){
-    const key=c.id+'|'+(MZ.adm?'a':'s');
+    const key=c.id+'|'+(MZ.adm?'a':'s')+(c.kd&&!MZ.adm?(kyJn(c)==='ok'?'j':'n'):'');
     if(KY.pk===key&&!KY.denied)return;
     KY.probs=[];KY.denied=false;
     if(!MZ.adm&&kyPh(c)==='wait')return;
+    if(!MZ.adm&&c.kd&&kyJn(c)!=='ok'){KY.pk=key;return}
     try{
       const rs=await Promise.all((c.pids||[]).map(pid=>getDoc(doc(db,'cprob',pid))));
       KY.probs=rs.filter(x=>x.exists()).map(x=>({id:x.id,...x.data()}));
@@ -12646,15 +12658,24 @@ if(!FB.apiKey){
     }
   }
   setInterval(kyTick,1000);
+  const kyJn=c=>{const j=(MZ.cjn||{})[c.id];return j?(j.x?'x':'ok'):''};
+  const kyCodeNorm=v=>String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  const kyCodeOk=v=>/^[A-Z0-9]{4,12}$/.test(v);
+  const kyRnd=()=>String(100000+Math.floor(Math.random()*900000));
+  async function kyCodeLoad(c){
+    if(!c)return;
+    try{const s=await getDocs(query(collection(db,'ykod'),where('cid','==',c.id)));KY.kcode[c.id]=s.docs.length?s.docs[0].id:''}
+    catch(e){KY.kcode[c.id]=KY.kcode[c.id]||''}
+  }
   function kyDrawList(){
     kyTabs('l');
     let h='';
     if(!MZ.u)h+='<p class="muted mz-gate">Yarışlara baxa bilərsiniz. İştirak etmək və reytinqə düşmək üçün <a href="#kabinet">Kabinetdən daxil olun</a>.</p>';
-    if(KY.err)h+='<p class="err">Yarışlar yüklənmədi. İnterneti yoxlayın; problem davam edərsə, müəllim firestore.rules faylını yeniləməlidir.</p>';
+    if(KY.err)h+='<p class="err">Yarışlar yüklənmədi. İnterneti yoxlayın; problem davam edərsə, bizə yazın.</p>';
     else if(!KY.list.length)h+='<p class="muted">Hələ elan olunmuş yarış yoxdur.</p>';
     else{
       const ord={run:0,grace:0,wait:1,over:2},ls=KY.list.slice().sort((a,b)=>ord[kyPh(a)]-ord[kyPh(b)]||(kyPh(a)==='over'?((+b.st||0))-((+a.st||0)):((+a.st||0))-((+b.st||0))));
-      h+='<div class="mz-grid">'+ls.map(c=>{const ph=kyPh(c);return '<a class="card mz-c" href="#progyaris?c='+ea(c.id)+'"><div class="mz-no">'+(mzKd(c)==='sx'?'BS':'Py')+'</div><div class="mz-cb"><h3>'+mzE(c.t)+(MZ.adm&&!c.v?' <small class="muted">(gizli)</small>':'')+'</h3><div class="mz-chips"><span class="mz-chip n">'+mzKN(mzKd(c))+'</span><span data-cs="'+ea(c.id)+'" class="mz-chip '+kyPhC[ph]+'">'+kyPhT[ph]+'</span></div><div class="muted mz-note">'+mzDt((+c.st||0))+' · '+(c.du|0)+' dəq</div><div class="mz-note" data-cd="'+ea(c.id)+'"><b>'+kyCd(c)+'</b></div></div></a>'}).join('')+'</div>';
+      h+='<div class="mz-grid">'+ls.map(c=>{const ph=kyPh(c);return '<a class="card mz-c" href="#progyaris?c='+ea(c.id)+'"><div class="mz-no">'+(mzKd(c)==='sx'?'BS':'Py')+'</div><div class="mz-cb"><h3>'+mzE(c.t)+(MZ.adm&&!c.v?' <small class="muted">(gizli)</small>':'')+'</h3><div class="mz-chips"><span class="mz-chip n">'+mzKN(mzKd(c))+'</span>'+(c.kd?'<span class="mz-chip n">🔑 Kodla giriş</span>':'')+'<span data-cs="'+ea(c.id)+'" class="mz-chip '+kyPhC[ph]+'">'+kyPhT[ph]+'</span></div><div class="muted mz-note">'+mzDt((+c.st||0))+' · '+(c.du|0)+' dəq</div><div class="mz-note" data-cd="'+ea(c.id)+'"><b>'+kyCd(c)+'</b></div></div></a>'}).join('')+'</div>';
     }
     $('ky-body').innerHTML=h;
   }
@@ -12665,16 +12686,24 @@ if(!FB.apiKey){
   }
   function kyHead(c){
     const ph=kyPh(c);
-    return '<a class="back-link" href="#progyaris">← Yarışlar</a><h3 class="mz-t">'+mzE(c.t)+(MZ.adm&&!c.v?' <small class="muted">(gizli)</small>':'')+'</h3><div class="mz-chips"><span class="mz-chip n">'+mzKN(mzKd(c))+'</span><span data-cs="'+ea(c.id)+'" class="mz-chip '+kyPhC[ph]+'">'+kyPhT[ph]+'</span><span class="mz-chip">Başlama: '+mzDt((+c.st||0))+'</span><span class="mz-chip">Müddət: '+(c.du|0)+' dəq</span><span class="mz-chip">'+(c.mx|0)+' bal</span></div>'+(c.d?'<div class="mz-d">'+mzE(c.d)+'</div>':'');
+    return '<a class="back-link" href="#progyaris">← Yarışlar</a><h3 class="mz-t">'+mzE(c.t)+(MZ.adm&&!c.v?' <small class="muted">(gizli)</small>':'')+'</h3><div class="mz-chips"><span class="mz-chip n">'+mzKN(mzKd(c))+'</span>'+(c.kd?'<span class="mz-chip n">🔑 Kodla giriş</span>':'')+'<span data-cs="'+ea(c.id)+'" class="mz-chip '+kyPhC[ph]+'">'+kyPhT[ph]+'</span><span class="mz-chip">Başlama: '+mzDt((+c.st||0))+'</span><span class="mz-chip">Müddət: '+(c.du|0)+' dəq</span><span class="mz-chip">'+(c.mx|0)+' bal</span></div>'+(c.d?'<div class="mz-d">'+mzE(c.d)+'</div>':'');
   }
   function kyDrawContest(){
     const c=KY.cur,ph=kyPh(c);
     kyTabs('l');
     KY.tab='p';
     let h=kyHead(c);
+    const gate=!!c.kd&&!MZ.adm,jn=gate?kyJn(c):'ok';
+    let pre='';
+    if(gate&&jn!=='ok'){
+      if(jn==='x'){$('ky-body').innerHTML=h+kyJoinBox(c,'x');return}
+      if(ph==='over'){$('ky-body').innerHTML=h+'<p class="muted">Yarış bitib.</p>';return}
+      pre=kyJoinBox(c,'');
+      if(ph!=='wait'){$('ky-body').innerHTML=h+pre;kyJoinKeys();return}
+    }else if(gate&&ph==='wait')pre='<p class="ok">✅ Yarışa qoşulmusunuz. Başlama vaxtı çatanda məsələlər avtomatik açılacaq.</p>';
     if(ph==='wait'&&!MZ.adm){
-      h+='<div class="ky-wait"><div>Yarış başlayana qədər qalan vaxt</div><div class="ky-big" data-big="1">'+mzHms(((+c.st||0))-mzNow(),true)+'</div><p class="muted">Məsələlər başlama vaxtı çatanda avtomatik açılacaq. Səhifəni yeniləməyə ehtiyac yoxdur.</p><p class="lg-note">⚠ Yarış zamanı başqa səhifəyə, tətbiqə keçmək və ya ekranı aşağı salmaq sistem tərəfindən qeydə alınır.</p></div>';
-      $('ky-body').innerHTML=h;return;
+      h+=pre+'<div class="ky-wait"><div>Yarış başlayana qədər qalan vaxt</div><div class="ky-big" data-big="1">'+mzHms(((+c.st||0))-mzNow(),true)+'</div><p class="muted">Məsələlər başlama vaxtı çatanda avtomatik açılacaq. Səhifəni yeniləməyə ehtiyac yoxdur.</p><p class="lg-note">⚠ Yarış zamanı başqa səhifəyə, tətbiqə keçmək və ya ekranı aşağı salmaq sistem tərəfindən qeydə alınır.</p></div>';
+      $('ky-body').innerHTML=h;kyJoinKeys();return;
     }
     h+=kyTabsHtml(c,'p');
     if(KY.denied)h+='<p class="err">Məsələlər açılmadı. Saatınız irəli ola bilər və ya yarış hələ başlamayıb. Bir azdan səhifəni yeniləyin.</p>';
@@ -12682,7 +12711,7 @@ if(!FB.apiKey){
     else{
       if(MZ.u&&!MZ.adm){
         const ms=KY.probs.map(p=>MZ.cmine[p.id]).filter(Boolean);
-        h+='<div class="mz-me">Yarışda balınız: <b>'+ms.reduce((a,x)=>a+(x.best|0),0)+'</b> / '+(c.mx|0)+' · Cəhdlərinizin sayı: <b>'+ms.reduce((a,x)=>a+(x.att|0),0)+'</b> <small class="muted">(cəhd sayını yalnız siz və müəllim görürsünüz)</small></div>';
+        h+='<div class="mz-me">Yarışda balınız: <b>'+ms.reduce((a,x)=>a+(x.best|0),0)+'</b> / '+(c.mx|0)+' · Cəhdlərinizin sayı: <b>'+ms.reduce((a,x)=>a+(x.att|0),0)+'</b> <small class="muted">(cəhd sayını yalnız siz və administrator görürsünüz)</small></div>';
         if(ph==='run'||ph==='grace')h+='<p class="lg-note">⚠ Yarış zamanı başqa səhifəyə, tətbiqə keçmək və ya ekranı aşağı salmaq sistem tərəfindən qeydə alınır.</p>';
       }else if(!MZ.u)h+='<p class="muted mz-gate">Nəticə yazılması üçün <a href="#kabinet">Kabinetdən daxil olun</a>.</p>';
       MZ.cx=c;
@@ -12690,6 +12719,107 @@ if(!FB.apiKey){
       MZ.cx=null;
     }
     $('ky-body').innerHTML=h;
+  }
+  function kyJoinBox(c,jn){
+    if(jn==='x')return '<div class="ky-jn"><b>Bu yarışdan çıxarılmısınız</b><p class="muted">Yarışa girişiniz bağlanıb. Sualınız varsa bizə yazın.</p></div>';
+    if(!MZ.u)return '<div class="ky-jn"><b>🔑 Bu yarışa kodla qoşulmaq olur</b><p class="muted">Qoşulmaq üçün əvvəlcə <a href="#kabinet">Kabinetdən daxil olun</a>, sonra yarışın kodunu yazın. Kodu yarışı təşkil edən verəcək.</p></div>';
+    return '<div class="ky-jn"><b>🔑 Yarışa qoşulma kodu</b><p class="muted">Kodu sizə yarışı təşkil edən verib. Kodu yazın və «Qoşul» düyməsinə basın. Yarış başlamazdan əvvəl də qoşula bilərsiniz.</p><div class="yq-act"><input type="text" id="ky-jc" maxlength="14" inputmode="text" autocomplete="off" autocapitalize="characters" placeholder="Məs.: 483920" aria-label="Yarışa qoşulma kodu"><button class="submit-btn" type="button" data-a="yjoin">Qoşul</button></div><p id="ky-jm" class="err" role="status"></p></div>';
+  }
+  function kyJoinKeys(){
+    const i=$('ky-jc');
+    if(i)i.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();const bb=$('ky-body').querySelector('button[data-a="yjoin"]');if(bb)bb.click()}};
+  }
+  async function kyJoin(){
+    const c=KY.cur,m=$('ky-jm'),i=$('ky-jc');
+    if(!c||!m||!i)return;
+    const out=t=>{m.textContent=t;m.className='err'};
+    if(!MZ.u)return out('Əvvəlcə Kabinetdən daxil olun.');
+    if(!MZ.un)return out('Profil tapılmadı. Kabinetdə qeydiyyatı tamamlayın.');
+    const f=KY.jf||(KY.jf={n:0,until:0});
+    if(Date.now()<f.until)return out('Çox cəhd etdiniz. '+Math.ceil((f.until-Date.now())/1000)+' saniyə sonra yenidən yazın.');
+    const code=kyCodeNorm(i.value);
+    if(!kyCodeOk(code))return out('Kodu düzgün yazın (rəqəm və latın hərfləri, 4-12 simvol).');
+    m.textContent='';
+    try{
+      const s=await getDoc(doc(db,'ykod',code));
+      if(!s.exists()||s.data().cid!==c.id){
+        f.n++;
+        if(f.n>=5){f.n=0;f.until=Date.now()+30000}
+        return out('Kod yanlışdır. Yoxlayıb yenidən yazın.');
+      }
+      f.n=0;
+      await setDoc(doc(db,'yqos',MZ.u.uid+'_'+c.id),{uid:MZ.u.uid,cid:c.id,c:code,un:MZ.un,t:serverTimestamp()});
+    }catch(e){
+      return out('Qoşulmaq alınmadı. İnterneti yoxlayın; problem davam edərsə, yarışın vaxtı bitmiş ola bilər və ya bizə yazın.');
+    }
+    MZ.cjn=MZ.cjn||{};
+    MZ.cjn[c.id]={x:false};
+    KY.pk='';
+    await kyRoute();
+    mzMsg('Yarışa qoşuldunuz.',true);
+  }
+  function kyCodeRow(c){
+    const on=c?!!c.kd:true,cur=c&&KY.kcode?KY.kcode[c.id]||'':'',code=cur||kyRnd();
+    return '<label class="yq-o"><input type="checkbox" id="ky-fkd" data-a="ykd"'+(on?' checked':'')+'> Kodla giriş (iştirakçılar kodu yazıb yarışa qoşulsun)</label><div class="yq-row" id="ky-kdr"'+(on?'':' hidden')+'><label>Qoşulma kodu<input type="text" id="ky-fkc" maxlength="12" autocomplete="off" value="'+ea(code)+'"></label><div class="yq-act"><button class="st-btn" type="button" data-a="ykrnd">Təsadüfi kod</button></div></div><p class="muted mz-note">Kodu özünüz təyin edə bilərsiniz (4-12 simvol: rəqəm və latın hərfləri, məsələn IBO2026) və ya «Təsadüfi kod» ilə 6 rəqəmli kod alın. Kod yarış elan olunmamışdan əvvəl də hazır olur və iştirakçılara verilə bilər, amma qoşulmaq yarış elan olunandan sonra mümkündür.</p>';
+  }
+  function kyCodeBox(c){
+    if(!c.kd)return '<div class="ky-kd"><b>🔑 Kodla giriş söndürülüb</b><p class="muted">Bu yarış hamıya açıqdır. Kodla giriş istəyirsinizsə, aşağıdakı «Yarışın parametrləri» bölməsində «Kodla giriş» işarəsini qoyub yadda saxlayın.</p></div>';
+    const code=KY.kcode[c.id]||'';
+    if(!code)return '<div class="ky-kd"><b>🔑 Kod tapılmadı</b><p class="err">Bu yarış kodlu işarələnib, amma kod yoxdur.</p><div class="yq-act"><button class="st-btn" type="button" data-a="yknew">Yeni təsadüfi kod</button></div></div>';
+    return '<div class="ky-kd"><b>🔑 Yarışa qoşulma kodu</b><div class="ky-kc" id="ky-kc">'+mzE(code)+'</div><div class="yq-act"><button class="st-btn" type="button" data-a="ykcp">Kopyala</button><button class="st-btn" type="button" data-a="ykbig">Böyük göstər</button><button class="st-btn" type="button" data-a="ykwa">WhatsApp-da paylaş</button><button class="st-btn" type="button" data-a="yknew">Yeni təsadüfi kod</button></div>'+(c.v?'':'<p class="muted">Yarış hələ elan olunmayıb: kodu iştirakçılara indidən verə bilərsiniz, amma qoşulmaq yarış elan olunandan sonra mümkün olacaq.</p>')+'<p class="muted">Kodu dəyişmək üçün aşağıdakı «Yarışın parametrləri» bölməsindən istifadə edin. «Yeni təsadüfi kod» köhnə kodu ləğv edir; artıq qoşulanlar yarışda qalır.</p><p id="ky-km" class="ok" role="status"></p></div>';
+  }
+  async function kyCopy(t){
+    try{await navigator.clipboard.writeText(t);return true}
+    catch(e){
+      const x=document.createElement('textarea');x.value=t;x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();
+      let ok=false;try{ok=document.execCommand('copy')}catch(e2){}
+      x.remove();return ok;
+    }
+  }
+  function kyBigCode(){
+    const c=KY.cur,code=c&&KY.kcode[c.id];
+    if(!code)return;
+    const o=document.createElement('div');
+    o.className='ky-ov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Yarışa qoşulma kodu');
+    o.innerHTML='<div class="ky-ot">'+mzE(c.t)+'</div><div class="ky-ot">iboartclub.az → Python və blok sxem yarışı → kodu yazın</div><div class="ky-oc">'+mzE(code)+'</div><div class="ky-ot">Başlama: '+mzDt((+c.st||0))+' · Müddət: '+(c.du|0)+' dəq</div><button class="st-btn" type="button" data-ov="1">Bağla (Esc)</button>';
+    const kd=e=>{if(e.key==='Escape')close()};
+    const close=()=>{o.remove();document.removeEventListener('keydown',kd)};
+    o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-ov]'))close()});
+    document.addEventListener('keydown',kd);
+    document.body.appendChild(o);
+    o.querySelector('button').focus();
+  }
+  function kyWaText(c){
+    const code=KY.kcode[c.id]||'';
+    return 'iboartclub.az: «'+c.t+'» yarışı ('+mzKN(mzKd(c))+'). Qoşulmaq üçün https://iboartclub.az/#progyaris?c='+c.id+' keçidini açın, hesabınıza daxil olun və kodu yazın. Kod: '+code+'. Başlama: '+mzDt((+c.st||0))+', müddət: '+(c.du|0)+' dəqiqə.';
+  }
+  async function kyNewCode(){
+    const c=KY.cur;
+    if(!c)return;
+    let code='';
+    for(let i=0;i<8&&!code;i++){const t=kyRnd(),s=await getDoc(doc(db,'ykod',t));if(!s.exists())code=t}
+    if(!code)throw new Error('Kod yaradılmadı');
+    const old=KY.kcode[c.id]||'',wb=writeBatch(db);
+    wb.set(doc(db,'ykod',code),{cid:c.id});
+    if(old)wb.delete(doc(db,'ykod',old));
+    if(!c.kd)wb.update(doc(db,'contests',c.id),{kd:true});
+    await wb.commit();
+    KY.kcode[c.id]=code;
+    if(!c.kd){await kyReload(c.id)}
+    kyDrawAdminContest();
+    mzMsg('Yeni kod verildi: '+code+'. Köhnə kod artıq işləmir; qoşulmuş iştirakçılar yarışda qalır.',true);
+  }
+  async function kyJoinList(){
+    const c=KY.cur,box=$('ky-jl');
+    if(!c||!box)return;
+    box.innerHTML='<p class="muted">Yüklənir…</p>';
+    let docs=[];
+    try{docs=(await getDocs(query(collection(db,'yqos'),where('cid','==',c.id)))).docs}
+    catch(e){box.innerHTML='<p class="err">Siyahı yüklənmədi. İnterneti yoxlayın və firestore.rules faylının yeniləndiyinə əmin olun.</p>';return}
+    const rows=docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>ylMs(a.t)-ylMs(b.t));
+    const pf=await mzProf(rows.map(x=>x.uid));
+    const n=rows.filter(x=>!x.x).length;
+    box.innerHTML='<p class="muted">Qoşulan: <b>'+n+'</b>'+(rows.length>n?' · çıxarılan: <b>'+(rows.length-n)+'</b>':'')+'</p>'+(rows.length?'<div class="mz-al">'+rows.map((x,i)=>{const p=pf[x.uid]||{},nm=((p.ad||'')+' '+(p.soyad||'')).trim();return '<div class="mz-ar"><span class="mz-an"><span class="mz-no">'+(i+1)+'</span> '+mzE(nm||'—')+' <small class="muted">@'+mzE(x.un||'?')+(p.sinif?' · '+mzE(p.sinif):'')+' · '+mzDt(ylMs(x.t))+(x.x?' · çıxarılıb':'')+'</small></span><span class="mz-ab"><button class="st-btn" type="button" data-a="yjx" data-id="'+ea(x.id)+'" data-x="'+(x.x?'0':'1')+'">'+(x.x?'Qaytar':'Çıxar')+'</button></span></div>'}).join('')+'</div>':'');
   }
   async function kyBoard(force){
     const c=KY.cur;
@@ -12758,13 +12888,13 @@ if(!FB.apiKey){
   }
   function kyFormHtml(c){
     const x=c||{t:'',k:MZ.kd,d:'',st:Math.ceil((Date.now()+3600000)/60000)*60000,du:90,v:false};
-    return '<div class="yq-form"><h4 class="yq-h">'+(c?'Yarışın parametrləri':'Yeni yarış')+'</h4><div class="yq-row"><label>Başlıq<input type="text" id="ky-ft" maxlength="120" value="'+ea(x.t)+'"></label><label>Növ<select id="ky-fk"><option value="py"'+(mzKd(x)==='py'?' selected':'')+'>Python</option><option value="sx"'+(mzKd(x)==='sx'?' selected':'')+'>Blok sxem</option></select></label></div><label>İzah (istəyə görə)<textarea id="ky-fd" class="mz-small" maxlength="3000">'+mzE(x.d)+'</textarea></label><div class="yq-row eq"><label>Başlama vaxtı<input type="datetime-local" id="ky-fs" value="'+mzLocIn(x.st)+'"></label><label>Müddət (dəqiqə)<input type="number" id="ky-fu" min="1" max="1440" value="'+(x.du|0)+'"></label></div><label class="yq-o"><input type="checkbox" id="ky-fv"'+(x.v?' checked':'')+'> Elan olunsun (şagirdlər yarışı görsün)</label><p class="muted mz-note">Başlama vaxtı çatanda məsələlər avtomatik açılır və ekranın küncündə geri sayım görünür. Vaxt bitəndən sonra 1 dəqiqə ərzində göndərmək olar, sonra bağlanır. «Elan olunsun» işarələnməyibsə yarışı yalnız siz görürsünüz.</p><div class="yq-act"><button class="submit-btn" type="button" data-a="ysave"'+(c?' data-id="'+ea(c.id)+'"':'')+'>Yadda saxla</button>'+(c?'<button class="st-btn" type="button" data-a="ynow" data-id="'+ea(c.id)+'">İndi başlat</button>':'<button class="st-btn" type="button" data-a="ycancel">Ləğv et</button>')+'</div><p id="ky-fm" class="err" role="status"></p></div>';
+    return '<div class="yq-form"><h4 class="yq-h">'+(c?'Yarışın parametrləri':'Yeni yarış')+'</h4><div class="yq-row"><label>Başlıq<input type="text" id="ky-ft" maxlength="120" value="'+ea(x.t)+'"></label><label>Növ<select id="ky-fk"><option value="py"'+(mzKd(x)==='py'?' selected':'')+'>Python</option><option value="sx"'+(mzKd(x)==='sx'?' selected':'')+'>Blok sxem</option></select></label></div><label>İzah (istəyə görə)<textarea id="ky-fd" class="mz-small" maxlength="3000">'+mzE(x.d)+'</textarea></label><div class="yq-row eq"><label>Başlama vaxtı<input type="datetime-local" id="ky-fs" value="'+mzLocIn(x.st)+'"></label><label>Müddət (dəqiqə)<input type="number" id="ky-fu" min="1" max="1440" value="'+(x.du|0)+'"></label></div>'+kyCodeRow(c)+'<label class="yq-o"><input type="checkbox" id="ky-fv"'+(x.v?' checked':'')+'> Elan olunsun (şagirdlər yarışı görsün)</label><p class="muted mz-note">Başlama vaxtı çatanda məsələlər avtomatik açılır və ekranın küncündə geri sayım görünür. Vaxt bitəndən sonra 1 dəqiqə ərzində göndərmək olar, sonra bağlanır. «Elan olunsun» işarələnməyibsə yarışı yalnız siz görürsünüz.</p><div class="yq-act"><button class="submit-btn" type="button" data-a="ysave"'+(c?' data-id="'+ea(c.id)+'"':'')+'>Yadda saxla</button>'+(c?'<button class="st-btn" type="button" data-a="ynow" data-id="'+ea(c.id)+'">İndi başlat</button>':'<button class="st-btn" type="button" data-a="ycancel">Ləğv et</button>')+'</div><p id="ky-fm" class="err" role="status"></p></div>';
   }
   const kyFm=(t,ok)=>{const e=$('ky-fm');if(e){e.textContent=t||'';e.className=ok?'ok':'err'}};
   function kyDrawAdminList(){
     kyTabs('a');
     let h='<h3 class="mz-h">Yarışlar</h3>';
-    h+=KY.list.length?'<div class="mz-al">'+KY.list.map(c=>{const ph=kyPh(c);return '<div class="mz-ar"><span class="mz-an">'+mzE(c.t)+' <small class="muted">('+mzKN(mzKd(c))+', '+mzDt((+c.st||0))+', '+(c.du|0)+' dəq, '+(c.pids||[]).length+' məsələ'+(c.v?'':', gizli')+')</small> <span class="mz-chip '+kyPhC[ph]+'" data-cs="'+ea(c.id)+'">'+kyPhT[ph]+'</span></span><span class="mz-ab"><a class="st-btn" href="#progyaris?c='+ea(c.id)+'&a=1">İdarə et</a><button class="st-btn" type="button" data-a="yv" data-id="'+ea(c.id)+'">'+(c.v?'Gizlət':'Elan et')+'</button><button class="st-btn" type="button" data-a="ydel" data-id="'+ea(c.id)+'">Sil</button></span></div>'}).join('')+'</div>':'<p class="muted">Hələ yarış yoxdur.</p>';
+    h+=KY.list.length?'<div class="mz-al">'+KY.list.map(c=>{const ph=kyPh(c);return '<div class="mz-ar"><span class="mz-an">'+mzE(c.t)+' <small class="muted">('+mzKN(mzKd(c))+', '+mzDt((+c.st||0))+', '+(c.du|0)+' dəq, '+(c.pids||[]).length+' məsələ'+(c.v?'':', gizli')+(c.kd?', kodlu':'')+')</small> <span class="mz-chip '+kyPhC[ph]+'" data-cs="'+ea(c.id)+'">'+kyPhT[ph]+'</span></span><span class="mz-ab"><a class="st-btn" href="#progyaris?c='+ea(c.id)+'&a=1">İdarə et</a><button class="st-btn" type="button" data-a="yv" data-id="'+ea(c.id)+'">'+(c.v?'Gizlət':'Elan et')+'</button><button class="st-btn" type="button" data-a="ydel" data-id="'+ea(c.id)+'">Sil</button></span></div>'}).join('')+'</div>':'<p class="muted">Hələ yarış yoxdur.</p>';
     h+='<div class="yq-act"><button class="submit-btn" type="button" data-a="ynew">Yeni yarış</button></div><div id="ky-form">'+(KY.ed?kyFormHtml(null):'')+'</div>';
     $('ky-body').innerHTML=h;
   }
@@ -12774,6 +12904,8 @@ if(!FB.apiKey){
     KY.tab='a';
     let h=kyHead(c)+kyTabsHtml(c,'a');
     h+='<p class="muted">Hazırda: <b>'+kyPhT[kyPh(c)]+'</b> · '+(c.v?'elan olunub, şagirdlər görür':'gizlidir, yalnız siz görürsünüz')+'.</p>';
+    h+=kyCodeBox(c);
+    if(c.kd)h+='<h3 class="mz-h">Qoşulanlar</h3><div class="yq-act"><button class="st-btn" type="button" data-a="yjl">Siyahını göstər</button></div><div id="ky-jl"></div>';
     h+='<div id="ky-set">'+kyFormHtml(c)+'</div>';
     h+='<h3 class="mz-h">Yarışın məsələləri</h3><div id="mz-alist">'+mzProbRows(KY.probs,c)+'</div>'+kyBankBox(c)+'<div class="yq-act"><button class="submit-btn" type="button" data-a="new">Yeni məsələ</button></div><div id="mz-form"></div>';
     h+='<h3 class="mz-h">Nəticələr və endirmə</h3><div class="yq-act"><button class="st-btn" type="button" data-a="yres">Nəticələri göstər</button><button class="st-btn" type="button" data-a="ycsv">Nəticələri yüklə (CSV)</button></div><div id="ky-res"></div>';
@@ -12855,13 +12987,22 @@ if(!FB.apiKey){
     if(!t)return kyFm('Başlığı yazın.');
     if(!isFinite(st))return kyFm('Başlama vaxtını seçin.');
     if(!(du>=1&&du<=1440))return kyFm('Müddət 1 ilə 1440 dəqiqə arasında olmalıdır.');
-    const x={t,k:$('ky-fk').value==='sx'?'sx':'py',d:$('ky-fd').value.trim(),st,du,v:$('ky-fv').checked};
+    const kd=!!($('ky-fkd')&&$('ky-fkd').checked),code=kd?kyCodeNorm($('ky-fkc').value):'';
+    if(kd&&!kyCodeOk(code))return kyFm('Kod 4-12 simvol olmalıdır: yalnız rəqəm və latın hərfləri (məsələn 483920 və ya IBO2026).');
+    const x={t,k:$('ky-fk').value==='sx'?'sx':'py',d:$('ky-fd').value.trim(),st,du,v:$('ky-fv').checked,kd};
     const cur=id?KY.list.find(c=>c.id===id):null;
     if(cur&&x.k!==mzKd(cur)&&(cur.pids||[]).length)return kyFm('Yarışda məsələ varkən növü dəyişmək olmaz. Əvvəlcə məsələləri silin.');
-    const wb=writeBatch(db),nid=id||('c'+rid(8));
+    const wb=writeBatch(db),nid=id||('c'+rid(8)),old=id?(KY.kcode[id]||''):'';
+    if(kd&&code!==old){
+      const cs=await getDoc(doc(db,'ykod',code));
+      if(cs.exists()&&cs.data().cid!==nid)return kyFm('Bu kod başqa yarışda istifadə olunur. Başqa kod yazın və ya «Təsadüfi kod» düyməsinə basın.');
+    }
     if(cur)wb.update(doc(db,'contests',nid),x);
     else wb.set(doc(db,'contests',nid),{...x,pids:[],mx:0});
+    if(kd&&code!==old){wb.set(doc(db,'ykod',code),{cid:nid});if(old)wb.delete(doc(db,'ykod',old))}
+    else if(!kd&&old)wb.delete(doc(db,'ykod',old));
     await wb.commit();
+    KY.kcode[nid]=kd?code:'';
     KY.pk='';
     await kyLoad();
     KY.ed=null;
@@ -12882,9 +13023,9 @@ if(!FB.apiKey){
     await del(doc(db,'contests',id));
     await flush();
     try{
-      const s3=await getDocs(query(collection(db,'ccode'),where('cid','==',id))),s4=await getDocs(query(collection(db,'leaves'),where('ctx','==',id)));
+      const s3=await getDocs(query(collection(db,'ccode'),where('cid','==',id))),s4=await getDocs(query(collection(db,'leaves'),where('ctx','==',id))),s5=await getDocs(query(collection(db,'ykod'),where('cid','==',id))),s6=await getDocs(query(collection(db,'yqos'),where('cid','==',id)));
       let w=writeBatch(db),k=0;
-      for(const d of s3.docs.concat(s4.docs)){w.delete(d.ref);k++;if(k>=400){await w.commit();w=writeBatch(db);k=0}}
+      for(const d of s3.docs.concat(s4.docs,s5.docs,s6.docs)){w.delete(d.ref);k++;if(k>=400){await w.commit();w=writeBatch(db);k=0}}
       if(k)await w.commit();
     }catch(e){}
     KY.pk='';
@@ -12911,7 +13052,7 @@ if(!FB.apiKey){
       const p=KY.probs.find(x=>x.id===q.get('p'));
       if(p&&(MZ.adm||kyPh(c)!=='wait'))return mzDrawProblem(p,c);
     }
-    if(q.get('a')&&MZ.adm)return kyDrawAdminContest();
+    if(q.get('a')&&MZ.adm){await kyCodeLoad(c);if(KY.cur!==c)return;return kyDrawAdminContest()}
     if(q.get('r')&&MZ.adm)return kyDrawRank(false);
     kyDrawContest();
   }
@@ -13082,6 +13223,19 @@ if(!FB.apiKey){
       }
       else if(a==='csvr'){b.disabled=true;const n=await mzCsvRank();b.disabled=false;mzMsg(n?'Fayl yükləndi ('+n+' sətir).':'Reytinq boşdur, fayl boşdur.',!!n)}
       else if(a==='ynew'){KY.ed=true;$('ky-form').innerHTML=kyFormHtml(null)}
+      else if(a==='ykd'){const rw=$('ky-kdr');if(rw)rw.hidden=!b.checked}
+      else if(a==='ykrnd'){const ci=$('ky-fkc');if(ci)ci.value=kyRnd()}
+      else if(a==='yjoin'){b.disabled=true;try{await kyJoin()}finally{b.disabled=false}}
+      else if(a==='ykcp'){const ok=await kyCopy(KY.kcode[KY.cur.id]||'');const km=$('ky-km');if(km){km.textContent=ok?'Kod kopyalandı.':'Kopyalanmadı. Kodu əl ilə yazın.';km.className=ok?'ok':'err'}}
+      else if(a==='ykbig')kyBigCode();
+      else if(a==='ykwa')window.open('https://wa.me/?text='+encodeURIComponent(kyWaText(KY.cur)),'_blank','noopener');
+      else if(a==='yknew'){if(two('Yeni təsadüfi kod'))return;b.disabled=true;await kyNewCode()}
+      else if(a==='yjl')kyJoinList();
+      else if(a==='yjx'){
+        b.disabled=true;
+        await updateDoc(doc(db,'yqos',b.dataset.id),{x:b.dataset.x==='1'});
+        await kyJoinList();
+      }
       else if(a==='ycancel'){KY.ed=null;$('ky-form').innerHTML=''}
       else if(a==='ysave'){b.disabled=true;try{await kySave(b.dataset.id||'')}finally{b.disabled=false}}
       else if(a==='ynow'){
@@ -13318,7 +13472,7 @@ if(!FB.apiKey){
     if(bad)return btMsg(bad);
     const du=btMin($('bt-sdc').value)||BT.sd;
     const pids=btSeq(du,rid(8),MZ.mine);
-    if(pids.length<3)return btMsg('Sprint üçün ən azı 3 Python məsələsi lazımdır. Müəllim məsələ bankını idxal etməlidir.');
+    if(pids.length<3)return btMsg('Sprint üçün ən azı 3 Python məsələsi lazımdır. Məsələ bankı hələ tam yüklənməyib.');
     const run={k:'sp',du,pids,st:mzNow(),i:0,n:0,pts:0,ls:0,sk:0,fin:0};
     btSpSaveLocal(run);
     await btPlay(run,null);
@@ -13513,7 +13667,7 @@ if(!FB.apiKey){
     if(bad)return btMsg(bad);
     const du=btMin($('bt-bdc').value)||BT.bd;
     const pids=btSeq(du,rid(8),null);
-    if(pids.length<3)return btMsg('Battle üçün ən azı 3 Python məsələsi lazımdır. Müəllim məsələ bankını idxal etməlidir.');
+    if(pids.length<3)return btMsg('Battle üçün ən azı 3 Python məsələsi lazımdır. Məsələ bankı hələ tam yüklənməyib.');
     const uid=MZ.u.uid;
     for(let k=0;k<5;k++){
       const code=btCodeNew();
@@ -14724,7 +14878,7 @@ if(!FB.apiKey){
   function gpDraw(){
     $('gp-login').hidden=!!GP.u;
     $('gp-user').hidden=!GP.u;
-    $('gp-list').innerHTML=GP.my.length?GP.my.map(g=>`<div class="card gp-c"><h4>${esc(g.name)}</h4>${gpFiles(g,false)}</div>`).join(''):(GP.u&&!GP.adm?'<p class="muted">Hələ heç bir qrupa qoşulmamısınız. Müəllimin verdiyi kodu yazın.</p>':'');
+    $('gp-list').innerHTML=GP.my.length?GP.my.map(g=>`<div class="card gp-c"><h4>${esc(g.name)}</h4>${gpFiles(g,false)}</div>`).join(''):(GP.u&&!GP.adm?'<p class="muted">Hələ heç bir qrupa qoşulmamısınız. Sizə təqdim edilən kodu yazın.</p>':'');
     if(GP.ban)$('gp-list').innerHTML='';
     $('gp-admin').hidden=!GP.adm;
     if(GP.adm)gpAdminDraw();
@@ -15508,7 +15662,7 @@ if(!FB.apiKey){
         d.id='ban-note';
         d.className='ban-note';
         d.setAttribute('role','alert');
-        d.textContent=(BAN.a?'Hesabınıza ümumi qadağa qoyulub: yarışlarda, sınaqlarda və qrup materiallarında iştirak edə bilməzsiniz.':'Hesabınıza məhdudiyyət qoyulub: '+['y','s','m'].filter(c=>BAN[c]).map(c=>BANW[c]).join(', ')+' giriş qadağandır.')+' Məlumat üçün müəllimlə əlaqə saxlayın.';
+        d.textContent=(BAN.a?'Hesabınıza ümumi qadağa qoyulub: yarışlarda, sınaqlarda və qrup materiallarında iştirak edə bilməzsiniz.':'Hesabınıza məhdudiyyət qoyulub: '+['y','s','m'].filter(c=>BAN[c]).map(c=>BANW[c]).join(', ')+' giriş qadağandır.')+' Məlumat üçün bizə yazın.';
         document.body.insertBefore(d,document.body.firstChild);
       }
     }catch(e){}
