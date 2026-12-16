@@ -1353,6 +1353,13 @@ details.ol-c[open]{border-color:var(--gold)}
 .mz-pmt{bottom:92px;background:#92400e}
 .mz-mil{bottom:162px;background:#1d4ed8}
 .pm-du{width:auto;min-width:110px}
+.pm-am{display:inline-flex;flex-direction:column;gap:2px;font-size:.76rem;color:var(--muted)}
+.pm-am input,.pm-ai{width:6.6em;padding:5px 7px}
+.pm-rp{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin:8px 0}
+.pm-rp>div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.pm-rp b{display:block;font-size:1.2rem}
+.pm-rp small{display:block;color:var(--muted)}
+#pm-rep tfoot td{border-top:2px solid var(--line)}
 .yq-mc{margin:-2px 0 10px;padding:12px;border:1px dashed var(--line);border-radius:12px;background:var(--bg)}
 .yq-mc label{display:block;font-size:13px;margin:6px 0;color:var(--muted)}
 .yq-mc select,.yq-mc textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;font:inherit}
@@ -12025,13 +12032,15 @@ if(!FB.apiKey){
     mzTabs('adm');
     const ps=MZ.list.filter(p=>mzKd(p)===MZ.kd);
     let h='<h3 class="mz-h">Premium abunə</h3><div id="mz-prem"><p class="muted">Yüklənir…</p></div>';
+    h+='<h3 class="mz-h">Premium hesabatı</h3><div id="pm-rep"></div>';
     h+='<h3 class="mz-h">'+mzKN(MZ.kd)+' məsələləri</h3><div id="mz-alist">'+mzProbRows(ps,null)+'</div><div class="yq-act"><button class="submit-btn" type="button" data-a="new">Yeni məsələ</button></div><div id="mz-form"></div>';
     h+=mzBankHtml();
     h+='<h3 class="mz-h">Şagirdlərin göndərmələri</h3><div class="yq-act"><select id="mz-sp" aria-label="Məsələ">'+ps.map((p,i)=>'<option value="'+ea(p.id)+'">№'+(i+1)+' · '+mzE(p.t)+' ('+(p.pt|0)+' bal)</option>').join('')+'</select><button class="st-btn" type="button" data-a="subs">Göstər</button></div><div id="mz-subs"></div>';
     h+='<h3 class="mz-h">Şagird üzrə işlədikləri məsələlər</h3><div class="yq-act"><input type="text" id="mz-su" maxlength="20" placeholder="Ləqəb, məs. ali_123" autocapitalize="none" aria-label="Şagirdin ləqəbi"><button class="st-btn" type="button" data-a="subu">Göstər</button></div><div id="mz-sus"></div>';
     h+='<h3 class="mz-h">Rozetlər</h3><p class="muted mz-note">Qaydalar: Alqoritm üçün gündə 15, 30 və 50 məsələ, 10 gün ardıcıl fəaliyyət, günün ən çox məsələ həll edəni; Python üçün hər səviyyədən 5 məsələ; birgə rozet üçün bir gündə hərəsindən 10 məsələ. Bu düymə reytinqdəki bütün şagirdlər üçün rozetləri yoxlayıb yazır. Mövcud rozetlər silinmir, bal və reytinq yeri dəyişmir. Həll olunmuş məsələ qeydləri oxunur, Firebase Spark planında gündə 50 000 oxuma limiti var.</p><div class="yq-act"><button class="st-btn" type="button" data-a="rzall">Rozetləri hamı üçün yenilə</button></div><p class="muted mz-note" id="mz-rzm" role="status"></p>';
-    h+='<h3 class="mz-h">Məlumatı endir ('+mzKN(MZ.kd)+')</h3><div class="yq-act"><button class="st-btn" type="button" data-a="csvs">Göndərmələr (CSV)</button><button class="st-btn" type="button" data-a="csvr">Reytinq (CSV)</button><button class="st-btn" type="button" data-a="svfix">Reytinqdə həll sayını bərpa et</button></div><div class="yq-act"><button class="st-btn" type="button" data-a="bkj">Məsələ bankını endir (JSON)</button><button class="st-btn" type="button" data-a="bkc">Məsələ bankını endir (CSV, Excel üçün)</button></div><p class="muted mz-note">Bank faylına Python və Blok sxem məsələlərinin hamısı daxildir: şərt, nümunələr, gizli testlərin gözlənilən çıxışları və etalon həll (siz redaktə etdiyiniz halda da). JSON faylı «Hazır məsələ bankı» idxalında olduğu kimi işləyir, ona görə ehtiyat nüsxə kimi saxlaya bilərsiniz; öz yazdığınız məsələlər «own» hissəsində ayrıca saxlanır. CSV Excel-də oxumaq üçündür. Fayl üçün bütün açarlar (~1200 sənəd) oxunur, ona görə Firebase-in günlük limitini nəzərə alıb gündə bir dəfədən çox yükləməyin. Şagirdlərin nəticələri üçün yuxarıdakı «Göndərmələr» və «Reytinq» düymələrindən istifadə edin.</p><p class="muted mz-note">Həll sayı yazılmamış köhnə reytinq sətirləri üçün: şagirdlərin həll olunmuş məsələləri sayılıb reytinqə yazılır (bal dəyişmir). Bir dəfə basmaq kifayətdir.</p><p class="muted mz-note">Fayl Excel-də açılır. Göndərmələrdə hər şagirdin hər məsələ üzrə cəhd sayı, balı, həll olunub-olunmaması, yapışdırma faizi və vaxtı var.</p>';
+    h+='<h3 class="mz-h">Məlumatı endir ('+mzKN(MZ.kd)+')</h3><div class="yq-act"><button class="st-btn" type="button" data-a="csvs">Göndərmələr (CSV)</button><button class="st-btn" type="button" data-a="csvr">Reytinq (CSV)</button><button class="st-btn" type="button" data-a="svfix">Reytinqdə həll sayını bərpa et</button></div><p id="mz-fxm" class="mz-note" role="status"></p><div class="yq-act"><button class="st-btn" type="button" data-a="bkj">Məsələ bankını endir (JSON)</button><button class="st-btn" type="button" data-a="bkc">Məsələ bankını endir (CSV, Excel üçün)</button></div><p class="muted mz-note">Bank faylına Python və Blok sxem məsələlərinin hamısı daxildir: şərt, nümunələr, gizli testlərin gözlənilən çıxışları və etalon həll (siz redaktə etdiyiniz halda da). JSON faylı «Hazır məsələ bankı» idxalında olduğu kimi işləyir, ona görə ehtiyat nüsxə kimi saxlaya bilərsiniz; öz yazdığınız məsələlər «own» hissəsində ayrıca saxlanır. CSV Excel-də oxumaq üçündür. Fayl üçün bütün açarlar (~1200 sənəd) oxunur, ona görə Firebase-in günlük limitini nəzərə alıb gündə bir dəfədən çox yükləməyin. Şagirdlərin nəticələri üçün yuxarıdakı «Göndərmələr» və «Reytinq» düymələrindən istifadə edin.</p><p class="muted mz-note">Həll sayı yazılmamış köhnə reytinq sətirləri üçün: şagirdlərin həll olunmuş məsələləri sayılıb reytinqə yazılır (bal dəyişmir). Bir dəfə basmaq kifayətdir.</p><p class="muted mz-note">Fayl Excel-də açılır. Göndərmələrdə hər şagirdin hər məsələ üzrə cəhd sayı, balı, həll olunub-olunmaması, yapışdırma faizi və vaxtı var.</p>';
     $('mz-body').innerHTML=h;
+    pmRepDraw();
     const mzSuI=$('mz-su');
     if(mzSuI)mzSuI.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();const bb=$('mz-body').querySelector('button[data-a="subu"]');if(bb)bb.click()}};
     mzPremAdmin();
@@ -13131,6 +13140,7 @@ if(!FB.apiKey){
       else if(a==='premreq')mzPremReq(b);
       else if(a==='prefresh')mzPremRefresh(b);
       else if(/^pm(cfg|ok|no|rm|gv)$/.test(a))mzPremAdminClick(a,b,two);
+      else if(/^pr(rep|all|xl|bf|add|sv|dl)$/.test(a))pmRepClick(a,b,two);
       else if(a==='try')mzTry();
       else if(a==='sx'){mzSx();mzFcSave()}
       else if(a==='sxgo'){const t=$('sxp');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}
@@ -13150,7 +13160,7 @@ if(!FB.apiKey){
         b.disabled=true;await mzLoad(true);mzDrawList();
       }
       else if(a==='rzall'){
-        if(two('Rozetləri hamı üçün yenilə'))return;
+        if(two('Rozetləri hamı üçün yenilə')){const hm=$('mz-rzm');if(hm){hm.textContent='Təsdiq üçün düyməni 4 saniyə ərzində bir də basın.';setTimeout(()=>{if(hm.textContent.indexOf('Təsdiq üçün')===0)hm.textContent=''},4200)}return}
         b.disabled=true;
         try{await mzRzAll()}finally{b.disabled=false}
       }
@@ -13212,7 +13222,17 @@ if(!FB.apiKey){
       else if(a==='subu'){b.disabled=true;try{await mzSubU($('mz-su').value)}finally{b.disabled=false}}
       else if(a==='ysubs')mzSubs($('mz-sp').value,true);
       else if(a==='csvs'){b.disabled=true;const n=await mzCsvSubs();b.disabled=false;mzMsg(n?'Fayl yükləndi ('+n+' sətir).':'Göndərmə yoxdur, fayl boşdur.',!!n)}
-      else if(a==='svfix'){b.disabled=true;try{const go=Date.now()<(MZ.fxw||0),r=await mzFixSv(go);if(r[2].length&&!go){MZ.fxw=Date.now()+120000;mzMsg('Bankda olmayan '+r[2].length+' bank məsələsi üçün şagird nəticəsi var (məs. '+r[2].slice(0,4).join(', ')+'). Bank yarımçıq ola bilər: əvvəlcə bank faylını idxal edin və yenidən basın. Bu məsələlər bankdan bilərəkdən silinibsə, 2 dəqiqə ərzində düyməni bir də basın: onlar sayılmadan yazılacaq. Hələ heç nə yazılmadı.',false)}else{MZ.fxw=0;mzMsg(r[0]+' reytinq sətrində həll sayı yazıldı (cəmi '+r[1]+' sətir).'+(r[2].length?' Bankda olmayan '+r[2].length+' məsələ sayılmadı.':''),true)}}finally{b.disabled=false}}
+      else if(a==='svfix'){
+        const fx=(t,ok)=>{mzMsg(t,ok);const e=$('mz-fxm');if(e){e.textContent=t;e.className='mz-note '+(ok?'ok':'err')}};
+        b.disabled=true;
+        fx('Reytinq və həll olunmuş məsələlər oxunur, bir az gözləyin…',true);
+        try{
+          const go=Date.now()<(MZ.fxw||0),r=await mzFixSv(go);
+          if(r[2].length&&!go){MZ.fxw=Date.now()+120000;fx('Bankda olmayan '+r[2].length+' bank məsələsi üçün şagird nəticəsi var (məs. '+r[2].slice(0,4).join(', ')+'). Bank yarımçıq ola bilər: əvvəlcə bank faylını idxal edin və yenidən basın. Bu məsələlər bankdan bilərəkdən silinibsə, 2 dəqiqə ərzində düyməni bir də basın: onlar sayılmadan yazılacaq. Hələ heç nə yazılmadı.',false)}
+          else{MZ.fxw=0;fx((r[0]?r[0]+' reytinq sətrində həll sayı yazıldı (cəmi '+r[1]+' sətir).':'Hamısı artıq düzgündür: yazılacaq dəyişiklik yoxdur (cəmi '+r[1]+' reytinq sətri yoxlandı).')+(r[2].length?' Bankda olmayan '+r[2].length+' məsələ sayılmadı.':''),true)}
+        }catch(e){fx(saWhy(e,'Həll sayı bərpa olunmadı'),false)}
+        finally{b.disabled=false}
+      }
       else if(a==='bkj'||a==='bkc'){
         b.disabled=true;
         let r=null;
@@ -14521,6 +14541,7 @@ if(!FB.apiKey){
     }catch(e){box.innerHTML='<p class="err">Premium məlumatı yüklənmədi. firestore.rules faylını yenilədiyinizi yoxlayın.</p>';return}
     const du=(id,d)=>'<select id="'+id+'" class="pm-du" aria-label="Müddət">'+PM_MONTHS.map(m=>'<option value="'+m[0]+'"'+(m[0]===d?' selected':'')+'>'+m[1]+'</option>').join('')+'</select>';
     const ks=(id,v)=>'<select id="'+id+'" class="pm-ks" aria-label="Bölmə">'+[['py','Python məsələləri'],['sx','Blok sxem məsələləri'],['both','Hər ikisi']].map(x=>'<option value="'+x[0]+'"'+(x[0]===v?' selected':'')+'>'+x[1]+'</option>').join('')+'</select>';
+    PMR.cfg=cfg;PMR.pm=pm;
     const pr=pmPrice(cfg);
     let h='<p class="muted mz-note">Python-da ilk 300, Blok sxemdə ilk 200 məsələ pulsuzdur (siyahıdakı nömrəyə görə; aşağıdan dəyişmək olar). Bundan sonrakı nömrələrin (Python 301-ci, Blok sxem 201-ci və s.) şərti gizlənir (siyahıda yalnız nömrəsi görünür) və həll göndərmək üçün həmin bölmə üzrə Premium lazım olur. Premium olmayan şagird əvvəl həll etdiyi məsələlərə baxa bilər. Şagird ödəniş edib «Ödəniş etdim» düyməsini basanda sorğu burada görünür; bölməni və müddəti seçib giriş icazəsi verin. Limit brauzerdə yoxlanılır.</p>';
     h+='<div class="yq-row eq"><label class="sq-chk"><input type="checkbox" id="pm-on"'+(cfg.on===false?'':' checked')+'> Premium sistemi aktivdir</label></div>';
@@ -14531,7 +14552,8 @@ if(!FB.apiKey){
     h+='<p class="muted mz-note">İndi şagirdlərə göstərilən qiymət: <b>'+mzE(pr.now)+'</b> ('+(pr.on?'endirim davam edir':'endirim bitib')+'). Paketlər (hər bölmə üçün): 1 aylıq 5 AZN, 6 aylıq 12 AZN və illik 20 AZN (6 aylıq və illik 1 yanvardan); «hər ikisi» iki bölmənin qiymətidir. Endirim bitəndən sonra 1 aylıq qiymət 5 AZN olur.</p>';
     h+='<div class="yq-act"><button class="st-btn" type="button" data-a="pmcfg">Ayarları saxla</button></div><p id="pm-cm" class="muted" role="status"></p>';
     h+='<h4 class="mz-h">Gözləyən sorğular ('+rq.length+')</h4>';
-    h+=rq.length?rq.map(r=>'<div class="yq-it"><div class="yq-b"><div class="yq-t">'+pmWho(r)+'</div><small class="muted">'+(r.t&&r.t.toMillis?mzDt(r.t.toMillis()):'')+(r.k?' · istənilən bölmə: '+(r.k==='both'?'Python və Blok sxem':mzKN(r.k)):'')+(PM_PL[r.pk]&&r.pk?' · paket: '+PM_PL[r.pk]+' ('+pmxCost(r.k==='both'?'both':'py',pmxPk().find(x=>x.m===r.pk)||{p:0})+')':'')+'</small></div><div class="yq-a">'+ks('pm-k-'+ea(r.id),r.k==='sx'||r.k==='both'?r.k:'py')+du('pm-d-'+ea(r.id),r.pk)+'<button class="st-btn" type="button" data-a="pmok" data-u="'+ea(r.id)+'" data-n="'+ea(r.un||'')+'">Təsdiqlə, giriş icazəsi ver</button><button class="st-btn" type="button" data-a="pmno" data-u="'+ea(r.id)+'">Rədd et</button></div></div>').join(''):'<p class="muted">Gözləyən sorğu yoxdur.</p>';
+    if(rq.length)h+='<p class="muted mz-note">Təsdiq edəndə məbləğ hesabata yazılır. Məbləğ xanası boş qalsa, seçilmiş müddətin cari qiyməti yazılır (hər bölmə üçün ayrıca). Fərqli məbləğ ödənilibsə, xanaya yazın; pulsuz verirsinizsə 0 yazın.</p>';
+    h+=rq.length?rq.map(r=>'<div class="yq-it"><div class="yq-b"><div class="yq-t">'+pmWho(r)+'</div><small class="muted">'+(r.t&&r.t.toMillis?mzDt(r.t.toMillis()):'')+(r.k?' · istənilən bölmə: '+(r.k==='both'?'Python və Blok sxem':mzKN(r.k)):'')+(PM_PL[r.pk]&&r.pk?' · paket: '+PM_PL[r.pk]+' ('+pmxCost(r.k==='both'?'both':'py',pmxPk().find(x=>x.m===r.pk)||{p:0})+')':'')+'</small></div><div class="yq-a">'+ks('pm-k-'+ea(r.id),r.k==='sx'||r.k==='both'?r.k:'py')+du('pm-d-'+ea(r.id),r.pk)+pmAmIn('pm-a-'+ea(r.id))+'<button class="st-btn" type="button" data-a="pmok" data-u="'+ea(r.id)+'" data-n="'+ea(r.un||'')+'">Təsdiqlə, giriş icazəsi ver</button><button class="st-btn" type="button" data-a="pmno" data-u="'+ea(r.id)+'">Rədd et</button></div></div>').join(''):'<p class="muted">Gözləyən sorğu yoxdur.</p>';
     h+='<h4 class="mz-h">Premium istifadəçilər ('+pm.length+')</h4>';
     const st=(r,k)=>{const v=pmVal(r,k);if(v===undefined)return '';const on=!v||v>Date.now(),pp=r[k+'p'];return '<div class="yq-b"><small class="'+(on?'ok':'err')+'"><b>'+mzKN(k)+':</b> '+(typeof pp==='number'&&PM_PL[pp]?PM_PL[pp]+' paketi · ':'')+(v?(on?'bitmə tarixi ':'müddəti bitib: ')+pmDate(v):'müddətsiz')+'</small> <button class="st-btn" type="button" data-a="pmrm" data-u="'+ea(r.id)+'" data-k="'+k+'">Ləğv et</button></div>'};
     const act=(r,k)=>{const v=pmVal(r,k);return v!==undefined&&(!v||v>Date.now())},cnt={py:0,sx:0,both:0};
@@ -14539,9 +14561,11 @@ if(!FB.apiKey){
     const pkg=r=>{const p=act(r,'py'),x=act(r,'sx');return p&&x?'Python + Blok sxem':p?'Yalnız Python':x?'Yalnız Blok sxem':'Müddəti bitib'};
     h+='<p class="muted mz-note">Aktiv paketlər: <b>Yalnız Python — '+cnt.py+'</b> · <b>Yalnız Blok sxem — '+cnt.sx+'</b> · <b>Python + Blok sxem — '+cnt.both+'</b>.</p>';
     h+=pm.length?pm.map(r=>'<div class="yq-it"><div class="yq-b"><div class="yq-t">'+pmWho(r)+'<span class="pm-bd">'+pkg(r)+'</span></div></div><div class="yq-a">'+st(r,'py')+st(r,'sx')+'</div></div>').join(''):'<p class="muted">Hələ Premium istifadəçi yoxdur.</p>';
-    h+='<h4 class="mz-h">Əl ilə Premium ver</h4><div class="yq-row eq"><label>İstifadəçi adı<input type="text" id="pm-un" maxlength="30" autocomplete="off" placeholder="məs. ali"></label><label>Bölmə'+ks('pm-kg','py')+'</label><label>Müddət'+du('pm-dg')+'</label></div><div class="yq-act"><button class="st-btn" type="button" data-a="pmgv">Premium ver</button></div><p id="pm-gm" class="muted" role="status"></p>';
+    h+='<h4 class="mz-h">Əl ilə Premium ver</h4><div class="yq-row eq"><label>İstifadəçi adı<input type="text" id="pm-un" maxlength="30" autocomplete="off" placeholder="məs. ali"></label><label>Bölmə'+ks('pm-kg','py')+'</label><label>Müddət'+du('pm-dg')+'</label><label>Məbləğ, AZN<input type="text" inputmode="decimal" id="pm-ga" maxlength="8" autocomplete="off" placeholder="avto"></label></div><p class="muted mz-note">Məbləğ boş qalsa, seçilmiş müddətin cari qiyməti hesabata yazılır. Hədiyyə kimi verirsinizsə 0 yazın.</p><div class="yq-act"><button class="st-btn" type="button" data-a="pmgv">Premium ver</button></div><p id="pm-gm" class="muted" role="status"></p>';
     box.innerHTML=h;
+    pmRepDraw();
   }
+  const pmAmIn=id=>'<label class="pm-am">Məbləğ, AZN<input type="text" inputmode="decimal" id="'+id+'" maxlength="8" autocomplete="off" placeholder="avto"></label>';
   const pmKs=v=>v==='both'?['py','sx']:v==='sx'?['sx']:['py'];
   async function mzPremGrant(uid,un,months,kinds){
     let o={};
@@ -14591,9 +14615,16 @@ if(!FB.apiKey){
       return;
     }
     if(a==='pmok'){
-      const uid=b.dataset.u,sel=document.getElementById('pm-d-'+uid),mo=sel?parseInt(sel.value,10)||0:1,ksel=document.getElementById('pm-k-'+uid);
+      const uid=b.dataset.u,sel=document.getElementById('pm-d-'+uid),mo=sel?parseInt(sel.value,10)||0:1,ksel=document.getElementById('pm-k-'+uid),kinds=pmKs(ksel?ksel.value:'py'),ar=pmAmtOf(document.getElementById('pm-a-'+uid),mo,kinds);
+      if(ar.err)return m(ar.err);
       b.disabled=true;
-      try{await mzPremGrant(uid,b.dataset.n,mo,pmKs(ksel?ksel.value:'py'));await mzPremAdmin()}catch(e){b.disabled=false;const c=$('pm-cm');if(c)c.textContent=saWhy(e,'Təsdiq alınmadı')}
+      let w='';
+      try{
+        await mzPremGrant(uid,b.dataset.n,mo,kinds);
+        try{await pmLog(uid,b.dataset.n,kinds,mo,ar.a,'req')}catch(e){w=' Premium verildi, amma hesabata yazılmadı: '+saWhy(e,'Qeyd yazılmadı')}
+        await mzPremAdmin();
+        const c=$('pm-cm');if(c)c.textContent=w||'Premium verildi, məbləğ hesabata yazıldı: '+ar.a+' AZN.';
+      }catch(e){b.disabled=false;const c=$('pm-cm');if(c)c.textContent=saWhy(e,'Təsdiq alınmadı')}
       return;
     }
     if(a==='pmno'){
@@ -14611,14 +14642,265 @@ if(!FB.apiKey){
     if(a==='pmgv'){
       const un=$('pm-un').value.trim().toLowerCase().replace(/^@/,''),g=$('pm-gm'),mo=parseInt($('pm-dg').value,10)||0;
       if(!un){g.textContent='İstifadəçi adını yazın.';return}
+      const kg=pmKs($('pm-kg').value),ag=pmAmtOf($('pm-ga'),mo,kg);
+      if(ag.err){g.textContent=ag.err;return}
       b.disabled=true;
       try{
         const s=await getDoc(doc(db,'usernames',un));
         if(!s.exists()){g.textContent='Belə istifadəçi tapılmadı.';b.disabled=false;return}
-        await mzPremGrant(s.data().uid,un,mo,pmKs($('pm-kg').value));
+        await mzPremGrant(s.data().uid,un,mo,kg);
+        let w='';
+        try{await pmLog(s.data().uid,un,kg,mo,ag.a,'man')}catch(e){w=' Hesabata yazılmadı: '+saWhy(e,'Qeyd yazılmadı')}
         await mzPremAdmin();
-        const g2=$('pm-gm');if(g2)g2.textContent='Premium verildi: @'+un;
+        const g2=$('pm-gm');if(g2)g2.textContent='Premium verildi: @'+un+(w||'. Məbləğ hesabata yazıldı: '+ag.a+' AZN.');
       }catch(e){g.textContent=saWhy(e,'Alınmadı');b.disabled=false}
+    }
+  }
+  /* ===== PREMIUM HESABATI (yalnız admin) =====
+     pmlog/{id}: {uid, un, k:'py'|'sx', m:ay (0 = müddətsiz), a:məbləğ (AZN), d:tarix (ms), src:'req'|'man'|'add'|'bf', t}
+     Hər Premium vermə əməliyyatı bölmə üzrə ayrıca sətir kimi yazılır. Məbləğ yazıldığı andakı qiymətlə saxlanır, qiymət sonradan dəyişsə köhnə qeydlər dəyişmir. */
+  const PMR={rows:null,pm:[],cfg:{},all:false};
+  const PM_AY=['Yanvar','Fevral','Mart','Aprel','May','İyun','İyul','Avqust','Sentyabr','Oktyabr','Noyabr','Dekabr'];
+  const PM_SRC={req:'Sorğu təsdiqi',man:'Əl ilə verilib',add:'Hesabata əlavə olunub',bf:'Köhnə qeyd (təxmini)'};
+  const PM_D0=1577836800000;
+  const pmBk=ms=>{const x=new Date(ms+4*36e5);return x.getUTCFullYear()*12+x.getUTCMonth()};
+  const pmBl=b=>PM_AY[b%12]+' '+Math.floor(b/12);
+  const pmDd=ms=>{const x=new Date(ms+4*36e5);return String(x.getUTCDate()).padStart(2,'0')+'.'+String(x.getUTCMonth()+1).padStart(2,'0')+'.'+x.getUTCFullYear()};
+  const pmSerial=ms=>{const x=new Date(ms+4*36e5);return Math.round(Date.UTC(x.getUTCFullYear(),x.getUTCMonth(),x.getUTCDate())/864e5)+25569};
+  const pmAz=c=>(c/100).toFixed(2).replace('.',',');
+  const pmPl=m=>m===0?'Müddətsiz':(PM_PL[m]||m+' aylıq');
+  let pmSq=0;
+  const pmId=()=>'l'+Date.now().toString(36)+(++pmSq).toString(36)+Math.random().toString(36).slice(2,6);
+  function pmAutoAmt(cfg,mo,kinds){
+    const one=pmPrice(cfg||{}).on?(parseFloat(String((cfg||{}).price||'5').replace(',','.'))||5):5,x=PM_PK.find(p=>p.m===mo);
+    if(!x)return null;
+    return Math.round((mo===1?one:x.p)*kinds.length*100)/100;
+  }
+  function pmAmtOf(inp,mo,kinds,req){
+    const s=String(inp?inp.value:'').trim();
+    if(s===''){
+      if(req)return {err:'Məbləği yazın (pulsuz üçün 0).'};
+      const a=pmAutoAmt(PMR.cfg,mo,kinds);
+      return a===null?{err:'Bu müddət üçün qiymət siyahıda yoxdur. Məbləği yazın (pulsuz üçün 0).'}:{a};
+    }
+    if(!/^\d{1,6}([.,]\d{1,2})?$/.test(s))return {err:'Məbləğ düzgün deyil. Məsələn: 5 və ya 7,50.'};
+    return {a:Math.round(parseFloat(s.replace(',','.'))*100)/100};
+  }
+  async function pmLog(uid,un,kinds,mo,tot,src,d){
+    const c=Math.round(tot*100),n=kinds.length,base=Math.floor(c/n),ex=c-base*n,now=d||Date.now(),wb=writeBatch(db),out=[];
+    kinds.forEach((k,i)=>{
+      const r={uid:uid||'',un:un||'',k,m:mo,a:(base+(i===0?ex:0))/100,d:now,src,t:serverTimestamp()},id=pmId();
+      wb.set(doc(db,'pmlog',id),r);
+      out.push({id,uid:r.uid,un:r.un,k,m:mo,a:r.a,d:now,src});
+    });
+    await wb.commit();
+    if(PMR.rows)out.forEach(r=>PMR.rows.push(r));
+    return out;
+  }
+  async function pmRepLoad(){
+    const s=await getDocs(query(collection(db,'pmlog'),orderBy('d','desc'),limit(5000)));
+    PMR.rows=s.docs.map(d=>({id:d.id,...d.data()})).filter(r=>(r.k==='py'||r.k==='sx')&&typeof r.d==='number'&&r.d>=PM_D0&&typeof r.a==='number'&&r.a>=0);
+  }
+  function pmAgg(rows){
+    const who=r=>r.uid||('@'+(r.un||'?')),first=new Map(),mp=new Map();
+    rows.forEach(r=>{const w=who(r),b=pmBk(r.d),c=first.get(w);if(c===undefined||b<c)first.set(w,b)});
+    rows.forEach(r=>{
+      const b=pmBk(r.d);
+      let o=mp.get(b);
+      if(!o){o={b,u:new Set(),py:0,sx:0,sum:0};mp.set(b,o)}
+      o.u.add(who(r));
+      o[r.k]++;
+      o.sum+=Math.round(r.a*100);
+    });
+    const nowB=pmBk(Date.now());
+    let lo=nowB,hi=nowB;
+    mp.forEach((v,b)=>{if(b<lo)lo=b;if(b>hi)hi=b});
+    const months=[];
+    let sum=0,py=0,sx=0,nw=0;
+    for(let b=lo;b<=hi;b++){
+      const o=mp.get(b)||{b,u:new Set(),py:0,sx:0,sum:0};
+      let w=0;
+      o.u.forEach(x=>{if(first.get(x)===b)w++});
+      months.push({b,n:o.u.size,nw:w,rn:o.u.size-w,py:o.py,sx:o.sx,sum:o.sum});
+      sum+=o.sum;py+=o.py;sx+=o.sx;nw+=w;
+    }
+    return {months,sum,py,sx,nw,people:first.size};
+  }
+  function pmMiss(){
+    const have=new Set(PMR.rows.map(r=>(r.uid||'')+'|'+r.k)),out=[];
+    PMR.pm.forEach(r=>{const uid=r.uid||r.id;['py','sx'].forEach(k=>{const v=pmVal(r,k);if(v!==undefined&&!have.has(uid+'|'+k))out.push([r,uid,k,v])})});
+    return out;
+  }
+  function pmRepDraw(){
+    const box=$('pm-rep');
+    if(!box)return;
+    if(!PMR.rows){
+      box.innerHTML='<p class="muted mz-note">Hər dəfə Premium verəndə (sorğunu təsdiqləyəndə və ya «Premium ver» düyməsi ilə) tarix, istifadəçi, bölmə, paket və <b>məbləğ</b> hesabata yazılır. Burada aylıq nəticəni görə və Excel (.xlsx) faylı kimi endirə bilərsiniz. Qiymət sonradan dəyişsə də, köhnə qeydlərin məbləği olduğu kimi qalır. Hesabatı açanda yazılmış bütün qeydlər oxunur (hər qeyd Firebase-də 1 oxuma sayılır).</p><div class="yq-act"><button class="st-btn" type="button" data-a="prrep">Hesabatı göstər</button></div><p id="pr-st" class="muted" role="status"></p>';
+      return;
+    }
+    const rows=PMR.rows.slice().sort((a,b)=>b.d-a.d),g=pmAgg(rows),nowB=pmBk(Date.now()),cur=g.months.find(x=>x.b===nowB)||{n:0,sum:0};
+    const on=r=>{const v=pmVal(r,'py'),w=pmVal(r,'sx');return (v!==undefined&&(!v||v>Date.now()))||(w!==undefined&&(!w||w>Date.now()))};
+    const act=PMR.pm.filter(on).length,miss=pmMiss();
+    let h='<div class="pm-rp"><div><small>Hazırda aktiv Premium</small><b>'+act+' nəfər</b></div><div><small>'+pmBl(nowB)+': qoşulan</small><b>'+cur.n+' nəfər</b></div><div><small>'+pmBl(nowB)+': məbləğ</small><b>'+pmAz(cur.sum)+' AZN</b></div><div><small>Ümumi məbləğ</small><b>'+pmAz(g.sum)+' AZN</b><small>'+rows.length+' qeyd · '+g.people+' nəfər</small></div></div>';
+    h+='<div class="yq-act"><button class="st-btn" type="button" data-a="prxl">Excel (.xlsx) kimi endir</button><button class="st-btn" type="button" data-a="prrep">Yenilə</button></div><p id="pr-st" class="muted" role="status"></p>';
+    if(miss.length)h+='<p class="muted mz-note">Sistemə qədər verilmiş <b>'+miss.length+'</b> Premium abunə hesabatda yoxdur. Onları köhnə qeyd kimi əlavə etmək olar: tarix kimi sonuncu dəyişmə vaxtı, məbləğ kimi cari qiymət siyahısı götürülür (təxmini), sonra aşağıdakı cədvəldə düzəldə bilərsiniz.</p><div class="yq-act"><button class="st-btn" type="button" data-a="prbf">Hesabatda olmayan '+miss.length+' Premium abunəni əlavə et (təxmini)</button></div>';
+    h+='<h4 class="mz-h">Aylıq nəticə</h4><div class="mz-tw"><table class="mz-tb"><thead><tr><th>Ay</th><th>Qoşulan şagird</th><th>Yeni</th><th>Əvvəl də olub</th><th>Python</th><th>Blok sxem</th><th>Məbləğ (AZN)</th></tr></thead><tbody>'+g.months.slice().reverse().map(x=>'<tr><td>'+pmBl(x.b)+'</td><td>'+x.n+'</td><td>'+x.nw+'</td><td>'+x.rn+'</td><td>'+x.py+'</td><td>'+x.sx+'</td><td><b>'+pmAz(x.sum)+'</b></td></tr>').join('')+'</tbody><tfoot><tr><td><b>Cəmi</b></td><td><b>'+g.people+'</b></td><td><b>'+g.nw+'</b></td><td><b>'+(g.months.reduce((t,x)=>t+x.rn,0))+'</b></td><td><b>'+g.py+'</b></td><td><b>'+g.sx+'</b></td><td><b>'+pmAz(g.sum)+'</b></td></tr></tfoot></table></div>';
+    h+='<p class="muted mz-note">«Qoşulan şagird» həmin ayda Premium alan şagirdlərin sayıdır (eyni ayda iki bölmə alan bir nəfər sayılır). «Yeni» ilk dəfə, «Əvvəl də olub» isə əvvəlki aylarda da qeydi olan (yenilənən) şagirdlərdir. Python və Blok sxem sütunları bölmə üzrə qeyd sayıdır.</p>';
+    const shown=PMR.all?rows:rows.slice(0,150);
+    h+='<h4 class="mz-h">Bütün qeydlər ('+rows.length+')</h4><div class="mz-tw"><table class="mz-tb"><thead><tr><th>Tarix</th><th>İstifadəçi</th><th>Bölmə</th><th>Paket</th><th>Məbləğ (AZN)</th><th>Mənbə</th><th></th></tr></thead><tbody>'+(shown.length?shown.map(r=>'<tr><td>'+pmDd(r.d)+'</td><td>'+mzE(r.un?'@'+r.un:r.uid)+'</td><td>'+(r.k==='sx'?'Blok sxem':'Python')+'</td><td>'+mzE(pmPl(r.m))+'</td><td><input type="text" inputmode="decimal" class="pm-ai" id="pr-a-'+ea(r.id)+'" value="'+pmAz(Math.round(r.a*100))+'" maxlength="9" aria-label="Məbləğ"></td><td>'+mzE(PM_SRC[r.src]||'')+'</td><td><button class="st-btn" type="button" data-a="prsv" data-i="'+ea(r.id)+'">Saxla</button> <button class="st-btn" type="button" data-a="prdl" data-i="'+ea(r.id)+'">Sil</button></td></tr>').join(''):'<tr><td colspan="7" class="muted">Hələ qeyd yoxdur.</td></tr>')+'</tbody></table></div>';
+    if(rows.length>150)h+='<div class="yq-act"><button class="st-btn" type="button" data-a="prall">'+(PMR.all?'Yalnız son 150 qeydi göstər':'Hamısını göstər ('+rows.length+')')+'</button></div><p class="muted mz-note">Excel faylında bütün qeydlər olur.</p>';
+    const ks='<select id="pr-k" class="pm-ks" aria-label="Bölmə"><option value="py">Python məsələləri</option><option value="sx">Blok sxem məsələləri</option><option value="both">Hər ikisi</option></select>',du='<select id="pr-mo" class="pm-du" aria-label="Müddət">'+PM_MONTHS.map(m=>'<option value="'+m[0]+'">'+m[1]+'</option>').join('')+'</select>';
+    h+='<h4 class="mz-h">Hesabata əl ilə qeyd əlavə et</h4><p class="muted mz-note">Bu qeyd istifadəçiyə Premium vermir, yalnız hesabata yazır (məsələn, əvvəl ödənilmiş, amma qeyd olunmayan abunələr üçün). «Hər ikisi» seçilərsə məbləğ iki bölmə arasında bərabər bölünür.</p><div class="yq-row eq"><label>İstifadəçi adı<input type="text" id="pr-un" maxlength="30" autocomplete="off" placeholder="məs. ali"></label><label>Bölmə'+ks+'</label><label>Müddət'+du+'</label></div><div class="yq-row eq"><label>Ümumi məbləğ (AZN)<input type="text" inputmode="decimal" id="pr-aa" maxlength="9" autocomplete="off" placeholder="məs. 5"></label><label>Tarix<input type="date" id="pr-ad" value="'+new Date(Date.now()+4*36e5).toISOString().slice(0,10)+'"></label></div><div class="yq-act"><button class="st-btn" type="button" data-a="pradd">Qeydi əlavə et</button></div>';
+    box.innerHTML=h;
+  }
+  const pmXe=s=>String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const pmCol=i=>{let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
+  function pmSheet(rows,widths,filter){
+    let x='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols>'+widths.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>';
+    rows.forEach((r,ri)=>{
+      x+='<row r="'+(ri+1)+'">';
+      r.forEach((c,ci)=>{
+        const ref=pmCol(ci)+(ri+1),s=c.s?' s="'+c.s+'"':'';
+        if(c.f!==undefined)x+='<c r="'+ref+'"'+s+'><f>'+pmXe(c.f)+'</f><v>'+c.v+'</v></c>';
+        else if(typeof c.v==='number')x+='<c r="'+ref+'"'+s+'><v>'+c.v+'</v></c>';
+        else x+='<c r="'+ref+'" t="inlineStr"'+s+'><is><t xml:space="preserve">'+pmXe(c.v)+'</t></is></c>';
+      });
+      x+='</row>';
+    });
+    return x+'</sheetData>'+(filter?'<autoFilter ref="'+filter+'"/>':'')+'</worksheet>';
+  }
+  const pmCrcT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+  const pmCrc=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=pmCrcT[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+  function pmZip(files){
+    const en=new TextEncoder(),u2=v=>[v&255,(v>>8)&255],u4=v=>[v&255,(v>>8)&255,(v>>16)&255,(v>>24)&255],loc=[],cen=[];
+    let off=0;
+    files.forEach(f=>{
+      const nm=en.encode(f[0]),bd=en.encode(f[1]),crc=pmCrc(bd),sz=bd.length;
+      const lh=new Uint8Array([0x50,0x4b,3,4].concat(u2(20),u2(0x800),u2(0),u2(0),u2(0x21),u4(crc),u4(sz),u4(sz),u2(nm.length),u2(0)));
+      loc.push(lh,nm,bd);
+      cen.push(new Uint8Array([0x50,0x4b,1,2].concat(u2(20),u2(20),u2(0x800),u2(0),u2(0),u2(0x21),u4(crc),u4(sz),u4(sz),u2(nm.length),u2(0),u2(0),u2(0),u2(0),u4(0),u4(off))),nm);
+      off+=lh.length+nm.length+bd.length;
+    });
+    let cs=0;
+    cen.forEach(p=>{cs+=p.length});
+    const end=new Uint8Array([0x50,0x4b,5,6].concat(u2(0),u2(0),u2(files.length),u2(files.length),u4(cs),u4(off),u2(0))),all=loc.concat(cen,[end]);
+    let tot=0;
+    all.forEach(p=>{tot+=p.length});
+    const out=new Uint8Array(tot);
+    let o=0;
+    all.forEach(p=>{out.set(p,o);o+=p.length});
+    return out;
+  }
+  function pmXlsx(){
+    const rows=PMR.rows.slice().sort((a,b)=>a.d-b.d),g=pmAgg(rows),n=g.months.length,L=n+1;
+    const Hd=t=>({v:t,s:1}),Tx=t=>({v:t}),Nm=v=>({v}),Mn=c=>({v:c/100,s:3}),Sm=(col,v,s)=>({f:'SUM('+col+'2:'+col+L+')',v,s});
+    const s1=[['Ay','Qoşulan şagird (nəfər)','Bunlardan yeni','Əvvəl də Premium olub','Python (qeyd sayı)','Blok sxem (qeyd sayı)','Məbləğ (AZN)'].map(Hd)];
+    g.months.forEach(x=>s1.push([Tx(pmBl(x.b)),Nm(x.n),Nm(x.nw),Nm(x.rn),Nm(x.py),Nm(x.sx),Mn(x.sum)]));
+    s1.push([{v:'Cəmi',s:5},{v:g.people,s:5},Sm('C',g.nw,5),Sm('D',g.months.reduce((t,x)=>t+x.rn,0),5),Sm('E',g.py,5),Sm('F',g.sx,5),Sm('G',g.sum/100,4)]);
+    s1.push([]);
+    s1.push([Tx('Qeyd: «Cəmi» sətrində birinci rəqəm fərqli şagirdlərin ümumi sayıdır. Eyni ayda iki bölmə alan şagird həmin ayda bir nəfər sayılır.')]);
+    const s2=[['Tarix','İstifadəçi adı','Bölmə','Paket','Məbləğ (AZN)','Mənbə'].map(Hd)];
+    rows.forEach(r=>s2.push([{v:pmSerial(r.d),s:2},Tx(r.un||r.uid||''),Tx(r.k==='sx'?'Blok sxem':'Python'),Tx(pmPl(r.m)),Mn(Math.round(r.a*100)),Tx(PM_SRC[r.src]||'')]));
+    const hd='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',ns='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"',rl='http://schemas.openxmlformats.org/officeDocument/2006/relationships',ct='application/vnd.openxmlformats-officedocument.spreadsheetml.';
+    const xf=(nf,fo,fi,ex)=>'<xf numFmtId="'+nf+'" fontId="'+fo+'" fillId="'+fi+'" borderId="0" xfId="0"'+(nf?' applyNumberFormat="1"':'')+(fo?' applyFont="1"':'')+(fi?' applyFill="1"':'')+(ex?' applyAlignment="1">'+ex+'</xf>':'/>');
+    const files=[
+      ['[Content_Types].xml',hd+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="'+ct+'sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="'+ct+'worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="'+ct+'worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="'+ct+'styles+xml"/></Types>'],
+      ['_rels/.rels',hd+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+rl+'/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+      ['xl/workbook.xml',hd+'<workbook '+ns+' xmlns:r="'+rl+'"><sheets><sheet name="Aylıq hesabat" sheetId="1" r:id="rId1"/><sheet name="Qeydlər" sheetId="2" r:id="rId2"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">\'Aylıq hesabat\'!$A$1:$G$'+L+'</definedName><definedName name="_xlnm._FilterDatabase" localSheetId="1" hidden="1">\'Qeydlər\'!$A$1:$F$'+(rows.length+1)+'</definedName></definedNames></workbook>'],
+      ['xl/_rels/workbook.xml.rels',hd+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+rl+'/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="'+rl+'/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="'+rl+'/styles" Target="styles.xml"/></Relationships>'],
+      ['xl/styles.xml',hd+'<styleSheet '+ns+'><numFmts count="1"><numFmt numFmtId="164" formatCode="dd.mm.yyyy"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDDE6F5"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="6">'+xf(0,0,0)+xf(0,1,2,'<alignment wrapText="1" vertical="center"/>')+xf(164,0,0)+xf(2,0,0)+xf(2,1,0)+xf(0,1,0)+'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'],
+      ['xl/worksheets/sheet1.xml',pmSheet(s1,[18,16,14,16,14,14,16],'A1:G'+L)],
+      ['xl/worksheets/sheet2.xml',pmSheet(s2,[13,22,16,16,15,24],'A1:F'+(rows.length+1))]
+    ];
+    return pmZip(files);
+  }
+  function pmXlsxDl(){
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([pmXlsx()],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+    a.download='premium-hesabat-'+mzStamp()+'.xlsx';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  }
+  async function pmRepClick(a,b,two){
+    const st=(t,ok)=>{const e=$('pr-st');if(e){e.textContent=t;e.className=ok?'ok':'err'}};
+    if(a==='prrep'){
+      b.disabled=true;
+      try{await pmRepLoad();pmRepDraw();st('Hesabat yeniləndi: '+PMR.rows.length+' qeyd.',true)}
+      catch(e){b.disabled=false;st(saWhy(e,'Hesabat yüklənmədi')+' firestore.rules faylını yenilədiyinizi yoxlayın.')}
+      return;
+    }
+    if(!PMR.rows)return;
+    if(a==='prall'){PMR.all=!PMR.all;pmRepDraw();return}
+    if(a==='prxl'){
+      try{pmXlsxDl();st('Excel faylı hazırlandı.',true)}catch(e){st('Fayl hazırlanmadı: '+String((e&&e.message)||e).slice(0,120))}
+      return;
+    }
+    if(a==='prbf'){
+      if(two(b.textContent))return;
+      const todo=pmMiss();
+      if(!todo.length){st('Əlavə ediləcək köhnə qeyd yoxdur.',true);return}
+      b.disabled=true;
+      try{
+        const out=[];
+        todo.forEach(x=>{
+          const r=x[0],k=x[2],v=x[3],tm=r.t&&r.t.toMillis?r.t.toMillis():0;
+          const mo=typeof r[k+'p']==='number'?r[k+'p']:(v?Math.max(1,Math.min(36,Math.round((v-(tm||Date.now()))/(30*864e5)))):0);
+          const d=Math.max(PM_D0,tm||(v&&mo?v-mo*30*864e5:Date.now())),am=pmAutoAmt(PMR.cfg,mo,['x']);
+          out.push({id:pmId(),uid:x[1],un:r.un||'',k,m:mo,a:am===null?0:am,d,src:'bf'});
+        });
+        for(let i=0;i<out.length;i+=400){
+          const wb=writeBatch(db);
+          out.slice(i,i+400).forEach(r=>wb.set(doc(db,'pmlog',r.id),{uid:r.uid,un:r.un,k:r.k,m:r.m,a:r.a,d:r.d,src:r.src,t:serverTimestamp()}));
+          await wb.commit();
+        }
+        out.forEach(r=>PMR.rows.push(r));
+        pmRepDraw();
+        st(out.length+' köhnə qeyd əlavə olundu (təxmini). Tarix və məbləği aşağıdakı cədvəldə düzəldə bilərsiniz.',true);
+      }catch(e){b.disabled=false;st(saWhy(e,'Köhnə qeydlər yazılmadı'))}
+      return;
+    }
+    if(a==='pradd'){
+      const un=$('pr-un').value.trim().toLowerCase().replace(/^@/,''),mo=parseInt($('pr-mo').value,10)||0,kinds=pmKs($('pr-k').value),ds=$('pr-ad').value;
+      if(!un)return st('İstifadəçi adını yazın.');
+      const am=pmAmtOf($('pr-aa'),mo,kinds,true);
+      if(am.err)return st(am.err);
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(ds))return st('Tarixi seçin.');
+      const p=ds.split('-').map(Number),d=Date.UTC(p[0],p[1]-1,p[2],12,0,0)-4*36e5;
+      if(!(d>=PM_D0&&d<=Date.now()+864e5))return st('Tarix 2020-ci ildən bu günə qədər olmalıdır.');
+      b.disabled=true;
+      try{
+        const s=await getDoc(doc(db,'usernames',un));
+        if(!s.exists()){st('Belə istifadəçi tapılmadı.');b.disabled=false;return}
+        await pmLog(s.data().uid,un,kinds,mo,am.a,'add',d);
+        pmRepDraw();
+        st('Qeyd əlavə olundu.',true);
+      }catch(e){b.disabled=false;st(saWhy(e,'Qeyd yazılmadı'))}
+      return;
+    }
+    if(a==='prsv'){
+      const id=b.dataset.i,am=pmAmtOf($('pr-a-'+id),0,[],true);
+      if(am.err)return st(am.err);
+      b.disabled=true;
+      try{
+        await updateDoc(doc(db,'pmlog',id),{a:am.a});
+        const r=PMR.rows.find(x=>x.id===id);
+        if(r)r.a=am.a;
+        pmRepDraw();
+        st('Məbləğ saxlanıldı.',true);
+      }catch(e){b.disabled=false;st(saWhy(e,'Məbləğ saxlanmadı'))}
+      return;
+    }
+    if(a==='prdl'){
+      if(two('Sil'))return;
+      b.disabled=true;
+      try{
+        const wb=writeBatch(db);
+        wb.delete(doc(db,'pmlog',b.dataset.i));
+        await wb.commit();
+        PMR.rows=PMR.rows.filter(x=>x.id!==b.dataset.i);
+        pmRepDraw();
+        st('Qeyd silindi.',true);
+      }catch(e){b.disabled=false;st(saWhy(e,'Qeyd silinmədi'))}
     }
   }
 /* ===== DİM TEST SUALLARI: yalnız qrup kodu ilə qoşulanlar =====
