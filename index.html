@@ -825,19 +825,69 @@ body.sx-ovo{overflow:hidden}
 .mc-wel h3{margin:0 0 4px}
 .mc-wel p{margin:0;max-width:60ch;line-height:1.5}
 .mc-isl{flex:none;width:120px;height:80px}
-.mc-board{--c:48px;position:relative;flex:none;width:calc(var(--w)*var(--c));height:calc(var(--h)*var(--c));background:#eaf2ff;border:3px solid var(--navy);border-radius:12px;overflow:hidden;box-sizing:content-box}
-.mc-cell{position:absolute;box-sizing:border-box;width:var(--c);height:var(--c);left:calc(var(--x)*var(--c));top:calc(var(--y)*var(--c));background:#eaf2ff}
-.mc-cell.o{background:#dfeaff}
-.mc-cell.w{background:#566074;box-shadow:inset 0 0 0 2px #3f485a}
-.mc-ic{position:absolute;inset:12%;display:block;transition:opacity .25s,transform .25s}
-.mc-ic svg{display:block;width:100%;height:100%}
-.mc-ic.got{opacity:0;transform:scale(.3)}
-.mc-me{position:absolute;left:0;top:0;width:var(--c);height:var(--c);padding:9%;box-sizing:border-box;transform:translate(calc(var(--x)*var(--c)),calc(var(--y)*var(--c)));transition:transform var(--d,.3s) linear;z-index:3}
-.mc-rb{width:100%;height:100%;transform:rotate(var(--a,0deg));transition:transform var(--d,.3s) ease}
+.mc-board{--c:48px;--sea:#6ec6ff;--sea2:#3f9de0;--t1:#a9e28c;--t2:#9bd97d;--tw:#86c96b;--sand:#f3dc9a;--sand2:#d9b970;position:relative;flex:none;width:calc((var(--w) + 1.4)*var(--c));height:calc((var(--h) + 1.4)*var(--c));background:linear-gradient(160deg,var(--sea),var(--sea2));border:3px solid var(--navy);border-radius:18px;overflow:hidden;box-sizing:content-box;box-shadow:0 6px 18px rgba(13,34,80,.25)}
+.mc-th1{--sea:#59c2c9;--sea2:#2f93a8;--t1:#7cc783;--t2:#6fbd77;--tw:#5aa865;--sand:#e9d391;--sand2:#c8a965}
+.mc-th2{--sea:#63cde0;--sea2:#2fa7c4;--t1:#f6d98f;--t2:#efcc7a;--tw:#e2b865;--sand:#f9e7b8;--sand2:#d6aa5a}
+.mc-th3{--sea:#7fb0e6;--sea2:#3b6fb8;--t1:#fbfdff;--t2:#eaf3fc;--tw:#bcd7ef;--sand:#d7ebfa;--sand2:#9bc4e6}
+.mc-board::before{content:'';position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 15px 5px at 15px 10px,rgba(255,255,255,.4),transparent 72%) 0 0/48px 32px,radial-gradient(ellipse 15px 5px at 15px 10px,rgba(255,255,255,.28),transparent 72%) 24px 16px/48px 32px;animation:mc-sea 7s linear infinite;pointer-events:none}
+@keyframes mc-sea{to{background-position:48px 0,72px 16px}}
+.mc-land{position:absolute;z-index:2;left:calc(var(--c)*.7);top:calc(var(--c)*.7);width:calc(var(--w)*var(--c));height:calc(var(--h)*var(--c));border-radius:calc(var(--c)*.28);background:var(--t1);box-shadow:0 0 0 calc(var(--c)*.12) var(--sand),0 0 0 calc(var(--c)*.2) rgba(255,255,255,.8),0 calc(var(--c)*.34) 0 calc(var(--c)*.12) var(--sand2),0 calc(var(--c)*.46) calc(var(--c)*.3) rgba(0,30,80,.3)}
+.mc-dc{position:absolute;z-index:1;width:calc(var(--c)*.7);height:calc(var(--c)*.7);pointer-events:none;animation:mc-fl 3.2s ease-in-out infinite alternate}
+.mc-dc:nth-child(3n){animation-delay:-1.1s}
+.mc-dc:nth-child(3n+1){animation-delay:-2.2s}
+.mc-dc svg{display:block;width:100%;height:100%}
+@keyframes mc-fl{from{transform:translateY(0)}to{transform:translateY(calc(var(--c)*.04))}}
+.mc-cell{position:absolute;box-sizing:border-box;width:var(--c);height:var(--c);left:calc(var(--x)*var(--c));top:calc(var(--y)*var(--c));background:var(--t1);box-shadow:inset 0 calc(var(--c)*-.05) 0 rgba(0,0,0,.07),inset 0 calc(var(--c)*.03) 0 rgba(255,255,255,.35)}
+.mc-cell.o{background:var(--t2)}
+.mc-cell.w{background:var(--tw)}
+.mc-cell.sp::after{content:'';position:absolute;inset:14%;border-radius:50%;border:calc(var(--c)*.05) dashed rgba(27,58,122,.45)}
+.mc-cell.g{background:radial-gradient(circle,#fff3b8 0,var(--t1) 75%);animation:mc-gl 1.6s ease-in-out infinite alternate}
+@keyframes mc-gl{from{filter:brightness(1)}to{filter:brightness(1.12)}}
+.mc-ic{position:absolute;inset:6%;display:block;transition:opacity .25s,transform .25s}
+.mc-ic svg{display:block;width:100%;height:100%;overflow:visible}
+.mc-ic.mc-wl{inset:-20% -6% 0;z-index:1;transition:none}
+.mc-ic.mc-s{inset:14%;animation:mc-tw 1.9s ease-in-out infinite;animation-delay:var(--dl,0s);filter:drop-shadow(0 0 calc(var(--c)*.08) rgba(255,193,7,.9))}
+@keyframes mc-tw{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.14) rotate(8deg)}}
+.mc-ic.mc-s.got{animation:mc-pop .6s ease-out forwards}
+@keyframes mc-pop{0%{opacity:1;transform:scale(1.2)}60%{opacity:1;transform:translateY(-70%) scale(1.5) rotate(160deg)}100%{opacity:0;transform:translateY(-110%) scale(.2) rotate(300deg)}}
+.mc-fl{transform-box:fill-box;transform-origin:0 50%;animation:mc-wv 1.1s ease-in-out infinite alternate}
+@keyframes mc-wv{from{transform:skewY(0) scaleX(1)}to{transform:skewY(-7deg) scaleX(.9)}}
+.mc-tr{position:absolute;left:calc(var(--x)*var(--c));top:calc(var(--y)*var(--c));width:var(--c);height:var(--c);pointer-events:none;z-index:1;animation:mc-trf 1.4s ease-out forwards}
+.mc-tr::after{content:'';position:absolute;left:38%;top:38%;width:24%;height:24%;border-radius:50%;background:rgba(27,58,122,.35)}
+@keyframes mc-trf{from{opacity:1}to{opacity:0}}
+.mc-me{position:absolute;left:0;top:0;width:var(--c);height:var(--c);padding:3%;box-sizing:border-box;transform:translate(calc(var(--x)*var(--c)),calc(var(--y)*var(--c)));transition:transform var(--d,.3s) linear;z-index:4}
+.mc-sh{position:absolute;left:16%;right:16%;bottom:2%;height:14%;border-radius:50%;background:rgba(0,0,0,.28);filter:blur(1px)}
+.mc-hp,.mc-bob{width:100%;height:100%}
+.mc-bob{animation:mc-id 1.7s ease-in-out infinite}
+@keyframes mc-id{0%,100%{transform:translateY(0)}50%{transform:translateY(-5%)}}
+.mc-rb{width:100%;height:100%;transform:rotate(var(--a,0deg));transition:transform var(--d,.3s) ease;filter:drop-shadow(0 calc(var(--c)*.04) 0 rgba(0,0,0,.18))}
 .mc-rb svg{display:block;width:100%;height:100%}
-.mc-me.bump{animation:mc-bp .35s}
-@keyframes mc-bp{0%,100%{filter:none}50%{filter:drop-shadow(0 0 7px #d93025) brightness(1.25)}}
-@media (prefers-reduced-motion:reduce){.mc-me,.mc-rb,.mc-ic{transition:none}.mc-me.bump{animation:none}}
+.mc-me.hop .mc-hp{animation:mc-hop var(--d,.3s) ease-out}
+.mc-me.hop .mc-sh{animation:mc-shs var(--d,.3s) ease-out}
+@keyframes mc-hop{0%{transform:translateY(0) scale(1,1)}40%{transform:translateY(-20%) scale(.95,1.07)}80%{transform:translateY(0) scale(1.07,.93)}100%{transform:translateY(0) scale(1,1)}}
+@keyframes mc-shs{0%,100%{transform:scale(1);opacity:1}40%{transform:scale(.7);opacity:.6}}
+.mc-me.bump .mc-hp{animation:mc-shk .45s}
+@keyframes mc-shk{0%,100%{transform:translateX(0)}20%{transform:translateX(-9%) rotate(-6deg)}40%{transform:translateX(9%) rotate(6deg)}60%{transform:translateX(-6%)}80%{transform:translateX(6%)}}
+.mc-me.bump .mc-rb{filter:drop-shadow(0 0 7px #d93025) brightness(1.2)}
+.mc-bub{position:absolute;right:-6%;top:-18%;width:40%;aspect-ratio:1;border-radius:50%;background:#d93025;color:#fff;font:800 calc(var(--c)*.3)/1 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;z-index:6;font-style:normal;border:2px solid #fff;animation:mc-bpp .3s ease-out}
+@keyframes mc-bpp{from{transform:scale(0)}to{transform:scale(1)}}
+.mc-me.win .mc-hp{animation:mc-jmp .5s ease-in-out 3}
+@keyframes mc-jmp{0%,100%{transform:translateY(0) scale(1)}45%{transform:translateY(-34%) scale(.93,1.1)}}
+.mc-cf{position:absolute;z-index:8;width:7px;height:11px;border-radius:2px;pointer-events:none;transform:translate(-50%,-50%);animation:mc-cfa 1.7s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes mc-cfa{0%{opacity:1;transform:translate(-50%,-50%) rotate(0)}65%{opacity:1;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--rt))}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy) + 70px)) rotate(var(--rt))}}
+.mc-bdw{max-width:100%}
+.mc-win{animation:mc-wp .45s ease-out}
+@keyframes mc-wp{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+.mc-zn{margin:18px 0 6px;font-size:1.05rem;color:var(--navy)}
+.mc-zn::before{margin-right:6px}
+.mc-z0::before{content:'\1F33F'}
+.mc-z1::before{content:'\1F332'}
+.mc-z2::before{content:'\1F3DC\FE0F'}
+.mc-z3::before{content:'\2744\FE0F'}
+.mc-st.pr{border-style:dashed;border-color:#e0b24a}
+.mc-st:not(.off):hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(13,34,80,.15)}
+.mc-st{transition:transform .15s,box-shadow .15s}
+@media (prefers-reduced-motion:reduce){.mc-me,.mc-rb,.mc-ic,.mc-st{transition:none}.mc-board::before,.mc-dc,.mc-bob,.mc-fl,.mc-ic.mc-s,.mc-cell.g,.mc-win,.mc-me.hop .mc-hp,.mc-me.hop .mc-sh,.mc-me.bump .mc-hp,.mc-me.win .mc-hp{animation:none}.mc-ic.mc-s.got{animation:none;opacity:0}}
 .mc-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:8px 0}
 .mc-sp{display:inline-flex;align-items:center;gap:6px;font-weight:700}
 .mc-sp select{margin:0}
@@ -872,6 +922,21 @@ body.sx-ovo{overflow:hidden}
 .mc-gv{margin-top:12px}
 .mc-ed .yq-form label{display:block;margin:8px 0}
 .mc-ed .yq-form input[type=text],.mc-ed .yq-form input[type=number],.mc-ed .yq-form textarea,.mc-ed .yq-form select{width:100%}
+body.mc-vo{overflow:hidden}
+.mc-vd{position:fixed;inset:0;z-index:5000;background:rgba(8,16,40,.93);display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box}
+.mc-vb{width:min(960px,100%);display:flex;flex-direction:column;gap:10px}
+.mc-vh{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#fff}
+.mc-vh b{font-size:1.05rem}
+.mc-vs{width:auto;padding:8px 16px;margin:0}
+.mc-vs:disabled{opacity:.65;cursor:not-allowed}
+.mc-vf{position:relative;width:100%;aspect-ratio:16/9;max-height:calc(100vh - 150px);background:#000;border-radius:12px;overflow:hidden}
+.mc-vf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mc-vn{margin:0;color:#c8d3ee;font-size:.88rem}
+.mc-vb.pt{width:min(100%,calc((100vh - 150px)*.5625))}
+.mc-vf.pt{aspect-ratio:9/16;max-height:none}
+.sq-tpd{margin:8px 0;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.sq-tpd summary{cursor:pointer;font-weight:700}
+.sq-tpd ul{margin:6px 0 2px;padding-left:20px;line-height:1.5}
 .chip .pk-ok{color:#146c33}
 .mi-avt td,.mi-avt th{white-space:nowrap}
 .mi-avt .lq-p{color:#146c33;font-weight:600}
@@ -1696,14 +1761,6 @@ label.st-btn{display:inline-block;cursor:pointer}
             <li><a href="#news">Xəbərlər</a></li>
           </ul>
         </li>
-        <!-- ===== MENYU BƏNDİ: İmtahan nəticələri ===== açılan siyahı: Sınaq imtahan nəticələri (#results), Qəbul imtahan nəticələri (#alumni) -->
-        <li class="has-sub">
-          <button class="sub-btn" type="button" data-grp="nat" aria-expanded="false" aria-haspopup="true">İmtahan nəticələri</button>
-          <ul class="sub">
-            <li><a href="#results">Sınaq imtahan nəticələri</a></li>
-            <li><a href="#alumni">Qəbul imtahan nəticələri</a></li>
-          </ul>
-        </li>
         <!-- ===== MENYU BƏNDİ: Müəllimlər ===== bölmə #teachers -->
         <li><a href="#teachers">Müəllimlər</a></li>
         <!-- ===== MENYU BƏNDİ: İmtahan və yarış ===== açılan siyahı: Sınaq əldə et (#sinaq), Onlayn yarış (#yaris), Proqramlaşdırma yarışı (#meseleler), Python macəra (#macera) -->
@@ -1718,8 +1775,14 @@ label.st-btn{display:inline-block;cursor:pointer}
             <li><a href="#macera">Python macəra</a></li>
           </ul>
         </li>
-        <!-- ===== MENYU BƏNDİ: Olimpiadalar ===== bölmə #olimp: beynəlxalq olimpiadalar və ölkə daxili müsabiqələr -->
-        <li><a href="#olimp">Olimpiadalar</a></li>
+        <!-- ===== MENYU BƏNDİ: Olimpiadalar ===== açılan siyahı: Ölkə daxili olimpiadalar (#olimp?t=loc), Beynəlxalq olimpiadalar (#olimp?t=int) · bölmə #olimp -->
+        <li class="has-sub">
+          <button class="sub-btn" type="button" data-grp="olp" aria-expanded="false" aria-haspopup="true">Olimpiadalar</button>
+          <ul class="sub">
+            <li><a href="#olimp?t=loc">Ölkə daxili olimpiadalar</a></li>
+            <li><a href="#olimp?t=int">Beynəlxalq olimpiadalar</a></li>
+          </ul>
+        </li>
         <!-- ===== MENYU BƏNDİ: Alətlər ===== açılan siyahı: Blok imtahanı (#calc-bal), Say sistemləri (#calc-base), Python redaktoru (#python), Blok sxem (#sxem), Python animasiyalar (#anim) -->
         <li class="has-sub">
           <button class="sub-btn" type="button" data-grp="calc" aria-expanded="false" aria-haspopup="true">Alətlər</button>
@@ -1731,12 +1794,20 @@ label.st-btn{display:inline-block;cursor:pointer}
             <li><a href="#anim">Python animasiyalar: addım-addım dərslər</a></li>
           </ul>
         </li>
-        <!-- ===== MENYU BƏNDİ: Materiallar ===== açılan siyahı: DİM Qəbul proqramı (#movzular), Mövzular (#materials) -->
+        <!-- ===== MENYU BƏNDİ: İmtahan nəticələri ===== açılan siyahı: Sınaq imtahan nəticələri (#results), Qəbul imtahan nəticələri (#alumni) -->
+        <li class="has-sub">
+          <button class="sub-btn" type="button" data-grp="nat" aria-expanded="false" aria-haspopup="true">İmtahan nəticələri</button>
+          <ul class="sub">
+            <li><a href="#results">Sınaq imtahan nəticələri</a></li>
+            <li><a href="#alumni">Qəbul imtahan nəticələri</a></li>
+          </ul>
+        </li>
+        <!-- ===== MENYU BƏNDİ: Materiallar ===== açılan siyahı: DİM Qəbul proqramı + (#movzular), Sosial mediada biz (#materials) -->
         <li class="has-sub">
           <button class="sub-btn" type="button" data-grp="mat" aria-expanded="false" aria-haspopup="true">Materiallar</button>
           <ul class="sub">
-            <li><a href="#movzular">DİM Qəbul proqramı</a></li>
-            <li><a href="#materials">Sosial şəbəkə paylaşımları</a></li>
+            <li><a href="#movzular">DİM Qəbul proqramı +</a></li>
+            <li><a href="#materials">Sosial mediada biz</a></li>
             <li><a href="#matpay">Material paylaşımı</a></li>
           </ul>
         </li>
@@ -1797,14 +1868,14 @@ label.st-btn{display:inline-block;cursor:pointer}
     <nav class="hub" aria-label="Bölmələr">
       <a class="ht" href="#elan"><span class="hi"><svg class="i"><use href="#i-elan"/></svg></span><b>Elanlar</b><small>Vacib elanlar və xəbərdarlıqlar</small></a>
       <a class="ht" href="#news"><span class="hi"><svg class="i"><use href="#i-news"/></svg></span><b>Xəbərlər</b><small>Mərkəzdən xəbərlər və foto-hesabatlar</small></a>
-      <a class="ht" href="#results"><span class="hi"><svg class="i"><use href="#i-results"/></svg></span><b>Sınaq imtahan nəticələri</b><small>MSİ, LQT və Top 5</small></a>
-      <a class="ht" href="#alumni"><span class="hi"><svg class="i"><use href="#i-alumni"/></svg></span><b>Qəbul imtahan nəticələri</b><small>İllər üzrə məzunlarımızın nəticələri</small></a>
       <a class="ht" href="#teachers"><span class="hi"><svg class="i"><use href="#i-teachers"/></svg></span><b>Müəllimlər</b><small>Komandamızla tanış ol</small></a>
       <a class="ht" href="#sinaq"><span class="hi"><svg class="i"><use href="#i-exam"/></svg></span><b>Sınaq əldə et</b><small>Pulsuz və ödənişli onlayn sınaqlar</small></a>
       <a class="ht" href="#yaris"><span class="hi"><svg class="i"><use href="#i-yaris"/></svg></span><b>Onlayn yarış</b><small>Canlı quiz yarışı</small></a>
       <a class="ht" href="#olimp"><span class="hi"><svg class="i"><use href="#i-olimp"/></svg></span><b>Olimpiadalar</b><small>Beynəlxalq və ölkə daxili olimpiadalar</small></a>
       <a class="ht" href="#kabinet"><span class="hi"><svg class="i"><use href="#i-kabinet"/></svg></span><b>Şagird kabineti</b><small>Hesabına daxil ol</small></a>
       <a class="ht" href="#calc"><span class="hi"><svg class="i"><use href="#i-calc"/></svg></span><b>Alətlər</b><small>Bal hesablama, say sistemləri, Python, blok sxem, animasiyalar</small></a>
+      <a class="ht" href="#results"><span class="hi"><svg class="i"><use href="#i-results"/></svg></span><b>Sınaq imtahan nəticələri</b><small>MSİ, LQT və Top 5</small></a>
+      <a class="ht" href="#alumni"><span class="hi"><svg class="i"><use href="#i-alumni"/></svg></span><b>Qəbul imtahan nəticələri</b><small>İllər üzrə məzunlarımızın nəticələri</small></a>
       <a class="ht" href="#materials"><span class="hi"><svg class="i"><use href="#i-materials"/></svg></span><b>Materiallar</b><small>Sual, həll və izahlar</small></a>
       <a class="ht" href="#about"><span class="hi"><svg class="i"><use href="#i-about"/></svg></span><b>Haqqımızda</b><small>Mərkəz və tez-tez verilən suallar</small></a>
     </nav>
@@ -1932,6 +2003,8 @@ label.st-btn{display:inline-block;cursor:pointer}
           <h4 class="yq-h" id="sa-et">Yeni sınaq</h4>
           <div class="fg full"><label>Sınağın adı<input type="text" id="se-title" maxlength="100"></label></div>
           <div class="fg full"><label>Qısa izah (istəyə görə)<textarea id="se-desc" rows="2" maxlength="300"></textarea></label></div>
+          <div class="fg full"><fieldset class="pm-fs"><legend>Sınaqdakı mövzular (DİM Qəbul proqramının əsas başlıqları, istəyə görə)</legend><div id="se-tp"></div></fieldset><p class="muted sq-h">Seçilən başlıqlar sınaq kartında və sınağa girəndə şagirdə göstərilir.</p></div>
+          <div class="fg full"><label>Başlamazdan əvvəl açılan video (YouTube linki, istəyə görə)<textarea id="se-vd" rows="2" maxlength="300" spellcheck="false" autocapitalize="none" autocomplete="off" placeholder="https://www.youtube.com/shorts/..."></textarea></label><p class="muted sq-h">Şagird «Başla» düyməsini basanda video YouTube ilə açılır, 5 saniyədən sonra «Keç» düyməsi aktiv olur. Hər sətirdə bir link yaza bilərsiniz, onda təsadüfi biri açılır. Boş buraxsanız video göstərilmir. Davam edən sınaqda video təkrar göstərilmir.</p></div>
           <div class="fg full"><label>Fənn (məs. İnformatika, Riyaziyyat, Fizika)<input type="text" id="se-subj" list="se-subjs" maxlength="40" autocomplete="off"></label><datalist id="se-subjs"><option value="İnformatika"><option value="Riyaziyyat"><option value="Fizika"><option value="Kimya"><option value="Biologiya"><option value="Azərbaycan dili"><option value="İngilis dili"><option value="Tarix"><option value="Coğrafiya"></datalist></div>
           <div class="fg full"><label>Forma<select id="se-fmt"><option value="online">Onlayn sınaq (suallar saytda)</option><option value="pdf">Yalnız PDF (şagird yükləyir)</option><option value="both">PDF + onlayn cavab vərəqi</option></select></label></div>
           <div class="fg full"><label>Bal hesablama<select id="se-sc"><option value="">Sadə: 100 bal (çəkiləri özünüz yazırsınız)</option><option value="inf">İnformatika, blok balı (100 bal)</option><option value="mat">Riyaziyyat, blok balı (150 bal)</option><option value="fiz">Fizika, blok balı (150 bal)</option><option value="kim">Kimya, blok balı (100 bal)</option><option value="ri">I qrup · B variantı (Rİ): Riyaziyyat, Fizika, İnformatika</option><option value="rk">I qrup · A variantı (RK): Riyaziyyat, Fizika, Kimya</option><option value="g2">II qrup: Riyaziyyat, Coğrafiya, Tarix</option><option value="dt">III qrup (DT): Azərbaycan dili, Tarix, Ədəbiyyat</option><option value="tc">III qrup (TC): Azərbaycan dili, Tarix, Coğrafiya</option><option value="g4">IV qrup: Biologiya, Kimya, Fizika</option><option value="one">Tək fənn (100 bal)</option></select></label></div>
@@ -2307,7 +2380,7 @@ label.st-btn{display:inline-block;cursor:pointer}
   <!-- ===== İMTAHAN BÖLMƏLƏRİ ===== menyu: İmtahan və yarış → İmtahan bölmələri · bölmə #movzular · məlumat BOLMELER siyahısındadır -->
   <section id="movzular" class="page">
     <a class="back-link" id="bol-bk" href="#hazirliq">← Ana səhifə</a>
-    <h2 id="bol-h2">DİM Qəbul proqramı</h2>
+    <h2 id="bol-h2">DİM Qəbul proqramı +</h2>
     <p class="muted" id="bol-intro">İnformatika üzrə qəbul imtahanında düşən 13 bölmə və onların mövzuları DİM-in 2026-cı il «İnformatika» test toplusuna əsasən verilib. Hər bölmənin yanında test toplusundakı səhifə nömrəsi göstərilir. Bölmələrin adlarını və sual saylarını hamı görə bilər; test suallarını isə yalnız qrup kodu ilə qrupa qoşulan şagirdlər görüb həll edə bilər. Hər bölmədə ən azı 30 test sualı var. Suallar test toplusundakı tapşırıqlar əsasında, şərtləri və variantları dəyişdirilmiş formada hazırlanıb.</p>
     <div class="bol-gate" id="bol-gate" hidden></div>
     <div id="bol-adm"></div>
@@ -2324,7 +2397,7 @@ label.st-btn{display:inline-block;cursor:pointer}
 
   <!-- ===== MATERİALLAR ===== menyu: Materiallar · bölmə #materials · məlumat MATERIALS siyahısındadır -->
   <section id="materials" class="page">
-    <h2>Sosial şəbəkə paylaşımları</h2>
+    <h2>Sosial mediada biz</h2>
     <p class="muted">Suallar, həllər və izahlar sosial şəbəkə səhifələrimizdə paylaşılır.</p>
     <div class="cards" id="mats"></div>
   </section>
@@ -2511,7 +2584,7 @@ label.st-btn{display:inline-block;cursor:pointer}
     <details><summary>Dərslər necə keçirilir?</summary><p class="muted">Qrup halında (15-17 nəfər), ənənəvi və onlayn qaydada. Həftədə 2 dəfə, 1,5 saat, ayda 8 dərs.</p></details>
     <details><summary>Ödəniş nə qədərdir?</summary><p class="muted">Ödəniş hər 8 dərsin əvvəlində edilir. Ənənəvi dərslər 120 AZN, onlayn dərslər 100 AZN-dir.</p></details>
     <details><summary>Qeydiyyatı kim edir?</summary><p class="muted">Valideyn Google Form vasitəsilə. Günlər, saatlar və məkan uyğundursa "Razıyam" seçimi ilə qeydiyyat tamamlanır.</p></details>
-    <details><summary>Hazırlığa davam şərti varmı?</summary><p class="muted">Mərkəzin təşkil etdiyi ilk 2 sınaq imtahanının nəticəsinə əsasən ortalaması 40%-dən aşağı olan şagirdlərlə dərslərə davam edə bilməyəcəyimiz haqqında valideynlərə məlumat verilir və qərar valideynlərlə məsləhətləşərək qəbul edilir.</p></details>
+    <details><summary>Hazırlığa davam etmək üçün şərt varmı?</summary><p class="muted">Bəli, bir şərt var: mərkəzin keçirdiyi ilk iki sınaq imtahanının orta nəticəsi 40%-dən aşağı olan şagirdlərlə dərslərə davam etmək mümkün olmadığı barədə valideynlərə məlumat verilir. Yekun qərar valideynlərlə məsləhətləşərək qəbul edilir.</p></details>
     <details><summary>Əlaqə</summary><p class="muted">Telefon: <a href="tel:+994553181929">055 318 19 29</a><br>Məkan: Bakı şəhəri, Elmlər m/s yaxınlığı, Hüseyn Cavid prospekti 253-cü məhəllə</p></details>
   </section>
   <!-- ===== KABİNET VƏ HESAB MENYUSU ===== yuxarı sağdakı Kabinet düyməsi · bölmə #kabinet -->
@@ -3080,7 +3153,7 @@ const NEWS=[
     '- Alqoritmlər və blok-sxemlər',
     '- Python proqramlaşdırma dili',
     'Mövzuların ətraflı siyahısı «Elanlar» bölməsində «MSİ-2 mövzuları» başlığı altında verilib.'
-  ].join('\n'),img:['1.jpg','2.jpg','3.jpg','4.jpg','5.jpg','6.jpg']},
+  ].join('\n'),img:['1.jpg','2.jpg','3.jpg','4.jpg','5.jpg','6.jpg','7.jpg','8.jpg']},
   {date:'12.12.2026',slug:'python-kompyuterde',title:'Şagirdlərimiz Python kodunu kompüterdə yazaraq öyrənirlər',text:'Hazırlıq qruplarımızda şagirdlər Python kodunu kompüterdə özləri yazmaqla öyrənirlər.\n\nProqramlaşdırma yalnız oxumaqla yox, praktika ilə möhkəmlənir. Şagird kodu yazır, işə salır, nəticəni görür və səhvini özü tapıb düzəldir. Belə yanaşma məntiqi düşünməyi inkişaf etdirir və alqoritm qurmaq bacarığını gücləndirir.\n\nDərsdə öyrəndiklərinizi evdə də təkrar etmək üçün saytımızdakı Python redaktorundan və «Python və blok sxem məsələləri» bölməsindən istifadə edə bilərsiniz. Bütün şagirdlərimizə uğurlar arzulayırıq!',img:['2.jpg','3.jpg','4.jpg','1.jpg']},
   {date:'06.12.2026',slug:'seher-yemeyi-11-sinif',title:'11-ci sinif şagirdlərimizin növbəti qrupu ilə səhər yeməyində görüşdük',text:'11-ci sinif şagirdlərindən ibarət növbəti qrupla səhər yeməyində bir araya gəldik. Çay süfrəsi arxasında səmimi söhbətlər etdik, birlikdə xoş vaxt keçirdik.\n\nDərsdən, testdən və imtahan həyəcanından uzaq belə görüşlər şagirdlərlə müəllim arasındakı münasibəti daha da möhkəmləndirir. Şagirdlər sərbəst ünsiyyət qurur, fikirlərini rahat bölüşür və imtahan öncəsi əlavə ruh yüksəkliyi qazanır.\n\nXatirə şəkilləri də çəkdirdik. Bütün şagirdlərimizə qarşıdakı imtahanlarda uğurlar arzulayırıq!',img:['1.jpg','2.jpg','3.jpg','4.jpg']},
   {date:'06.12.2026',slug:'eylence-merkezi',title:'Şagirdlərimizlə əyləncə mərkəzində maraqlı vaxt keçirdik',text:'Hazırlıq qrupumuzun bir qrup şagirdi ilə əyləncə mərkəzində maraqlı vaxt keçirdik. “Bowling” və “Air Hockey” oynadıq, bir-birimizlə yarışdıq və çox əyləndik.\n\nDərsdən kənarda keçirilən belə görüşlər şagirdləri daha yaxından tanımağa imkan verir. Komanda ruhu, qarşılıqlı dəstək və bir-birinə hörmət də məhz belə sadə və əyləncəli anlarda güclənir.\n\nİntensiv hazırlıq dövründə istirahət də vacibdir: dincəlmiş beyin daha səmərəli işləyir. Şagirdlərimizin gülüşü və yaxşı əhval-ruhiyyəsi bizim üçün ən yaxşı nəticədir.',img:['1.jpg','2.jpg','3.jpg','4.jpg','5.jpg','6.jpg','7.jpg']},
@@ -3341,7 +3414,25 @@ var OL_LOC=[
     $('ol-list-loc').innerHTML=OL_LOC.map(function(o){return card(o,false)}).join('')
       +'<p class="muted ol-src">Məlumat rəsmi saytlardan götürülüb. Tarixlər hər il yenilənir, ona görə cari tədris ilinin tarixlərini rəsmi saytdan yoxlayın.</p>';
   }
+  function setTab(t){
+    var b=$('ol-tabs').querySelector('button[data-t='+t+']');
+    if(b&&!b.classList.contains('active'))b.click();
+    olMark();
+  }
+  function olMark(){
+    var on=$('ol-tabs').querySelector('button.active'),t=on?on.dataset.t:'int';
+    Array.prototype.forEach.call(document.querySelectorAll('#menu a[href^="#olimp?t="]'),function(a){
+      if(a.getAttribute('href')==='#olimp?t='+t&&$('olimp').classList.contains('on'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+    });
+  }
+  window.olMark=olMark;
+  $('menu').addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#olimp?t="]');
+    if(a)setTab(a.getAttribute('href').slice(-3));
+  });
   function fromHash(){
+    var mt=/^#olimp\?(?:.*&)?t=(int|loc)(?:&|$)/.exec(location.hash||'');
+    if(mt)setTab(mt[1]);
     var m=/^#olimp\?(?:.*&)?o=([\w-]+)/.exec(location.hash||'');
     if(!m)return;
     var d=$('ol-'+m[1]);
@@ -3359,6 +3450,7 @@ var OL_LOC=[
     Array.prototype.forEach.call($('ol-tabs').querySelectorAll('button'),function(x){var on=x===b;x.classList.toggle('active',on);x.setAttribute('aria-selected',String(on))});
     $('ol-int').hidden=b.dataset.t!=='int';
     $('ol-loc').hidden=b.dataset.t!=='loc';
+    olMark();
   });
   $('olimp').addEventListener('toggle',function(e){
     var d=e.target;
@@ -6900,7 +6992,7 @@ var FC_DELAY=[700,350,140,40,0];
    Yeni səhifə əlavə etmək üçün: 1) <section id="ad" class="page"> yarat,
    2) aşağıdakı ROUTES siyahısına "ad" yaz, 3) menyuya <a href="#ad"> əlavə et. */
 var ROUTES=['hazirliq','meseleler','progyaris','battle','macera','sinaq','calc','calc-bal','calc-base','python','sxem','anim','results','alumni','teachers','materials','elan','news','about','kabinet','yaris','olimp','stat','users','mesajlar','lqt','msi','movzular','matpay'];
-var PARENT={'elan':'nws','news':'nws','calc-bal':'calc','calc-base':'calc','python':'calc','sxem':'calc','anim':'calc','results':'nat','alumni':'nat','sinaq':'onl','yaris':'onl','meseleler':'onl','progyaris':'onl','battle':'onl','macera':'onl','lqt':'nat','msi':'nat','materials':'mat','movzular':'mat','matpay':'mat'};
+var PARENT={'elan':'nws','news':'nws','calc-bal':'calc','calc-base':'calc','python':'calc','sxem':'calc','anim':'calc','results':'nat','alumni':'nat','sinaq':'onl','yaris':'onl','meseleler':'onl','progyaris':'onl','battle':'onl','macera':'onl','lqt':'nat','msi':'nat','olimp':'olp','materials':'mat','movzular':'mat','matpay':'mat'};
 var tb=document.getElementById('topbar'),burger=document.getElementById('burger');
 function closeMenus(){
   tb.classList.remove('open');burger.setAttribute('aria-expanded','false');
@@ -6943,6 +7035,7 @@ function showRoute(){
   if(window.bolPaint)window.bolPaint();
   if(!window.__t0)window.__t0=document.title;
   document.title=info?'İnformatika hazırlığı: qruplar, saatlar və ödəniş şərtləri – iboArt Club':window.__t0;
+  if(r==='olimp'&&window.olMark)window.olMark();
   closeMenus();
   window.scrollTo({top:0,behavior:'instant'});
 }
@@ -7174,7 +7267,7 @@ window.BOLX=BOLX;
     show(true);
     var b=BOLMELER[i],qs=BOLX.qs[i],LT='ABCDE',AD=!!(BOLX.admin&&BOLX.ed);
     function adb(k,x){return AD?'<div class="bq-ad"><button type="button" class="st-btn" data-ba="e" data-k="'+k+'">✏️ Redaktə</button><button type="button" class="st-btn" data-ba="d" data-k="'+k+'">🗑 Sil</button>'+(k>0?'<button type="button" class="st-btn" data-ba="u" data-k="'+k+'" title="Yuxarı">↑</button>':'')+(k<x-1?'<button type="button" class="st-btn" data-ba="w" data-k="'+k+'" title="Aşağı">↓</button>':'')+'</div>':''}
-    var h='<a class="back-link" href="#movzular">← DİM Qəbul proqramı</a><h3 class="bq-h"><span class="bol-k">'+(i+1)+'</span>'+esc(b.t)+'</h3>'+
+    var h='<a class="back-link" href="#movzular">← DİM Qəbul proqramı +</a><h3 class="bq-h"><span class="bol-k">'+(i+1)+'</span>'+esc(b.t)+'</h3>'+
       '<p class="muted">Test toplusunun səh. '+b.p+' və sonrakı səhifələrindəki mövzulara uyğun '+qs.length+' sual hazırlanıb. Hər sualın 5 variantı var, yalnız biri düzgündür.</p>'+(AD?'<p id="bol-edm" class="bol-em" role="status" hidden></p><div id="bol-edf"></div><div class="bq-ad"><button type="button" class="submit-btn" data-ba="n">➕ Yeni sual əlavə et</button></div>':'')+'<ol class="bq">';
     qs.forEach(function(q,k){
       h+='<li class="bq-i" id="bq-i'+k+'"><div class="bq-q">'+esc(q.q)+'</div>'+(q.t?tbl(q.t):'')+(q.c?'<pre class="bq-c"><code>'+esc(q.c)+'</code></pre>':'')+'<div class="bq-o">'+
@@ -7249,7 +7342,7 @@ window.BOLX=BOLX;
     if(n>=1&&n<=BOLMELER.length&&BOLX.acc==='ok'){
       if(BOLX.qs[n-1])return quiz(n-1);
       show(true);
-      Q.innerHTML='<a class="back-link" href="#movzular">← DİM Qəbul proqramı</a><p class="muted" id="bol-ld">Suallar yüklənir…</p>';
+      Q.innerHTML='<a class="back-link" href="#movzular">← DİM Qəbul proqramı +</a><p class="muted" id="bol-ld">Suallar yüklənir…</p>';
       BOLX.fetch(n-1).then(function(s){
         var m2=/^#movzular\?b=(\d+)/.exec(location.hash||'');
         if(!m2||+m2[1]!==n)return;
@@ -7670,7 +7763,7 @@ if(!FB.apiKey){
 
   /* ===== SAYT STATİSTİKASI (#stat): ziyarət qeydi + admin səhifəsi ===== */
   $('st-gate').hidden=false;
-  const NAMES={lqt:'LQT nəticələri',msi:'MSİ nəticələri',hazirliq:'İnformatika hazırlığı',elan:'Elanlar',news:'Xəbərlər',results:'Sınaq imtahan nəticələri',alumni:'Qəbul imtahan nəticələri',teachers:'Müəllimlər',sinaq:'Sınaq əldə et',movzular:'DİM Qəbul proqramı',yaris:'Onlayn yarış',meseleler:'Python və blok sxem məsələləri',progyaris:'Python və blok sxem yarışı',battle:'Python Battle',macera:'Python macəra',kabinet:'Kabinet',calc:'Alətlər','calc-bal':'Bal hesablama','calc-base':'Say sistemləri',python:'Python redaktoru',sxem:'Blok sxem',anim:'Python animasiyalar',materials:'Sosial şəbəkə paylaşımları',matpay:'Material paylaşımı',movzular:'DİM Qəbul proqramı',about:'Haqqımızda'};
+  const NAMES={lqt:'LQT nəticələri',msi:'MSİ nəticələri',hazirliq:'İnformatika hazırlığı',elan:'Elanlar',news:'Xəbərlər',results:'Sınaq imtahan nəticələri',alumni:'Qəbul imtahan nəticələri',teachers:'Müəllimlər',sinaq:'Sınaq əldə et',movzular:'DİM Qəbul proqramı +',yaris:'Onlayn yarış',meseleler:'Python və blok sxem məsələləri',progyaris:'Python və blok sxem yarışı',battle:'Python Battle',macera:'Python macəra',kabinet:'Kabinet',calc:'Alətlər','calc-bal':'Bal hesablama','calc-base':'Say sistemləri',python:'Python redaktoru',sxem:'Blok sxem',anim:'Python animasiyalar',materials:'Sosial mediada biz',matpay:'Material paylaşımı',movzular:'DİM Qəbul proqramı +',about:'Haqqımızda'};
   const rid=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,x=>(x%36).toString(36)).join('')};
   const here=()=>{const r=location.hash.slice(1).split('?')[0];return ROUTES.indexOf(r)<0?'hazirliq':r};
   /* QADAĞA: bans/{uid} sənədində a = ümumi, y = yarış, s = sınaq, m = qrup materialları (köhnə sənədlərdə a yoxdursa ümumi sayılır) */
@@ -9379,6 +9472,8 @@ if(!FB.apiKey){
   const sqEx=id=>SQ.exams.find(x=>x.id===id);
   const sqName=u=>u?(((u.ad||'')+' '+(u.soyad||'')).trim()||u.username||'-'):'-';
   const sqDraftKey=e=>'sq:'+SQ.u.uid+':'+e;
+  const sqTpN=x=>typeof BOLMELER!=='undefined'&&x&&Array.isArray(x.tp)?x.tp.filter(i=>Number.isInteger(i)&&i>=1&&i<=BOLMELER.length):[];
+  const sqTpH=(x,open)=>{const t=sqTpN(x);return t.length?'<details class="sq-tpd"'+(open?' open':'')+'><summary>Sınaqdakı mövzular ('+t.length+')</summary><ul>'+t.map(i=>'<li>'+esc(BOLMELER[i-1].t)+'</li>').join('')+'</ul></details>':''};
 
   async function sqLoad(){
     const uid=SQ.u.uid;
@@ -9455,7 +9550,7 @@ if(!FB.apiKey){
     const act=mgH+(btn?'<div class="yq-act">'+btn+'</div>':'')+msg;
     const meta=fm==='pdf'?'PDF'+(x.pdfSize?' · '+sqMb(x.pdfSize):''):(x.qn||0)+' sual'+(sqGrp(x)?' · '+sqGrp(x).n.split(':')[0]:'')+(fm==='both'?' · PDF':'')+(x.dur?' · '+((x.dur|0)+Math.min(SQ_XM,x.ext|0))+' dəq':'');
     const fb=fm==='pdf'?'<span class="bd nw-x">PDF</span>':fm==='both'?'<span class="bd nw-x">PDF + onlayn</span>':'';
-    return `<div class="card sq-card"><h3>${esc(x.title)}</h3><div class="sq-meta">${x.subj?`<span class="bd sq-sj">${esc(x.subj)}</span>`:''}${fb}<span class="bd ${paid?'sc':'nw-x'}">${paid?'Ödənişli'+(x.price?' · '+esc(x.price):''):'Pulsuz'}</span><small class="muted">${meta}</small></div>${x.desc?`<p class="muted">${esc(x.desc)}</p>`:''}${act}</div>`;
+    return `<div class="card sq-card"><h3>${esc(x.title)}</h3><div class="sq-meta">${x.subj?`<span class="bd sq-sj">${esc(x.subj)}</span>`:''}${fb}<span class="bd ${paid?'sc':'nw-x'}">${paid?'Ödənişli'+(x.price?' · '+esc(x.price):''):'Pulsuz'}</span><small class="muted">${meta}</small></div>${x.desc?`<p class="muted">${esc(x.desc)}</p>`:''}${sqTpH(x,false)}${act}</div>`;
   }
 
   function sqList(){
@@ -9523,7 +9618,11 @@ if(!FB.apiKey){
     const b=e.target.closest('button[data-a]');
     if(!b)return;
     const id=b.dataset.e,a=b.dataset.a;
-    if(a==='go')return sqStart(id);
+    if(a==='go'){
+      const x=sqEx(id);
+      if(x&&Array.isArray(x.vd)&&x.vd.length&&!SQ.at[id]&&!lsGet(sqDraftKey(id)))return ibVideo({ids:x.vd,skip:5,adm:SQ.adm,title:'Sınaqdan əvvəl qısa video',done:()=>sqStart(id)});
+      return sqStart(id);
+    }
     if(a==='res')return sqReview(id);
     if(a==='pdf')return sqPdf(id,b);
     if(a==='req'){
@@ -9687,7 +9786,7 @@ if(!FB.apiKey){
     try{if(!SQ.adm&&window.iboLg)window.iboLg.start('s',eid,SQ.u,SQ.me&&SQ.me.username)}catch(e){}
     sqSaveDraft();
     sqView('run');
-    $('sq-run').innerHTML=`<div class="bar"><b id="sq-tl">${x.dur?'':'∞'}</b><span>${esc(x.title)}</span><span class="sq-gr" id="sq-gr" hidden></span><span id="sq-cnt"></span></div>`+(x.pg?'<div class="sq-nav" id="sq-nav">'+qs.map((q,i)=>`<button type="button" class="sq-np" data-pg="${i}" aria-label="${azOrd(i+1)} sual">${i+1}</button>`).join('')+'</div>':'')+qs.map((q,i)=>(x.pg?'':sqHead(x,qs,i))+sqQHtml(q,i)).join('')+(x.pg?'<div class="sq-pn"><button class="st-btn" type="button" id="sq-pv" data-pg="p">← Əvvəlki</button><span class="muted" id="sq-pos"></span><button class="submit-btn" type="button" id="sq-nx" data-pg="n">Növbəti →</button></div>':'')+'<button class="submit-btn" id="sq-fin" type="button">Bitir və nəticəni göstər</button><p id="sq-fm" class="err"></p>';
+    $('sq-run').innerHTML=`<div class="bar"><b id="sq-tl">${x.dur?'':'∞'}</b><span>${esc(x.title)}</span><span class="sq-gr" id="sq-gr" hidden></span><span id="sq-cnt"></span></div>`+sqTpH(x,true)+(x.pg?'<div class="sq-nav" id="sq-nav">'+qs.map((q,i)=>`<button type="button" class="sq-np" data-pg="${i}" aria-label="${azOrd(i+1)} sual">${i+1}</button>`).join('')+'</div>':'')+qs.map((q,i)=>(x.pg?'':sqHead(x,qs,i))+sqQHtml(q,i)).join('')+(x.pg?'<div class="sq-pn"><button class="st-btn" type="button" id="sq-pv" data-pg="p">← Əvvəlki</button><span class="muted" id="sq-pos"></span><button class="submit-btn" type="button" id="sq-nx" data-pg="n">Növbəti →</button></div>':'')+'<button class="submit-btn" id="sq-fin" type="button">Bitir və nəticəni göstər</button><p id="sq-fm" class="err"></p>';
     qs.forEach(q=>{
       const v=R.ans[q.id];
       if(v==null)return;
@@ -10438,7 +10537,7 @@ if(!FB.apiKey){
       qs.push(q);
     }
     const w=(v,d)=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)&&n>=0&&n<=100?n:d};
-    const E={id:null,title:String(j.title||'').slice(0,100),desc:String(j.desc||'').slice(0,300),subj:String(j.subj||'').slice(0,40),kind:j.kind==='paid'?'paid':'free',price:String(j.price||'').slice(0,30),dur:Math.max(0,Math.min(300,Math.round(+j.dur||0))),pg:!!j.pg,open:!!j.open,wm:w(j.wm,1),wo:w(j.wo,1),ww:w(j.ww,0),wu:w(j.wu,1),wc:w(j.wc,1),fmt:'online',sc:(typeof BG!=='undefined'&&BG[j.sc]?j.sc:''),qs};
+    const E={id:null,title:String(j.title||'').slice(0,100),desc:String(j.desc||'').slice(0,300),subj:String(j.subj||'').slice(0,40),kind:j.kind==='paid'?'paid':'free',price:String(j.price||'').slice(0,30),dur:Math.max(0,Math.min(300,Math.round(+j.dur||0))),pg:!!j.pg,open:!!j.open,wm:w(j.wm,1),wo:w(j.wo,1),ww:w(j.ww,0),wu:w(j.wu,1),wc:w(j.wc,1),fmt:'online',sc:(typeof BG!=='undefined'&&BG[j.sc]?j.sc:''),tp:Array.isArray(j.tp)?j.tp.filter(i=>Number.isInteger(i)&&i>=1&&i<=13):[],vdt:Array.isArray(j.vd)?j.vd.map(mcYu).join('\n'):'',qs};
     await saEdit(null,E);
     say('sa-msg','«'+E.title+'» sınağı fayldan yükləndi ('+qs.length+' sual). Yoxlayın, qiyməti yazın və «Sınağı saxla» düyməsini basın.',true);
   };
@@ -10473,6 +10572,9 @@ if(!FB.apiKey){
       E.id=null;
       E.orig=[];
     }
+    const x0=id?sqEx(id):null;
+    if(!Array.isArray(E.tp))E.tp=x0&&Array.isArray(x0.tp)?x0.tp.slice():[];
+    if(typeof E.vdt!=='string')E.vdt=x0&&Array.isArray(x0.vd)?x0.vd.map(mcYu).join('\n'):'';
     SA.E=E;
     $('sa-listbox').hidden=true;
     $('sa-res').hidden=true;
@@ -10493,6 +10595,8 @@ if(!FB.apiKey){
     $('se-dur').value=E.dur;
     $('se-open').checked=!!E.open;
     $('se-pg').checked=!!E.pg;
+    seTpDraw();
+    $('se-vd').value=E.vdt||'';
     $('se-price').disabled=E.kind!=='paid';
     say('se-msg','');
     say('ss-msg','');
@@ -10520,6 +10624,12 @@ if(!FB.apiKey){
     E.dur=+$('se-dur').value||0;
     E.open=$('se-open').checked;
     E.pg=$('se-pg').checked;
+    E.tp=[...document.querySelectorAll('#se-tp input:checked')].map(i=>+i.value);
+    E.vdt=$('se-vd').value;
+  }
+  function seTpDraw(){
+    const E=SA.E,sel=new Set((E&&E.tp)||[]);
+    $('se-tp').innerHTML=(typeof BOLMELER!=='undefined'?BOLMELER:[]).map((b,i)=>'<label class="pm-o"><input type="checkbox" value="'+(i+1)+'"'+(sel.has(i+1)?' checked':'')+'><span>'+(i+1)+'. '+esc(b.t)+'</span></label>').join('');
   }
   const seDraft=()=>{if(SA.E&&!SA.E.id){seMeta();const c=Object.assign({},SA.E);delete c.pdfNew;lsSet('sqd:new',JSON.stringify(c))}};
   ['se-title','se-desc','se-subj','se-wm','se-wo','se-wu','se-ww','se-wc','se-price','se-dur'].forEach(i=>{$(i).oninput=seDraft});
@@ -10527,6 +10637,8 @@ if(!FB.apiKey){
   $('sf-sub').addEventListener('change',()=>sfTypeUi());
   $('se-open').onchange=seDraft;
   $('se-pg').onchange=seDraft;
+  $('se-vd').oninput=seDraft;
+  $('se-tp').onchange=seDraft;
   function sePdfDraw(){
     const E=SA.E;
     if(!E)return;
@@ -10778,6 +10890,12 @@ if(!FB.apiKey){
     seMeta();
     const title=E.title.trim();
     if(!title)return say('se-msg','Sınağın adını yazın.');
+    const vd=[];
+    let bv='';
+    String(E.vdt||'').split(/[\s,]+/).map(x=>x.trim()).filter(Boolean).forEach(x=>{const k=mcYv(x);if(k){if(!vd.includes(k))vd.push(k)}else if(!bv)bv=x});
+    if(bv)return say('se-msg','Video linki düzgün deyil: '+bv.slice(0,60)+'. youtube.com və ya youtu.be linki yazın.');
+    if(vd.length>5)return say('se-msg','Ən çox 5 video yazın.');
+    const tp=(E.tp||[]).filter(i=>Number.isInteger(i)&&i>=1&&i<=13).sort((a,b)=>a-b);
     const fm=E.fmt||'online';
     if(fm!=='online'&&!(E.pdfNew||(E.pdfN&&!E.pdfRm)))return say('se-msg','PDF faylını seçin.');
     if(fm!=='pdf'&&!E.qs.length)return say('se-msg',fm==='both'?'Cavab vərəqini qurun və ya ən azı bir sual əlavə edin.':'Ən azı bir sual əlavə edin.');
@@ -10825,7 +10943,7 @@ if(!FB.apiKey){
       }
     }
     for(let i=pn;i<(E.pdfN0||0);i++)ops.push(['del',doc(db,'pdfs',eid+'_'+i)]);
-    ops.push(['set',doc(db,'exams',eid),{...pm,fmt:fm,sc:blk?E.sc:'',wu,wc,title,desc:E.desc.trim(),subj:(E.subj||'').trim().slice(0,40),wm,wo,ww,kind:E.kind,price:E.kind==='paid'?E.price.trim():'',dur,ext:dur?((sqEx(eid)||{}).ext|0):0,pg:!!E.pg,open:!!E.open,qn:E.qs.length,ord}]);
+    ops.push(['set',doc(db,'exams',eid),{...pm,fmt:fm,sc:blk?E.sc:'',wu,wc,title,desc:E.desc.trim(),subj:(E.subj||'').trim().slice(0,40),wm,wo,ww,kind:E.kind,price:E.kind==='paid'?E.price.trim():'',dur,ext:dur?((sqEx(eid)||{}).ext|0):0,pg:!!E.pg,open:!!E.open,qn:E.qs.length,ord,tp,vd}]);
     const keep=new Set(E.qs.map(q=>q.id));
     (E.orig||[]).forEach(id=>{if(!keep.has(id))ops.push(['del',doc(db,'exams',eid,'qs',id)])});
     $('se-save').disabled=true;
@@ -14116,80 +14234,41 @@ if(!FB.apiKey){
     mzRoute();
   }
   /* ===== PYTHON MACƏRA (#macera) =====
-   Şagird Python əmrləri (addim, saga_don, sola_don, qabaqda_divar ...) yazır, robot xəritədə onları icra edir. Kod yalnız brauzerdə işləyir (PY mühərriki).
+   Şagird Python əmrləri (forward, right, left, wall_ahead, at_flag ...) yazır, robot xəritədə onları icra edir. Kod yalnız brauzerdə işləyir (PY mühərriki).
    adv/main        : {on, p1, p6, p12, info, list:[mərhələlər], t}  hamı oxuyur, yalnız admin yazır. Sənəd yoxdursa saytdakı standart 10 mərhələ (ADV_DEF) işləyir.
                      on=false: pullu rejim ləğv, bütün mərhələlər pulsuzdur. p1/p6/p12: 1, 6, 12 aylıq abunənin qiyməti (AZN), 0 olsa paket satılmır.
-   mərhələ         : {id, t, s (hekayə), d (tapşırıq), hint, code (başlanğıc kod), h (xəritə sətirləri), dir (0 yuxarı, 1 sağ, 2 aşağı, 3 sol), par (ideal sətir sayı), ml (ən çox sətir, 0 = limitsiz), need ('for','while','if'), paid, hid}
+   mərhələ         : {id, t, s (hekayə), d (tapşırıq), hint, code (başlanğıc kod), h (xəritə sətirləri), dir (0 yuxarı, 1 sağ, 2 aşağı, 3 sol), par (ideal sətir sayı), ml (ən çox sətir, 0 = limitsiz), need ('for','while','if','var','def'), th (mühit 0-3), vid (qısa video: YouTube kodları siyahısı, boş = yoxdur; mərhələ açılanda təsadüfi biri oynayır, 10 saniyədən sonra keçmək olar), paid, hid}
    xəritə simvolları: . boş, # divar, S robotun yeri, F bayraq, * ulduz
    advp/{uid}      : {uid, d:{mərhələ_id: ulduz sayı (1-3)}, t} şagirdin irəliləyişi (özü yazır, admin oxuyur). Qonaqda yalnız bu brauzerdə (localStorage iboMc) saxlanılır.
    advsub/{uid}    : {uid, un, until (ms, 0 = müddətsiz), pk (ay), a (cəmi AZN), t}  macəra abunəsi, yalnız admin yazır, sahibi oxuyur.
    advreq/{uid}    : {uid, un, pk, t}  şagirdin «Ödəniş etdim» sorğusu; admin təsdiq edəndə advsub yazılır, sorğu silinir.
    Mərhələlərin bağlı olması brauzerdə yoxlanılır (Premium məsələlərdə olduğu kimi), robotun hərəkəti serverdə yoxlanmır. */
   const ADV_DEF=[
-    {id:'s1',t:'İlk addım',paid:false,dir:1,par:3,ml:0,need:[],
-      s:'iboartclub adasına xoş gəldiniz! Robo bu adada yolunu itirib. Ona bayrağa çatmaqda kömək edin. `addim()` əmri robotu bir xana irəli aparır. Əmrləri alt-alta yazın: hər əmr ayrıca sətirdə olmalıdır.',
-      d:'Robotu bayraq xanasına çatdırın.',
-      hint:'Bayraq robotdan 3 xana irəlidədir. addim() əmrini 3 dəfə yazın.',
-      code:'',
-      h:['.....','S..F.','.....']},
-    {id:'s2',t:'Sağa dönmək',paid:false,dir:1,par:7,ml:0,need:[],
-      s:'Bayraq indi başqa istiqamətdədir. `saga_don()` əmri robotu yerində 90° sağa çevirir və xananı dəyişmir. Robot dönəndən sonra `addim()` yeni istiqamətdə irəli gedir.',
-      d:'Robotu irəli aparıb sağa döndərin və bayrağa çatdırın.',
-      hint:'4 addım irəli, sonra saga_don(), sonra 2 addım.',
-      code:'',
-      h:['S....','.....','....F']},
-    {id:'s3',t:'Sola dönmək və dolama yol',paid:false,dir:2,par:9,ml:0,need:[],
-      s:'Yolda divarlar var, robot onlardan keçə bilməz. Divara dəysə, proqram dayanır. `sola_don()` əmri robotu 90° sola çevirir.',
-      d:'Divarlara dəymədən bayrağa çatın.',
-      hint:'Robot aşağı baxır. 2 addım, sola_don(), 3 addım, saga_don(), 2 addım.',
-      code:'',
-      h:['S....','.###.','.....','###.#','...F.']},
-    {id:'s4',t:'Ulduzları toplayın',paid:true,dir:0,par:12,ml:0,need:[],
-      s:'Robot ulduzun olduğu xanaya girəndə onu avtomatik toplayır. Bayraq yalnız bütün ulduzlar toplandıqdan sonra sayılır.',
-      d:'Hər iki ulduzu toplayıb bayrağa çatın.',
-      hint:'Əvvəl yuxarı, sonra sağa, sonra aşağı gedin.',
-      code:'',
-      h:['*...*','.....','.....','S...F']},
-    {id:'s5',t:'Təkrar: for dövrü',paid:true,dir:1,par:2,ml:4,need:['for'],
-      s:'Eyni əmri çox dəfə yazmaq yorucudur. `for i in range(9):` yazsanız, onun altındakı girintili əmrlər 9 dəfə təkrarlanır. Girinti üçün 4 boşluq qoyun.',
-      d:'Ən çox 4 sətir yazın və for dövründən istifadə edin.',
-      hint:'for i in range(9): sətrindən sonra növbəti sətirdə 4 boşluqla addim() yazın.',
-      code:'',
-      h:['..........','S........F','..........']},
-    {id:'s6',t:'Dövrdə bir neçə əmr',paid:true,dir:1,par:5,ml:6,need:['for'],
-      s:'Dövrün içində bir neçə əmr ola bilər, hamısı eyni girintidə yazılır. Pilləkən eyni dörd əmrin təkrarıdır.',
-      d:'Pilləkənlə enib bayrağa çatın. Ən çox 6 sətir yazın.',
-      hint:'Təkrarlanan hissə: addim(), saga_don(), addim(), sola_don(). Onu 4 dəfə təkrarlayın.',
-      code:'',
-      h:['S.###','#..##','##..#','###..','####F']},
-    {id:'s7',t:'while dövrü və divar sensoru',paid:true,dir:1,par:2,ml:3,need:['while'],
-      s:'Bəzən addımların sayı məlum olmur. `while` şərt doğru olduğu müddətdə təkrarlayır. `qabaqda_divar()` robotun qarşısında divar olanda True, əks halda False qaytarır. `not` şərti tərsinə çevirir.',
-      d:'Divara çatana qədər irəli gedin. while istifadə edin, ən çox 3 sətir yazın.',
-      hint:'while not qabaqda_divar(): sətrindən sonra girintili addim() yazın.',
-      code:'',
-      h:['.........','S......F#','.........']},
-    {id:'s8',t:'Şərt: if və else',paid:true,dir:1,par:6,ml:7,need:['while','if'],
-      s:'`if` şərt doğru olanda, `else` isə yalan olanda işləyir. `bayraqda()` robot bayraq xanasında olanda True qaytarır. Robot divara çatanda dönməli, əks halda irəli getməlidir.',
-      d:'while və if ilə robotu bayrağa çatdırın. Ən çox 7 sətir yazın.',
-      hint:'while not bayraqda(): içində: if qabaqda_divar(): saga_don() else: addim().',
-      code:'',
-      h:['S....','####.','F....']},
-    {id:'s9',t:'Dəhliz: sağ və sol sensor',paid:true,dir:1,par:8,ml:10,need:['while','if'],
-      s:'Dəhlizdə dönmə yerləri müxtəlifdir. Robot divara çatanda hansı tərəf açıqdırsa ora dönməlidir. `sagda_divar()` və `solda_divar()` robotun sağında və solunda divar olub-olmadığını bildirir.',
-      d:'Dəhlizi izləyərək bayrağa çatın. Ən çox 10 sətir yazın.',
-      hint:'Divar qarşıdadırsa: sağda divar varsa sola, yoxdursa sağa dönün. Divar yoxdursa addım atın.',
-      code:'',
-      h:['S..#####','##.###.F','##.###.#','##.....#']},
-    {id:'s10',t:'Böyük macəra: iç-içə dövrlər',paid:true,dir:1,par:13,ml:16,need:['for'],
-      s:'Dövrün içində başqa dövr ola bilər. Robot bütün ulduzları toplayaraq xəritəni ilan kimi gəzməlidir.',
-      d:'Bütün ulduzları toplayıb bayrağa çatın. Ən çox 16 sətir yazın.',
-      hint:'Bir sətri keçmək üçün 3 addım, sonra iki dönmə və bir addım. Dönmələrin istiqaməti sətirdən-sətrə dəyişir.',
-      code:'',
-      h:['S***','****','****','F***']}
+    {"id":"s1","t":"İlk addım","th":0,"paid":false,"dir":1,"par":3,"ml":0,"need":[],"s":"iboartclub adasına xoş gəldiniz! Robo bu adada yolunu itirib. Ona bayrağa çatmaqda kömək edin. `forward()` əmri robotu bir xana irəli aparır. Əmrləri alt-alta yazın: hər əmr ayrıca sətirdə olmalıdır.","d":"Robotu bayraq xanasına çatdırın.","hint":"Bayraq robotdan 3 xana irəlidədir. forward() əmrini 3 dəfə yazın. forward(3) də eyni işi görür.","code":"","h":[".....","S..F.","....."]},
+    {"id":"s2","t":"Sağa dönmək","th":0,"paid":false,"dir":1,"par":7,"ml":0,"need":[],"s":"Bayraq indi başqa istiqamətdədir. `right(90)` əmri robotu yerində 90° sağa çevirir və xananı dəyişmir. Mötərizədəki 90 dönmə bucağıdır: `right(180)` robotu geri çevirir, `right(270)` isə sola döndərir. Robot dönəndən sonra `forward()` yeni istiqamətdə irəli gedir.","d":"Robotu irəli aparıb sağa döndərin və bayrağa çatdırın.","hint":"4 addım irəli, sonra right(90), sonra 2 addım.","code":"","h":["S....",".....","....F"]},
+    {"id":"s3","t":"Sola dönmək və dolama yol","th":0,"paid":false,"dir":2,"par":9,"ml":0,"need":[],"s":"Yolda divarlar var, robot onlardan keçə bilməz. Divara dəysə, proqram dayanır. `left(90)` əmri robotu 90° sola çevirir.","d":"Divarlara dəymədən bayrağa çatın.","hint":"Robot aşağı baxır. 2 addım, left(90), 3 addım, right(90), 2 addım.","code":"","h":["S....",".###.",".....","###.#","...F."]},
+    {"id":"s4","t":"Ulduzları toplayın","th":0,"paid":false,"dir":0,"par":12,"ml":0,"need":[],"s":"Robot ulduzun olduğu xanaya girəndə onu avtomatik toplayır. Bayraq yalnız bütün ulduzlar toplandıqdan sonra sayılır.","d":"Hər iki ulduzu toplayıb bayrağa çatın.","hint":"Əvvəl yuxarı, sonra sağa, sonra aşağı gedin.","code":"","h":["*...*",".....",".....","S...F"]},
+    {"id":"s5","t":"Təkrar: for dövrü","th":0,"paid":false,"dir":1,"par":2,"ml":4,"need":["for"],"s":"Eyni əmri çox dəfə yazmaq yorucudur. `for i in range(9):` yazsanız, onun altındakı girintili əmrlər 9 dəfə təkrarlanır. Girinti üçün 4 boşluq qoyun.","d":"Ən çox 4 sətir yazın və for dövründən istifadə edin.","hint":"for i in range(9): sətrindən sonra növbəti sətirdə 4 boşluqla forward() yazın.","code":"","h":["..........","S........F",".........."]},
+    {"id":"s6","t":"Dövrdə bir neçə əmr","th":1,"paid":false,"dir":1,"par":5,"ml":6,"need":["for"],"s":"Dövrün içində bir neçə əmr ola bilər, hamısı eyni girintidə yazılır. Pilləkən eyni dörd əmrin təkrarıdır.","d":"Pilləkənlə enib bayrağa çatın. Ən çox 6 sətir yazın.","hint":"Təkrarlanan hissə: forward(), right(90), forward(), left(90). Onu 4 dəfə təkrarlayın.","code":"","h":["S.###","#..##","##..#","###..","####F"]},
+    {"id":"s7","t":"while dövrü və divar sensoru","th":1,"paid":false,"dir":1,"par":2,"ml":3,"need":["while"],"s":"Bəzən addımların sayı məlum olmur. `while` şərt doğru olduğu müddətdə təkrarlayır. `wall_ahead()` robotun qarşısında divar olanda True, əks halda False qaytarır. `not` şərti tərsinə çevirir.","d":"Divara çatana qədər irəli gedin. while istifadə edin, ən çox 3 sətir yazın.","hint":"while not wall_ahead(): sətrindən sonra girintili forward() yazın.","code":"","h":[".........","S......F#","........."],"vid":["s/Lb6sqo2q3NU"]},
+    {"id":"s8","t":"Şərt: if və else","th":1,"paid":false,"dir":1,"par":6,"ml":7,"need":["while","if"],"s":"`if` şərt doğru olanda, `else` isə yalan olanda işləyir. `at_flag()` robot bayraq xanasında olanda True qaytarır. Robot divara çatanda dönməli, əks halda irəli getməlidir.","d":"while və if ilə robotu bayrağa çatdırın. Ən çox 7 sətir yazın.","hint":"while not at_flag(): içində: if wall_ahead(): right(90) else: forward().","code":"","h":["S....","####.","F...."]},
+    {"id":"s9","t":"Dəhliz: sağ və sol sensor","th":1,"paid":true,"dir":1,"par":8,"ml":10,"need":["while","if"],"s":"Dəhlizdə dönmə yerləri müxtəlifdir. Robot divara çatanda hansı tərəf açıqdırsa ora dönməlidir. `wall_right()` və `wall_left()` robotun sağında və solunda divar olub-olmadığını bildirir.","d":"Dəhlizi izləyərək bayrağa çatın. Ən çox 10 sətir yazın.","hint":"Divar qarşıdadırsa: sağda divar varsa sola, yoxdursa sağa dönün. Divar yoxdursa addım atın.","code":"","h":["S..#####","##.###.F","##.###.#","##.....#"]},
+    {"id":"s10","t":"Böyük macəra: iç-içə dövrlər","th":1,"paid":true,"dir":1,"par":13,"ml":16,"need":["for"],"s":"Dövrün içində başqa dövr ola bilər. Robot bütün ulduzları toplayaraq xəritəni ilan kimi gəzməlidir.","d":"Bütün ulduzları toplayıb bayrağa çatın. Ən çox 16 sətir yazın.","hint":"Bir sətri keçmək üçün 3 addım, sonra iki dönmə və bir addım. Dönmələrin istiqaməti sətirdən-sətrə dəyişir.","code":"","h":["S***","****","****","F***"]},
+    {"id":"s11","t":"Dəyişən","th":2,"paid":true,"dir":1,"par":4,"ml":5,"need":["var"],"s":"Dəyişən ədədi yadda saxlayan qutudur. `n = 4` yazsanız, `n` dəyişəni 4 olur və `forward(n)` robotu 4 xana irəli aparır. Eyni ədədi dəfələrlə yazmaq əvəzinə dəyişəndən istifadə edin.","d":"Dəyişən təyin edin və bayrağa çatın. Ən çox 5 sətir yazın.","hint":"n = 4 yazın, sonra forward(n), right(90), forward(n).","code":"","h":["S....","####.","####.","####.","####F"]},
+    {"id":"s12","t":"Spiral: dəyişəni artırmaq","th":2,"paid":true,"dir":1,"par":7,"ml":9,"need":["for","var"],"s":"Dövrün hər təkrarında dəyişənin qiymətini dəyişmək olar. `n = n + 1` yazsanız, `n` 1 vahid artır. Spiral yolda addımların sayı tədricən artır: 1, 1, 2, 2, 3, 3 ...","d":"Spiralla gedib bayrağa çatın. for dövrü və dəyişən istifadə edin, ən çox 9 sətir yazın.","hint":"n = 1 ilə başlayın. Dövrün içində: forward(n), right(90), forward(n), right(90), n = n + 1. Dövr 4 dəfə təkrarlanır.","code":"","h":["F####",".....","..S..",".....","....."]},
+    {"id":"s13","t":"Sayğac ilə while","th":2,"paid":true,"dir":1,"par":6,"ml":8,"need":["while","var"],"s":"`while` dövrünü sayğacla da idarə etmək olar. `i = 0` yazın, `while i < 6:` şərti ilə təkrarlayın və dövrün içində `i = i + 1` yazın, yoxsa dövr bitməz.","d":"Sayğaclı while dövrü ilə yolu keçib ulduzları toplayın. Ən çox 8 sətir yazın.","hint":"i = 0, while i < 6: forward() və i = i + 1. Sonra left(90) və forward(3).","code":"","h":["######F","######*","######.","S.*..*."]},
+    {"id":"s14","t":"Növbələşən dönmələr","th":2,"paid":true,"dir":1,"par":6,"ml":8,"need":["for","if"],"s":"`%` işarəsi bölmədən qalığı verir. `i % 2 == 0` şərti i cüt olanda doğrudur. Beləliklə dövrün hər təkrarında növbə ilə sağa və sola dönmək olar.","d":"Pilləkən dəhlizi keçib bayrağa çatın. for və if istifadə edin, ən çox 8 sətir yazın.","hint":"for i in range(5): forward(3), sonra if i % 2 == 0: right(90) else: left(90).","code":"","h":["S...######","###.######","###.######","###....###","######.###","######.###","######...F"]},
+    {"id":"s15","t":"Labirint: sağ əl qaydası","th":2,"paid":true,"dir":1,"par":8,"ml":10,"need":["while","if"],"s":"Labirintdən çıxmağın klassik yolu «sağ əl qaydası»dır: həmişə sağ divarı izləyin. Sağ tərəf açıqdırsa ora dönün və irəli gedin. Açıq deyilsə, qarşı açıqdırsa irəli gedin. Hər ikisi bağlıdırsa sola dönün.","d":"Labirintdən keçib bayrağa çatın. Ən çox 10 sətir yazın.","hint":"while not at_flag(): içində if not wall_right(): right(90) və forward(); elif not wall_ahead(): forward(); else: left(90).","code":"","h":["###########","#S#.......#","#.#####.#.#","#...#...#F#","###.#.#####","#.#.#.....#","#.#.#####.#","#.........#","###########"]},
+    {"id":"s16","t":"Funksiya yaratmaq","th":3,"paid":true,"dir":1,"par":8,"ml":9,"need":["def"],"s":"Funksiya təkrarlanan əmrlərə ad verir. `def pillekan():` yazıb altında (4 boşluqla) əmrləri yazın. Sonra `pillekan()` yazanda həmin əmrlər icra olunur.","d":"Funksiya yazın və 3 dəfə çağırın. Ən çox 9 sətir yazın.","hint":"def pillekan(): içində: forward(2), right(90), forward(2), left(90). Sonra pillekan() sətrini 3 dəfə yazın.","code":"","h":["S..####","##.####","##...##","####.##","####...","######.","######F"]},
+    {"id":"s17","t":"Parametrli funksiya","th":3,"paid":true,"dir":1,"par":10,"ml":10,"need":["def"],"s":"Funksiya qiymət qəbul edə bilər: `def yol(n):` yazsanız, `yol(4)` çağırışında n 4 olur. Beləliklə eyni funksiya müxtəlif uzunluqlu yollar üçün işləyir.","d":"İçəri sarılan spiral yolu funksiya ilə keçin. Ən çox 10 sətir yazın.","hint":"def yol(n): içində forward(n) və right(90). Çağırışlar: yol(4), yol(4), yol(3), yol(3), yol(2), yol(2), yol(1).","code":"","h":["S....","#....","#.#..","#.F..","#...."]},
+    {"id":"s18","t":"Böyük otaq","th":3,"paid":true,"dir":1,"par":10,"ml":14,"need":["for"],"s":"Otaq böyükdür, ulduzlar hər yerdədir. Robot otağı ilan kimi gəzməli, hər sətri keçməlidir. İç-içə dövr və şərtlə qısa kod yazmaq olar.","d":"Bütün ulduzları toplayıb bayrağa çatın. for istifadə edin, ən çox 14 sətir yazın.","hint":"Bir cüt sətir üçün: 6 addım, sağa dönmə, 1 addım, sağa dönmə, 6 addım, sola dönmə, 1 addım, sola dönmə. Bunu 2 dəfə təkrarlayın, sonra son sətri keçin.","code":"","h":["S******","*******","*******","*******","******F"]},
+    {"id":"s19","t":"Otağın kənarı","th":3,"paid":true,"dir":1,"par":7,"ml":10,"need":["def","while"],"s":"Funksiya və while birlikdə güclüdür. Robot divara çatana qədər irəli gedib dönən funksiya yazın. Otağın kənarındakı ulduzları toplayın.","d":"Ulduzları toplayıb bayrağa çatın. def və while istifadə edin, ən çox 10 sətir yazın.","hint":"def kenar(): içində while not wall_ahead(): forward() və right(90). Sonra for ilə 3 dəfə çağırın, axırda forward(2).","code":"","h":["S*****","F####*","*####*","******"]},
+    {"id":"s20","t":"Final: ulduzlu labirint","th":3,"paid":true,"dir":1,"par":8,"ml":10,"need":["while","if"],"s":"Son mərhələyə çatdınız! Labirint daha böyükdür və ulduzlar hər yerə səpilib. Sağ əl qaydası bütün yolları gəzir və bütün ulduzları toplayır. Bayraq ən sonda tapılır.","d":"Bütün ulduzları toplayıb bayrağa çatın. Ən çox 10 sətir yazın.","hint":"15-ci mərhələdəki sağ əl qaydası burada da işləyir.","code":"","h":["###############","#S#F........#.#","#.###.#####.#*#","#.#*..#.....#.#","#.#.###*#####.#","#*#...#.......#","#.###.#######.#","#.....#.#*...*#","#######.#.#####","#*.....*...**.#","###############"]}
   ];
   const MC={uid:'',ok:false,lt:0,doc:null,src:'def',list:[],cfg:{on:true,p1:5,p6:12,p12:20,info:''},prog:{},sub:null,rq:null,cur:null,run:null,last:null,m:1,ed:null,adm:false,subs:null,reqs:null,spd:'350',ang:0,me:null,busy:false};
   const MC_PK=[{m:1,k:'p1',n:'1 aylıq'},{m:6,k:'p6',n:'6 aylıq'},{m:12,k:'p12',n:'İllik (12 ay)'}];
-  const MC_KW={for:'for dövrü',while:'while dövrü',if:'if şərti'};
+  const MC_KW={for:'for dövrü',while:'while dövrü',if:'if şərti',var:'dəyişən (məsələn n = 4)',def:'funksiya (def ilə)'};
+  const MC_ZN=['Çəmənlik','Meşə','Səhra','Buzlaq'];
   const mcQ=()=>new URLSearchParams(location.hash.split('?')[1]||'');
   const mcMsg=(t,ok)=>{const e=$('mc-msg');if(e){e.textContent=t||'';e.className=ok?'ok':'err'}};
   const mcDk=id=>'iboMcC_'+(MZ.u?MZ.u.uid:'g')+'_'+id;
@@ -14279,13 +14358,25 @@ if(!FB.apiKey){
     h+='<div class="mc-top"><div class="mc-stat">Keçilən mərhələ: <b>'+n+'/'+vis.length+'</b></div><div class="mc-stat">Ulduz: <b>'+tot+'/'+vis.length*3+'</b> <span class="mc-stars"><i class="on">★</i></span></div></div>';
     if(!MZ.u)h+='<p class="muted">Nəticələriniz bu brauzerdə saxlanılır. Hesabınıza daxil olsanız, irəliləyişiniz hər cihazda görünər.</p>';
     if(!vis.length)h+='<p class="muted">Hələ mərhələ əlavə olunmayıb.</p>';
-    h+='<div class="mc-path">'+vis.map((s,i)=>{
+    let zi=-1,zs='';
+    const cards=vis.map((s,i)=>{
       const g=mcGate(i,vis,done),dn=done[s.id]|0,pd=MC.cfg.on!==false&&s.paid;
       const bd=pd?'<span class="bd mc-bd2">Premium</span>':'<span class="bd mc-fr">Pulsuz</span>';
       const ic=g==='prem'?'<span class="mc-lk" aria-hidden="true">🔒</span>':'';
       const inner='<div class="mc-no">'+(i+1)+'</div><div class="mc-cb"><h3>'+mzE(s.t)+(MZ.adm&&s.hid?' <small class="muted">(gizli)</small>':'')+'</h3><div class="mc-meta">'+bd+(dn?mcStarsHtml(dn):'')+'</div>'+(g==='seq'?'<small class="muted">Əvvəlki mərhələni keçin</small>':g==='prem'?'<small class="muted">Premium ilə açılır</small>':'')+'</div>'+ic;
-      return g==='seq'?'<div class="card mc-st off">'+inner+'</div>':'<a class="card mc-st'+(dn?' dn':'')+(g==='prem'?' pr':'')+'" href="#macera?s='+ea(s.id)+'">'+inner+'</a>';
-    }).join('')+'</div>';
+      const card=g==='seq'?'<div class="card mc-st off">'+inner+'</div>':'<a class="card mc-st'+(dn?' dn':'')+(g==='prem'?' pr':'')+'" href="#macera?s='+ea(s.id)+'">'+inner+'</a>';
+      return {th:(s.th|0)%4,card};
+    });
+    cards.forEach(c=>{
+      if(c.th!==zi){
+        if(zi>=0)zs+='</div>';
+        zi=c.th;
+        zs+='<h4 class="mc-zn mc-z'+zi+'">'+MC_ZN[zi]+'</h4><div class="mc-path">';
+      }
+      zs+=c.card;
+    });
+    if(zi>=0)zs+='</div>';
+    h+=zs;
     const anyP=MC.cfg.on!==false&&vis.some(s=>s.paid);
     if(anyP&&!mcHasPrem())h+='<details class="mc-pmd"'+(MC.rq?' open':'')+'><summary>Premium mərhələləri necə açılır?</summary>'+mcBuyHtml()+'</details>';
     else if(anyP&&!MZ.adm&&MC.sub)h+='<p class="ok">Premium abunəniz aktivdir'+(MC.sub.until?' (bitmə tarixi '+mzE(mcDate(MC.sub.until))+')':' (müddətsiz)')+'.</p>';
@@ -14294,9 +14385,72 @@ if(!FB.apiKey){
   }
   const mcDate=ms=>{try{return new Date(ms).toLocaleDateString('az-AZ',{day:'2-digit',month:'2-digit',year:'numeric'})}catch(e){return String(new Date(ms).toDateString())}};
   function mcRefHtml(closed){
-    return '<details class="mc-ref"'+(closed?'':' open')+'><summary>Əmrlərin siyahısı</summary><ul class="mc-cmds"><li><code>addim()</code> robotu 1 xana irəli aparır. <code>addim(3)</code> 3 xana irəli aparır.</li><li><code>saga_don()</code> robotu yerində 90° sağa çevirir.</li><li><code>sola_don()</code> robotu yerində 90° sola çevirir.</li><li><code>qabaqda_divar()</code>, <code>sagda_divar()</code>, <code>solda_divar()</code> həmin tərəfdə divar (və ya xəritənin kənarı) varsa True, yoxdursa False qaytarır.</li><li><code>bayraqda()</code> robot bayraq xanasındadırsa True qaytarır.</li><li>Ulduzlu xanaya girəndə robot ulduzu avtomatik toplayır. Divara dəysə proqram dayanır.</li><li>Python: <code>for</code>, <code>while</code>, <code>if</code>, <code>else</code>, <code>range</code>, <code>not</code>, <code>and</code>, <code>or</code>, dəyişənlər və <code>print</code> işləyir.</li></ul></details>';
+    return '<details class="mc-ref"'+(closed?'':' open')+'><summary>Əmrlərin siyahısı</summary><ul class="mc-cmds"><li><code>forward()</code> robotu 1 xana irəli aparır. <code>forward(3)</code> 3 xana irəli aparır.</li><li><code>right(90)</code> robotu yerində 90° sağa çevirir. <code>right(180)</code> robotu geri çevirir.</li><li><code>left(90)</code> robotu yerində 90° sola çevirir.</li><li><code>wall_ahead()</code>, <code>wall_right()</code>, <code>wall_left()</code> robotun qarşısında, sağında, solunda divar (və ya xəritənin kənarı) varsa True, yoxdursa False qaytarır.</li><li><code>at_flag()</code> robot bayraq xanasındadırsa True qaytarır.</li><li>Ulduzlu xanaya girəndə robot ulduzu avtomatik toplayır. Divara dəysə proqram dayanır.</li><li>Python: <code>for</code>, <code>while</code>, <code>if</code>, <code>else</code>, <code>range</code>, <code>not</code>, <code>and</code>, <code>or</code>, dəyişənlər (<code>n = 4</code>), <code>%</code>, <code>def</code> ilə funksiyalar və <code>print</code> işləyir.</li></ul></details>';
   }
 
+
+  const mcYid=t=>{
+    t=String(t||'').trim().replace(/^s\//,'');
+    if(/^[\w-]{11}$/.test(t))return t;
+    const m=t.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/);
+    return m?m[1]:'';
+  };
+  const mcYv=t=>{
+    t=String(t||'').trim();
+    const id=mcYid(t);
+    return id?(/^s\//.test(t)||/\/shorts\//.test(t)?'s/':'')+id:'';
+  };
+  const mcYu=v=>/^s\//.test(v)?'https://www.youtube.com/shorts/'+v.slice(2):'https://youtu.be/'+v;
+  function ibVidOff(done){
+    const d=$('mc-vd'),V=MC.vd;
+    MC.vd=null;
+    if(V){
+      clearInterval(V.tm);
+      removeEventListener('message',V.mh);removeEventListener('keydown',V.kh);removeEventListener('hashchange',V.hh);
+      if(done&&V.key){try{sessionStorage.setItem(V.key,'1')}catch(e){}}
+    }
+    if(d)d.remove();
+    document.body.classList.remove('mc-vo');
+    if(done&&V&&V.done)V.done();
+  }
+  function ibVideo(o){
+    const ids=(o.ids||[]).map(mcYv).filter(Boolean);
+    let skip=!ids.length||!!$('mc-vd');
+    if(!skip&&o.key){try{skip=!!sessionStorage.getItem(o.key)}catch(e){}}
+    if(skip){if(o.done)o.done();return false}
+    const raw=ids[Math.floor(Math.random()*ids.length)],pt=/^s\//.test(raw),id=raw.replace(/^s\//,'');
+    const src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1&modestbranding=1&enablejsapi=1';
+    const w=document.createElement('div');
+    w.id='mc-vd';w.className='mc-vd';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Qısa video');
+    const sec=Math.max(0,o.skip|0);
+    w.innerHTML='<div class="mc-vb'+(pt?' pt':'')+'"><div class="mc-vh"><b>'+mzE(o.title||'Qısa video')+'</b><button type="button" class="submit-btn mc-vs" id="mc-vs" disabled>Keç</button></div><div class="mc-vf'+(pt?' pt':'')+'"><iframe id="mc-vfr" title="Qısa video" src="'+ea(src)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="mc-vn" id="mc-vn">Video bitəndə özü bağlanır. «Keç» düyməsi '+sec+' saniyədən sonra aktiv olur.</p></div>';
+    document.body.appendChild(w);
+    document.body.classList.add('mc-vo');
+    const btn=$('mc-vs'),fr=$('mc-vfr'),vn=$('mc-vn');
+    let n=o.adm?0:sec;
+    const V=MC.vd={key:o.key||'',done:o.done||null,tm:0};
+    const paint=()=>{
+      if(n>0){btn.disabled=true;btn.textContent='Keç ('+n+')'}
+      else{btn.disabled=false;btn.textContent='Keç ▸';if(V.tm){clearInterval(V.tm);V.tm=0}}
+    };
+    V.mh=e=>{
+      if(!/youtube/.test(e.origin||''))return;
+      let d=e.data;
+      try{if(typeof d==='string')d=JSON.parse(d)}catch(x){return}
+      if(!d)return;
+      if(d.event==='onStateChange'&&d.info===0)ibVidOff(true);
+      else if(d.event==='onError'){n=0;paint();vn.textContent='Video bu cihazda açılmadı. «Keç» düyməsi ilə davam edin.'}
+    };
+    V.kh=e=>{if(e.key==='Escape'&&!btn.disabled)ibVidOff(true)};
+    V.hh=()=>ibVidOff(false);
+    addEventListener('message',V.mh);addEventListener('keydown',V.kh);addEventListener('hashchange',V.hh);
+    fr.addEventListener('load',()=>{try{fr.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*')}catch(x){}});
+    btn.addEventListener('click',()=>{if(!btn.disabled)ibVidOff(true)});
+    paint();
+    if(n>0)V.tm=setInterval(()=>{n--;paint()},1000);
+    return true;
+  }
+  const mcVideo=s=>ibVideo({ids:s.vid,skip:10,adm:MZ.adm,key:'iboMcV_'+s.id,title:'Qısa animasiya'});
   function mcDrawStage(id){
     const vis=mcVis(),i=vis.findIndex(s=>s.id===id);
     if(i<0){MC.cur=null;mcDrawList();mcMsg('Mərhələ tapılmadı.');return}
@@ -14333,36 +14487,62 @@ if(!FB.apiKey){
       if(window.pyEdKey&&pyEdKey(e,ta,(nv,a,b)=>mzPut(ta,nv,a,b)))return;
     });
     $('mc-spd').addEventListener('change',e=>{MC.spd=e.target.value});
+    mcVideo(s);
   }
 
   const MC_SVG={
-    flag:'<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="11" y="5" width="3" height="31" rx="1" fill="#5b6475"/><path d="M14 6h20l-5 7 5 7H14z" fill="#d93025"/></svg>',
-    star:'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4l4.9 10.4 11.3 1.4-8.3 7.8 2.1 11.2L20 29.2 10 34.8l2.1-11.2-8.3-7.8 11.3-1.4z" fill="#ffb800" stroke="#c98a00" stroke-width="1.5" stroke-linejoin="round"/></svg>',
-    bot:'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l7 9H13z" fill="#ffb800"/><rect x="8" y="10" width="24" height="26" rx="7" fill="#1b3a7a" stroke="#0d2250" stroke-width="2"/><circle cx="15" cy="21" r="3.6" fill="#ffb800"/><circle cx="25" cy="21" r="3.6" fill="#ffb800"/><rect x="14" y="29" width="12" height="3" rx="1.5" fill="#9db4e8"/></svg>'
+    flag:'<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="4" width="3.2" height="33" rx="1.2" fill="#5b6475"/><g class="mc-fl"><path d="M12 5.5h21l-5.5 7.5 5.5 7.5H12z" fill="#d93025" stroke="#a31d16" stroke-width="1" stroke-linejoin="round"/></g><circle cx="10.6" cy="4" r="2.4" fill="#ffb800"/></svg>',
+    star:'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3.5l5.2 11 12 1.5-8.8 8.3 2.3 11.9L20 30.2l-10.7 6 2.3-11.9L2.8 16l12-1.5z" fill="#ffc107" stroke="#c98a00" stroke-width="1.6" stroke-linejoin="round"/><path d="M20 8l3.4 7.2-2.5.6z" fill="#fff6c9"/></svg>',
+    bot:'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 .8l9.2 9.4H10.8z" fill="#ffb800" stroke="#c98a00" stroke-width="1.2" stroke-linejoin="round"/><rect x="3.5" y="9" width="33" height="28" rx="9" fill="#1b3a7a" stroke="#0d2250" stroke-width="2"/><rect x="8" y="14" width="24" height="14" rx="6" fill="#0d2250"/><circle cx="14.5" cy="21" r="4.4" fill="#ffd34d"/><circle cx="25.5" cy="21" r="4.4" fill="#ffd34d"/><circle cx="15.6" cy="20.2" r="1.5" fill="#1b3a7a"/><circle cx="26.6" cy="20.2" r="1.5" fill="#1b3a7a"/><rect x="13" y="31" width="14" height="3" rx="1.5" fill="#9db4e8"/><rect x="8" y="37" width="9" height="2.5" rx="1.2" fill="#0d2250"/><rect x="23" y="37" width="9" height="2.5" rx="1.2" fill="#0d2250"/></svg>'
   };
+  const MC_WALL=[
+    '<svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="35" rx="12" ry="3.2" fill="rgba(0,0,0,.2)"/><rect x="17.5" y="21" width="5" height="14" rx="2" fill="#8b5a2b"/><circle cx="20" cy="15" r="12" fill="#2e9d62"/><circle cx="13.5" cy="18" r="7.5" fill="#3bb872"/><circle cx="27" cy="17" r="7.5" fill="#268553"/><circle cx="17" cy="11" r="3" fill="#6fd49b" opacity=".7"/></svg>',
+    '<svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="36" rx="11" ry="3" fill="rgba(0,0,0,.22)"/><rect x="18" y="29" width="4" height="7" fill="#6b4423"/><path d="M20 2l9 13h-5l8 11H8l8-11h-5z" fill="#1f7a48"/><path d="M20 2l5 7h-10z" fill="#3aa56a"/><path d="M20 15l7 9H13z" fill="#176338" opacity=".35"/></svg>',
+    '<svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="36" rx="12" ry="3" fill="rgba(0,0,0,.2)"/><rect x="15.5" y="6" width="9" height="30" rx="4.5" fill="#4aa564"/><rect x="6.5" y="15" width="5" height="12" rx="2.5" fill="#4aa564"/><rect x="6.5" y="23" width="12" height="4.5" rx="2.2" fill="#4aa564"/><rect x="28.5" y="11" width="5" height="12" rx="2.5" fill="#4aa564"/><rect x="21.5" y="19" width="12" height="4.5" rx="2.2" fill="#4aa564"/><rect x="18.8" y="8" width="1.6" height="26" rx=".8" fill="#6ec788" opacity=".8"/></svg>',
+    '<svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="36" rx="12" ry="3" fill="rgba(0,50,100,.22)"/><path d="M20 2l10 14-10 20-10-20z" fill="#bfe8ff" stroke="#5aa9dd" stroke-width="1.4" stroke-linejoin="round"/><path d="M20 2l-10 14h20z" fill="#eaf8ff"/><path d="M20 16v20l10-20z" fill="#8fd0f5"/></svg>'
+  ];
+  const MC_DECO=[
+    '<svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="34" rx="10" ry="3" fill="rgba(0,0,0,.15)"/><path d="M5 33l5-9h20l5 9z" fill="#8b5a2b"/><rect x="19" y="6" width="2" height="19" fill="#5b4326"/><path d="M21 7l10 15H21z" fill="#fff"/><path d="M19 10L10 22h9z" fill="#ffe28a"/></svg>',
+    '<svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="31" rx="13" ry="4" fill="rgba(0,0,0,.14)"/><path d="M7 30c0-9 5-15 13-15s13 6 13 15z" fill="#9aa3b5"/><path d="M13 22c2-4 5-6 8-6" stroke="#c5ccd9" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>',
+    '<svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="33" rx="11" ry="3" fill="rgba(0,0,0,.14)"/><path d="M8 30c-2-10 4-18 12-18s14 8 12 18z" fill="#ffb3a7"/><path d="M13 29c-1-7 2-13 7-13M20 29V14M27 29c1-7-2-13-7-13" stroke="#e8857a" stroke-width="1.6" fill="none"/></svg>'
+  ];
+  function mcHash(str){let h=0;for(let i=0;i<str.length;i++)h=(h*31+str.charCodeAt(i))|0;return Math.abs(h)}
   function mcGrid(s){
-    const rows=s.h,H=rows.length,W=rows[0].length;
+    const rows=s.h,H=rows.length,W=rows[0].length,th=(s.th|0)%4;
     let x0=0,y0=0;
     const cells=[];
     for(let y=0;y<H;y++)for(let x=0;x<W;x++){
       const c=rows[y][x];
       if(c==='S'){x0=x;y0=y}
-      cells.push('<div class="mc-cell'+(c==='#'?' w':'')+((x+y)%2?' o':'')+'" style="--x:'+x+';--y:'+y+'">'+(c==='F'?'<span class="mc-ic">'+MC_SVG.flag+'</span>':'')+(c==='*'?'<span class="mc-ic mc-s" data-s="'+x+','+y+'">'+MC_SVG.star+'</span>':'')+'</div>');
+      cells.push('<div class="mc-cell'+(c==='#'?' w':'')+(c==='F'?' g':'')+(c==='S'?' sp':'')+((x+y)%2?' o':'')+'" style="--x:'+x+';--y:'+y+'">'+(c==='#'?'<span class="mc-ic mc-wl">'+MC_WALL[th]+'</span>':'')+(c==='F'?'<span class="mc-ic mc-fg">'+MC_SVG.flag+'</span>':'')+(c==='*'?'<span class="mc-ic mc-s" data-s="'+x+','+y+'" style="--dl:'+((x*7+y*3)%10)/10+'s">'+MC_SVG.star+'</span>':'')+'</div>');
     }
-    return {W,H,x0,y0,html:cells.join('')};
+    return {W,H,x0,y0,th,html:cells.join('')};
+  }
+  function mcDeco(s,W,H){
+    const hs=mcHash(s.id||'x'),out=[];
+    const n=Math.max(4,Math.round((W+H)*.9));
+    for(let k=0;k<n;k++){
+      const side=k%4,t=((hs>>(k%7))+k*53)%100/100;
+      let x,y;
+      if(side===0){x=t*(W+.7);y=0}
+      else if(side===1){x=t*(W+.7);y=H+.7}
+      else if(side===2){x=0;y=t*(H+.7)}
+      else{x=W+.7;y=t*(H+.7)}
+      out.push('<i class="mc-dc" style="left:calc(var(--c)*'+x.toFixed(2)+');top:calc(var(--c)*'+y.toFixed(2)+')">'+MC_DECO[(hs+k)%MC_DECO.length]+'</i>');
+    }
+    return out.join('');
   }
   function mcBoard(){
     const s=MC.cur,g=mcGrid(s);
-    MC.ang=(s.dir|0)*90;
-    $('mc-bd').innerHTML='<div class="mc-board" id="mc-board" style="--w:'+g.W+';--h:'+g.H+'">'+g.html+'<div class="mc-me" id="mc-me" style="--x:'+g.x0+';--y:'+g.y0+';--d:.3s"><div class="mc-rb" style="--a:'+MC.ang+'deg">'+MC_SVG.bot+'</div></div></div>';
+    MC.ang=(s.dir|0)*90;MC.px=g.x0;MC.py=g.y0;
+    $('mc-bd').innerHTML='<div class="mc-board mc-th'+g.th+'" id="mc-board" style="--w:'+g.W+';--h:'+g.H+'">'+mcDeco(s,g.W,g.H)+'<div class="mc-land" id="mc-land">'+g.html+'<div class="mc-me" id="mc-me" style="--x:'+g.x0+';--y:'+g.y0+';--d:.3s"><i class="mc-sh"></i><div class="mc-hp"><div class="mc-bob"><div class="mc-rb" style="--a:'+MC.ang+'deg">'+MC_SVG.bot+'</div></div></div></div></div></div><div class="mc-cap">iboartclub adası · '+MC_ZN[g.th]+' · '+((MC.idx|0)+1)+'-ci mərhələ</div>';
     MC.me=$('mc-me');
-    $('mc-bd').insertAdjacentHTML('beforeend','<div class="mc-cap">iboartclub adası · '+((MC.idx|0)+1)+'-ci mərhələ</div>');
     mcFit();
   }
   function mcFit(){
     const b=$('mc-board'),w=$('mc-bd');
     if(!b||!w)return;
-    const W=+b.style.getPropertyValue('--w'),avail=Math.max(120,w.clientWidth-6),c=Math.max(26,Math.min(58,Math.floor(avail/W)));
+    const W=+b.style.getPropertyValue('--w'),avail=Math.max(120,w.clientWidth-6),c=Math.max(20,Math.min(64,Math.floor(avail/(W+1.4))));
     b.style.setProperty('--c',c+'px');
   }
   addEventListener('resize',()=>{if(here()==='macera')mcFit()});
@@ -14384,14 +14564,21 @@ if(!FB.apiKey){
     const act=()=>{if(++n>800)stop('Robot çox əmr icra etdi. Dövrün dayanma şərtini yoxlayın.')};
     const cnt=a=>{
       if(!a.length)return 1;
-      if(typeof a[0]!=='bigint')throw new PY.PyErr('TypeError','addim() üçün tam ədəd yazın, məsələn addim(3)');
+      if(typeof a[0]!=='bigint')throw new PY.PyErr('TypeError','forward() üçün tam ədəd yazın, məsələn forward(3)');
       const k=Number(a[0]);
-      if(k<0||k>200)throw new PY.PyErr('ValueError','addim() üçün 0-dan 200-ə qədər ədəd yazın');
+      if(k<0||k>200)throw new PY.PyErr('ValueError','forward() üçün 0-dan 200-ə qədər ədəd yazın');
       return k;
+    };
+    const ang=(a,nm)=>{
+      if(!a.length)return 1;
+      if(typeof a[0]!=='bigint')throw new PY.PyErr('TypeError',nm+'() üçün bucaq yazın, məsələn '+nm+'(90)');
+      const v=Number(a[0]);
+      if(v%90!==0||v<-360||v>360)throw new PY.PyErr('ValueError',nm+'() yalnız 90, 180, 270 kimi bucaqları qəbul edir');
+      return (((v/90)%4)+4)%4;
     };
     const G=Object.create(null);
     G.input=function(){stop('input() bu mərhələdə işləmir: robotun əmrlərini yazın.')};
-    G.addim=function(a){
+    G.forward=function(a){
       const k=cnt(a);
       for(let i=0;i<k;i++){
         act();
@@ -14403,19 +14590,34 @@ if(!FB.apiKey){
       }
       return null;
     };
-    G.saga_don=function(){act();dir=(dir+1)%4;ev.push({t:'t',v:1});return null};
-    G.sola_don=function(){act();dir=(dir+3)%4;ev.push({t:'t',v:-1});return null};
-    G.qabaqda_divar=function(){return wall(x+DX[dir],y+DY[dir])};
-    G.sagda_divar=function(){const d=(dir+1)%4;return wall(x+DX[d],y+DY[d])};
-    G.solda_divar=function(){const d=(dir+3)%4;return wall(x+DX[d],y+DY[d])};
-    G.bayraqda=function(){return x===fx&&y===fy};
+    const turn=(k,sg)=>{
+      act();
+      if(!k)return null;
+      dir=(dir+(sg>0?k:4-k))%4;
+      ev.push({t:'t',v:(sg>0?1:-1)*(k===3?-1:k)});
+      return null;
+    };
+    G.right=function(a){return turn(ang(a,'right'),1)};
+    G.left=function(a){return turn(ang(a,'left'),-1)};
+    G.wall_ahead=function(){return wall(x+DX[dir],y+DY[dir])};
+    G.wall_right=function(){const d=(dir+1)%4;return wall(x+DX[d],y+DY[d])};
+    G.wall_left=function(){const d=(dir+3)%4;return wall(x+DX[d],y+DY[d])};
+    G.at_flag=function(){return x===fx&&y===fy};
+    G.addim=G.forward;
+    G.saga_don=function(){return turn(1,1)};
+    G.sola_don=function(){return turn(1,-1)};
+    G.qabaqda_divar=G.wall_ahead;
+    G.sagda_divar=G.wall_right;
+    G.solda_divar=G.wall_left;
+    G.bayraqda=G.at_flag;
     const res=PY.run(code,{maxSteps:400000,globals:G});
     return {ev,res,at:x===fx&&y===fy,got,ns};
   }
   function mcCheck(s,code,r){
     const st=mcStrip(code),ln=mcLines(code);
     for(const k of (s.need||[])){
-      if(!new RegExp('\\b'+k+'\\b').test(st))return 'Bu mərhələdə '+MC_KW[k]+' istifadə etməlisiniz.';
+      const has=k==='var'?/(^|\n)[ \t]*[A-Za-z_]\w*[ \t]*=(?!=)/.test(st):new RegExp('\\b'+k+'\\b').test(st);
+      if(!has)return 'Bu mərhələdə '+(MC_KW[k]||k)+' istifadə etməlisiniz.';
     }
     if(s.ml&&ln>s.ml)return 'Kod çox uzundur: ən çox '+s.ml+' sətir yazın (sizin kodda '+ln+' sətir var).';
     return '';
@@ -14442,10 +14644,36 @@ if(!FB.apiKey){
     const me=MC.me;
     if(!me)return;
     me.style.setProperty('--d',(d*.9)+'ms');
-    if(e.t==='m'){me.style.setProperty('--x',e.x);me.style.setProperty('--y',e.y)}
-    else if(e.t==='t'){MC.ang+=e.v*90;me.firstChild.style.setProperty('--a',MC.ang+'deg')}
+    if(e.t==='m'){
+      const land=$('mc-land');
+      if(land&&d){const tr=document.createElement('i');tr.className='mc-tr';tr.style.cssText='--x:'+MC.px+';--y:'+MC.py;tr.addEventListener('animationend',()=>tr.remove());land.insertBefore(tr,me)}
+      MC.px=e.x;MC.py=e.y;
+      me.style.setProperty('--x',e.x);me.style.setProperty('--y',e.y);
+      if(d){me.classList.remove('hop');void me.offsetWidth;me.classList.add('hop')}
+    }
+    else if(e.t==='t'){MC.ang+=e.v*90;me.querySelector('.mc-rb').style.setProperty('--a',MC.ang+'deg')}
     else if(e.t==='s'){const el=document.querySelector('#mc-board [data-s="'+e.x+','+e.y+'"]');if(el)el.classList.add('got')}
-    else if(e.t==='b'){me.classList.add('bump');setTimeout(()=>me.classList.remove('bump'),400)}
+    else if(e.t==='b'){
+      me.classList.add('bump');
+      const bb=document.createElement('i');bb.className='mc-bub';bb.textContent='!';me.appendChild(bb);
+      setTimeout(()=>{me.classList.remove('bump');if(bb.parentNode)bb.parentNode.removeChild(bb)},800);
+    }
+  }
+  function mcWin(){
+    const me=MC.me,b=$('mc-board');
+    if(!me||!b)return;
+    me.classList.add('win');
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    const cols=['#ffc107','#d93025','#2e9d62','#1b8bd9','#ff7043','#8e44ad'],fr=document.createDocumentFragment();
+    const lx=MC.px,ly=MC.py;
+    for(let i=0;i<34;i++){
+      const e=document.createElement('i'),a=Math.random()*Math.PI*2,r=40+Math.random()*90;
+      e.className='mc-cf';
+      e.style.cssText='left:calc(var(--c)*'+(lx+.7+.5).toFixed(2)+');top:calc(var(--c)*'+(ly+.7+.5).toFixed(2)+');--dx:'+Math.round(Math.cos(a)*r)+'px;--dy:'+Math.round(Math.sin(a)*r-30)+'px;--rt:'+Math.round(Math.random()*540-270)+'deg;background:'+cols[i%cols.length]+';animation-delay:'+(Math.random()*.15).toFixed(2)+'s';
+      fr.appendChild(e);
+    }
+    b.appendChild(fr);
+    setTimeout(()=>{b.querySelectorAll('.mc-cf').forEach(x=>x.remove());me.classList.remove('win')},1900);
   }
   function mcShow(t,ok,extra){
     const r=$('mc-res');
@@ -14493,6 +14721,7 @@ if(!FB.apiKey){
         ex+='<div class="mc-nav2">'+(g==='prem'?'<a class="submit-btn" href="#macera?s='+ea(nx.id)+'">Növbəti mərhələ (Premium) →</a>':'<a class="submit-btn" href="#macera?s='+ea(nx.id)+'">Növbəti mərhələ →</a>')+'</div>';
       }else ex+='<p>Bütün mərhələləri keçdiniz. Təbrik edirik!</p>';
       mcShow('Robot bayrağa çatdı'+(r.ns?' və bütün ulduzları topladı':'')+'.',true,ex);
+      mcWin();
       mcSaveProg(s.id,st);
     };
     const d=+MC.spd;
@@ -14559,7 +14788,7 @@ if(!FB.apiKey){
     h+='<label>Abunə haqqında məlumat (şagirdə görünür)<textarea id="mc-info" class="mz-small" maxlength="500">'+mzE(c.info||'')+'</textarea></label>';
     h+='<div class="yq-act"><button class="submit-btn" type="button" data-a="mccfg">Yadda saxla</button></div></div>';
     h+='<div class="card mc-ac"><h4>Mərhələlər</h4>'+(MC.src==='def'?'<p class="muted">Hələ bazaya yazılmayıb: sayt standart 10 mərhələni göstərir. İstənilən dəyişiklik edəndə siyahı bazaya yazılacaq.</p>':'');
-    h+='<div class="mc-al">'+vis.map((s,i)=>'<div class="mz-ar"><span class="mz-an">'+(i+1)+'. '+mzE(s.t)+(s.hid?' <small class="muted">(gizli)</small>':'')+'</span><span class="mc-aa"><button class="st-btn mc-tg'+(s.paid?' on':'')+'" type="button" data-a="mcpd" data-i="'+i+'">'+(s.paid?'Premium':'Pulsuz')+'</button><button class="st-btn" type="button" data-a="mcup" data-i="'+i+'"'+(i?'':' disabled')+' aria-label="Yuxarı">↑</button><button class="st-btn" type="button" data-a="mcdn" data-i="'+i+'"'+(i<vis.length-1?'':' disabled')+' aria-label="Aşağı">↓</button><button class="st-btn" type="button" data-a="mced" data-i="'+i+'">Redaktə</button><a class="st-btn" href="#macera?s='+ea(s.id)+'">Aç</a><button class="st-btn" type="button" data-a="mcdl" data-i="'+i+'">Sil</button></span></div>').join('')+'</div>';
+    h+='<div class="mc-al">'+vis.map((s,i)=>'<div class="mz-ar"><span class="mz-an">'+(i+1)+'. '+mzE(s.t)+(s.hid?' <small class="muted">(gizli)</small>':'')+(s.vid&&s.vid.length?' <small class="muted">(video: '+s.vid.length+')</small>':'')+'</span><span class="mc-aa"><button class="st-btn mc-tg'+(s.paid?' on':'')+'" type="button" data-a="mcpd" data-i="'+i+'">'+(s.paid?'Premium':'Pulsuz')+'</button><button class="st-btn" type="button" data-a="mcup" data-i="'+i+'"'+(i?'':' disabled')+' aria-label="Yuxarı">↑</button><button class="st-btn" type="button" data-a="mcdn" data-i="'+i+'"'+(i<vis.length-1?'':' disabled')+' aria-label="Aşağı">↓</button><button class="st-btn" type="button" data-a="mced" data-i="'+i+'">Redaktə</button><a class="st-btn" href="#macera?s='+ea(s.id)+'">Aç</a><button class="st-btn" type="button" data-a="mcdl" data-i="'+i+'">Sil</button></span></div>').join('')+'</div>';
     h+='<div class="yq-act"><button class="st-btn" type="button" data-a="mcnew">+ Yeni mərhələ</button><button class="st-btn" type="button" data-a="mcdef">Standart mərhələləri bərpa et</button></div><div id="mc-ef"></div></div>';
     h+='<div class="card mc-ac"><h4>Abunə sorğuları ('+MC.reqs.length+')</h4>';
     h+=MC.reqs.length?MC.reqs.map(r=>{const x=MC_PK.find(y=>y.m===r.pk);return '<div class="mz-ar"><span class="mz-an">@'+mzE(r.un||r.id)+' <small class="muted">'+(x?mzE(x.n)+', '+mcPrice(x.k)+' AZN':'')+(r.t&&r.t.toMillis?' · '+mzE(mzDt(r.t.toMillis())):'')+'</small></span><span class="mc-aa"><button class="submit-btn mc-sm" type="button" data-a="mcok" data-u="'+ea(r.id)+'">Təsdiq et</button><button class="st-btn" type="button" data-a="mcno" data-u="'+ea(r.id)+'">Rədd et</button></span></div>'}).join(''):'<p class="muted">Gözləyən sorğu yoxdur.</p>';
@@ -14576,13 +14805,14 @@ if(!FB.apiKey){
     const W=E.g[0].length,H=E.g.length;
     let h='<div class="card mc-ed"><h4>'+(isNew?'Yeni mərhələ':'Mərhələni redaktə et')+'</h4><div class="yq-form">';
     h+='<label>Ad<input type="text" id="mc-et" maxlength="60" value="'+ea(s.t)+'"></label>';
-    h+='<label>Hekayə və izah (əmr adlarını `addim()` kimi tərs dırnaqla yazın)<textarea id="mc-es" class="mz-small" maxlength="1200">'+mzE(s.s)+'</textarea></label>';
+    h+='<label>Hekayə və izah (əmr adlarını `forward()` kimi tərs dırnaqla yazın)<textarea id="mc-es" class="mz-small" maxlength="1200">'+mzE(s.s)+'</textarea></label>';
     h+='<label>Tapşırıq<input type="text" id="mc-ed" maxlength="200" value="'+ea(s.d)+'"></label>';
     h+='<label>İpucu<input type="text" id="mc-eh" maxlength="300" value="'+ea(s.hint||'')+'"></label>';
+    h+='<label>Qısa video (YouTube linkləri, hər sətirdə bir link; boş buraxsanız video göstərilmir. Bir neçə link yazsanız, mərhələ açılanda təsadüfi biri oynayır. Şagird 10 saniyədən sonra keçə bilər)<textarea id="mc-evd" class="mz-small" spellcheck="false" autocapitalize="none" maxlength="700">'+mzE((s.vid||[]).map(mcYu).join('\n'))+'</textarea></label>';
     h+='<label>Başlanğıc kod (istəyə görə)<textarea id="mc-ec" class="mz-small mz-code" spellcheck="false" maxlength="1000">'+mzE(s.code||'')+'</textarea></label>';
-    h+='<div class="yq-row w3"><label>İdeal sətir sayı (3 ulduz üçün)<input type="number" id="mc-ep" min="1" max="99" value="'+(+s.par||5)+'"></label><label>Ən çox sətir (0 = limitsiz)<input type="number" id="mc-em" min="0" max="99" value="'+(+s.ml||0)+'"></label><label>Robotun baxdığı tərəf<select id="mc-edr">'+['Yuxarı','Sağa','Aşağı','Sola'].map((x,i)=>'<option value="'+i+'"'+((s.dir|0)===i?' selected':'')+'>'+x+'</option>').join('')+'</select></label></div>';
-    h+='<fieldset class="pm-fs"><legend>Məcburi konstruksiya</legend>'+['for','while','if'].map(k=>'<label class="pm-o"><input type="checkbox" class="mc-en" value="'+k+'"'+((s.need||[]).includes(k)?' checked':'')+'><span>'+MC_KW[k]+'</span></label>').join('')+'</fieldset>';
-    h+='<div class="yq-row eq"><label>Xəritənin eni<select id="mc-ew">'+[3,4,5,6,7,8,9,10,11,12].map(n=>'<option'+(n===W?' selected':'')+'>'+n+'</option>').join('')+'</select></label><label>Xəritənin hündürlüyü<select id="mc-eg">'+[1,2,3,4,5,6,7,8,9,10].map(n=>'<option'+(n===H?' selected':'')+'>'+n+'</option>').join('')+'</select></label></div>';
+    h+='<div class="yq-row w4"><label>İdeal sətir sayı (3 ulduz üçün)<input type="number" id="mc-ep" min="1" max="99" value="'+(+s.par||5)+'"></label><label>Ən çox sətir (0 = limitsiz)<input type="number" id="mc-em" min="0" max="99" value="'+(+s.ml||0)+'"></label><label>Mühit<select id="mc-eth">'+MC_ZN.map((x,i)=>'<option value="'+i+'"'+((s.th|0)===i?' selected':'')+'>'+x+'</option>').join('')+'</select></label><label>Robotun baxdığı tərəf<select id="mc-edr">'+['Yuxarı','Sağa','Aşağı','Sola'].map((x,i)=>'<option value="'+i+'"'+((s.dir|0)===i?' selected':'')+'>'+x+'</option>').join('')+'</select></label></div>';
+    h+='<fieldset class="pm-fs"><legend>Məcburi konstruksiya</legend>'+['for','while','if','var','def'].map(k=>'<label class="pm-o"><input type="checkbox" class="mc-en" value="'+k+'"'+((s.need||[]).includes(k)?' checked':'')+'><span>'+MC_KW[k]+'</span></label>').join('')+'</fieldset>';
+    h+='<div class="yq-row eq"><label>Xəritənin eni<select id="mc-ew">'+[3,4,5,6,7,8,9,10,11,12,13,14,15,16].map(n=>'<option'+(n===W?' selected':'')+'>'+n+'</option>').join('')+'</select></label><label>Xəritənin hündürlüyü<select id="mc-eg">'+[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>'<option'+(n===H?' selected':'')+'>'+n+'</option>').join('')+'</select></label></div>';
     h+='<p><b>Xəritə:</b> alət seçib xanalara basın.</p><div class="mc-tools" id="mc-tools">'+Object.keys(MC_CH).map(k=>'<button type="button" class="st-btn'+(k==='#'?' on':'')+'" data-a="mctl" data-v="'+k+'">'+MC_CH[k]+'</button>').join('')+'</div><div id="mc-paint"></div>';
     h+='<label class="mc-chk"><input type="checkbox" id="mc-epd"'+(s.paid?' checked':'')+'> Premium mərhələdir</label><label class="mc-chk"><input type="checkbox" id="mc-ehd"'+(s.hid?' checked':'')+'> Gizli (şagirdlərə göstərilmir)</label>';
     h+='<div class="yq-act"><button class="submit-btn" type="button" data-a="mcsv">Mərhələni saxla</button><button class="st-btn" type="button" data-a="mccn">Ləğv et</button></div><p id="mc-em2" class="err" role="status"></p></div></div>';
@@ -14629,9 +14859,14 @@ if(!FB.apiKey){
     if(!v('mc-es').trim()||!v('mc-ed').trim()){m.textContent='Hekayə və tapşırıq mətnini yazın.';return}
     if(ns!==1||nf!==1){m.textContent='Xəritədə dəqiq 1 robot və 1 bayraq olmalıdır.';return}
     if(mcReach(g)){m.textContent='Bayraq və ya ulduz divarlarla əhatə olunub, robot ora çata bilmir.';return}
+    const vid=[];
+    let bv='';
+    v('mc-evd').split(/[\s,]+/).map(x=>x.trim()).filter(Boolean).forEach(x=>{const k=mcYv(x);if(k){if(!vid.includes(k))vid.push(k)}else if(!bv)bv=x});
+    if(bv){m.textContent='Video linki düzgün deyil: '+bv.slice(0,60)+'. youtube.com və ya youtu.be linki yazın.';return}
+    if(vid.length>6){m.textContent='Ən çox 6 video yazın.';return}
     const par=parseInt(v('mc-ep'),10),ml=parseInt(v('mc-em'),10);
     if(!(par>=1&&par<=99)||!(ml>=0&&ml<=99)){m.textContent='Sətir sayları 1-99 (limit 0-99) aralığında olmalıdır.';return}
-    const s={id:E.s.id,t,s:v('mc-es').trim(),d:v('mc-ed').trim(),hint:v('mc-eh').trim(),code:v('mc-ec'),h:g.map(r=>r.join('')),dir:+v('mc-edr'),par,ml,need:[...document.querySelectorAll('.mc-en:checked')].map(x=>x.value),paid:$('mc-epd').checked,hid:$('mc-ehd').checked};
+    const s={id:E.s.id,t,s:v('mc-es').trim(),d:v('mc-ed').trim(),hint:v('mc-eh').trim(),code:v('mc-ec'),h:g.map(r=>r.join('')),dir:+v('mc-edr'),th:+v('mc-eth'),vid,par,ml,need:[...document.querySelectorAll('.mc-en:checked')].map(x=>x.value),paid:$('mc-epd').checked,hid:$('mc-ehd').checked};
     if(E.isNew)MC.list.push(s);
     else{const i=MC.list.findIndex(x=>x.id===s.id);if(i>=0)MC.list[i]=s}
     m.textContent='';
@@ -14652,7 +14887,7 @@ if(!FB.apiKey){
       try{await mcSaveDoc();mcMsg('Saxlanıldı.',true);mcDrawAdmin()}catch(e){mcMsg(saWhy(e,'Saxlanmadı'))}
     }else if(a==='mced')mcEdForm(MC.list[i],false);
     else if(a==='mcnew'){
-      mcEdForm({id:'s'+Date.now().toString(36),t:'',s:'',d:'',hint:'',code:'',h:['S...F'],dir:1,par:4,ml:0,need:[],paid:true,hid:false},true);
+      mcEdForm({id:'s'+Date.now().toString(36),t:'',s:'',d:'',hint:'',code:'',h:['S...F'],dir:1,th:0,par:4,ml:0,need:[],paid:true,hid:false},true);
     }else if(a==='mcdl'){
       if(mcTwo(b,'Sil'))return;
       MC.list.splice(i,1);
