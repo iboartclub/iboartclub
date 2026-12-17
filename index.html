@@ -340,6 +340,9 @@ button.ol-btn{font-family:inherit;line-height:1.3;cursor:pointer}
 .mq-in span::before{content:"\2726";margin-right:14px;opacity:.55}
 .mq[data-blank] .mq-in{animation:none}
 .mq[data-blank] .mq-in span::before{content:none}
+.mq[data-blank] .mq-in{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;padding:7px 12px}
+.mq-lk{color:var(--navy);text-decoration:none;font-weight:800;white-space:nowrap;border-bottom:2px solid transparent}
+.mq-lk:hover,.mq-lk:focus-visible{border-bottom-color:var(--navy);outline:none}
 @keyframes mq{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.mq-in{animation:none}}
 
@@ -1006,6 +1009,9 @@ details.ol-c[open]{border-color:var(--gold)}
 .mz-tabs a{padding:8px 16px;border:2px solid var(--gold);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:700}
 .mz-tabs a.on,.mz-tabs a:hover{background:var(--gold);color:var(--navy)}
 .mz-me{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px}
+.mz-lock{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0;max-width:560px}
+.mz-lock b{display:block;font-size:1.05rem;margin-bottom:6px}
+.mz-lock .submit-btn{display:inline-block;margin-top:6px;text-decoration:none}
 .mz-gate{margin:8px 0}
 .mz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 .mz-c{display:flex;gap:12px;align-items:flex-start;padding:14px 16px}
@@ -1660,8 +1666,9 @@ label.st-btn{display:inline-block;cursor:pointer}
 </header>
 <!-- ===== ANA SƏHİFƏ: SÜRÜŞƏN ZOLAQ ===== qızılı sürüşən yazı
      Yazını aktivləşdirmək üçün data-t="" dırnaqlarının içinə mətn yazın, məsələn: data-t="Sizi saytımızda xoş gördük..."
-     Dırnaqların içi boşdursa yalnız qızılı zolaq qalır, yazı görünmür. -->
-<div class="mq" id="mq" data-home data-t="" aria-hidden="true"><div class="mq-in" id="mq-in"></div></div>
+     Dırnaqların içi boşdursa zolaqda iki sabit keçid görünür: «Premium abunə əldə et» və «Sınaq əldə et».
+     Keçidləri dəyişmək üçün aşağıdakı skriptdə «mq-lk» sətirinə baxın. -->
+<div class="mq" id="mq" data-home data-t=""><div class="mq-in" id="mq-in"></div></div>
 
 <!-- ===== ƏSAS MƏZMUN ===== ana səhifə blokları və bütün səhifələr (section) bu hissədədir -->
 <main class="wrap">
@@ -7292,7 +7299,8 @@ const MEZUN_SAYI='100+';
   var mq=g('mq'),t=mq.dataset.t||'',one='<span>'+esc(t)+'</span>',half='';
   for(var i=0;i<8;i++)half+=one;
   g('mq-in').innerHTML=half+half;
-  if(!t){mq.dataset.blank='1';g('mq-in').innerHTML='<span>&nbsp;</span>'}
+  if(t)mq.setAttribute('aria-hidden','true');
+  else{mq.dataset.blank='1';g('mq-in').innerHTML='<a class="mq-lk" href="#meseleler?prem=1">⭐ Premium abunə əldə et</a><a class="mq-lk" href="#sinaq">📝 Sınaq əldə et</a>'}
 
   [['home-elan','ha-box',ELANLAR,'#elan','Elan','sc'],['home-news','hn-box',NEWS,'#news','Xəbər','nw-x']].forEach(function(x){
     var top=x[2].slice(0,3);
@@ -11379,9 +11387,91 @@ if(!FB.apiKey){
   async function mzBump(){
     try{await setDoc(doc(db,'pcfg','bank'),{v:Date.now()})}catch(e){}
   }
+  const MZ_PK='iboMzPub2',MZ_PSG='iboMzPubSig2',MZ_PTTL=300000,MZ_FREEN=10;
+  async function mzPubList(force){
+    let cc=null;
+    try{
+      const c=JSON.parse(lsGet(MZ_PK)||'null');
+      if(c&&Array.isArray(c.a)&&Date.now()>=(+c.t||0))cc=c;
+    }catch(e){}
+    if(cc&&!force&&Date.now()-cc.t<MZ_PTTL)return{a:cc.a,err:false,hit:true};
+    try{
+      const s=await getDoc(doc(db,'pcfg','plist'));
+      const raw=s.exists()&&Array.isArray(s.data().a)?s.data().a:null;
+      if(raw){
+        const a=raw.map(x=>{
+          const o={id:String(x.i||''),t:String(x.t||''),pt:x.p|0,n:x.n|0,v:true,g:1};
+          if(x.k==='sx')o.k='sx';
+          if((x.l|0)>=1&&(x.l|0)<=4)o.lv=x.l|0;
+          if(x.c)o.cid=String(x.c);
+          if(x.f)o.f=1;
+          return o;
+        }).filter(o=>o.id).sort((a,b)=>(a.lv|0)-(b.lv|0)||(a.n||0)-(b.n||0)||String(a.t||'').localeCompare(String(b.t||'')));
+        lsSet(MZ_PK,JSON.stringify({t:Date.now(),a}));
+        return{a,err:false,hit:false};
+      }
+    }catch(e){}
+    if(cc)return{a:cc.a,err:false,hit:true};
+    return{a:[],err:true,hit:false};
+  }
+  async function mzFull(p){
+    if(!p||!p.g||!p.f)return p;
+    MZ.fr=MZ.fr||{};
+    if(MZ.fr[p.id])return MZ.fr[p.id];
+    try{
+      const x=await getDoc(doc(db,'pfree',p.id));
+      if(x.exists()){const q={id:p.id,...x.data()};MZ.fr[p.id]=q;return q}
+    }catch(e){}
+    return p;
+  }
+  async function mzPubSync(list,force){
+    const vis=list.filter(p=>p.v===true&&p.id),cn={py:0,sx:0},fr=[];
+    const a=vis.map(p=>{
+      const o={i:p.id,t:String(p.t||'').slice(0,200),p:p.pt|0,n:p.n|0},k=mzKd(p);
+      if(p.k==='sx')o.k='sx';
+      if(mzLv(p))o.l=mzLv(p);
+      if(p.cid)o.c=String(p.cid);
+      cn[k]++;
+      if(cn[k]<=MZ_FREEN){o.f=1;fr.push(p)}
+      return o;
+    });
+    const fd=fr.map(p=>{const d={...p};delete d.id;return {id:p.id,d}});
+    const js=JSON.stringify(a),fj=JSON.stringify(fd);
+    MZ.pub={n:a.length,fn:fr.length,ok:false,t:0,er:''};
+    if(js.length>800000||fj.length>6000000){MZ.pub.er='big';return false}
+    let h=0;
+    const all=js+fj;
+    for(let i=0;i<all.length;i++)h=(Math.imul(31,h)+all.charCodeAt(i))|0;
+    const sg=h+'_'+all.length+'_'+a.length;
+    if(!force&&lsGet(MZ_PSG)===sg){MZ.pub.ok=true;MZ.pub.t=+lsGet(MZ_PSG+'T')||0;return true}
+    const old=await getDocs(collection(db,'pfree')),keep=new Set(fd.map(x=>x.id)),wb=writeBatch(db);
+    fd.forEach(x=>wb.set(doc(db,'pfree',x.id),x.d));
+    old.docs.forEach(d=>{if(!keep.has(d.id))wb.delete(doc(db,'pfree',d.id))});
+    wb.set(doc(db,'pcfg','plist'),{a,c:a.length,t:Date.now()});
+    await wb.commit();
+    lsSet(MZ_PSG,sg);lsSet(MZ_PSG+'T',String(Date.now()));
+    MZ.pub.ok=true;MZ.pub.t=Date.now();
+    return true;
+  }
+  function mzPubTxt(){
+    const p=MZ.pub;
+    if(!p)return 'Qonaqlara açıq siyahı yoxlanılır…';
+    if(p.er==='big')return 'Qonaqlara açıq siyahı çox böyükdür, yazılmadı.';
+    if(p.er)return 'Qonaqlara açıq siyahı yazılmadı. Aşağıdakı düyməni yenidən basın.';
+    return 'Qonaqlara açıq siyahı: <b>'+p.n+'</b> məsələ (nömrə, ad, bal, səviyyə). Hər bölmənin ilk '+MZ_FREEN+' məsələsi (cəmi <b>'+(p.fn|0)+'</b>) şərt və testləri ilə qonağa tam açıqdır, qalanını yalnız daxil olmuş istifadəçilər görür. Siyahı məsələ əlavə, dəyişdirmə, silmə və ya gizlətmədən sonra özü yenilənir.';
+  }
   async function mzLoad(force){
     const my=++MZ.lk,u0=MZ.u?MZ.u.uid:'';
     let list=[],err=false,mine={},hit=false,cc=null;
+    if(!MZ.u){
+      const g=await mzPubList(force);
+      try{await mzPremLoad()}catch(e){MZ.pr=null}
+      if(my!==MZ.lk||MZ.u)return;
+      MZ.list=g.a;MZ.err=g.err;MZ.mine={};
+      MZ.lt=Date.now();MZ.fh=g.hit;
+      MZ.ready=true;
+      return;
+    }
     if(MZ.adm){try{localStorage.removeItem(MZ_CK);localStorage.removeItem(MZ_VK)}catch(e){}}
     if(!MZ.adm&&!force){
       try{
@@ -11423,6 +11513,9 @@ if(!FB.apiKey){
     MZ.list=list;MZ.err=err;MZ.mine=mine;
     MZ.lt=Date.now();MZ.fh=hit;
     MZ.ready=true;
+    if(MZ.adm&&!err){
+      mzPubSync(list).catch(()=>{MZ.pub={n:0,ok:false,t:0,er:'x'}}).then(()=>{const e=$('mz-pub');if(e)e.innerHTML=mzPubTxt()});
+    }
   }
   async function mzBoard(kd,force){
     if(!force&&MZ.bd[kd]&&Date.now()-(MZ.bt[kd]||0)<120000)return MZ.bd[kd];
@@ -11487,7 +11580,7 @@ if(!FB.apiKey){
       const o=mzOwn(kd);
       h+='<div class="mz-me">Salam, <b>'+mzE(MZ.un||'şagird')+'</b>. Balınız: <b>'+o.p+'</b> · Həll etdiyiniz məsələ: <b>'+o.sv+'</b> / '+ps.length+' · Cəhdlərinizin sayı: <b>'+o.sb+'</b> <small class="muted">(cəhd sayını yalnız siz və administrator görürsünüz)</small></div>';
     }else if(!MZ.u){
-      h+='<p class="muted mz-gate">Məsələlərə baxa bilərsiniz. Həllinizi göndərmək və reytinqə düşmək üçün <a href="#kabinet">Kabinetdən daxil olun</a>.</p>';
+      h+='<p class="muted mz-gate">Hər bölmənin ilk '+MZ_FREEN+' məsələsini daxil olmadan sınaya bilərsiniz, nəticə yazılmır. 🔒 işarəli məsələləri açmaq, həllinizi yazdırmaq və reytinqdə görünmək üçün <a href="#kabinet">Kabinetdən daxil olun</a>.</p>';
     }
     if(MZ.err)h+='<p class="err">Məsələlər yüklənmədi. İnterneti yoxlayın; problem davam edərsə, bizə yazın.</p>';
     else if(!ps.length)h+='<p class="muted">Hələ '+(kd==='sx'?'blok sxem':'Python')+' məsələsi əlavə olunmayıb.</p>';
@@ -11509,13 +11602,32 @@ if(!FB.apiKey){
         else if(MZ.sf==='n')sh=sh.filter(p=>!isOk(p));
       }
       if(!sh.length)h+='<p class="muted">'+(sfOn&&MZ.sf==='n'?'Bu bölmədə həll etmədiyiniz məsələ qalmayıb. Əla!':sfOn&&MZ.sf==='y'?'Bu bölmədə hələ həll etdiyiniz məsələ yoxdur.':'Bu səviyyədə məsələ yoxdur.')+'</p>';
-      else h+='<div class="mz-grid">'+sh.map(p=>'<a class="card mz-c" href="#meseleler?p='+ea(p.id)+'"><div class="mz-no">'+idx.get(p.id)+'</div><div class="mz-cb"><h3>'+(mzPremGate(p)?'🔒 Məsələ № '+idx.get(p.id)+' <small class="muted">(Premium)</small>':mzE(p.t))+(MZ.adm&&!p.v?' <small class="muted">(gizli)</small>':'')+'</h3><div class="mz-chips"><span class="mz-chip">'+(p.pt|0)+' bal</span>'+(mzLv(p)?'<span class="mz-chip n">'+MZ_LVN[mzLv(p)]+'</span>':'')+mzStatus(p)+'</div></div></a>').join('')+'</div>';
+      else h+='<div class="mz-grid">'+sh.map(p=>'<a class="card mz-c" href="#meseleler?p='+ea(p.id)+'"><div class="mz-no">'+idx.get(p.id)+'</div><div class="mz-cb"><h3>'+(mzPremGate(p)?'🔒 Məsələ № '+idx.get(p.id)+' <small class="muted">(Premium)</small>':(p.g&&!p.f?'🔒 ':'')+mzE(p.t))+(MZ.adm&&!p.v?' <small class="muted">(gizli)</small>':'')+'</h3><div class="mz-chips"><span class="mz-chip">'+(p.pt|0)+' bal</span>'+(mzLv(p)?'<span class="mz-chip n">'+MZ_LVN[mzLv(p)]+'</span>':'')+mzStatus(p)+'</div></div></a>').join('')+'</div>';
       h+='<p class="muted mz-note">Məsələlər sadədən çətinə doğru düzülüb. Yeni məsələ əlavə olunanda siyahı bir neçə dəqiqəyə yenilənir. <button type="button" class="st-btn" data-a="mref">Siyahını indi yenilə</button></p>';
     }
     $('mz-body').innerHTML=h;
   }
+  function mzDrawGate(p,dock){
+    const kd=mzKd(p),back=mzUrl({}),no=MZ.list.filter(q=>mzKd(q)===kd).findIndex(q=>q.id===p.id)+1;
+    MZ.kd=kd;MZ.cur=null;MZ.ret=null;MZ.cx=null;
+    const ttl=mzPremGate(p)?'Məsələ № '+no:p.t;
+    const box='<div class="mz-chips">'+mzPch(p,kd)+'</div><div class="mz-lock"><b>🔒 Bu məsələni açmaq üçün daxil olun</b><p class="muted">Hər bölmənin ilk '+MZ_FREEN+' məsələsini daxil olmadan sınaya bilərsiniz. Qalan məsələləri açmaq, həllinizi yazdırmaq və reytinqdə görünmək üçün Kabinetə daxil olun. Hesabınız yoxdursa, Kabinetdə qeydiyyatdan keçin.</p><a class="submit-btn" href="#kabinet">Kabinetə daxil ol</a></div>';
+    if(dock){
+      const tp=$('sxp-top'),pn=$('sxp'),bk=$('sxp-bk');
+      tp.hidden=true;tp.innerHTML='';
+      pn.innerHTML=box;pn.hidden=false;
+      $('sxem').classList.add('sxp-on');
+      bk.href=back;bk.textContent='← Məsələlər';
+      $('sxp-h').textContent='Blok sxem məsələsi: '+ttl;
+    }else{
+      mzTabs('list');
+      $('mz-body').innerHTML='<a class="back-link" href="'+back+'">← Məsələlər</a><h3 class="mz-t">'+mzE(ttl)+'</h3>'+box;
+    }
+    mzFab();
+  }
   function mzDrawProblem(p,cx,dock){
     MZ.cx=cx||null;
+    if(p.g&&!cx){mzDrawGate(p,dock);return}
     const kd=cx?mzKd(cx):mzKd(p),sx=kd==='sx';
     if(sx&&!cx&&!dock){location.replace('#sxem?p='+ea(p.id));return}
     if(dock)MZ.kd=kd;
@@ -11542,7 +11654,7 @@ if(!FB.apiKey){
     if(dock)h=hd;
     if(sx)h+=(dock?'':'<h4 class="mz-h">Həlliniz (blok sxem)</h4>')+'<ol class="sxp-steps"><li>'+(dock?'<b>Blok sxemi sxem sahəsində qurun</b> (oxların üzərindəki «+» işarəsinə basıb blok əlavə edin).':'<b><a href="#sxem">Blok sxemi açın</a></b> və sxemi qurun.')+'</li><li><b>«Blok sxemdən götür»</b> düyməsinə basın: sxemin Python kodu aşağıdakı pəncərədə görünəcək.</li><li><b>«Nümunələri yoxla»</b>, sonra <b>«Göndər və yoxla»</b> düyməsinə basın.</li></ol>';
     else h+='<h4 class="mz-h">Həlliniz (Python)</h4>';
-    if(!MZ.u)h+='<p class="muted mz-gate">Həlli yoxlaya bilərsiniz, amma nəticənin yazılması və reytinq üçün <a href="#kabinet">Kabinetdən daxil olun</a>.</p>';
+    if(!MZ.u)h+='<p class="muted mz-gate">Bu məsələni daxil olmadan sınaya bilərsiniz, amma nəticə yazılmır. Balın hesablanması və reytinqdə görünmək üçün <a href="#kabinet">Kabinetdən daxil olun</a>.</p>';
     else if(MZ.adm)h+='<p class="muted mz-gate">Müəllim hesabı: yoxlama nəticəsi yazılmır və reytinqə təsir etmir.</p>';
     else if(MZ.ban)h+='<p class="err mz-gate">Hesabınıza qadağa qoyulub. Məlumat üçün bizə yazın.</p>';
     if(cx&&MZ.u&&!MZ.adm&&kyPh(cx)==='over')h+='<p class="err mz-gate">Yarış bitib, nəticə göndərmək olmur. Kodu yenə də yoxlaya bilərsiniz.</p>';
@@ -11784,6 +11896,10 @@ if(!FB.apiKey){
     if(here()!=='sxem'||mzQ().get('p')!==pid)return;
     if(!p){pn.innerHTML='<p class="err">'+(MZ.ready?'Məsələ tapılmadı.':'Məsələ yüklənmədi.')+' <a href="#meseleler?k=sx">Məsələlərə qayıt</a></p>';return}
     if(mzKd(p)!=='sx'){location.replace('#meseleler?p='+ea(pid));return}
+    if(p.g&&p.f){
+      p=await mzFull(p);
+      if(here()!=='sxem'||mzQ().get('p')!==pid)return;
+    }
     mzDrawProblem(p,null,true);
   }
   function mzFab(){
@@ -12336,7 +12452,7 @@ if(!FB.apiKey){
     const ps=MZ.list.filter(p=>mzKd(p)===MZ.kd);
     let h='<h3 class="mz-h">Premium abunə</h3><div id="mz-prem"><p class="muted">Yüklənir…</p></div>';
     h+='<h3 class="mz-h">Premium hesabatı</h3><div id="pm-rep"></div>';
-    h+='<h3 class="mz-h">'+mzKN(MZ.kd)+' məsələləri</h3><div id="mz-alist">'+mzProbRows(ps,null)+'</div><div class="yq-act"><button class="submit-btn" type="button" data-a="new">Yeni məsələ</button></div><div id="mz-form"></div>';
+    h+='<h3 class="mz-h">'+mzKN(MZ.kd)+' məsələləri</h3><p class="muted mz-note" id="mz-pub">'+mzPubTxt()+'</p><div class="yq-act"><button class="st-btn" type="button" data-a="pubsync">Açıq siyahını indi yenilə</button></div><div id="mz-alist">'+mzProbRows(ps,null)+'</div><div class="yq-act"><button class="submit-btn" type="button" data-a="new">Yeni məsələ</button></div><div id="mz-form"></div>';
     h+=mzBankHtml();
     h+='<h3 class="mz-h">Şagirdlərin göndərmələri</h3><div class="yq-act"><select id="mz-sp" aria-label="Məsələ">'+ps.map((p,i)=>'<option value="'+ea(p.id)+'">№'+(i+1)+' · '+mzE(p.t)+' ('+(p.pt|0)+' bal)</option>').join('')+'</select><button class="st-btn" type="button" data-a="subs">Göstər</button></div><div id="mz-subs"></div>';
     h+='<h3 class="mz-h">Şagird üzrə işlədikləri məsələlər</h3><div class="yq-act"><input type="text" id="mz-su" maxlength="20" placeholder="Ləqəb, məs. ali_123" autocapitalize="none" aria-label="Şagirdin ləqəbi"><button class="st-btn" type="button" data-a="subu">Göstər</button></div><div id="mz-sus"></div>';
@@ -13622,6 +13738,11 @@ if(!FB.apiKey){
       let p=MZ.list.find(x=>x.id===q.get('p'));
       if(!p&&MZ.ready&&Date.now()-MZ.lt>3000){await mzLoad();p=MZ.list.find(x=>x.id===q.get('p'))}
       if(!p){MZ.kd=q.get('k')==='sx'?'sx':'py';mzDrawList();mzMsg(MZ.ready?'Məsələ tapılmadı.':'');return}
+      if(p.g&&p.f){
+        const pid0=q.get('p');
+        p=await mzFull(p);
+        if(here()!=='meseleler'||mzQ().get('p')!==pid0)return;
+      }
       mzDrawProblem(p);
       return;
     }
@@ -13629,7 +13750,14 @@ if(!FB.apiKey){
     if(q.get('r'))await mzDrawRank();
     else if(q.get('m'))await mzDrawMe();
     else if(q.get('a')&&MZ.adm)mzDrawAdmin();
-    else mzDrawList();
+    else{
+      mzDrawList();
+      if(q.get('prem')){
+        const dt=document.querySelector('#mz-body .mz-pmd'),w=document.querySelector('#mz-body .mz-pmw');
+        if(dt)dt.open=true;
+        if(w)w.scrollIntoView({block:'start'});
+      }
+    }
   }
   async function mzOpen(){
     $('ky-body').innerHTML='';
@@ -13694,6 +13822,12 @@ if(!FB.apiKey){
       }
       else if(a==='lv'){MZ.lv=+b.dataset.v||0;mzDrawList()}
       else if(a==='sf'){MZ.sf=b.dataset.v==='y'||b.dataset.v==='n'?b.dataset.v:'';mzDrawList()}
+      else if(a==='pubsync'){
+        b.disabled=true;
+        try{await mzPubSync(MZ.list,true)}catch(e){MZ.pub={n:0,ok:false,t:0,er:'x'}}
+        const e=$('mz-pub');if(e)e.innerHTML=mzPubTxt();
+        b.disabled=false;
+      }
       else if(a==='mref'){
         if(!MZ.fh&&Date.now()-MZ.lt<15000)return mzMsg('Siyahı artıq yenidir.',true);
         b.disabled=true;await mzLoad(true);mzDrawList();
@@ -15009,7 +15143,7 @@ if(!FB.apiKey){
     else{
       const pc=Math.min(100,Math.round(100*s.fr/s.lim)),bar='<div class="mz-pbar" aria-hidden="true"><i style="width:'+pc+'%"></i></div>',lk=s.tot>s.lim?'<b>'+azOrd(s.lim+1)+'</b> və sonrakı '+s.kn+' məsələlərinin şərti Premium abunəçilər üçündür (siyahıda yalnız nömrələri görünür).':'';
       if(MZ.u&&s.fr>=s.lim)h='<div class="mz-pm bad"><h3>Pulsuz məsələlərin hamısını həll etdiniz ('+s.kn+')</h3><p class="mz-cg">🎉 <b>İlk '+s.lim+' məsələni həll etdiniz, təbrik edirik!</b> Bu, çox yaxşı nəticədir.</p><p>'+azOrd(s.lim+1)+' və sonrakı '+s.kn+' məsələlərinin şərti və həlli üçün <b>Premium abunə</b> lazımdır. Əvvəl həll etdiyiniz məsələlərə yenidən baxa bilərsiniz.</p>'+s.note+bar+mzPremPay(s)+'</div>';
-      else if(!MZ.u)h='<div class="mz-pm"><div>Pulsuz məsələlər ('+s.kn+'): <b>1-dən '+azOrd(s.lim)+' məsələyə qədər</b>.'+(lk?' '+lk:'')+'</div>'+(lk?s.note+'<details class="mz-pmd"><summary>Premium abunə necə alınır?</summary>'+mzPremPay(s)+'</details>':'')+'</div>';
+      else if(!MZ.u)h='<div class="mz-pm"><div>Pulsuz məsələlər ('+s.kn+'): <b>1-dən '+azOrd(s.lim)+' məsələyə qədər</b> <small class="muted">(Kabinetə daxil olduqdan sonra)</small>.'+(lk?' '+lk:'')+'</div>'+(lk?s.note+'<details class="mz-pmd"><summary>Premium abunə necə alınır?</summary>'+mzPremPay(s)+'</details>':'')+'</div>';
       else h='<div class="mz-pm"><div>Pulsuz məsələlər ('+s.kn+'): <b>1-dən '+azOrd(s.lim)+' məsələyə qədər</b>. Həll etdiyiniz: <b>'+s.fr+' / '+s.lim+'</b>. '+(s.fr===0?'İlk məsələni həll edib başlayın!':pc<50?'Hər həll yeni bacarıqdır, belə davam edin!':'Yarıdan çoxunu keçmisiniz, əla gedirsiniz!')+(lk?' '+lk:'')+'</div>'+(lk?s.note:'')+bar+(lk?'<details class="mz-pmd"><summary>Premium abunə necə alınır?</summary>'+mzPremPay(s)+'</details>':'')+'</div>';
     }
     return '<div class="mz-pmw">'+h+'</div>';
