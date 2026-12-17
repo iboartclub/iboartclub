@@ -779,7 +779,11 @@ html.pr-on,html.pr-on body{background:#fff!important}
 .vd-p button span:after{content:"";border-style:solid;border-width:9px 0 9px 16px;border-color:transparent transparent transparent #fff;margin-left:4px}
 .vd-t{padding:10px 14px 12px;margin:0;font-size:.95rem;font-weight:600;color:var(--ink)}
 .chips .chip{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:3px 10px;font-size:.82rem}
+.st-rf{align-items:center;margin:0 0 8px}
 .chip .pk-ok{color:#146c33}
+.mi-avt td,.mi-avt th{white-space:nowrap}
+.mi-avt .lq-p{color:#146c33;font-weight:600}
+.mi-avt .lq-m{color:#b42318;font-weight:600}
 .chip .pk-bd{color:#b42318}
 .chip .pk-pt{color:#7a5600}
 :root[data-theme="dark"] .chip .pk-ok{color:#7ee2a0}
@@ -2008,6 +2012,17 @@ label.st-btn{display:inline-block;cursor:pointer}
           <div class="yq-act"><button class="st-btn" id="mi-acsv" type="button">İş nömrələri siyahısını yüklə (CSV)</button><button class="submit-btn" id="mi-acalc" type="button">Hesabla</button><button class="submit-btn" id="mi-apub" type="button" disabled>Dərc et</button><button class="st-btn" id="mi-adel" type="button">İmtahanı sil</button></div>
           <p id="mi-amsg" role="status"></p>
           <div id="mi-asum"></div>
+        </div>
+        <div class="yq-form mi-dl">
+          <h4 class="mi-h">Yüklənmiş nəticələr: endir və orta bal</h4>
+          <p class="muted sq-h">Dərc olunmuş istənilən imtahanın nəticələrini istənilən vaxt Excel faylı kimi endirə bilərsiniz. Orta bal şagirdin eyni növ bütün imtahanları üzrə hesablanır, iştirak etməyib yazılan imtahanlar hesaba qatılmır. Düymələrə basanda Firebase-dən həmin imtahanların qeydləri oxunur və oxuma sayılır.</p>
+          <div class="yq-row eq">
+            <label>İmtahan (endirmək üçün)<select id="mi-dx"></select></label>
+            <label>İmtahan növü (orta bal üçün)<select id="mi-dpre"></select></label>
+          </div>
+          <div class="yq-act"><button class="st-btn" id="mi-dxl" type="button">Seçilən imtahanın nəticələrini endir (.xlsx)</button><button class="submit-btn" id="mi-dav" type="button">Şagirdlər üzrə orta bal</button></div>
+          <p id="mi-dmsg" role="status"></p>
+          <div id="mi-dtb"></div>
         </div>
       </details>
     </div>
@@ -9985,11 +10000,13 @@ if(!FB.apiKey){
     const e=Math.min(SQ_XM,x.ext|0),d=x.dur|0;
     h.innerHTML='<div class="st-tiles"><div class="st-tile"><small>Əsas vaxt</small><b>'+d+' dəq</b></div><div class="st-tile"><small>Hamı üçün əlavə</small><b>'+(e?'+'+e:'0')+' dəq</b></div><div class="st-tile t"><small>İndi sınağın vaxtı</small><b>'+(d+e)+' dəq</b></div></div>'+saTmCtl(x)+'<p class="muted st-h">Hamı üçün əlavə vaxt indi işləyənlərə də, sonra girənlərə də aiddir. Əvvəlki vaxta qayıtmaq üçün «'+d+' dəq-ə qaytar» düyməsinə basın.</p>';
   }
-  async function saTm(){
+  const saHm=()=>{const d=new Date();return mzP2(d.getHours())+':'+mzP2(d.getMinutes())+':'+mzP2(d.getSeconds())};
+  async function saTm(keep){
     const box=$('sa-tm'),T=SA.tm=SA.tm||{x:'',rows:[],ext:{},sel:{}};
     const exs=SQ.exams.filter(x=>x.dur&&(x.fmt||'online')!=='pdf');
     if(!exs.length){box.innerHTML='<div class="st-box"><p class="muted">Müddəti olan onlayn sınaq yoxdur. Sınağın redaktəsində «Müddət» yazın, sonra burada əlavə vaxt verə bilərsiniz.</p></div>';return}
     if(!exs.some(e=>e.id===T.x))T.x=(exs.find(e=>e.open&&e.kind==='paid')||exs.find(e=>e.open)||exs[0]).id;
+    const ps=keep?T.sel:{};
     T.rows=[];T.ext={};T.sel={};
     const mo=[5,10,15,20,30].map(m=>'<option value="'+m+'">+'+m+' dəq</option>').join('');
     box.innerHTML='<div class="st-box"><label class="st-lb">Sınaq<select id="st-ex">'+exs.map(e=>'<option value="'+ea(e.id)+'"'+(e.id===T.x?' selected':'')+'>'+esc(e.title)+' · '+(e.kind==='paid'?'ödənişli':'pulsuz')+(e.open?'':' (bağlı)')+'</option>').join('')+'</select></label><div id="st-head"></div></div><p id="st-msg" class="err" role="status"></p><div class="st-box"><h4 class="yq-h">Ayrı-ayrı şagirdlərə əlavə vaxt</h4><p class="muted st-h">Bir və ya bir neçə nəfəri seçin, dəqiqəni seçib «Əlavə et» basın. Bu vaxt yalnız seçilənlərə aiddir və hamı üçün olan əlavə vaxtın üstünə gəlinir. İki vaxtın cəmi ən çox '+SQ_XM+' dəqiqə sayılır.</p><div id="st-list"><p class="muted">Yüklənir…</p></div></div><div class="st-box"><h4 class="yq-h">İstifadəçi adları ilə əlavə et</h4><p class="muted st-h">Siyahıda olmayan şagirdlər (məsələn, pulsuz sınaq) üçün istifadəçi adlarını vergül, boşluq və ya yeni sətirlə ayırıb yazın.</p><textarea id="st-un" class="st-un" rows="2" placeholder="məs. ali_123, vali_7" aria-label="İstifadəçi adları"></textarea><div class="st-bar"><div class="st-bg"><select id="st-um" aria-label="Əlavə dəqiqə">'+mo+'</select><button class="submit-btn" type="button" data-a="stu">Ləqəblərə əlavə et</button></div></div></div>';
@@ -10008,6 +10025,8 @@ if(!FB.apiKey){
     const ids=[...new Set(Object.keys(gm).concat(Object.keys(am),Object.keys(sm),Object.keys(T.ext)))];
     const rk={o:0,n:1,d:2};
     T.rows=ids.map(uid=>{const u=us[uid];return {uid,name:u?sqName(u):uid,un:(u&&u.username)||'',sinif:(u&&u.sinif)||'',st:am[uid]?'d':sm[uid]?'o':'n'}}).sort((p,q)=>(rk[p.st]-rk[q.st])||p.name.localeCompare(q.name));
+    T.at=saHm();
+    T.rows.forEach(r=>{if(ps[r.uid])T.sel[r.uid]=true});
     saTmDraw();
   }
   function saTmDraw(){
@@ -10017,7 +10036,7 @@ if(!FB.apiKey){
     const lab={o:'<b class="err">Sualları açıb, təhvil verməyib</b>',n:'<span class="muted">Hələ başlamayıb</span>',d:'<b class="ok">Təhvil verib</b>'};
     const sel=rows.filter(r=>T.sel[r.uid]).length,mo=[5,10,15,20,30].map(m=>'<option value="'+m+'"'+(T.m==m?' selected':'')+'>+'+m+' dəq</option>').join('');
     const note=x.kind==='free'?'<p class="muted st-h">Pulsuz sınaqda kimin indi işlədiyi görünmür, çünki başlama qeydi yalnız ödənişli sınaqda saxlanır. Şagirdləri aşağıdakı istifadə adı xanasından əlavə edin.</p>':'';
-    box.innerHTML=note+(rows.length?'<div class="st-bar"><div class="st-bg"><button class="st-btn" type="button" data-a="sta">Hamısını seç</button><button class="st-btn" type="button" data-a="sto">İşləyənləri seç</button><button class="st-btn" type="button" data-a="stc">Seçimi təmizlə</button><span class="muted">Seçilib: <b id="st-n">'+sel+'</b></span></div><div class="st-bg"><select id="st-m" aria-label="Əlavə dəqiqə">'+mo+'</select><button class="submit-btn" type="button" data-a="stg">Seçilənlərə əlavə et</button><button class="st-btn" type="button" data-a="str">Seçilənlərin əlavəsini sıfırla</button></div></div><div class="sq-tw"><table class="sq-tbl"><thead><tr><th class="st-c"></th><th>Ad Soyad</th><th>Vəziyyət</th><th>Ayrıca əlavə</th><th>Cəmi vaxt</th></tr></thead><tbody>'+rows.map(r=>{const ue=T.ext[r.uid]|0;return '<tr'+(T.sel[r.uid]?' class="sel"':'')+'><td class="st-c"><input type="checkbox" class="st-ck" data-u="'+ea(r.uid)+'"'+(T.sel[r.uid]?' checked':'')+' aria-label="Seç: '+ea(r.name)+'"></td><td class="st-w">'+esc(r.name)+(r.un?' <small class="muted">@'+esc(r.un)+(r.sinif?' · '+esc(r.sinif):'')+'</small>':'')+'</td><td>'+lab[r.st]+'</td><td>'+(ue?'<b>+'+ue+' dəq</b>':'<span class="muted">-</span>')+'</td><td><b>'+(d+Math.min(SQ_XM,ee+ue))+' dəq</b></td></tr>'}).join('')+'</tbody></table></div>':'<p class="muted">Hələ heç kim görünmür.</p>');
+    box.innerHTML='<div class="yq-act st-rf"><span class="muted">Yüklənmə vaxtı: <b>'+esc(T.at||'')+'</b>. Siyahı özü yenilənmir, sonradan başlayanları görmək üçün yeniləyin.</span><button class="st-btn" type="button" data-a="tmr">Yenilə</button></div>'+note+(rows.length?'<div class="st-bar"><div class="st-bg"><button class="st-btn" type="button" data-a="sta">Hamısını seç</button><button class="st-btn" type="button" data-a="sto">İşləyənləri seç</button><button class="st-btn" type="button" data-a="stc">Seçimi təmizlə</button><span class="muted">Seçilib: <b id="st-n">'+sel+'</b></span></div><div class="st-bg"><select id="st-m" aria-label="Əlavə dəqiqə">'+mo+'</select><button class="submit-btn" type="button" data-a="stg">Seçilənlərə əlavə et</button><button class="st-btn" type="button" data-a="str">Seçilənlərin əlavəsini sıfırla</button></div></div><div class="sq-tw"><table class="sq-tbl"><thead><tr><th class="st-c"></th><th>Ad Soyad</th><th>Vəziyyət</th><th>Ayrıca əlavə</th><th>Cəmi vaxt</th></tr></thead><tbody>'+rows.map(r=>{const ue=T.ext[r.uid]|0;return '<tr'+(T.sel[r.uid]?' class="sel"':'')+'><td class="st-c"><input type="checkbox" class="st-ck" data-u="'+ea(r.uid)+'"'+(T.sel[r.uid]?' checked':'')+' aria-label="Seç: '+ea(r.name)+'"></td><td class="st-w">'+esc(r.name)+(r.un?' <small class="muted">@'+esc(r.un)+(r.sinif?' · '+esc(r.sinif):'')+'</small>':'')+'</td><td>'+lab[r.st]+'</td><td>'+(ue?'<b>+'+ue+' dəq</b>':'<span class="muted">-</span>')+'</td><td><b>'+(d+Math.min(SQ_XM,ee+ue))+' dəq</b></td></tr>'}).join('')+'</tbody></table></div>':'<p class="muted">Hələ heç kim görünmür.</p>');
   }
   async function saTmApply(uids,reset,min){
     const T=SA.tm,x=T.x,ops=[],nx={};
@@ -10055,6 +10074,7 @@ if(!FB.apiKey){
     if(!b)return;
     const a=b.dataset.a,T=SA.tm;
     if(a==='xt'||a==='xs')return saExt(b);
+    if(a==='tmr'){b.disabled=true;return saTm(true)}
     if(a==='sta'){T.rows.forEach(r=>{T.sel[r.uid]=true});return saTmDraw()}
     if(a==='sto'){T.sel={};T.rows.forEach(r=>{if(r.st==='o')T.sel[r.uid]=true});if(!Object.keys(T.sel).length)stSay('Hazırda sualları açıb təhvil verməyən şagird yoxdur.',true);return saTmDraw()}
     if(a==='stc'){T.sel={};return saTmDraw()}
@@ -10692,7 +10712,7 @@ if(!FB.apiKey){
       const pc=k=>Math.round(100*c[k]/n),pt=[];
       if(n&&c.ok)pt.push('<b class="pk-ok">düz '+pc('ok')+'%</b>');
       if(n&&c.part)pt.push('<b class="pk-pt">qismən '+pc('part')+'%</b>');
-      if(n&&c.bad)pt.push('<b class="pk-bd">səhv '+pc('bad')+'%</b>');
+      if(n&&c.bad)pt.push('<b class="pk-bd">səhv</b>');
       return `<span class="chip" title="Düz: ${c.ok}, səhv: ${c.bad}${c.part?', qismən: '+c.part:''}, boş: ${c.blank} (cəmi ${n} nəfər)">${i+1}: ${pt.length?pt.join(' · '):'—'}</span>`;
     }).join('');
     const wcell=r=>!hasW?'':'<td>'+(r.r.wrSent?(r.g?(Math.round(10*r.r.wrPts)/10)+' / '+(Math.round(10*r.r.wrMax)/10):'<span class="sq-pw">gözləyir</span>'):'-')+'</td>';
@@ -10709,7 +10729,7 @@ if(!FB.apiKey){
     SA.hasW=hasW;
     SA.cur={id,qs,key,W,us};
     SA.rid=id;
-    $('sa-res').innerHTML=`<button class="back" type="button" data-a="back">← Sınaqlara qayıt</button><h3>${esc(saTitle(id))}</h3><p class="muted">İştirakçı: <b>${rows.length}</b> · Orta bal: <b>${avg}</b>${hasW?` · Yazılısı yoxlanılmalı: <b>${pendN}</b>`:''}</p>${openedHtml}<div class="yq-act"><button class="st-btn" type="button" data-a="xlsx">Excel yüklə (.xlsx)</button> <button class="st-btn" type="button" data-a="csv">CSV yüklə</button>${hasC?'<button class="st-btn" type="button" data-a="cdl">Kodları yüklə (.txt)</button>':''}</div>${rows.length?`<div class="sq-tw"><table class="sq-tbl"><thead><tr><th>№</th><th>Ad Soyad</th><th>İstifadəçi</th><th>Sinif</th>${nM?`<th>Qapalı düz (${nM})</th><th>Qapalı səhv</th><th>Qapalı boş</th>`:''}${nO?`<th>Açıq düz (${nO})</th>`:''}${hasC?`<th>Kod düz (${codeQs.length})</th>`:''}${hasW?'<th>Yazılı</th>':''}${spl?'<th>Qapalı bal</th><th>Açıq bal</th>':''}<th>Bal</th>${bg?bg.s.map(z=>'<th>'+esc(z.n)+'</th>').join(''):''}<th>Vaxt</th><th>Səhifədən ayrılma</th><th></th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.name)}</td><td>${r.un?'@'+esc(r.un):''}</td><td>${esc(r.sinif)}</td>${mcell(r)}${ocell(r)}${ccell(r)}${wcell(r)}${bcell(r)}<td><b>${r.r.bal}</b></td>${bg?r.r.subs.map(z=>'<td>'+(z.empty?'-':z.bal)+'</td>').join(''):''}<td>${sqFmt(Math.round(r.ms/1000))}</td>${window.iboLg?window.iboLg.td(r.lv):'<td></td>'}<td>${hasW&&r.r.wrSent?`<button class="st-btn" type="button" data-a="gr" data-u="${ea(r.uid)}">Yoxla</button> `:''}${hasC&&r.r.cdN?`<button class="st-btn" type="button" data-a="cv" data-u="${ea(r.uid)}">Kod</button> `:''}<button class="st-btn" type="button" data-a="rst" data-id="${r.aid}">Sıfırla</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">Hələ heç kim sınağı verməyib.</p>'}${pq?`<h4 class="yq-h">Sual üzrə nəticə</h4><p class="muted">Hər sual üçün yalnız düz və səhv cavabların faizi yazılır. Cavab verilməyən (boş) suallar üçün heç nə yazılmır, tam say üçün qutunun üzərinə gətirin.</p><div class="chips">${pq}</div>`:''}`;
+    $('sa-res').innerHTML=`<button class="back" type="button" data-a="back">← Sınaqlara qayıt</button><h3>${esc(saTitle(id))}</h3><p class="muted">İştirakçı: <b>${rows.length}</b> · Orta bal: <b>${avg}</b>${hasW?` · Yazılısı yoxlanılmalı: <b>${pendN}</b>`:''}</p>${openedHtml}<div class="yq-act"><button class="st-btn" type="button" data-a="xlsx">Excel yüklə (.xlsx)</button> <button class="st-btn" type="button" data-a="csv">CSV yüklə</button>${hasC?'<button class="st-btn" type="button" data-a="cdl">Kodları yüklə (.txt)</button>':''}</div>${rows.length?`<div class="sq-tw"><table class="sq-tbl"><thead><tr><th>№</th><th>Ad Soyad</th><th>İstifadəçi</th><th>Sinif</th>${nM?`<th>Qapalı düz (${nM})</th><th>Qapalı səhv</th><th>Qapalı boş</th>`:''}${nO?`<th>Açıq düz (${nO})</th>`:''}${hasC?`<th>Kod düz (${codeQs.length})</th>`:''}${hasW?'<th>Yazılı</th>':''}${spl?'<th>Qapalı bal</th><th>Açıq bal</th>':''}<th>Bal</th>${bg?bg.s.map(z=>'<th>'+esc(z.n)+'</th>').join(''):''}<th>Vaxt</th><th>Səhifədən ayrılma</th><th></th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.name)}</td><td>${r.un?'@'+esc(r.un):''}</td><td>${esc(r.sinif)}</td>${mcell(r)}${ocell(r)}${ccell(r)}${wcell(r)}${bcell(r)}<td><b>${r.r.bal}</b></td>${bg?r.r.subs.map(z=>'<td>'+(z.empty?'-':z.bal)+'</td>').join(''):''}<td>${sqFmt(Math.round(r.ms/1000))}</td>${window.iboLg?window.iboLg.td(r.lv):'<td></td>'}<td>${hasW&&r.r.wrSent?`<button class="st-btn" type="button" data-a="gr" data-u="${ea(r.uid)}">Yoxla</button> `:''}${hasC&&r.r.cdN?`<button class="st-btn" type="button" data-a="cv" data-u="${ea(r.uid)}">Kod</button> `:''}<button class="st-btn" type="button" data-a="rst" data-id="${r.aid}">Sıfırla</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">Hələ heç kim sınağı verməyib.</p>'}${pq?`<h4 class="yq-h">Sual üzrə nəticə</h4><p class="muted">Yaşıl rəqəm sualı düz cavablayanların faizidir. Qırmızı «səhv» sözü ən azı bir şagirdin səhv cavab verdiyini göstərir. Cavab verilməyən (boş) suallar üçün heç nə yazılmır. Dəqiq say qutunun üzərinə gətirəndə görünür.</p><div class="chips">${pq}</div>`:''}`;
   }
 
   function saXInfo(){
@@ -10992,7 +11012,7 @@ if(!FB.apiKey){
     const G=rows.filter(r=>!r.ng).length,D=rows.filter(r=>r.st==='d').length,O=rows.filter(r=>r.st==='o').length,N=rows.filter(r=>r.st==='n').length,X=rows.filter(r=>r.ng).length;
     const lab={d:'<b class="ok">İşləyib</b>',o:'<span class="err">Sualları açıb, təhvil verməyib</span>',n:'<span class="muted">Hələ işləməyib</span>'};
     SA.by={x,rows};
-    box.innerHTML=`<p class="muted">Giriş verilib: <b>${G}</b> · İşləyib: <b>${D}</b> · Sualları açıb, təhvil verməyib: <b>${O}</b> · Hələ işləməyib: <b>${N}</b>${X?` · Giriş icazəsi olmadan işləyən: <b>${X}</b>`:''}</p>${rows.length?`<div class="yq-act"><button class="st-btn" type="button" data-a="byc">CSV yüklə</button></div><div class="sq-tw"><table class="sq-tbl"><thead><tr><th>№</th><th>Ad Soyad</th><th>İstifadəçi</th><th>Sinif</th><th>Giriş verilib</th><th>Vəziyyət</th><th>Təhvil verib</th><th>Müddət</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.name)}</td><td>${r.un?'@'+esc(r.un):'-'}</td><td>${esc(r.sinif)||'-'}</td><td>${r.ng?'<span class="err">icazə yoxdur</span>':esc(saBuyD(r.gt))||'-'}</td><td>${lab[r.st]}${r.st==='o'&&r.ot?' <small class="muted">'+esc(saBuyD(r.ot))+'</small>':''}</td><td>${r.st==='d'?esc(saBuyD(r.at)):'-'}</td><td>${r.st==='d'?esc(lgFmt(r.ms)):'-'}</td></tr>`).join('')}</tbody></table></div><p class="muted">Bal və cavablar üçün «Sınaqlar» bölməsində həmin sınağın «Nəticələr» səhifəsinə baxın.</p>`:'<p class="muted">Bu sınaq üçün hələ giriş verilməyib və işləyən yoxdur.</p>'}`;
+    box.innerHTML=`<p class="muted">Yüklənmə vaxtı: <b>${saHm()}</b> <button class="st-btn" type="button" data-a="by">Yenilə</button></p><p class="muted">Giriş verilib: <b>${G}</b> · İşləyib: <b>${D}</b> · Sualları açıb, təhvil verməyib: <b>${O}</b> · Hələ işləməyib: <b>${N}</b>${X?` · Giriş icazəsi olmadan işləyən: <b>${X}</b>`:''}</p>${rows.length?`<div class="yq-act"><button class="st-btn" type="button" data-a="byc">CSV yüklə</button></div><div class="sq-tw"><table class="sq-tbl"><thead><tr><th>№</th><th>Ad Soyad</th><th>İstifadəçi</th><th>Sinif</th><th>Giriş verilib</th><th>Vəziyyət</th><th>Təhvil verib</th><th>Müddət</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.name)}</td><td>${r.un?'@'+esc(r.un):'-'}</td><td>${esc(r.sinif)||'-'}</td><td>${r.ng?'<span class="err">icazə yoxdur</span>':esc(saBuyD(r.gt))||'-'}</td><td>${lab[r.st]}${r.st==='o'&&r.ot?' <small class="muted">'+esc(saBuyD(r.ot))+'</small>':''}</td><td>${r.st==='d'?esc(saBuyD(r.at)):'-'}</td><td>${r.st==='d'?esc(lgFmt(r.ms)):'-'}</td></tr>`).join('')}</tbody></table></div><p class="muted">Bal və cavablar üçün «Sınaqlar» bölməsində həmin sınağın «Nəticələr» səhifəsinə baxın.</p>`:'<p class="muted">Bu sınaq üçün hələ giriş verilməyib və işləyən yoxdur.</p>'}`;
   }
   function saBuyersCsv(){
     const B=SA.by;
@@ -18482,6 +18502,76 @@ if(!FB.apiKey){
     }catch(e){say('mi-amsg',saWhy(e,'Siyahı yüklənmədi'))}
   }
 
+  function miDlOpts(){
+    const s=$('mi-dx'),cur=s.value;
+    s.innerHTML=MI.exams.map(x=>'<option value="'+esc(x.id)+'">'+esc(miNum(x.id))+(x.ti?' · '+esc(x.ti):'')+'</option>').join('');
+    if([...s.options].some(o=>o.value===cur))s.value=cur;
+    const pr=[...new Set(MI.exams.map(x=>miPre(x.id)).filter(Boolean))],p=$('mi-dpre'),pc=p.value;
+    p.innerHTML=pr.map(x=>'<option value="'+esc(x)+'">'+esc(MI_AD[x]||x.toUpperCase())+'</option>').join('');
+    if(pr.includes(pc))p.value=pc;
+  }
+  const miFn=t=>mzFile(String(t||'').replace(/ə/gi,'e').replace(/ı/g,'i').replace(/İ/g,'I').normalize('NFD').replace(/[\u0300-\u036f]/g,'')).replace(/-+/g,'-');
+  function miSave(blob,name){
+    const u=URL.createObjectURL(blob),l=document.createElement('a');
+    l.href=u;l.download=name;
+    document.body.appendChild(l);l.click();l.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),4000);
+  }
+  async function miDxGet(id){
+    const s=await getDocs(query(collection(db,'msr'),where('ex','==',id)));
+    return s.docs.map(d=>d.data());
+  }
+  async function miDlExam(){
+    const id=$('mi-dx').value;
+    if(!id)return say('mi-dmsg','Əvvəlcə imtahanı seçin.');
+    say('mi-dmsg','Oxunur…',true);
+    try{
+      const v=z=>z==null?'':z,r2=z=>typeof z==='number'?Math.round(100*z)/100:'';
+      const L=(await miDxGet(id)).sort((a,b)=>(a.abs?1:0)-(b.abs?1:0)||(a.rk||99999)-(b.rk||99999)||String(a.ibo).localeCompare(String(b.ibo)));
+      if(!L.length)return say('mi-dmsg','Bu imtahan üçün qeyd tapılmadı.');
+      const ex=MI.exams.find(e=>e.id===id)||{};
+      const cols=[['№',5,'c'],['İş nömrəsi',12,'c'],['Ad-Soyad',30,'l'],['Sinif',8,'c'],['Qrup',8,'c'],['Qapalı doğru',11,'c'],['Qapalı yanlış',11,'c'],['Qapalı (boş)',11,'c'],['Açıq doğru',11,'c'],['Yazılı',10,'c'],['Qapalı bal',11,'n'],['Açıq bal',11,'n'],['Yekun bal',13,'t'],['Ümumi yer',11,'c'],['Sinif üzrə yer',12,'c']];
+      const rows=L.map((x,i)=>x.abs?[i+1,x.ibo,x.nm,v(x.g),v(x.grp),'','','','','','','','İştirak etməyib','','']:[i+1,x.ibo,x.nm,v(x.g),v(x.grp),v(x.cc),v(x.cw),v(x.cb),v(x.oc),v(x.wr),r2(x.qb),r2(x.ob),r2(x.tot),x.rk?x.rk+'/'+x.rn:'',x.rg?x.rg+'/'+x.rgn:'']);
+      miSave(saXlsx((ex.ti||miNum(id))+' nəticələri',cols,rows),'iboartclub-'+miFn(miNum(id))+'-neticeleri-'+mzStamp()+'.xlsx');
+      say('mi-dmsg',L.length+' qeyd oxundu, fayl endirildi.',true);
+    }catch(e){say('mi-dmsg',saWhy(e,'Nəticələr oxunmadı'))}
+  }
+  async function miAvg(){
+    const pre=$('mi-dpre').value,ex=MI.exams.filter(e=>miPre(e.id)===pre).sort((a,b)=>(a.o||0)-(b.o||0));
+    if(!ex.length)return say('mi-dmsg','Bu növ üçün dərc olunmuş imtahan yoxdur.');
+    say('mi-dmsg','Oxunur…',true);
+    try{
+      const A=await Promise.all(ex.map(e=>miDxGet(e.id)));
+      const m=new Map();
+      let cnt=0;
+      A.forEach((L,k)=>L.forEach(x=>{
+        cnt++;
+        let s=m.get(x.ibo);
+        if(!s){s={ibo:x.ibo,nm:x.nm,g:x.g,sc:{}};m.set(x.ibo,s)}
+        s.nm=x.nm||s.nm;
+        s.g=x.g||s.g;
+        s.sc[ex[k].id]=x.abs||typeof x.tot!=='number'?null:x.tot/((x.mx||{}).t||100)*100;
+      }));
+      const rows=[...m.values()].map(s=>{
+        const v=ex.map(e=>s.sc[e.id]).filter(z=>typeof z==='number');
+        return {...s,n:v.length,avg:v.length?v.reduce((a,b)=>a+b,0)/v.length:null,d:v.length>1?v[v.length-1]-v[v.length-2]:null};
+      }).sort((a,b)=>(a.avg==null)-(b.avg==null)||(b.avg||0)-(a.avg||0)||String(a.ibo).localeCompare(String(b.ibo)));
+      MI.avg={pre,ex,rows};
+      const dc=d=>d==null?'—':d>0.004?'<span class="lq-p">▲ +'+miF(d)+'</span>':d<-0.004?'<span class="lq-m">▼ −'+miF(-d)+'</span>':'0.00';
+      $('mi-dtb').innerHTML='<div class="yq-act"><button class="st-btn" type="button" data-a="mdx">Excel kimi endir (.xlsx)</button></div><div class="sq-tw"><table class="sq-tbl mi-avt"><thead><tr><th>№</th><th>İş nömrəsi</th><th>Ad Soyad</th><th>Sinif</th>'+ex.map(e=>'<th>'+esc(miNum(e.id))+'</th>').join('')+'<th>İmtahan sayı</th><th>Orta bal</th><th>Son dəyişmə</th></tr></thead><tbody>'+rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(r.ibo)+'</td><td class="st-w">'+esc(r.nm)+'</td><td>'+esc(r.g)+'</td>'+ex.map(e=>'<td>'+(typeof r.sc[e.id]==='number'?miF(r.sc[e.id]):'<span class="muted">—</span>')+'</td>').join('')+'<td>'+r.n+'</td><td><b>'+(r.avg==null?'—':miF(r.avg))+'</b></td><td>'+dc(r.d)+'</td></tr>').join('')+'</tbody></table></div>';
+      say('mi-dmsg',rows.length+' şagird, '+ex.length+' imtahan, '+cnt+' qeyd oxundu (Firebase oxuma sayılır).',true);
+    }catch(e){say('mi-dmsg',saWhy(e,'Nəticələr oxunmadı'))}
+  }
+  function miAvgX(){
+    const V=MI.avg;
+    if(!V||!V.rows.length)return;
+    const r2=z=>typeof z==='number'?Math.round(100*z)/100:'';
+    const cols=[['№',5,'c'],['İş nömrəsi',12,'c'],['Ad-Soyad',30,'l'],['Sinif',8,'c']].concat(V.ex.map(e=>[miNum(e.id),11,'n']),[['İmtahan sayı',10,'c'],['Orta bal',12,'t'],['Son dəyişmə',12,'n']]);
+    const rows=V.rows.map((r,i)=>[i+1,r.ibo,r.nm,r.g==null?'':r.g].concat(V.ex.map(e=>r2(r.sc[e.id])),[r.n,r2(r.avg),r2(r.d)]));
+    const nm=MI_AD[V.pre]||V.pre.toUpperCase();
+    miSave(saXlsx('iboArt Club '+nm+': şagirdlər üzrə orta bal',cols,rows),'iboartclub-'+miFn(nm)+'-orta-bal-'+mzStamp()+'.xlsx');
+  }
+
   /* şagird */
   async function miExams(){
     try{
@@ -18514,6 +18604,7 @@ if(!FB.apiKey){
     MI.exams.forEach(x=>ids.add(x.id));
     s.innerHTML=[...ids].sort((a,b)=>miOrd(a)-miOrd(b)).map(i=>'<option value="'+esc(i)+'">'+esc(miNum(i))+'</option>').join('')+'<option value="+">Yeni imtahan (kodu yazın)</option>';
     s.value=[...s.options].some(o=>o.value===cur)?cur:s.options[0].value;
+    miDlOpts();
   }
   function miAdmFill(){
     $('mi-acw').hidden=$('mi-aex').value!=='+';
@@ -18660,6 +18751,9 @@ if(!FB.apiKey){
   $('mi-rpub').onclick=function(){const n=MI.rp?MI.rp.sw.length:0;n?saSure(this,'Əminsiniz? '+n+' iş nömrəsi başqa şagirdə veriləcək, köhnə nəticələr silinəcək',miRpPub):miRpPub()};
   $('mi-apub').onclick=miPub;
   $('mi-acsv').onclick=miCsv;
+  $('mi-dxl').onclick=miDlExam;
+  $('mi-dav').onclick=miAvg;
+  $('mi-dtb').addEventListener('click',e=>{if(e.target.closest('[data-a="mdx"]'))miAvgX()});
   $('mi-adel').onclick=function(){saSure(this,'Əminsiniz? Bu imtahanın nəticələri silinəcək',miDel)};
   $('mi-ati').value=miTi0('msi1');
   onAuthStateChanged(auth,async u=>{
