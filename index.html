@@ -779,6 +779,25 @@ html.pr-on,html.pr-on body{background:#fff!important}
 .vd-p button span:after{content:"";border-style:solid;border-width:9px 0 9px 16px;border-color:transparent transparent transparent #fff;margin-left:4px}
 .vd-t{padding:10px 14px 12px;margin:0;font-size:.95rem;font-weight:600;color:var(--ink)}
 .chips .chip{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:3px 10px;font-size:.82rem}
+.chip .pk-ok{color:#146c33}
+.chip .pk-bd{color:#b42318}
+.chip .pk-pt{color:#7a5600}
+:root[data-theme="dark"] .chip .pk-ok{color:#7ee2a0}
+:root[data-theme="dark"] .chip .pk-bd{color:#ff9d92}
+:root[data-theme="dark"] .chip .pk-pt{color:#ffd666}
+.mi-pg{margin:14px 0}
+.mi-pgr{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:8px 0}
+.mi-pgr>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-width:130px}
+.mi-pgr span{display:block;font-size:.8rem;color:var(--muted)}
+.mi-pgr b{font-size:1.4rem}
+.mi-pgr i{font-style:normal;font-size:1.4rem;color:var(--muted)}
+.mi-pgr .mi-df small{display:block;font-size:.8rem}
+.mi-pgr .mi-df.up{background:#e3f6ea;border-color:#9fd8b3;color:#146c33}
+.mi-pgr .mi-df.dn{background:#fde8e6;border-color:#f1a9a3;color:#b42318}
+:root[data-theme="dark"] .mi-pgr .mi-df.up{background:#12351f;border-color:#2a6a40;color:#7ee2a0}
+:root[data-theme="dark"] .mi-pgr .mi-df.dn{background:#3a1512;border-color:#7a2a24;color:#ff9d92}
+.mi-pgn{margin:6px 0}
+.mi-av{display:block;font-weight:400;font-size:.7rem;color:var(--muted)}
 .vd-grid{align-items:start}
 .sq-card .wa-btn{display:inline-block;width:auto;padding:9px 18px}
 .yq-row.w3{grid-template-columns:repeat(3,1fr)}
@@ -1009,9 +1028,10 @@ details.ol-c[open]{border-color:var(--gold)}
 .mz-tabs a{padding:8px 16px;border:2px solid var(--gold);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:700}
 .mz-tabs a.on,.mz-tabs a:hover{background:var(--gold);color:var(--navy)}
 .mz-me{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px}
-.mz-lock{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0;max-width:560px}
-.mz-lock b{display:block;font-size:1.05rem;margin-bottom:6px}
-.mz-lock .submit-btn{display:inline-block;margin-top:6px;text-decoration:none}
+.mz-gl,.mz-gst{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px;padding:14px 18px;margin:12px 0;max-width:680px}
+.mz-gl h3,.mz-gst h3{margin:0 0 6px;font-size:1.05rem}
+.mz-gl p,.mz-gst p{margin:6px 0}
+.mz-gl .submit-btn{display:inline-block;width:auto;margin:6px 0;padding:10px 26px;text-decoration:none}
 .mz-gate{margin:8px 0}
 .mz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 .mz-c{display:flex;gap:12px;align-items:flex-start;padding:14px 16px}
@@ -1022,6 +1042,8 @@ details.ol-c[open]{border-color:var(--gold)}
 .mz-chip.g{background:#e3f6ea;border-color:#9fd8b3;color:#146c33}
 .mz-chip.y{background:#fff4d6;border-color:#f0cf7a;color:#7a5600}
 .mz-chip.n{color:var(--muted)}
+.mz-chip.lg{background:#e8f0fe;border-color:#a9c3f5;color:#1a4aa0}
+:root[data-theme="dark"] .mz-chip.lg{background:#12253f;color:#8fb8ff;border-color:#2c4f86}
 :root[data-theme="dark"] .mz-chip.g{background:#12351f;color:#7ee2a0;border-color:#2a6a40}
 :root[data-theme="dark"] .mz-chip.y{background:#3a2f0c;color:#ffd666;border-color:#7a5f16}
 .mz-t{margin:12px 0 4px}
@@ -9100,6 +9122,9 @@ if(!FB.apiKey){
     r.bad=r.mcqBad+r.codBad+r.cdBad;
     r.auto=net;
     r.max=max;
+    const clN=Math.max(0,r.mcqOk-r.mcqBad/4)*wm;
+    r.qb=max?100*clN/max:0;
+    r.ab=max?100*(net+r.wrPts-clN)/max:0;
     r.wrMax=r.wr*ww;
     r.pend=ww>0&&r.wrSent>0&&!gr;
     r.bal=max?Math.round(1000*(net+r.wrPts)/max)/10:0;
@@ -9109,11 +9134,12 @@ if(!FB.apiKey){
     const n=g.s.length,subs=g.s.map(()=>[]);
     qs.forEach(q=>{subs[Math.min(n-1,Math.max(0,+q.sub||0))].push(q)});
     const r={mcqOk:0,mcqBad:0,mcqN:0,codOk:0,codBad:0,codN:0,blank:0,wr:0,wrSent:0,wrPts:0,cdN:0,cdOk:0,cdBad:0,cdSum:0,cd:{},res:{},subs:[]};
-    let tot=0,mx=0;
+    let tot=0,mx=0,qbT=0,abT=0;
     g.s.forEach((s,i)=>{
       const z=sqScore(subs[i],keys,ans,{m:1,o:1,u:1,w:1},gr,cr),empty=!subs[i].length;
       const num=Math.max(0,z.mcqOk-z.mcqBad/4)+z.codOk+2*z.wrPts+2*z.cdSum,den=z.mcqN+z.codN+2*z.wr+2*z.cdN,b=den?Math.round(1000*num/den)/10:0;
       if(!empty){tot+=b*s.c;mx+=100*s.c}
+      if(!empty&&den){qbT+=100*Math.max(0,z.mcqOk-z.mcqBad/4)/den*s.c;abT+=100*(z.codOk+2*z.wrPts+2*z.cdSum)/den*s.c}
       Object.assign(r.res,z.res);
       Object.assign(r.cd,z.cd);
       ['mcqOk','mcqBad','mcqN','codOk','codBad','codN','blank','wr','wrSent','wrPts','cdN','cdOk','cdBad','cdSum'].forEach(k=>{r[k]+=z[k]});
@@ -9125,6 +9151,8 @@ if(!FB.apiKey){
     r.pend=r.wrSent>0&&!gr;
     r.bal=Math.round(tot*10)/10;
     r.top=Math.round(mx*10)/10;
+    r.qb=qbT;
+    r.ab=abT;
     return r;
   }
   /*/G*/
@@ -10649,7 +10677,8 @@ if(!FB.apiKey){
     if(lvS)lvS.docs.forEach(d=>{lvm[d.data().uid]=d.data()});
     const rows=atS.docs.map(d=>{
       const a=d.data(),u=us[a.uid],g=gm[a.uid];
-      return {aid:d.id,uid:a.uid,name:sqName(u),un:(u&&u.username)||'',sinif:(u&&u.sinif)||'',r:sqCalc(sqEx(id),qs,key,a.ans||{},g?(g.g||{}):null,crm[a.uid]),g:!!g,ms:a.ms||0,t:saMs(a.t),lv:lvm[a.uid]};
+      const rr=sqCalc(sqEx(id),qs,key,a.ans||{},g?(g.g||{}):null,crm[a.uid]);
+      return {aid:d.id,uid:a.uid,name:sqName(u),un:(u&&u.username)||'',sinif:(u&&u.sinif)||'',r:rr,mb:qs.reduce((n,q)=>n+(q.type==='mcq'&&rr.res[q.id]==='blank'?1:0),0),g:!!g,ms:a.ms||0,t:saMs(a.t),lv:lvm[a.uid]};
     }).sort((a,b)=>b.r.bal-a.r.bal||a.ms-b.ms);
     const done=new Set(rows.map(r=>r.uid));
     const opened=stS?stS.docs.map(d=>d.data()).filter(z=>!done.has(z.uid)).sort((a,b)=>saMs(b.t)-saMs(a.t)):[];
@@ -10658,11 +10687,19 @@ if(!FB.apiKey){
     const pendN=rows.filter(r=>r.r.pend).length;
     const pq=qs.map((q,i)=>{
       if(sqMan(q))return '';
-      const ok=rows.filter(r=>r.r.res[q.id]==='ok').length;
-      return `<span class="chip">${i+1}: ${rows.length?Math.round(100*ok/rows.length):0}%</span>`;
+      const n=rows.length,c={ok:0,bad:0,part:0,blank:0};
+      rows.forEach(r=>{const z=r.r.res[q.id];if(c[z]!==undefined)c[z]++});
+      const pc=k=>Math.round(100*c[k]/n),pt=[];
+      if(n&&c.ok)pt.push('<b class="pk-ok">düz '+pc('ok')+'%</b>');
+      if(n&&c.part)pt.push('<b class="pk-pt">qismən '+pc('part')+'%</b>');
+      if(n&&c.bad)pt.push('<b class="pk-bd">səhv '+pc('bad')+'%</b>');
+      return `<span class="chip" title="Düz: ${c.ok}, səhv: ${c.bad}${c.part?', qismən: '+c.part:''}, boş: ${c.blank} (cəmi ${n} nəfər)">${i+1}: ${pt.length?pt.join(' · '):'—'}</span>`;
     }).join('');
     const wcell=r=>!hasW?'':'<td>'+(r.r.wrSent?(r.g?(Math.round(10*r.r.wrPts)/10)+' / '+(Math.round(10*r.r.wrMax)/10):'<span class="sq-pw">gözləyir</span>'):'-')+'</td>';
-    const hasC=codeQs.length>0,ccell=r=>!hasC?'':'<td>'+(r.r.cdN?(Math.round(10*r.r.cdSum)/10)+' / '+r.r.cdN:'-')+'</td>';
+    const hasC=codeQs.length>0,ccell=r=>!hasC?'':'<td>'+(r.r.cdN?(Math.round(10*r.r.cdSum)/10):'-')+'</td>';
+    const nM=qs.filter(q=>q.type==='mcq').length,nO=qs.filter(q=>!sqMan(q)&&!sqCode(q)&&q.type!=='mcq').length,spl=nM>0&&(nO>0||hasC||hasW);
+    const mcell=r=>nM?'<td>'+r.r.mcqOk+'</td><td>'+r.r.mcqBad+'</td><td>'+r.mb+'</td>':'',ocell=r=>nO?'<td>'+r.r.codOk+'</td>':'';
+    const r1=x=>Math.round(10*x)/10,bcell=r=>spl?'<td>'+r1(r.r.qb)+'</td><td>'+r1(r.r.ab)+'</td>':'';
     const bg=sqGrp(sqEx(id));
     SA.blk=bg;
     SA.es=esm;
@@ -10672,7 +10709,70 @@ if(!FB.apiKey){
     SA.hasW=hasW;
     SA.cur={id,qs,key,W,us};
     SA.rid=id;
-    $('sa-res').innerHTML=`<button class="back" type="button" data-a="back">← Sınaqlara qayıt</button><h3>${esc(saTitle(id))}</h3><p class="muted">İştirakçı: <b>${rows.length}</b> · Orta bal: <b>${avg}</b>${hasW?` · Yazılısı yoxlanılmalı: <b>${pendN}</b>`:''}</p>${openedHtml}<div class="yq-act"><button class="st-btn" type="button" data-a="csv">CSV yüklə</button>${hasC?'<button class="st-btn" type="button" data-a="cdl">Kodları yüklə (.txt)</button>':''}</div>${rows.length?`<div class="sq-tw"><table class="sq-tbl"><thead><tr><th>№</th><th>Ad Soyad</th><th>İstifadəçi</th><th>Sinif</th><th>Düz</th><th>Səhv</th><th>Boş</th>${hasW?'<th>Yazılı</th>':''}${hasC?'<th>Kod</th>':''}<th>Bal</th>${bg?bg.s.map(z=>'<th>'+esc(z.n)+'</th>').join(''):''}<th>Vaxt</th><th>Səhifədən ayrılma</th><th></th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.name)}</td><td>${r.un?'@'+esc(r.un):''}</td><td>${esc(r.sinif)}</td><td>${r.r.ok}</td><td>${r.r.bad}</td><td>${r.r.blank}</td>${wcell(r)}${ccell(r)}<td><b>${r.r.bal}</b></td>${bg?r.r.subs.map(z=>'<td>'+(z.empty?'-':z.bal)+'</td>').join(''):''}<td>${sqFmt(Math.round(r.ms/1000))}</td>${window.iboLg?window.iboLg.td(r.lv):'<td></td>'}<td>${hasW&&r.r.wrSent?`<button class="st-btn" type="button" data-a="gr" data-u="${ea(r.uid)}">Yoxla</button> `:''}${hasC&&r.r.cdN?`<button class="st-btn" type="button" data-a="cv" data-u="${ea(r.uid)}">Kod</button> `:''}<button class="st-btn" type="button" data-a="rst" data-id="${r.aid}">Sıfırla</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">Hələ heç kim sınağı verməyib.</p>'}${pq?`<h4 class="yq-h">Sual üzrə düz cavab faizi</h4><div class="chips">${pq}</div>`:''}`;
+    $('sa-res').innerHTML=`<button class="back" type="button" data-a="back">← Sınaqlara qayıt</button><h3>${esc(saTitle(id))}</h3><p class="muted">İştirakçı: <b>${rows.length}</b> · Orta bal: <b>${avg}</b>${hasW?` · Yazılısı yoxlanılmalı: <b>${pendN}</b>`:''}</p>${openedHtml}<div class="yq-act"><button class="st-btn" type="button" data-a="xlsx">Excel yüklə (.xlsx)</button> <button class="st-btn" type="button" data-a="csv">CSV yüklə</button>${hasC?'<button class="st-btn" type="button" data-a="cdl">Kodları yüklə (.txt)</button>':''}</div>${rows.length?`<div class="sq-tw"><table class="sq-tbl"><thead><tr><th>№</th><th>Ad Soyad</th><th>İstifadəçi</th><th>Sinif</th>${nM?`<th>Qapalı düz (${nM})</th><th>Qapalı səhv</th><th>Qapalı boş</th>`:''}${nO?`<th>Açıq düz (${nO})</th>`:''}${hasC?`<th>Kod düz (${codeQs.length})</th>`:''}${hasW?'<th>Yazılı</th>':''}${spl?'<th>Qapalı bal</th><th>Açıq bal</th>':''}<th>Bal</th>${bg?bg.s.map(z=>'<th>'+esc(z.n)+'</th>').join(''):''}<th>Vaxt</th><th>Səhifədən ayrılma</th><th></th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.name)}</td><td>${r.un?'@'+esc(r.un):''}</td><td>${esc(r.sinif)}</td>${mcell(r)}${ocell(r)}${ccell(r)}${wcell(r)}${bcell(r)}<td><b>${r.r.bal}</b></td>${bg?r.r.subs.map(z=>'<td>'+(z.empty?'-':z.bal)+'</td>').join(''):''}<td>${sqFmt(Math.round(r.ms/1000))}</td>${window.iboLg?window.iboLg.td(r.lv):'<td></td>'}<td>${hasW&&r.r.wrSent?`<button class="st-btn" type="button" data-a="gr" data-u="${ea(r.uid)}">Yoxla</button> `:''}${hasC&&r.r.cdN?`<button class="st-btn" type="button" data-a="cv" data-u="${ea(r.uid)}">Kod</button> `:''}<button class="st-btn" type="button" data-a="rst" data-id="${r.aid}">Sıfırla</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">Hələ heç kim sınağı verməyib.</p>'}${pq?`<h4 class="yq-h">Sual üzrə nəticə</h4><p class="muted">Hər sual üçün yalnız düz və səhv cavabların faizi yazılır. Cavab verilməyən (boş) suallar üçün heç nə yazılmır, tam say üçün qutunun üzərinə gətirin.</p><div class="chips">${pq}</div>`:''}`;
+  }
+
+  function saXInfo(){
+    const qs=(SA.cur&&SA.cur.qs)||[];
+    const nM=qs.filter(q=>q.type==='mcq').length,nO=qs.filter(q=>!sqMan(q)&&!sqCode(q)&&q.type!=='mcq').length;
+    return {nM,nO,spl:nM>0&&(nO>0||SA.cq.length>0||!!SA.hasW)};
+  }
+  const saCrcT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t.push(c>>>0)}return t})();
+  const saCrc=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=saCrcT[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+  function saZip(files){
+    const te=new TextEncoder(),parts=[],cd=[];
+    let off=0;
+    files.forEach(f=>{
+      const nm=te.encode(f[0]),d=te.encode(f[1]),crc=saCrc(d);
+      const h=new DataView(new ArrayBuffer(30));
+      h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);
+      h.setUint16(10,0,true);h.setUint16(12,0x5821,true);h.setUint32(14,crc,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);
+      h.setUint16(26,nm.length,true);h.setUint16(28,0,true);
+      parts.push(new Uint8Array(h.buffer),nm,d);
+      const c=new DataView(new ArrayBuffer(46));
+      c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,0,true);
+      c.setUint16(12,0,true);c.setUint16(14,0x5821,true);c.setUint32(16,crc,true);c.setUint32(20,d.length,true);c.setUint32(24,d.length,true);
+      c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+      cd.push(new Uint8Array(c.buffer),nm);
+      off+=30+nm.length+d.length;
+    });
+    let cs=0;
+    cd.forEach(x=>{cs+=x.length});
+    const e=new DataView(new ArrayBuffer(22));
+    e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+    return new Blob(parts.concat(cd,[new Uint8Array(e.buffer)]),{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  }
+  function saXlsx(title,cols,rows){
+    const X=t=>String(t==null?'':t).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    const L=n=>{let s='';n++;while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s};
+    const nc=cols.length,last=L(nc-1),tot=rows.length+2;
+    const stOf=(k,last)=>k==='l'?3:k==='n'?5:k==='t'?6:4;
+    let sd='<row r="1" ht="32" customHeight="1">';
+    for(let c=0;c<nc;c++)sd+=c===0?'<c r="A1" s="1" t="inlineStr"><is><t>'+X(title)+'</t></is></c>':'<c r="'+L(c)+'1" s="1"/>';
+    sd+='</row><row r="2" ht="48" customHeight="1">';
+    cols.forEach((c,i)=>{sd+='<c r="'+L(i)+'2" s="2" t="inlineStr"><is><t>'+X(c[0])+'</t></is></c>'});
+    sd+='</row>';
+    rows.forEach((r,ri)=>{
+      const n=ri+3;
+      sd+='<row r="'+n+'" ht="21" customHeight="1">';
+      r.forEach((v,ci)=>{
+        const ref=L(ci)+n,st=stOf(cols[ci][2]);
+        if(v===''||v==null)sd+='<c r="'+ref+'" s="'+st+'"/>';
+        else if(typeof v==='number')sd+='<c r="'+ref+'" s="'+st+'"><v>'+v+'</v></c>';
+        else sd+='<c r="'+ref+'" s="'+st+'" t="inlineStr"><is><t>'+X(v)+'</t></is></c>';
+      });
+      sd+='</row>';
+    });
+    const sh='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:'+last+tot+'"/><sheetViews><sheetView workbookViewId="0"><pane ySplit="2" topLeftCell="A3" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols>'+cols.map((c,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+c[1]+'" customWidth="1"/>').join('')+'</cols><sheetData>'+sd+'</sheetData><autoFilter ref="A2:'+last+tot+'"/><mergeCells count="1"><mergeCell ref="A1:'+last+'1"/></mergeCells><pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>';
+    const styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="14"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF3F3F3"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FF000000"/></left><right style="thin"><color rgb="FF000000"/></right><top style="thin"><color rgb="FF000000"/></top><bottom style="thin"><color rgb="FF000000"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="7"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="2" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="2" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="2" fontId="1" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+    return saZip([
+      ['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+      ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+      ['xl/workbook.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Nəticələr" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">\'Nəticələr\'!$A$2:$'+last+'$'+tot+'</definedName></definedNames></workbook>'],
+      ['xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+      ['xl/styles.xml',styles],
+      ['xl/worksheets/sheet1.xml',sh]
+    ]);
   }
 
   async function saGrade(uid){
@@ -10742,10 +10842,41 @@ if(!FB.apiKey){
       }catch(err){return say('sg-msg','Saxlanmadı. Yenidən cəhd edin.')}
       return saResults(C.id);
     }
+    if(a==='xlsx'){
+      const X=saXInfo(),R=SA.rows||[],r2=x=>Math.round(100*x)/100,nC=SA.cq.length,sub=SA.blk&&SA.blk.s.length>1?SA.blk.s:null;
+      const cols=[['№',5,'c'],['Ad-Soyad',30,'l'],['Sinif',8,'c']];
+      if(X.nM)cols.push(['Variantlı doğru ('+X.nM+')',12,'c'],['Variantlı yanlış',12,'c'],['Variantlı (boş)',12,'c']);
+      if(X.nO)cols.push(['Açıq doğru ('+X.nO+')',12,'c']);
+      if(nC)cols.push(['yazılı düz ('+nC+')',12,'c']);
+      if(SA.hasW)cols.push(['Yazılı bal (əl ilə)',12,'c']);
+      if(X.spl)cols.push(['Qapalı bal',12,'n'],['Açıq bal',12,'n']);
+      if(sub)sub.forEach(z=>cols.push([z.n+' bal',12,'n']));
+      cols.push(['Yekun bal (100 bal)',14,'t']);
+      const rows=R.map((r,i)=>{
+        const v=[i+1,r.name,r.sinif];
+        if(X.nM)v.push(r.r.mcqOk,r.r.mcqBad,r.mb);
+        if(X.nO)v.push(r.r.codOk);
+        if(nC)v.push(r.r.cdN?Math.round(10*r.r.cdSum)/10:'');
+        if(SA.hasW)v.push(r.g?r.r.wrPts:'');
+        if(X.spl)v.push(r2(r.r.qb),r2(r.r.ab));
+        if(sub)r.r.subs.forEach(z=>v.push(z.empty?'':r2(z.bal)));
+        v.push(r2(r.r.qb+r.r.ab));
+        return v;
+      });
+      const blob=saXlsx(saTitle(SA.rid)+' nəticələri',cols,rows);
+      const u=URL.createObjectURL(blob),l=document.createElement('a');
+      l.href=u;
+      const fnm=String(saTitle(SA.rid)||'sinaq').replace(/ə/gi,'e').replace(/ı/g,'i').replace(/İ/g,'I').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+      l.download='sinaq-neticeleri-'+mzFile(fnm).replace(/-+/g,'-').replace(/^-|-$/g,'')+'-'+mzStamp()+'.xlsx';
+      document.body.appendChild(l);
+      l.click();
+      l.remove();
+      setTimeout(()=>URL.revokeObjectURL(u),4000);
+    }
     if(a==='csv'){
       const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
-      const head=['№','Ad Soyad','İstifadəçi adı','Sinif','Düz','Səhv','Boş'].concat(SA.hasW?['Yazılı bal','Yazılı status']:[]).concat(['Bal'],SA.cq.map(z=>'Kod: '+azOrd(z.k)+' sual (düz test / cəmi)'),SA.blk?SA.blk.s.map(z=>z.n):[],['Vaxt (san)','Səhifədən ayrılma sayı','Ayrılma müddəti (san)']);
-      const body=(SA.rows||[]).map((r,i)=>[i+1,r.name,r.un,r.sinif,r.r.ok,r.r.bad,r.r.blank].concat(SA.hasW?[r.g?r.r.wrPts:'',r.r.wrSent?(r.g?'yoxlanılıb':'gözləyir'):'göndərilməyib']:[]).concat([r.r.bal],SA.cq.map(z=>{const c=r.r.cd&&r.r.cd[z.id];return c?c.p+'/'+c.n:''}),SA.blk?r.r.subs.map(z=>z.empty?'':z.bal):[],[Math.round(r.ms/1000),r.lv?r.lv.n:0,r.lv?Math.round(r.lv.ms/1000):0]).map(q).join(';'));
+      const X=saXInfo(),head=['№','Ad Soyad','İstifadəçi adı','Sinif'].concat(X.nM?['Qapalı düz','Qapalı səhv','Qapalı boş']:[],X.nO?['Açıq düz']:[],SA.hasW?['Yazılı bal','Yazılı status']:[]).concat((X.spl?['Qapalı bal','Açıq bal']:[]),['Bal'],SA.cq.map(z=>'Kod: '+azOrd(z.k)+' sual (düz test / cəmi)'),SA.blk?SA.blk.s.map(z=>z.n):[],['Vaxt (san)','Səhifədən ayrılma sayı','Ayrılma müddəti (san)']);
+      const body=(SA.rows||[]).map((r,i)=>[i+1,r.name,r.un,r.sinif].concat(X.nM?[r.r.mcqOk,r.r.mcqBad,r.mb]:[],X.nO?[r.r.codOk]:[]).concat(SA.hasW?[r.g?r.r.wrPts:'',r.r.wrSent?(r.g?'yoxlanılıb':'gözləyir'):'göndərilməyib']:[]).concat(X.spl?[Math.round(100*r.r.qb)/100,Math.round(100*r.r.ab)/100]:[],[r.r.bal],SA.cq.map(z=>{const c=r.r.cd&&r.r.cd[z.id];return c?c.p+'/'+c.n:''}),SA.blk?r.r.subs.map(z=>z.empty?'':z.bal):[],[Math.round(r.ms/1000),r.lv?r.lv.n:0,r.lv?Math.round(r.lv.ms/1000):0]).map(q).join(';'));
       const blob=new Blob(['\ufeff'+head.map(q).join(';')+'\n'+body.join('\n')],{type:'text/csv;charset=utf-8'});
       const u=URL.createObjectURL(blob),l=document.createElement('a');
       l.href=u;
@@ -11580,7 +11711,7 @@ if(!FB.apiKey){
       const o=mzOwn(kd);
       h+='<div class="mz-me">Salam, <b>'+mzE(MZ.un||'şagird')+'</b>. Balınız: <b>'+o.p+'</b> · Həll etdiyiniz məsələ: <b>'+o.sv+'</b> / '+ps.length+' · Cəhdlərinizin sayı: <b>'+o.sb+'</b> <small class="muted">(cəhd sayını yalnız siz və administrator görürsünüz)</small></div>';
     }else if(!MZ.u){
-      h+='<p class="muted mz-gate">Hər bölmənin ilk '+MZ_FREEN+' məsələsini daxil olmadan sınaya bilərsiniz, nəticə yazılmır. 🔒 işarəli məsələləri açmaq, həllinizi yazdırmaq və reytinqdə görünmək üçün <a href="#kabinet">Kabinetdən daxil olun</a>.</p>';
+      h='<div class="mz-gst"><h3>Kabinetə daxil olmadan işləyə bilərsiniz</h3><p>Python və Blok sxem bölmələri ayrı-ayrılıqda hesablanır. Hər bölmənin ilk '+MZ_FREEN+' məsələsi Kabinetə daxil olmadan açıqdır: şərti oxuyub kodunuzu yoxlaya bilərsiniz. Bu rejimdə nəticə yazılmır.</p><p><b>Nəticələriniz reytinqdə qalsın və bal, cəhdlərinizi şəxsi Kabinetdə görmək istəyirsinizsə,</b> <a href="#kabinet">Kabinetə daxil olun</a>. Bu, Premium abunə deyil: Kabinetə daxil olmaq üçün abunə lazım deyil. «Giriş tələb olunur» işarəli məsələlər Kabinetə daxil olduqdan sonra açılır.</p></div>'+h;
     }
     if(MZ.err)h+='<p class="err">Məsələlər yüklənmədi. İnterneti yoxlayın; problem davam edərsə, bizə yazın.</p>';
     else if(!ps.length)h+='<p class="muted">Hələ '+(kd==='sx'?'blok sxem':'Python')+' məsələsi əlavə olunmayıb.</p>';
@@ -11602,7 +11733,7 @@ if(!FB.apiKey){
         else if(MZ.sf==='n')sh=sh.filter(p=>!isOk(p));
       }
       if(!sh.length)h+='<p class="muted">'+(sfOn&&MZ.sf==='n'?'Bu bölmədə həll etmədiyiniz məsələ qalmayıb. Əla!':sfOn&&MZ.sf==='y'?'Bu bölmədə hələ həll etdiyiniz məsələ yoxdur.':'Bu səviyyədə məsələ yoxdur.')+'</p>';
-      else h+='<div class="mz-grid">'+sh.map(p=>'<a class="card mz-c" href="#meseleler?p='+ea(p.id)+'"><div class="mz-no">'+idx.get(p.id)+'</div><div class="mz-cb"><h3>'+(mzPremGate(p)?'🔒 Məsələ № '+idx.get(p.id)+' <small class="muted">(Premium)</small>':(p.g&&!p.f?'🔒 ':'')+mzE(p.t))+(MZ.adm&&!p.v?' <small class="muted">(gizli)</small>':'')+'</h3><div class="mz-chips"><span class="mz-chip">'+(p.pt|0)+' bal</span>'+(mzLv(p)?'<span class="mz-chip n">'+MZ_LVN[mzLv(p)]+'</span>':'')+mzStatus(p)+'</div></div></a>').join('')+'</div>';
+      else h+='<div class="mz-grid">'+sh.map(p=>'<a class="card mz-c" href="#meseleler?p='+ea(p.id)+'"><div class="mz-no">'+idx.get(p.id)+'</div><div class="mz-cb"><h3>'+(mzPremGate(p)?'🔒 Məsələ № '+idx.get(p.id)+' <small class="muted">(Premium)</small>':mzE(p.t))+(MZ.adm&&!p.v?' <small class="muted">(gizli)</small>':'')+'</h3><div class="mz-chips"><span class="mz-chip">'+(p.pt|0)+' bal</span>'+(mzLv(p)?'<span class="mz-chip n">'+MZ_LVN[mzLv(p)]+'</span>':'')+(p.g?(p.f?'<span class="mz-chip g">Daxil olmadan açıq</span>':'<span class="mz-chip lg">👤 Giriş tələb olunur</span>'):'')+mzStatus(p)+'</div></div></a>').join('')+'</div>';
       h+='<p class="muted mz-note">Məsələlər sadədən çətinə doğru düzülüb. Yeni məsələ əlavə olunanda siyahı bir neçə dəqiqəyə yenilənir. <button type="button" class="st-btn" data-a="mref">Siyahını indi yenilə</button></p>';
     }
     $('mz-body').innerHTML=h;
@@ -11611,7 +11742,7 @@ if(!FB.apiKey){
     const kd=mzKd(p),back=mzUrl({}),no=MZ.list.filter(q=>mzKd(q)===kd).findIndex(q=>q.id===p.id)+1;
     MZ.kd=kd;MZ.cur=null;MZ.ret=null;MZ.cx=null;
     const ttl=mzPremGate(p)?'Məsələ № '+no:p.t;
-    const box='<div class="mz-chips">'+mzPch(p,kd)+'</div><div class="mz-lock"><b>🔒 Bu məsələni açmaq üçün daxil olun</b><p class="muted">Hər bölmənin ilk '+MZ_FREEN+' məsələsini daxil olmadan sınaya bilərsiniz. Qalan məsələləri açmaq, həllinizi yazdırmaq və reytinqdə görünmək üçün Kabinetə daxil olun. Hesabınız yoxdursa, Kabinetdə qeydiyyatdan keçin.</p><a class="submit-btn" href="#kabinet">Kabinetə daxil ol</a></div>';
+    const box='<div class="mz-chips">'+mzPch(p,kd)+'</div><div class="mz-gl"><h3>👤 Bu məsələni açmaq üçün Kabinetə daxil olun</h3><p>Hər bölmənin ilk '+MZ_FREEN+' məsələsi Kabinetə daxil olmadan açıqdır. Bu məsələ həmin ilk '+MZ_FREEN+' məsələyə düşmür, ona görə şərti daxil olduqdan sonra görünür.</p><p>Python və Blok sxem bölmələri ayrı-ayrılıqda hesablanır. Kabinetə daxil olmaq Premium abunə deyil: nəticələriniz reytinqdə qalır, bal və cəhdlərinizi isə şəxsi Kabinetdə görürsünüz.</p><a class="submit-btn" href="#kabinet">Kabinetə daxil ol</a><p class="muted">Hesabınız yoxdursa, Kabinetdə qeydiyyatdan keçin.</p></div>';
     if(dock){
       const tp=$('sxp-top'),pn=$('sxp'),bk=$('sxp-bk');
       tp.hidden=true;tp.innerHTML='';
@@ -11654,7 +11785,7 @@ if(!FB.apiKey){
     if(dock)h=hd;
     if(sx)h+=(dock?'':'<h4 class="mz-h">Həlliniz (blok sxem)</h4>')+'<ol class="sxp-steps"><li>'+(dock?'<b>Blok sxemi sxem sahəsində qurun</b> (oxların üzərindəki «+» işarəsinə basıb blok əlavə edin).':'<b><a href="#sxem">Blok sxemi açın</a></b> və sxemi qurun.')+'</li><li><b>«Blok sxemdən götür»</b> düyməsinə basın: sxemin Python kodu aşağıdakı pəncərədə görünəcək.</li><li><b>«Nümunələri yoxla»</b>, sonra <b>«Göndər və yoxla»</b> düyməsinə basın.</li></ol>';
     else h+='<h4 class="mz-h">Həlliniz (Python)</h4>';
-    if(!MZ.u)h+='<p class="muted mz-gate">Bu məsələni daxil olmadan sınaya bilərsiniz, amma nəticə yazılmır. Balın hesablanması və reytinqdə görünmək üçün <a href="#kabinet">Kabinetdən daxil olun</a>.</p>';
+    if(!MZ.u)h+='<p class="muted mz-gate">Bu məsələni Kabinetə daxil olmadan sınaya bilərsiniz, lakin nəticə yazılmır. Bal qazanmaq, reytinqdə yer almaq və nəticələrinizi şəxsi Kabinetdə görmək üçün <a href="#kabinet">Kabinetə daxil olun</a>. Bu, Premium abunə deyil.</p>';
     else if(MZ.adm)h+='<p class="muted mz-gate">Müəllim hesabı: yoxlama nəticəsi yazılmır və reytinqə təsir etmir.</p>';
     else if(MZ.ban)h+='<p class="err mz-gate">Hesabınıza qadağa qoyulub. Məlumat üçün bizə yazın.</p>';
     if(cx&&MZ.u&&!MZ.adm&&kyPh(cx)==='over')h+='<p class="err mz-gate">Yarış bitib, nəticə göndərmək olmur. Kodu yenə də yoxlaya bilərsiniz.</p>';
@@ -11998,7 +12129,7 @@ if(!FB.apiKey){
     MZ.busy=false;
   }
   function mzCanSave(){
-    if(!MZ.u)return 'Nəticə yazılmadı, çünki daxil olmamısınız.';
+    if(!MZ.u)return 'Nəticə yazılmadı, çünki Kabinetə daxil olmamısınız. Nəticələrinizin reytinqdə qalması üçün Kabinetə daxil olun.';
     if(MZ.adm)return 'Müəllim hesabı: nəticə yazılmır.';
     if(MZ.ban)return 'Hesabınıza qadağa qoyulub, nəticə yazılmadı.';
     if(!MZ.un)return 'Profil tapılmadı, nəticə yazılmadı. Kabinetdə qeydiyyatı tamamlayın.';
@@ -12435,7 +12566,7 @@ if(!FB.apiKey){
   }
   async function mzDrawMe(){
     mzTabs('me');
-    if(!MZ.u){$('mz-body').innerHTML='<p class="muted">Nəticələrinizi görmək üçün hesabınıza daxil olun.</p>';return}
+    if(!MZ.u){$('mz-body').innerHTML='<p class="muted">Nəticələrinizi görmək üçün Kabinetə daxil olun.</p>';return}
     if(MZ.adm){$('mz-body').innerHTML='<p class="muted">Şəxsi nəticələr yalnız şagird hesablarında görünür.</p>';return}
     $('mz-body').innerHTML='<p class="muted">Yüklənir…</p>';
     const kd=MZ.kd;
@@ -15106,8 +15237,8 @@ if(!FB.apiKey){
     const on=Date.now()<end,dl=dd+' '+PM_DAT[m-1],nl=nx.getUTCDate()+' '+PM_ABL[nx.getUTCMonth()];
     const pk=PM_PK.map(x=>x.n+' '+x.p+' AZN').join(' · ');
     return {on,now:on?disc:reg,disc,reg,
-      note:on?'<p class="mz-dsc"><b>Endirimli abunə: '+mzE(disc)+'</b> ('+(why?mzE(why)+', ':'')+dl+' qədər). '+nl+' etibarən paketlər: '+pk+'. Hər bölmə (Python və Blok sxem) üçün ayrıca.</p>'
-        :'<p class="mz-dsc">Premium paketlər: '+pk+'. Hər bölmə (Python və Blok sxem) üçün ayrıca.</p>'};
+      note:on?'<p class="mz-dsc"><b>Endirimli abunə: '+mzE(disc)+'</b> ('+(why?mzE(why)+', ':'')+dl+' qədər). '+nl+' etibarən paketlər: '+pk+'. Python və Blok sxem bölmələri ayrı-ayrılıqda hesablanır, ona görə Premium abunə hər bölmə üçün ayrıca alınır.</p>'
+        :'<p class="mz-dsc">Premium paketlər: '+pk+'. Python və Blok sxem bölmələri ayrı-ayrılıqda hesablanır, ona görə Premium abunə hər bölmə üçün ayrıca alınır.</p>'};
   }
   const pmVal=(d,kd)=>{
     if(!d)return undefined;
@@ -15143,7 +15274,7 @@ if(!FB.apiKey){
     else{
       const pc=Math.min(100,Math.round(100*s.fr/s.lim)),bar='<div class="mz-pbar" aria-hidden="true"><i style="width:'+pc+'%"></i></div>',lk=s.tot>s.lim?'<b>'+azOrd(s.lim+1)+'</b> və sonrakı '+s.kn+' məsələlərinin şərti Premium abunəçilər üçündür (siyahıda yalnız nömrələri görünür).':'';
       if(MZ.u&&s.fr>=s.lim)h='<div class="mz-pm bad"><h3>Pulsuz məsələlərin hamısını həll etdiniz ('+s.kn+')</h3><p class="mz-cg">🎉 <b>İlk '+s.lim+' məsələni həll etdiniz, təbrik edirik!</b> Bu, çox yaxşı nəticədir.</p><p>'+azOrd(s.lim+1)+' və sonrakı '+s.kn+' məsələlərinin şərti və həlli üçün <b>Premium abunə</b> lazımdır. Əvvəl həll etdiyiniz məsələlərə yenidən baxa bilərsiniz.</p>'+s.note+bar+mzPremPay(s)+'</div>';
-      else if(!MZ.u)h='<div class="mz-pm"><div>Pulsuz məsələlər ('+s.kn+'): <b>1-dən '+azOrd(s.lim)+' məsələyə qədər</b> <small class="muted">(Kabinetə daxil olduqdan sonra)</small>.'+(lk?' '+lk:'')+'</div>'+(lk?s.note+'<details class="mz-pmd"><summary>Premium abunə necə alınır?</summary>'+mzPremPay(s)+'</details>':'')+'</div>';
+      else if(!MZ.u)h='<div class="mz-pm"><div>Kabinetə daxil olan istifadəçi üçün pulsuz məsələlər ('+s.kn+'): <b>1-dən '+azOrd(s.lim)+' məsələyə qədər</b>.'+(lk?' '+lk:'')+'</div>'+(lk?s.note+'<details class="mz-pmd"><summary>Premium abunə necə alınır?</summary>'+mzPremPay(s)+'</details>':'')+'</div>';
       else h='<div class="mz-pm"><div>Pulsuz məsələlər ('+s.kn+'): <b>1-dən '+azOrd(s.lim)+' məsələyə qədər</b>. Həll etdiyiniz: <b>'+s.fr+' / '+s.lim+'</b>. '+(s.fr===0?'İlk məsələni həll edib başlayın!':pc<50?'Hər həll yeni bacarıqdır, belə davam edin!':'Yarıdan çoxunu keçmisiniz, əla gedirsiniz!')+(lk?' '+lk:'')+'</div>'+(lk?s.note:'')+bar+(lk?'<details class="mz-pmd"><summary>Premium abunə necə alınır?</summary>'+mzPremPay(s)+'</details>':'')+'</div>';
     }
     return '<div class="mz-pmw">'+h+'</div>';
@@ -18200,7 +18331,8 @@ if(!FB.apiKey){
       });
       const ex=await getDocs(query(collection(db,'msr'),where('ex','==',id)));
       ex.docs.forEach(d=>{if(!done.has(d.id.slice(id.length+1)))ops.push(['del',d.ref])});
-      ops.push(['set',doc(db,'mspub',id),{ti,op:$('mi-aop').checked,n:act.length,o:miOrd(id),ab:wab,top,ts:serverTimestamp()}]);
+      const av=act.length?Math.round(100*act.reduce((t,i)=>t+i.tot,0)/act.length)/100:0;
+      ops.push(['set',doc(db,'mspub',id),{ti,op:$('mi-aop').checked,n:act.length,o:miOrd(id),ab:wab,top,av,ts:serverTimestamp()}]);
       await saCommit(ops);
       say('mi-amsg',act.length+' şagirdin nəticəsi dərc olundu'+(ab?', '+ab+' şagird üçün "iştirak etməyib" qeydi yazıldı':'')+($('mi-aop').checked?'. Şagirdlər iş nömrəsi ilə baxa bilər.':', amma imtahan hələ gizlidir: "Şagirdlərə açıq et" qutusunu işarələyib yenidən dərc edin.'),true);
       MI.plan=null;
@@ -18366,6 +18498,7 @@ if(!FB.apiKey){
     $('mi-sub').textContent=w?miNum(w.id)+' nəticəniz üçün iş nömrənizi yazın. Digər imtahanların nəticələri də eyni nömrə ilə açılır.':'İş nömrənizi yazın (məsələn IBO1000). Bütün imtahanlarınız bir yerdə görünəcək və müqayisə edə biləcəksiniz.';
     if(!MI.cur)$('mi-msg').textContent=MI.exams.length?'':'Hələ nəticə dərc olunmayıb.';
     miAdmFill();
+    miAvFill();
   }
   function miTopDraw(sel){
     const L=MI.exams.filter(x=>x.top&&x.top.length),box=$('mi-top');
@@ -18415,6 +18548,52 @@ if(!FB.apiKey){
       return true;
     }catch(e){$('mi-msg').textContent='Nəticə yüklənmədi. İnterneti yoxlayıb yenidən cəhd edin.'}
   }
+  function miProg(real){
+    if(!real.length)return '';
+    const sc=x=>x.tot/((x.mx||{}).t||100)*100,ex=id=>MI.exams.find(z=>z.id===id)||{};
+    const last=real[real.length-1],grp=real.filter(x=>miPre(x.pid)===miPre(last.pid));
+    const hi=(v)=>v>0?'yuxarıdır':'aşağıdır';
+    let h='<div class="mi-pg"><h4 class="mi-h">İrəliləyişiniz: əvvəlki və indiki nəticə</h4>';
+    const av=ex(last.pid).av;
+    if(grp.length<2){
+      h+='<p class="mi-pgn">Bu, ilk imtahan nəticənizdir. Növbəti imtahan dərc olunduqda əvvəlki balınızla müqayisə, orta balınız və balınızın artması ya azalması burada avtomatik görünəcək.</p>';
+    }else{
+      const pv=grp[grp.length-2],dl=sc(last)-sc(pv),k=Math.abs(dl)<0.005?'eq':dl>0?'up':'dn',mean=grp.reduce((t,x)=>t+sc(x),0)/grp.length;
+      h+='<div class="mi-pgr"><div><span>Əvvəlki imtahan ('+esc(miNum(pv.pid))+')</span><b>'+miF(sc(pv))+'</b></div><i>→</i><div><span>Son imtahan ('+esc(miNum(last.pid))+')</span><b>'+miF(sc(last))+'</b></div>'+(k==='eq'?'':'<div class="mi-df '+k+'"><b>'+(k==='up'?'▲ +':'▼ −')+miF(Math.abs(dl))+'</b><small>bal '+(k==='up'?'artıb':'azalıb')+'</small></div>')+'</div>';
+      h+='<p class="mi-pgn">'+(k==='eq'?'Balınız əvvəlki imtahandakı ilə eynidir.':'Əvvəlki imtahana nisbətən balınız <b>'+miF(Math.abs(dl))+' bal '+(k==='up'?'artıb':'azalıb')+'</b>.')+'</p>';
+      h+='<p class="mi-pgn">Orta balınız ('+grp.length+' imtahan üzrə): <b>'+miF(mean)+'</b>.';
+      if(grp.length>2){
+        const pm=grp.slice(0,-1).reduce((t,x)=>t+sc(x),0)/(grp.length-1),dm=sc(last)-pm;
+        h+=' Əvvəlki imtahanların orta balı <b>'+miF(pm)+'</b> idi, son bal bu ortadan '+(Math.abs(dm)<0.005?'fərqlənmir':'<b>'+miF(Math.abs(dm))+' bal '+hi(dm)+'</b>')+'.';
+      }
+      h+='</p>';
+      if(last.rk&&pv.rk){
+        const rd=pv.rk-last.rk;
+        h+='<p class="mi-pgn">'+(rd===0?'Ümumi sıralamadakı yeriniz dəyişməyib ('+lqOrd(last.rk)+' yer).':'Ümumi sıralamada '+lqOrd(pv.rk)+' yerdən '+lqOrd(last.rk)+' yerə <b>'+(rd>0?'yüksəlmisiniz':'düşmüsünüz')+'</b>.')+'</p>';
+      }
+    }
+    if(av!=null){
+      const da=last.tot-av;
+      h+='<p class="mi-pgn">Son imtahanın bütün iştirakçılar üzrə orta balı: <b>'+miF(av)+'</b>. Sizin bal bu ortadan '+(Math.abs(da)<0.005?'fərqlənmir':'<b>'+miF(Math.abs(da))+' bal '+hi(da)+'</b>')+'.</p>';
+    }
+    return h+'</div>';
+  }
+  async function miAvFill(){
+    if(!MI.adm)return;
+    MI.avt=MI.avt||new Set();
+    for(const e of MI.exams){
+      if(e.av!=null||!(e.n>0)||MI.avt.has(e.id))continue;
+      MI.avt.add(e.id);
+      try{
+        const s=await getDocs(query(collection(db,'msr'),where('ex','==',e.id)));
+        const t=s.docs.map(d=>d.data()).filter(x=>!x.abs&&typeof x.tot==='number').map(x=>x.tot);
+        if(!t.length)continue;
+        const av=Math.round(100*t.reduce((a,b)=>a+b,0)/t.length)/100;
+        await saCommit([['upd',doc(db,'mspub',e.id),{av}]]);
+        e.av=av;
+      }catch(err){}
+    }
+  }
   function miDraw(){
     const C=MI.cur;
     if(!C)return;
@@ -18441,13 +18620,14 @@ if(!FB.apiKey){
     if(d.rk)h+='<p class="lq-rk"><span>Ümumi sıralamada <b>'+lqOrd(d.rk)+' yer</b> ('+d.rn+' şagirddən)</span><span>'+lqGr(d.g)+' siniflər arasında <b>'+lqOrd(d.rg)+' yer</b> ('+d.rgn+' şagirddən)</span></p>';
     h+='<p class="mi-nt"><b>Bal necə hesablanır?</b> İmtahan '+units+' vahiddən ibarətdir: '+mx.c+' variantlı sual (hər biri 1 vahid), '+mx.o+' açıq sual (hər biri 1 vahid) və '+mx.w+' yazılı sual (hər biri 2 vahid, qismən bal verilə bilər). 1 vahid = '+tot+' ÷ '+units+' = '+miF(u)+' bal. Variantlı suallarda hər yanlış cavab düz cavabın dörddə birini götürür, boş qalan sual isə nə bal gətirir, nə də bal aparır.</p>';
     }
+    h+=miProg(real);
     if(real.length>1){
-      const rb=real.some(x=>x.bd===false);
+      const rb=real.some(x=>x.bd===false),hasAv=real.some(x=>MI.exams.some(e=>e.id===x.pid&&e.av!=null));
       h+='<h4 class="mi-h">İmtahanların müqayisəsi</h4><div class="lq-w"><table class="lq-ct mi-ct"><tr><th>İmtahan</th>'+(rb?'':'<th>Düz</th><th>Yanlış</th><th>Boş</th><th>Açıq</th><th>Yazılı</th><th>Qapalı bal</th><th>Açıq bal</th>')+'<th>Yekun bal</th><th>Yer</th><th>Dəyişmə</th></tr>'
         +real.map((x,i)=>{
           const pv=real.slice(0,i).reverse().find(y=>miPre(y.pid)===miPre(x.pid)),df=pv?x.tot-pv.tot:null;
-          return '<tr'+(x.pid===d.pid?' class="mi-cur"':'')+'><td>'+esc(miNum(x.pid))+'</td>'+(rb?'':'<td>'+miC(x.cc)+'</td><td>'+miC(x.cw)+'</td><td>'+miC(x.cb)+'</td><td>'+miC(x.oc)+'</td><td>'+miC(x.wr)+'</td><td>'+miF(x.qb)+'</td><td>'+miF(x.ob)+'</td>')+'<td><b>'+miF(x.tot)+'</b></td><td>'+(x.rk?x.rk+'/'+x.rn:'—')+'</td><td>'+(df===null?'—':'<span class="'+(df>0.005?'lq-p':df<-0.005?'lq-m':'')+'">'+(df>0.005?'▲ +':df<-0.005?'▼ −':'')+miF(Math.abs(df))+'</span>')+'</td></tr>';
-        }).join('')+'</table></div>'
+          return '<tr'+(x.pid===d.pid?' class="mi-cur"':'')+'><td>'+esc(miNum(x.pid))+'</td>'+(rb?'':'<td>'+miC(x.cc)+'</td><td>'+miC(x.cw)+'</td><td>'+miC(x.cb)+'</td><td>'+miC(x.oc)+'</td><td>'+miC(x.wr)+'</td><td>'+miF(x.qb)+'</td><td>'+miF(x.ob)+'</td>')+'<td><b>'+miF(x.tot)+'</b>'+((MI.exams.find(e=>e.id===x.pid)||{}).av!=null?'<small class="mi-av">orta '+miF(MI.exams.find(e=>e.id===x.pid).av)+'</small>':'')+'</td><td>'+(x.rk?x.rk+'/'+x.rn:'—')+'</td><td>'+(df===null?'—':'<span class="'+(df>0.005?'lq-p':df<-0.005?'lq-m':'')+'">'+(df>0.005?'▲ +':df<-0.005?'▼ −':'')+miF(Math.abs(df))+'</span>')+'</td></tr>';
+        }).join('')+'</table></div>'+(hasAv?'<p class="mi-pgn muted">Yekun balın altındakı «orta» həmin imtahanda iştirak edənlərin orta balıdır.</p>':'')
         +'<div class="mi-bars">'+real.map(x=>'<div class="mi-br"><span>'+esc(miNum(x.pid))+'</span><div class="mi-bar"><i style="width:'+Math.max(0,Math.min(100,x.tot/((x.mx||{}).t||100)*100)).toFixed(1)+'%"></i></div><b>'+miF(x.tot)+'</b></div>').join('')+'</div>';
     }
     h+='<p class="lq-ft">iboArt Club Tədris Mərkəzi · Bakı şəhəri, Elmlər m/s yaxınlığı, Hüseyn Cavid prospekti 253-cü məhəllə · 055 318 19 29</p><div class="lq-pr"><button class="st-btn" type="button" id="mi-print">Çap et / PDF kimi saxla</button> <button class="st-btn" type="button" id="mi-open">Ayrı səhifədə aç</button></div></div>';
