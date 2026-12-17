@@ -780,6 +780,18 @@ html.pr-on,html.pr-on body{background:#fff!important}
 .vd-t{padding:10px 14px 12px;margin:0;font-size:.95rem;font-weight:600;color:var(--ink)}
 .chips .chip{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:3px 10px;font-size:.82rem}
 .st-rf{align-items:center;margin:0 0 8px}
+.sx-ov{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto;-webkit-overflow-scrolling:touch}
+.sx-ovb{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 14px;background:var(--navy);color:#fff;border-bottom:3px solid var(--gold)}
+.sx-ovt{font-weight:700;font-variant-numeric:tabular-nums;color:var(--gold)}
+.sx-ovb .st-btn,.sx-ovb .submit-btn{display:inline-block;width:auto;margin:0;white-space:nowrap}
+.sx-ovb .submit-btn{padding:9px 16px;font-size:.95rem;margin-left:auto}
+.sx-ovn{font-size:.86rem}
+.sx-ovn:empty{display:none}
+.sx-ovn.err{color:#ffd0cb;font-weight:700}
+.sx-ovw{max-width:1100px;margin:0 auto;padding:0 14px 48px}
+.sx-ovw .page{margin-top:14px}
+.sx-ovw .back-link{display:none}
+body.sx-ovo{overflow:hidden}
 .chip .pk-ok{color:#146c33}
 .mi-avt td,.mi-avt th{white-space:nowrap}
 .mi-avt .lq-p{color:#146c33;font-weight:600}
@@ -6620,6 +6632,64 @@ var FC_DELAY=[700,350,140,40,0];
   try{load(Array.isArray(saved)&&saved.length?saved:FC_EX[1].p,true)}
   catch(e){M.prog=[];load(FC_EX[1].p,true)}
   window.fcDebug={model:function(){return toJson(M.prog)},gen:genPy,load:load};
+  window.iboSx=(function(){
+    var S=null;
+    function g(i){return document.getElementById(i)}
+    function here(){return (location.hash||'').slice(1).split('?')[0]}
+    function close(take){
+      if(!S)return true;
+      var c='';
+      if(take){
+        try{c=String(genPy()||'')}catch(x){}
+        if(!c.trim()||c.trim()==='pass'){
+          var m=g('sx-ov-m');
+          if(m){m.textContent='Blok sxem boşdur. Əvvəlcə sxemi qurun.';m.className='sx-ovn err'}
+          return false;
+        }
+      }
+      var T=S;
+      S=null;
+      clearInterval(T.tm);
+      document.removeEventListener('keydown',T.kd);
+      T.ph.parentNode.insertBefore(T.sec,T.ph);
+      T.ph.parentNode.removeChild(T.ph);
+      T.sec.classList.toggle('on',here()==='sxem');
+      T.ov.parentNode.removeChild(T.ov);
+      document.body.classList.remove('sx-ovo');
+      window.scrollTo(0,T.y);
+      if(take){try{T.o.take&&T.o.take(c.replace(/\n+$/,'')+'\n')}catch(x){}}
+      return true;
+    }
+    function open(o){
+      var sec=g('sxem');
+      if(!sec||S)return;
+      var ph=document.createComment('sxem'),ov=document.createElement('div');
+      ov.id='sx-ov';
+      ov.className='sx-ov';
+      ov.innerHTML='<div class="sx-ovb"><button class="st-btn" type="button" data-sx="back">← Geri qayıt</button><span class="sx-ovt" id="sx-ov-t"></span><button class="submit-btn" type="button" data-sx="take">Sxemdən kodu cavaba köçür</button><span id="sx-ov-m" class="sx-ovn" role="status"></span></div><div class="sx-ovw"></div>';
+      sec.parentNode.insertBefore(ph,sec);
+      ov.querySelector('.sx-ovw').appendChild(sec);
+      document.body.appendChild(ov);
+      sec.classList.add('on');
+      document.body.classList.add('sx-ovo');
+      var T=S={sec:sec,ph:ph,ov:ov,o:o||{},y:window.scrollY||0};
+      T.kd=function(e){if(e.key==='Escape')close(false)};
+      document.addEventListener('keydown',T.kd);
+      function tick(){
+        if(T.o.alive&&!T.o.alive()){close(false);return}
+        var t=g('sx-ov-t'),v=T.o.left?String(T.o.left()||''):'';
+        if(t){t.textContent=v;t.hidden=!v}
+      }
+      T.tm=setInterval(tick,500);
+      tick();
+      ov.addEventListener('click',function(e){
+        var b=e.target.closest&&e.target.closest('[data-sx]');
+        if(b)close(b.dataset.sx==='take');
+      });
+    }
+    window.addEventListener('hashchange',function(){if(S)close(false)});
+    return {open:open,close:close};
+  })();
   function svgBlob(){
     return new Promise(function(res,rej){
       var svg=$('fc-svg'),W=VW,H=VH,i,saved=[],ns='http://www.w3.org/2000/svg',P=['fill','stroke','stroke-width','stroke-dasharray','font-size','font-family','font-weight','text-anchor','opacity'];
@@ -9092,9 +9162,9 @@ if(!FB.apiKey){
     const ex=q.ex||[],alg=q.type==='alg';
     let h=ex.map((x,k)=>'<div class="mz-ex">'+(ex.length>1?'<h4 class="mz-h">'+(k+1)+'-ci nümunə</h4>':'<h4 class="mz-h">Nümunə</h4>')+'<div class="mz-io"><div><h4 class="mz-h">Giriş məlumatı</h4><pre class="mz-pre">'+esc(x.i)+'</pre></div><div><h4 class="mz-h">Çıxış məlumatı</h4><pre class="mz-pre">'+esc(x.o)+'</pre></div></div></div>').join('');
     h+='<textarea class="sq-code" data-c="'+q.id+'" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="20000" aria-label="'+(alg?'Alqoritmin Python kodu':'Python kodu')+'" placeholder="'+(alg?'Alqoritmi addım-addım kodla yazın (giriş, mənimsətmə, while, if, print) və ya blok sxemdən götürün':'Python kodunu bura yazın')+'"></textarea>';
-    h+='<div class="sq-cb">'+(ex.length?'<button class="st-btn" type="button" data-cx="try" data-id="'+q.id+'">Nümunəni yoxla</button>':'')+(alg?'<button class="st-btn" type="button" data-cx="sx" data-id="'+q.id+'">Blok sxemdən götür</button><a class="st-btn" href="#sxem">Blok sxemi aç</a>':'')+'<label class="sq-up">.py faylı yüklə<input type="file" accept=".py,.txt,text/plain" data-cf="'+q.id+'"></label><button class="submit-btn sq-ok" type="button" data-cx="ok" data-id="'+q.id+'">Təsdiq et</button></div>';
+    h+='<div class="sq-cb">'+(ex.length?'<button class="st-btn" type="button" data-cx="try" data-id="'+q.id+'">Nümunəni yoxla</button>':'')+(alg?'<button class="st-btn" type="button" data-cx="sx" data-id="'+q.id+'">Blok sxemdən götür</button><button class="st-btn" type="button" data-cx="sxo" data-id="'+q.id+'">Blok sxemi burada aç</button>':'')+'<label class="sq-up">.py faylı yüklə<input type="file" accept=".py,.txt,text/plain" data-cf="'+q.id+'"></label><button class="submit-btn sq-ok" type="button" data-cx="ok" data-id="'+q.id+'">Təsdiq et</button></div>';
     h+='<p class="sq-h muted" id="sq-cs-'+q.id+'" role="status"></p><div id="sq-cr-'+q.id+'"></div>';
-    h+='<p class="muted sq-h">Gizli testlərin nəticəsi sınaq bitəndən sonra göstərilir. Kodu sınaq bitənə qədər dəyişə və yenidən təsdiq edə bilərsiniz.'+(alg?' «Blok sxemi aç» düyməsi sizi sxem səhifəsinə aparır, sınağın vaxtı davam edir. Sxemi qurub brauzerin «Geri» düyməsi ilə sınağa qayıdın.':'')+'</p>';
+    h+='<p class="muted sq-h">Gizli testlərin nəticəsi sınaq bitəndən sonra göstərilir. Kodu sınaq bitənə qədər dəyişə və yenidən təsdiq edə bilərsiniz.'+(alg?' «Blok sxemi burada aç» düyməsi sxem redaktorunu sınaq səhifəsindən çıxmadan açır, sınağın vaxtı davam edir. Sxemi qurub «Sxemdən kodu cavaba köçür» düyməsinə basın.':'')+'</p>';
     return h;
   };
   function sqOne(q,key,a){
@@ -9688,10 +9758,21 @@ if(!FB.apiKey){
     const id=b.dataset.id,a=b.dataset.cx,q=R.qs.find(z=>z.id===id),ta=$('sq-run').querySelector('textarea[data-c="'+id+'"]'),st=$('sq-cs-'+id),rs=$('sq-cr-'+id);
     if(!q||!ta||!st)return;
     const code=ta.value;
+    if(a==='sxo'){
+      if(window.iboSx)window.iboSx.open({
+        alive:()=>!!(SQ.run&&SQ.run.on),
+        left:()=>'Qalan vaxt: '+((($('sq-tl')||{}).textContent)||''),
+        take:c=>{
+          const R2=SQ.run,t2=$('sq-run')&&$('sq-run').querySelector('textarea[data-c="'+id+'"]');
+          if(R2&&t2){t2.value=c;R2.cd[id]=c;sqSaveDraft();sqCount();sqCStat(id)}
+        }
+      });
+      return;
+    }
     if(a==='sx'){
       let c='';
       try{c=window.fcDebug&&window.fcDebug.gen?String(window.fcDebug.gen()||''):''}catch(x){}
-      if(!c.trim()||c.trim()==='pass'){st.className='sq-h err';st.textContent='Blok sxem boşdur. «Blok sxemi aç» düyməsi ilə sxem qurun, sonra bura qayıdıb yenidən basın.';return}
+      if(!c.trim()||c.trim()==='pass'){st.className='sq-h err';st.textContent='Blok sxem boşdur. «Blok sxemi burada aç» düyməsi ilə sxem qurun, sonra «Sxemdən kodu cavaba köçür» düyməsinə basın.';return}
       ta.value=c.replace(/\n+$/,'')+'\n';
       R.cd[id]=ta.value;
       sqSaveDraft();
@@ -11803,7 +11884,7 @@ if(!FB.apiKey){
     if(yt)h+='<p><a class="st-btn mz-yt" href="'+ea(yt)+'" target="_blank" rel="noopener noreferrer">▶ İzahına YouTube-da bax</a></p>';
     const stm=h;
     if(dock)h=hd;
-    if(sx)h+=(dock?'':'<h4 class="mz-h">Həlliniz (blok sxem)</h4>')+'<ol class="sxp-steps"><li>'+(dock?'<b>Blok sxemi sxem sahəsində qurun</b> (oxların üzərindəki «+» işarəsinə basıb blok əlavə edin).':'<b><a href="#sxem">Blok sxemi açın</a></b> və sxemi qurun.')+'</li><li><b>«Blok sxemdən götür»</b> düyməsinə basın: sxemin Python kodu aşağıdakı pəncərədə görünəcək.</li><li><b>«Nümunələri yoxla»</b>, sonra <b>«Göndər və yoxla»</b> düyməsinə basın.</li></ol>';
+    if(sx)h+=(dock?'':'<h4 class="mz-h">Həlliniz (blok sxem)</h4>')+'<ol class="sxp-steps"><li>'+(dock?'<b>Blok sxemi sxem sahəsində qurun</b> (oxların üzərindəki «+» işarəsinə basıb blok əlavə edin).':'<b><button class="st-btn" type="button" data-a="sxo">Blok sxemi burada açın</button></b> və sxemi qurun.')+'</li><li><b>«Blok sxemdən götür»</b> düyməsinə basın: sxemin Python kodu aşağıdakı pəncərədə görünəcək.</li><li><b>«Nümunələri yoxla»</b>, sonra <b>«Göndər və yoxla»</b> düyməsinə basın.</li></ol>';
     else h+='<h4 class="mz-h">Həlliniz (Python)</h4>';
     if(!MZ.u)h+='<p class="muted mz-gate">Bu məsələni Kabinetə daxil olmadan sınaya bilərsiniz, lakin nəticə yazılmır. Bal qazanmaq, reytinqdə yer almaq və nəticələrinizi şəxsi Kabinetdə görmək üçün <a href="#kabinet">Kabinetə daxil olun</a>. Bu, Premium abunə deyil.</p>';
     else if(MZ.adm)h+='<p class="muted mz-gate">Müəllim hesabı: yoxlama nəticəsi yazılmır və reytinqə təsir etmir.</p>';
@@ -11812,7 +11893,7 @@ if(!FB.apiKey){
     const m=mzMn()[p.id];
     if(m&&m.ok&&!MZ.adm)h+='<p class="ok mz-gate">Bu məsələ həll olunub. Yenidən göndərmək yalnız yoxlama üçündür, bal və cəhd sayı dəyişmir.</p>';
     if(!cx&&!dock)h+=mzPremBanner(kd);
-    if(sx)h+='<div class="sxp-get"><button class="submit-btn" type="button" data-a="sx">⬇ Blok sxemdən götür</button>'+(dock?'<button class="st-btn sxp-jump" type="button" data-a="sxup">↑ Sxemə qayıt</button>':'<a class="st-btn" href="#sxem">Blok sxemi aç</a>')+'</div><p class="muted mz-note">Yalnız sxemdən gələn Python kodu yoxlanılır, pəncərəyə əl ilə yazmaq olmur.</p>';
+    if(sx)h+='<div class="sxp-get"><button class="submit-btn" type="button" data-a="sx">⬇ Blok sxemdən götür</button>'+(dock?'<button class="st-btn sxp-jump" type="button" data-a="sxup">↑ Sxemə qayıt</button>':'<button class="st-btn" type="button" data-a="sxo">Blok sxemi burada aç</button>')+'</div><p class="muted mz-note">Yalnız sxemdən gələn Python kodu yoxlanılır, pəncərəyə əl ilə yazmaq olmur.</p>';
     h+='<div class="mz-ed"><textarea id="mz-code" class="mz-code" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="20000" aria-label="'+(sx?'Blok sxemin Python kodu':'Python kodu')+'"'+(sx?' readonly':'')+' placeholder="'+(sx?'Blok sxemi qurub «Blok sxemdən götür» düyməsinə basın':'Kodunuzu bura yazın')+'"></textarea><div class="mz-hl" id="mz-hl" aria-hidden="true"></div></div><p class="err mz-er" id="mz-er" role="status" hidden></p>';
     const bTry=ex.length?'<button class="st-btn" type="button" data-a="try">Nümunələri yoxla</button>':'',bSub='<button class="submit-btn" type="button" id="mz-sub" data-a="sub">Göndər və yoxla</button>',bClr='<button class="st-btn" type="button" data-a="clr">Təmizlə</button>';
     const own='<div class="mz-own"><label for="mz-in">Test et <small>(hər input() üçün bir sətir yazın)</small></label><textarea id="mz-in" class="mz-small" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="5000" placeholder="məs. 256"></textarea><div class="mz-bar"><button class="st-btn" type="button" data-a="run">▶ İşə sal</button></div><div class="mz-io mz-tio" id="mz-out" hidden><div><h4 class="mz-h">Giriş məlumatı</h4><pre class="mz-pre" id="mz-oi"></pre></div><div><h4 class="mz-h">Çıxış məlumatı</h4><pre class="mz-pre" id="mz-oo"></pre></div></div></div>';
@@ -13961,6 +14042,13 @@ if(!FB.apiKey){
       else if(/^pr(rep|all|xl|bf|add|sv|dl)$/.test(a))pmRepClick(a,b,two);
       else if(a==='try')mzTry();
       else if(a==='sx'){mzSx();mzFcSave()}
+      else if(a==='sxo'){
+        if(window.iboSx)window.iboSx.open({
+          alive:()=>!!(MZ.cur&&$('mz-code')),
+          left:()=>{const k=$('ky-clock'),t=k&&!k.hidden?k.querySelector('[data-p="t"]'):null,l=k&&k.querySelector('[data-p="l"]');return t?((l&&l.textContent)||'Vaxt')+': '+t.textContent:''},
+          take:()=>{mzSx();mzFcSave()}
+        });
+      }
       else if(a==='sxgo'){const t=$('sxp');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}
       else if(a==='sxup'){const t=$('fc-main');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}
       else if(a==='run')mzRun();
