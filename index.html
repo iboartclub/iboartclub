@@ -846,7 +846,59 @@ body.sx-ovo{overflow:hidden}
 .mc-th2{--sea:#63cde0;--sea2:#2fa7c4;--t1:#f6d98f;--t2:#efcc7a;--tw:#e2b865;--sand:#f9e7b8;--sand2:#d6aa5a}
 .mc-th3{--sea:#7fb0e6;--sea2:#3b6fb8;--t1:#fbfdff;--t2:#eaf3fc;--tw:#bcd7ef;--sand:#d7ebfa;--sand2:#9bc4e6}
 .mc-th4{--sea:#ff9a45;--sea2:#c5361a;--t1:#7a6460;--t2:#6c5753;--tw:#55413e;--sand:#4a3a38;--sand2:#2f2423}
+/* ===== ANA SƏHİFƏ: FƏXRİ LÖVHƏ (ilk 10-luq) ===== */
+.hof{margin:0 0 30px}
+.hof.off{display:none!important}
+.hof-card{position:relative;overflow:hidden;border-radius:20px;padding:18px 18px 16px;color:#fff;background:radial-gradient(120% 90% at 88% -10%,rgba(255,185,0,.30),transparent 55%),linear-gradient(155deg,#032d6c 0%,#0b2a63 48%,#241a6b 100%);border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 28px rgba(3,45,108,.28)}
+.hof-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px}
+.hof-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.hof-tb{border:1.5px solid rgba(255,255,255,.38);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:6px 16px;font:inherit;font-weight:800;cursor:pointer;transition:background .2s,color .2s}
+.hof-tb:hover{background:rgba(255,255,255,.18)}
+.hof-tb.on{background:var(--gold);border-color:var(--gold);color:#3b2a00}
+.hof-ti{margin:0;font-weight:700;color:#cfe0ff;font-size:.95rem}
+.hof-pod{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:10px;max-width:660px;margin:16px auto 14px}
+.hof-p{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.hof-cr{width:34px;height:26px;margin-bottom:-4px;opacity:0;transform:translateY(-14px) scale(.6)}
+.hof-cr svg{display:block;width:100%;height:100%}
+.hof-av{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.05rem;color:#0b1f44;background:linear-gradient(145deg,#f4f7ff,#b8c6e6);border:3px solid #c5d0ea;box-shadow:0 4px 12px rgba(0,0,0,.3);opacity:0;transform:translateY(12px)}
+.hof-p.p1 .hof-av{width:64px;height:64px;font-size:1.2rem;background:linear-gradient(145deg,#fff3c4,#ffb900);border-color:#ffd25a;box-shadow:0 0 0 4px rgba(255,185,0,.25),0 6px 16px rgba(0,0,0,.35)}
+.hof-p.p3 .hof-av{background:linear-gradient(145deg,#ffe3cf,#d08a52);border-color:#e0a574}
+.hof-n{margin-top:7px;font-weight:800;font-size:.88rem;line-height:1.22;max-width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;opacity:0;transform:translateY(10px)}
+.hof-g{color:#b9cdf3;font-size:.74rem;opacity:0;transform:translateY(10px)}
+.hof-t{margin:2px 0 6px;font-weight:900;color:var(--gold);font-size:1.02rem;opacity:0;transform:translateY(10px)}
+.hof-t small{font-weight:700;color:#cfe0ff;font-size:.7rem}
+.hof-bar{position:relative;overflow:hidden;width:100%;height:var(--h);border-radius:12px 12px 4px 4px;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;font-weight:900;font-size:1.5rem;color:rgba(0,0,0,.55);background:linear-gradient(180deg,#d9e2f5,#8fa3cc);transform:scaleY(0);transform-origin:bottom}
+.hof-p.p1 .hof-bar{--h:96px;background:linear-gradient(180deg,#ffe28a,#f0a800);font-size:1.9rem}
+.hof-p.p2 .hof-bar{--h:68px}
+.hof-p.p3 .hof-bar{--h:52px;background:linear-gradient(180deg,#f1c3a0,#b9703a)}
+.hof-bar::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);opacity:0}
+.hof-ls{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+.hof-ls li{display:flex;align-items:center;gap:10px;min-width:0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:8px 12px;opacity:0;transform:translateX(-14px)}
+.hof-r{flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,185,0,.18);color:var(--gold);font-weight:900;font-size:.85rem}
+.hof-nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.hof-nm small{color:#b9cdf3;font-weight:600;margin-left:4px}
+.hof-ls b{flex:none;color:var(--gold)}
+.hof-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);color:#dbe7ff;font-weight:600}
+.hof-btn{display:inline-block;background:var(--gold);color:#3b2a00;font-weight:800;text-decoration:none;border-radius:999px;padding:8px 20px;transition:transform .15s,box-shadow .15s}
+.hof-btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(255,185,0,.35)}
+.hof-sp{position:absolute;left:50%;top:34px;width:7px;height:7px;border-radius:50%;background:var(--c);opacity:0;pointer-events:none}
+.hof.go .hof-bar{animation:hof-rise .8s cubic-bezier(.2,.9,.3,1) var(--d) forwards}
+.hof.go .hof-bar::after{animation:hof-shine 1.4s ease calc(var(--d) + .9s) 1 forwards}
+.hof.go .hof-av,.hof.go .hof-n,.hof.go .hof-g,.hof.go .hof-t{animation:hof-up .6s ease calc(var(--d) + .3s) forwards}
+.hof.go .hof-cr{animation:hof-crown .7s cubic-bezier(.3,1.5,.5,1) calc(var(--d) + .55s) forwards}
+.hof.go .hof-ls li{animation:hof-in .5s ease var(--d) forwards}
+.hof.go .hof-sp{animation:hof-spark 1.3s ease-out var(--d) forwards}
+@keyframes hof-rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes hof-up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes hof-in{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes hof-crown{from{opacity:0;transform:translateY(-14px) scale(.6) rotate(-14deg)}to{opacity:1;transform:none}}
+@keyframes hof-shine{0%{left:-60%;opacity:1}100%{left:130%;opacity:1}}
+@keyframes hof-spark{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}
+@media(max-width:640px){.hof-card{padding:14px 12px 12px}.hof-pod{gap:6px}.hof-av{width:44px;height:44px;font-size:.92rem}.hof-p.p1 .hof-av{width:52px;height:52px}.hof-n{font-size:.78rem}.hof-ls{grid-template-columns:1fr}.hof-bar{font-size:1.2rem}.hof-p.p1 .hof-bar{font-size:1.5rem;--h:84px}.hof-p.p2 .hof-bar{--h:58px}.hof-p.p3 .hof-bar{--h:44px}}
+@media(prefers-reduced-motion:reduce){.hof .hof-bar{transform:none;animation:none!important}.hof .hof-bar::after{display:none}.hof .hof-av,.hof .hof-n,.hof .hof-g,.hof .hof-t,.hof .hof-cr,.hof .hof-ls li{opacity:1;transform:none;animation:none!important}.hof-sp{display:none}}
 .mc-th5{--sea:#4a4aa6;--sea2:#14123f;--t1:#a3a8de;--t2:#959ad3;--tw:#7c81bf;--sand:#cfd2f4;--sand2:#7378b8}
+.mc-th6{--sea:#2e9ac4;--sea2:#0a3a63;--t1:#f4dca9;--t2:#ecd096;--tw:#dcb97a;--sand:#fff1d0;--sand2:#c99d55}
+.mc-th7{--sea:#b4defc;--sea2:#5e9cea;--t1:#fdfeff;--t2:#eef4ff;--tw:#cddff6;--sand:#e6f0ff;--sand2:#9db8e3}
 .mc-board::before{content:'';position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 15px 5px at 15px 10px,rgba(255,255,255,.4),transparent 72%) 0 0/48px 32px,radial-gradient(ellipse 15px 5px at 15px 10px,rgba(255,255,255,.28),transparent 72%) 24px 16px/48px 32px;animation:mc-sea 7s linear infinite;pointer-events:none}
 @keyframes mc-sea{to{background-position:48px 0,72px 16px}}
 .mc-land{position:absolute;z-index:2;left:calc(var(--c)*.7);top:calc(var(--c)*.7);width:calc(var(--w)*var(--c));height:calc(var(--h)*var(--c));border-radius:calc(var(--c)*.28);background:var(--t1);box-shadow:0 0 0 calc(var(--c)*.12) var(--sand),0 0 0 calc(var(--c)*.2) rgba(255,255,255,.8),0 calc(var(--c)*.34) 0 calc(var(--c)*.12) var(--sand2),0 calc(var(--c)*.46) calc(var(--c)*.3) rgba(0,30,80,.3)}
@@ -904,6 +956,8 @@ body.sx-ovo{overflow:hidden}
 .mc-z3::before{content:'\2744\FE0F'}
 .mc-z4::before{content:'\1F30B'}
 .mc-z5::before{content:'\1F680'}
+.mc-z6::before{content:'\1F41A'}
+.mc-z7::before{content:'\2601\FE0F'}
 .mc-st.pr{border-style:dashed;border-color:#e0b24a}
 .mc-st:not(.off):hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(13,34,80,.15)}
 .mc-st{transition:transform .15s,box-shadow .15s}
@@ -1905,6 +1959,17 @@ label.st-btn{display:inline-block;cursor:pointer}
       <a class="ht" href="#about"><span class="hi"><svg class="i"><use href="#i-about"/></svg></span><b>Haqqımızda</b><small>Mərkəz və tez-tez verilən suallar</small></a>
     </nav>
   </div>
+
+  <!-- ===== ANA SƏHİFƏ: FƏXRİ LÖVHƏ ===== «Şagirdlərə açıq» edilmiş sınaqların (MSİ-1, MSİ-2 ...) ilk 10-luğu; məlumat mspub/{imtahan}.top-dan oxunur, yeni məlumat saxlanmır. Açıq imtahan yoxdursa blok görünmür -->
+  <section class="hof off" data-home id="hof-box" aria-labelledby="hof-h">
+    <div class="sec-row"><h2 id="hof-h">Fəxri lövhə</h2><a class="more" id="hof-more" href="#msi">Öz nəticənə bax →</a></div>
+    <div class="hof-card">
+      <div class="hof-top"><div class="hof-tabs" id="hof-tabs" role="group" aria-label="İmtahan"></div><p class="hof-ti" id="hof-ti"></p></div>
+      <div class="hof-pod" id="hof-pod"></div>
+      <ol class="hof-ls" id="hof-ls"></ol>
+      <div class="hof-cta"><span>Növbəti sınaqda sizin adınız da burada ola bilər.</span><a class="hof-btn" href="#sinaq">Sınaqlara keç →</a></div>
+    </div>
+  </section>
 
   <!-- ===== ANA SƏHİFƏ: ELANLAR ===== son elanlar ELANLAR siyahısından götürülür (xəbərlərdən ayrıdır, xəbər çoxalsa da itmir) -->
   <div class="hn" data-home id="ha-box">
@@ -13017,8 +13082,8 @@ if(!FB.apiKey){
   }
   const MZ_BID=/^b[ps]\d{3}$/;
   function mzBankHtml(){
-    const have=MZ.list.filter(p=>MZ_BID.test(p.id)).length;
-    return '<h3 class="mz-h">Hazır məsələ bankı</h3><p class="muted mz-note">Mənim hazırladığım «meseleler_bank.json» faylını seçin: Python və blok sxem məsələləri 4 səviyyə üzrə (çox sadədən çətinə) bazaya yazılır. Hər məsələnin nümunələri, gizli testləri və etalon həlli var. İdxaldan sonra hər birini «Redaktə» ilə dəyişə, gizlədə və ya silə bilərsiniz. Əvvəl idxal olunmuş məsələlər təkrar yazılmır, sizin öz məsələləriniz toxunulmaz qalır. Hazırda bazada bankdan gələn məsələ: <b id="mz-bn">'+have+'</b>.</p><div class="yq-act"><label class="yq-o"><input type="checkbox" id="mz-bv" checked> İdxal olunanlar şagirdlərə görünsün</label></div><div class="yq-act"><label class="yq-o"><input type="checkbox" id="mz-bu"> Əvvəl idxal olunmuş bank məsələlərinin şərtini, nümunələrini və testlərini də yenilə</label></div><p class="muted sq-h">Seçsəniz, bank faylındakı başlıq, şərt, giriş/çıxış izahı, nümunələr, gizli testlər, onluq dəqiqlik və etalon həll bazadakı eyni nömrəli məsələlərə yazılır. Bal, sıra, görünmə, YouTube linki və şagirdlərin nəticələri dəyişmir. Bank məsələsini «Redaktə» ilə əl ilə dəyişmisinizsə, həmin dəyişiklik bankdakı mətnlə əvəz olunacaq.</p><div class="yq-act"><label class="yq-o"><input type="checkbox" id="mz-bp"> Yalnız balları yenilə (başqa heç nə dəyişmir)</label></div><p class="muted sq-h">Seçsəniz, bank faylındakı balı fərqli olan məsələlərin yalnız balı dəyişir. Şagirdlərin əvvəl qazandığı ballar olduğu kimi qalır, yeni ball yalnız bundan sonrakı həllərə tətbiq olunur.</p><div class="yq-act"><input type="file" id="mz-bf" accept=".json,application/json"><button class="st-btn" type="button" data-a="bimp">İdxal et</button><button class="st-btn" type="button" data-a="bdel">Bank məsələlərini sil</button></div><p id="mz-bm" class="muted" role="status"></p>';
+    const bl=MZ.list.filter(p=>MZ_BID.test(p.id)),have=bl.length,hp=bl.filter(p=>p.id[1]==='p').length,hs=have-hp;
+    return '<h3 class="mz-h">Hazır məsələ bankı</h3><p class="muted mz-note">Mənim hazırladığım «meseleler_bank.json» faylını seçin: Python və blok sxem məsələləri 4 səviyyə üzrə (çox sadədən çətinə) bazaya yazılır. Hər məsələnin nümunələri, gizli testləri və etalon həlli var. İdxaldan sonra hər birini «Redaktə» ilə dəyişə, gizlədə və ya silə bilərsiniz. Əvvəl idxal olunmuş məsələlər təkrar yazılmır, sizin öz məsələləriniz toxunulmaz qalır. Hazırda bazada bankdan gələn məsələ: <b id="mz-bn">'+have+'</b> (Python <b>'+hp+'</b>, Blok sxem <b>'+hs+'</b>).</p><div class="yq-act"><label class="yq-o"><input type="checkbox" id="mz-bv" checked> İdxal olunanlar şagirdlərə görünsün</label></div><div class="yq-act"><label class="yq-o"><input type="checkbox" id="mz-bu"> Əvvəl idxal olunmuş bank məsələlərinin şərtini, nümunələrini və testlərini də yenilə</label></div><p class="muted sq-h">Seçsəniz, bank faylındakı başlıq, şərt, giriş/çıxış izahı, nümunələr, gizli testlər, onluq dəqiqlik və etalon həll bazadakı eyni nömrəli məsələlərə yazılır. Bal, sıra, görünmə, YouTube linki və şagirdlərin nəticələri dəyişmir. Bank məsələsini «Redaktə» ilə əl ilə dəyişmisinizsə, həmin dəyişiklik bankdakı mətnlə əvəz olunacaq.</p><div class="yq-act"><label class="yq-o"><input type="checkbox" id="mz-bp"> Yalnız balları yenilə (başqa heç nə dəyişmir)</label></div><p class="muted sq-h">Seçsəniz, bank faylındakı balı fərqli olan məsələlərin yalnız balı dəyişir. Şagirdlərin əvvəl qazandığı ballar olduğu kimi qalır, yeni ball yalnız bundan sonrakı həllərə tətbiq olunur.</p><div class="yq-act"><input type="file" id="mz-bf" accept=".json,application/json"><button class="st-btn" type="button" data-a="bimp">İdxal et</button><button class="st-btn" type="button" data-a="bdel">Bank məsələlərini sil</button></div><p id="mz-bm" class="muted" role="status"></p>';
   }
   const mzBm=(t,ok)=>{const e=$('mz-bm');if(e){e.textContent=t||'';e.className=ok===true?'ok':ok===false?'err':'muted'}};
   function mzBankCheck(r){
@@ -14341,7 +14406,7 @@ if(!FB.apiKey){
   }
   /* ===== PYTHON MACƏRA (#macera) =====
    Şagird Python əmrləri (forward, right, left, wall_ahead, at_flag ...) yazır, robot xəritədə onları icra edir. Kod yalnız brauzerdə işləyir (PY mühərriki).
-   adv/main        : {on, p1, p6, p12, info, list:[mərhələlər], t}  hamı oxuyur, yalnız admin yazır. Sənəd yoxdursa saytdakı standart 10 mərhələ (ADV_DEF) işləyir.
+   adv/main        : {on, p1, p6, p12, info, list:[mərhələlər], t}  hamı oxuyur, yalnız admin yazır. Sənəd yoxdursa saytdakı standart 50 mərhələ (ADV_DEF) işləyir. Bazada saxlanmış siyahıda olmayan yeni standart mərhələlər siyahının sonuna özü əlavə olunur.
                      on=false: pullu rejim ləğv, bütün mərhələlər pulsuzdur. p1/p6/p12: 1, 6, 12 aylıq abunənin qiyməti (AZN), 0 olsa paket satılmır.
    mərhələ         : {id, t, s (hekayə), d (tapşırıq), hint, code (başlanğıc kod), h (xəritə sətirləri), dir (0 yuxarı, 1 sağ, 2 aşağı, 3 sol), par (ideal sətir sayı), ml (ən çox sətir, 0 = limitsiz), need ('for','while','if','var','def'), th (mühit 0-5), vid (qısa video: YouTube kodları siyahısı, boş = yoxdur; mərhələ açılanda təsadüfi biri təklif olunur və YouTube-da birbaşa açılır, 10 saniyədən sonra keçmək olar), paid, hid}
    xəritə simvolları: . boş, # divar, S robotun yeri, F bayraq, * ulduz
@@ -14379,13 +14444,33 @@ if(!FB.apiKey){
     {"id":"s27","t":"return: qiymət qaytarmaq","th":5,"paid":true,"dir":1,"par":9,"ml":10,"need":["def","return"],"s":"Funksiya iş görməklə yanaşı nəticə də qaytara bilər. `return n` funksiyanı bitirir və `n` qiymətini çağırıldığı yerə göndərir: `n = say()` yazanda `say()` funksiyasının qaytardığı ədəd `n`-ə düşür. Burada ikinci yol birinci yolun uzunluğu qədərdir, ancaq uzunluğu xəritədən saymaq əvəzinə robot özü saymalıdır.","d":"Robot divara qədər gedib addımlarını saysın, sağa dönüb eyni sayda addım atsın. def və return istifadə edin, ən çox 10 sətir yazın.","hint":"def say(): içində n = 0, while not wall_ahead(): forward() və n = n + 1; sonda return n. Sonra n = say(), right(90), forward(n).","code":"","h":["S.*.*..","######.","######*","######.","######*","######.","######F"]},
     {"id":"s28","t":"Fibonaççi spirali","th":5,"paid":true,"dir":1,"par":8,"ml":9,"need":["for","var"],"s":"Fibonaççi ədədləri belə qurulur: 1, 1, 2, 3, 5, 8 ... Hər ədəd özündən əvvəlki iki ədədin cəmidir. Təbiətdə qozalaqda və ulduz dumanlıqlarında bu spiralı görmək olar. Kodda iki dəyişən saxlayın: `a` və `b`. Hər dövrdə `c = a + b`, sonra `a = b`, sonra `b = c` yazın.","d":"Fibonaççi spiralı ilə gedib bayrağa çatın. for və dəyişənlər istifadə edin, ən çox 9 sətir yazın.","hint":"a = 1 və b = 1 ilə başlayın. Dövr 6 dəfə: forward(a), right(90), c = a + b, a = b, b = c.","code":"","h":["*....*",".####.",".S.##.","*.*##.","#####.","#####.","#####.","#####*","#####F"]},
     {"id":"s29","t":"İlan yolu: funksiya və dövr","th":5,"paid":true,"dir":1,"par":14,"ml":15,"need":["def","while","if"],"s":"Stansiyanın dəhlizi ilan kimi qatlanır. Hər uzun hissədə robot divara qədər gedir, sonra qısa keçidlə növbəti hissəyə dönür. Təkrarlanan işi funksiyaya verin: bu halda kod qısa və oxunaqlı olur. Dönmənin istiqaməti növbə ilə dəyişir: bunun üçün `i % 2 == 0` şərtindən istifadə edin.","d":"Dəhlizi funksiya, dövr və şərtlə keçib bayrağa çatın. Ən çox 15 sətir yazın.","hint":"def noqte(): içində while not wall_ahead(): forward(). Sonra for i in range(3): noqte(), i cütdürsə sağa, tək isə sola dönüb forward(2) edin və yenidən dönün. Sonda noqte() çağırın.","code":"","h":["S..*.*..","#######.","...*.*.*",".#######","........","#######.","F......."]},
-    {"id":"s30","t":"Final: kosmik labirint","th":5,"paid":true,"dir":1,"par":8,"ml":9,"need":["while","elif"],"s":"Son mərhələyə çatdınız! Kosmik stansiyanın labirinti çox böyükdür və ulduzlar hər yerə səpilib. Sol əl qaydası bütün dəhlizləri gəzir və bütün ulduzları toplayır. Bayraq ən sonda tapılır. Bu mərhələni keçən hər kəs iboartclub adasının əsl kəşfiyyatçısıdır.","d":"Bütün ulduzları toplayıb bayrağa çatın. Ən çox 9 sətir yazın.","hint":"21-ci mərhələdəki sol əl qaydası burada da işləyir.","code":"","h":["###############","#S*.#..*..#...#","###.#.###.#.#.#","#F#.#.#..*..#*#","#.#.#*#######.#","#...#..*....#.#","#.###*#####.#.#","#..*#.*...#.#*#","###.#######.#.#","#......*...*#.#","###############"]}
+    {"id":"s30","t":"Final: kosmik labirint","th":5,"paid":true,"dir":1,"par":8,"ml":9,"need":["while","elif"],"s":"Son mərhələyə çatdınız! Kosmik stansiyanın labirinti çox böyükdür və ulduzlar hər yerə səpilib. Sol əl qaydası bütün dəhlizləri gəzir və bütün ulduzları toplayır. Bayraq ən sonda tapılır. Bu mərhələni keçən hər kəs iboartclub adasının əsl kəşfiyyatçısıdır.","d":"Bütün ulduzları toplayıb bayrağa çatın. Ən çox 9 sətir yazın.","hint":"21-ci mərhələdəki sol əl qaydası burada da işləyir.","code":"","h":["###############","#S*.#..*..#...#","###.#.###.#.#.#","#F#.#.#..*..#*#","#.#.#*#######.#","#...#..*....#.#","#.###*#####.#.#","#..*#.*...#.#*#","###.#######.#.#","#......*...*#.#","###############"]},
+    {"id":"s31","t":"or: iki şərtdən biri","th":6,"paid":true,"dir":1,"par":2,"ml":3,"need":["while","or"],"s":"Okeanın dibinə xoş gəldiniz! Mərcan dəhlizinin hər xanasında ya üstdə, ya da altda divar var. `or` iki şərtdən ən azı biri doğru olanda doğru nəticə verir: `wall_left() or wall_right()`. Robot sağa baxanda solu yuxarı, sağı isə aşağı tərəfdir. Robotun yuxarısında və ya aşağısında divar olduğu müddətdə irəli gedin.","d":"Dəhliz qurtaranda dayanıb bayrağa çatın. while və or istifadə edin, ən çox 3 sətir yazın.","hint":"while wall_left() or wall_right(): sətrindən sonra girintili forward() yazın.","code":"","h":["#####.....","S.......F.","...#####.."]},
+    {"id":"s32","t":"not: bayraq görünənə qədər","th":6,"paid":true,"dir":1,"par":5,"ml":6,"need":["while","not"],"s":"`at_flag()` robot bayrağın üstündədirsə True qaytarır. `not at_flag()` isə bayraqdan hələ uzaq olduğunu bildirir. Bayrağa neçə pillə qaldığını saymasanız da, `while not at_flag():` ilə eyni hərəkətləri bayrağa çatana qədər təkrarlaya bilərsiniz. Dalğalı yol hər dəfə eyni qaydada gedir: iki xana irəli, bir xana aşağı.","d":"Bayrağa çatana qədər eyni hərəkətləri təkrarlayın. while və not istifadə edin, ən çox 6 sətir yazın.","hint":"while not at_flag(): içində forward(2), right(90), forward(), left(90) yazın.","code":"","h":["S..######","##*..####","####*..##","######*..","########F"]},
+    {"id":"s33","t":"Siyahını dövrlə oxumaq","th":6,"paid":true,"dir":1,"par":6,"ml":7,"need":["for","var"],"s":"Siyahı bir neçə ədədi birlikdə saxlayır: `yol = [3, 1, 2]`. `for n in yol:` dövrü siyahıdakı ədədləri ardıcıl olaraq `n` dəyişəninə verir, nömrə yazmağa ehtiyac qalmır. Pillələrin ölçüləri siyahıdadır: hər pillədə `n` xana sağa, sonra `n` xana yuxarı gedilir.","d":"yol siyahısı və dövrlə pilləkəni qalxıb bayrağa çatın. Ən çox 7 sətir yazın.","hint":"yol = [3, 1, 2] yazın. Dövrdə forward(n), left(90), forward(n), right(90) əmrlərini yazın.","code":"","h":["######F","######.","####*.*","###*.##","###.###","###.###","S...###"]},
+    {"id":"s34","t":"Cüt-cüt oxumaq","th":6,"paid":true,"dir":1,"par":4,"ml":5,"need":["for","var"],"s":"Siyahının elementləri cüt də ola bilər: `(4, 90)` dörd xana irəli, sonra 90° sağa dönmək deməkdir. `for n, b in yol:` dövrü hər cütün birinci ədədini `n`, ikincisini `b` dəyişəninə verir. `right(-90)` robotu sola döndərir, `right(0)` isə heç döndərmir.","d":"Yol siyahısı: [(4, 90), (2, 90), (4, -90), (2, -90), (4, 0)]. Siyahını dövrlə oxuyub robotu bayrağa aparın. Ən çox 5 sətir yazın.","hint":"yol = [(4, 90), (2, 90), (4, -90), (2, -90), (4, 0)] yazın. Dövr: for n, b in yol: içində forward(n) və right(b).","code":"","h":["S...*","####.","*...*",".####","*...F"]},
+    {"id":"s35","t":"Şifrəli yol","th":6,"paid":true,"dir":1,"par":8,"ml":9,"need":["var","for","if","elif"],"s":"Batmış gəmidən qalan lövhədə şifrə yazılıb: `FFFRFFLFFFRFF`. Burada `F` bir xana irəli, `R` sağa, `L` sola dönmək deməkdir. Sətir də siyahı kimi gəzilir: `for c in kod:` dövrü sətrin hər simvolunu ardıcıl olaraq `c` dəyişəninə verir. Simvolu `if c == \"F\":` kimi yoxlayın.","d":"Şifrəni simvol-simvol oxuyub icra edən kod yazın. Ən çox 9 sətir yazın.","hint":"kod = \"FFFRFFLFFFRFF\" yazın. Dövrdə hər simvolu yoxlayın: F üçün forward(), R üçün right(), L üçün left().","code":"","h":["S..*###","###.###","###*..*","######.","######F"]},
+    {"id":"s36","t":"Mərcan daraqı: iç-içə dövrlər","th":6,"paid":true,"dir":2,"par":9,"ml":10,"need":["for","while"],"s":"Mərcan daraqının üç dişi var və hər dişin ucunda ulduz parlayır. Robot dişə girib ucuna qədər getməli, sonra geri qayıtmalıdır. Bu işi üç dəfə təkrarlamaq üçün dövrün içində başqa dövr yazın: `for` dövrünün içində `while` dövrü olsun. Robot aşağıya baxır, ona görə `left(90)` onu sağa (dişə doğru) döndərir.","d":"Üç dişin ucundakı ulduzları toplayıb bayrağa çatın. for və while istifadə edin, ən çox 10 sətir yazın.","hint":"Dövrün içində: left(90), while not wall_ahead(): forward(), right(180), yenə while not wall_ahead(): forward(), left(90), forward(2).","code":"","h":["S...*",".####","....*",".####","....*",".####","F####"]},
+    {"id":"s37","t":"Geriyə sayma: range","th":6,"paid":true,"dir":1,"par":3,"ml":4,"need":["for","range"],"s":"`range(5, 0, -1)` ədədləri geriyə sayır: 5, 4, 3, 2, 1. Üçüncü ədəd addımdır: mənfi olanda say azalır, 0 isə yazılan son həddə çatmır və sayılmır. Robot spiral şəklində mərkəzə doğru gedir: hər dəfə yolun uzunluğu bir xana azalır.","d":"range(5, 0, -1) ilə spiralı keçib bayrağa çatın. Ən çox 4 sətir yazın.","hint":"for n in range(5, 0, -1): içində forward(n) və right(90) yazın.","code":"","h":["S....*","#####.","##*F#.","##.##.","##*..*"]},
+    {"id":"s38","t":"Cəm yığmaq","th":6,"paid":true,"dir":1,"par":5,"ml":6,"need":["for","var","range"],"s":"Dəyişən yeni qiymətləri yığa bilər: `n = n + i` yazsanız, `n` hər dövrdə `i` qədər artır. Dövr 1, 2, 3 ədədlərini gəzəndə `n` ardıcıl olaraq 1, 3, 6 olur. Bu ədədlər yolun hissələrinin uzunluğudur.","d":"n dəyişənini 0-dan başladıb yığın və hər dövrdə n xana gedin, sonra sağa dönün. Ən çox 6 sətir yazın.","hint":"n = 0 yazın. for i in range(1, 4): içində n = n + i, forward(n), right(90).","code":"","h":["#####S.","######.","######.","F..*..*"]},
+    {"id":"s39","t":"İki parametrli funksiya","th":6,"paid":true,"dir":1,"par":10,"ml":11,"need":["def","for"],"s":"Funksiya bir neçə parametr qəbul edə bilər: `def otaq(a, b):`. Burada `a` otağın eni, `b` isə hündürlüyüdür. Funksiya otağın divarları boyunca bir dövrə vurur və robot başladığı xanaya qayıdır. Eyni funksiya ilə müxtəlif ölçülü otaqları gəzmək olar.","d":"Funksiya yazın, otaq(2, 3) və otaq(3, 1) otaqlarını gəzib ulduzları toplayın, sonra bayrağa çatın. Ən çox 11 sətir yazın.","hint":"def otaq(a, b): içində for i in range(2): forward(a), right(90), forward(b), right(90). Sonra otaq(2, 3), forward(2), otaq(3, 1), forward(3).","code":"","h":["S....F",".#.*.*",".#.###","*.*###"]},
+    {"id":"s40","t":"Final: Okean labirinti","th":6,"paid":true,"dir":1,"par":10,"ml":11,"need":["def","while","elif"],"s":"Okeanın dibindəki son labirintə çatdınız! Burada ulduzlar hər yerə səpilib. Sağ əl qaydasını artıq bilirsiniz: indi onu bir funksiyaya yığın. `addim()` funksiyası robotun bir qərarını icra edir: sağ tərəf açıqdırsa dönüb irəli gedir, qarşı açıqdırsa irəli gedir, yoxsa sola dönür. Sonra `while not at_flag():` dövrü onu bayrağa qədər təkrarlayır.","d":"addim() funksiyası yazın və bayrağa çatana qədər onu çağırın. Bütün ulduzları toplayın. Ən çox 11 sətir yazın.","hint":"def addim(): içində if not wall_right(): right(90), forward(); elif not wall_ahead(): forward(); else: left(90). Sonra while not at_flag(): addim().","code":"","h":["#############","#S..*.#F....#","#####.#####.#","#.*.#...#...#","#.#.###.#.#.#","#.#*#...#.#*#","#.###.###*#.#","#.........#*#","#############"]},
+    {"id":"s41","t":"sum, max və len","th":7,"paid":true,"dir":1,"par":6,"ml":7,"need":["var","sum","max","len"],"s":"Səma şəhərinə xoş gəldiniz! Siyahılar üzərində hazır funksiyalar var: `sum(yol)` elementlərin cəmini, `max(yol)` ən böyük elementi, `len(yol)` isə elementlərin sayını verir. Üç dəhlizin uzunluğu sizə hazır ədəd kimi verilməyib, onları siyahıdan hesablayın.","d":"yol = [3, 2, 4] siyahısı üçün birinci dəhlizin uzunluğu sum(yol), ikincinin max(yol), üçüncünün len(yol) xanadır. Hər dəhlizdən sonra sağa dönün. Ən çox 7 sətir yazın.","hint":"yol = [3, 2, 4] yazın. forward(sum(yol)), right(90), forward(max(yol)), right(90), forward(len(yol)).","code":"","h":["S........*","#########.","#########.","#########.","######F..*"]},
+    {"id":"s42","t":"append: siyahını yığmaq","th":7,"paid":true,"dir":1,"par":6,"ml":7,"need":["var","for","append"],"s":"Boş siyahı `yol = []` kimi yazılır. `yol.append(x)` əmri siyahının sonuna `x` elementi əlavə edir. Əvvəlcə dövrlə siyahını doldurun, sonra ikinci dövrlə siyahıdakı ədədlərə görə gedin. Bu yolun hissələri 2, 4, 6, 8 xanadır, yəni `i * 2` ifadəsi ilə alınır.","d":"Siyahıya append ilə i * 2 ədədlərini yığın (i 1-dən 4-ə qədər), sonra hər ədəd qədər irəli gedib sağa dönün. Ən çox 7 sətir yazın.","hint":"yol = [] yazın. Birinci dövr: for i in range(1, 5): yol.append(i * 2). İkinci dövr: for n in yol: forward(n), right(90).","code":"","h":["F######",".######",".######",".######",".###S.*",".#####.",".#####.",".#####.","*.....*"]},
+    {"id":"s43","t":"Qalıq: % operatoru","th":7,"paid":true,"dir":1,"par":4,"ml":5,"need":["for","if","range"],"s":"`%` operatoru bölmənin qalığını verir. `i % 4 == 0` şərti yalnız `i` 4-ə qalıqsız bölünəndə (4, 8, 12) doğrudur. Beləliklə dövrün hər 4-cü addımında xüsusi iş görmək olar. Robot 12 xana gedir və hər 4-cü xanada sağa dönür.","d":"for dövrü, if şərti və % operatorundan istifadə edib bayrağa çatın. Ən çox 5 sətir yazın.","hint":"for i in range(1, 13): içində forward(), sonra if i % 4 == 0: right(90).","code":"","h":["S...*","####.","####*","####.","F.*.."]},
+    {"id":"s44","t":"Sayğac: qapıları say","th":7,"paid":true,"dir":1,"par":7,"ml":8,"need":["while","if","var"],"s":"Dəhlizin sağ tərəfində kiçik qapılar var. Robot dəhlizin sonuna qədər gedərək hər qapının yanından keçəndə sayğacı artırmalıdır: `if not wall_right(): k = k + 1`. Dəhliz qurtaranda sağa dönün və qapıların sayı qədər irəli gedin.","d":"Qapıları sayın, sonra sağa dönüb o qədər xana gedin. while, if və dəyişən istifadə edin, ən çox 8 sətir yazın.","hint":"k = 0 yazın. while not wall_ahead(): içində if not wall_right(): k = k + 1, sonra forward(). Dövrdən sonra right(90) və forward(k).","code":"","h":["S.......","##.#..#*","#######*","#######F"]},
+    {"id":"s45","t":"Evlər küçəsi","th":7,"paid":true,"dir":1,"par":10,"ml":11,"need":["def","for"],"s":"Küçənin hər iki xanasında bir ev var və hər evin içində ulduz gizlənib. Evə girib çıxmaq üçün ayrıca funksiya yazın: `qapi()`. Sonra dövrdə küçə boyu gedib hər evə bu funksiya ilə girin.","d":"qapi() funksiyası yazın, onu 4 dəfə çağırıb bütün evlərdən ulduzları toplayın və bayrağa çatın. Ən çox 11 sətir yazın.","hint":"def qapi(): içində right(90), forward(), right(180), forward(), right(90). Dövrdə forward(), qapi(), forward().","code":"","h":["S.......F","#*#*#*#*#"]},
+    {"id":"s46","t":"Lüğət ilə şifrə","th":7,"paid":true,"dir":1,"par":7,"ml":8,"need":["var","for","if"],"s":"Lüğət açar və qiymət cütlərindən ibarətdir: `bucaq = {\"R\": 90, \"L\": -90}`. `bucaq[\"R\"]` ifadəsi 90 verir. `if c in bucaq:` simvolun lüğətdə olub-olmadığını yoxlayır. Yeni lövhədəki şifrə: `FFRFFFLFFRFFLFF`. Simvol lüğətdədirsə robot onun bucağı qədər dönməli, əks halda bir xana irəli getməlidir.","d":"Lüğət və şifrə ilə robotu bayrağa aparın. Ən çox 8 sətir yazın.","hint":"kod və bucaq lüğətini yazın. Dövrdə if c in bucaq: right(bucaq[c]), əks halda forward().","code":"","h":["S.*####","##.####","##.####","##*.*##","####.##","####*.F"]},
+    {"id":"s47","t":"Rəqəmli şifrə","th":7,"paid":true,"dir":1,"par":12,"ml":13,"need":["var","for","if","elif"],"s":"Yeni şifrədə rəqəm hərfdən əvvəl gələndə təkrar sayını göstərir: `3F` üç xana irəli, tək `F` isə bir xana irəli deməkdir. Şifrə: `3FR2FL4FR2F`. `c.isdigit()` simvolun rəqəm olub-olmadığını yoxlayır, `int(c)` isə onu ədədə çevirir. Rəqəmi `n` dəyişənində saxlayın, `F` gələndə `forward(n)` edin və `n`-i yenidən 1 yapın.","d":"Rəqəmli şifrəni oxuyub icra edin. Ən çox 13 sətir yazın.","hint":"kod = \"3FR2FL4FR2F\" və n = 1 yazın. Dövrdə: rəqəmdirsə n = int(c); F isə forward(n) və n = 1; R isə right(); əks halda left().","code":"","h":["S..*####","###.####","###*...*","#######.","#######F"]},
+    {"id":"s48","t":"Məsafəni ölçmək: return","th":7,"paid":true,"dir":1,"par":11,"ml":12,"need":["def","while","return","var"],"s":"Funksiya nəticə qaytara bilər. `say()` funksiyası robotu divara qədər aparır və gedilən xanaların sayını `return n` ilə geri verir. `a = say()` yazanda həmin say `a` dəyişəninə düşür. Beləliklə robotun getdiyi məsafəni yadda saxlayıb sonra istifadə etmək olar.","d":"Divara qədər gedib məsafəni ölçün, sağa dönüb yenə divara qədər gedin, sonra yenə sağa dönüb birinci məsafə qədər irəli gedin. Ən çox 12 sətir yazın.","hint":"def say(): içində n = 0, while not wall_ahead(): forward() və n = n + 1, sonda return n. Sonra a = say(), right(90), b = say(), right(90), forward(a).","code":"","h":["S.....","#####*","#####.","F.*..."]},
+    {"id":"s49","t":"Rekursiya: özünü çağıran funksiya","th":7,"paid":true,"dir":1,"par":7,"ml":8,"need":["def","if","return"],"s":"Funksiya özünü də çağıra bilər, buna rekursiya deyirlər. Belə funksiyada mütləq dayanma şərti olmalıdır: `if n > 5:` olanda `return` yazılır və funksiya işini bitirir. Əks halda funksiya sonsuza qədər özünü çağırar. Robot kiçikdən böyüyə doğru spiral cızır: yolun hissələri 1, 2, 3, 4, 5 xanadır.","d":"spiral(n) funksiyası yazın: n xana irəli gedib sağa dönsün və spiral(n + 1) çağırsın. spiral(1) ilə başlayın. Ən çox 8 sətir yazın.","hint":"def spiral(n): içində if n > 5: return. Sonra forward(n), right(90), spiral(n + 1). Funksiyadan kənarda spiral(1).","code":"","h":["*....F",".#####",".#S*##",".##.##","*..*##"]},
+    {"id":"s50","t":"Final: Səma şəhərinin labirinti","th":7,"paid":true,"dir":1,"par":10,"ml":11,"need":["def","while","elif"],"s":"Son mərhələyə çatdınız! Səma şəhərinin labirinti çox böyükdür və ulduzlar hər yerə səpilib. Bu dəfə sol əl qaydasından istifadə edəcəksiniz: robot həmişə sol tərəfdəki divarı izləyir. Qərarı `addim()` funksiyasına yığın: sol tərəf açıqdırsa dönüb irəli gedin, qarşı açıqdırsa irəli gedin, yoxsa sağa dönün. Bayraq ən sonda tapılır. Bu mərhələni keçən hər kəs iboartclub adasının əsl ustasıdır.","d":"addim() funksiyası yazıb bayrağa çatana qədər çağırın. Bütün ulduzları toplayın. Ən çox 11 sətir yazın.","hint":"def addim(): içində if not wall_left(): left(90), forward(); elif not wall_ahead(): forward(); else: right(90). Sonra while not at_flag(): addim().","code":"","h":["###############","#S...*#*......#","#####.###.###*#","#*..#...#*.*#.#","###.###.#####.#","#...#...#...#.#","#.#.#.###.#.#.#","#.#F#.#...#*..#","#.###.#.#####.#","#.....*.#*....#","###############"]}
   ];
   const MC={uid:'',ok:false,lt:0,doc:null,src:'def',list:[],cfg:{on:true,p1:5,p6:12,p12:20,info:''},prog:{},sub:null,rq:null,cur:null,run:null,last:null,m:1,ed:null,adm:false,subs:null,reqs:null,spd:'350',ang:0,me:null,busy:false};
   const MC_PK=[{m:1,k:'p1',n:'1 aylıq'},{m:6,k:'p6',n:'6 aylıq'},{m:12,k:'p12',n:'İllik (12 ay)'}];
-  const MC_KW={for:'for dövrü',while:'while dövrü',if:'if şərti',var:'dəyişən (məsələn n = 4)',def:'funksiya (def ilə)',elif:'elif şərti',break:'break (dövrdən çıxmaq)',return:'return (qiymət qaytarmaq)',and:'and (iki şərt birlikdə)',range:'range() funksiyası'};
+  const MC_KW={for:'for dövrü',while:'while dövrü',if:'if şərti',var:'dəyişən (məsələn n = 4)',def:'funksiya (def ilə)',elif:'elif şərti',break:'break (dövrdən çıxmaq)',return:'return (qiymət qaytarmaq)',and:'and (iki şərt birlikdə)',range:'range() funksiyası',or:'or (iki şərtdən biri)',not:'not (şərti tərsinə çevirmək)',append:'append (siyahıya element əlavə etmək)',sum:'sum() funksiyası',max:'max() funksiyası',len:'len() funksiyası'};
   const MC_LEG=['s1','s2','s3','s4','s5','s6','s7','s8','s9','s10','s11','s12','s13','s14','s15','s16','s17','s18','s19','s20'];
-  const MC_ZN=['Çəmənlik','Meşə','Səhra','Buzlaq','Vulkan','Kosmos'];
+  const MC_ZN=['Çəmənlik','Meşə','Səhra','Buzlaq','Vulkan','Kosmos','Okean dibi','Səma şəhəri'];
   const mcQ=()=>new URLSearchParams(location.hash.split('?')[1]||'');
   const mcMsg=(t,ok)=>{const e=$('mc-msg');if(e){e.textContent=t||'';e.className=ok?'ok':'err'}};
   const mcDk=id=>'iboMcC_'+(MZ.u?MZ.u.uid:'g')+'_'+id;
@@ -14483,7 +14568,7 @@ if(!FB.apiKey){
       const ic=g==='prem'?'<span class="mc-lk" aria-hidden="true">🔒</span>':'';
       const inner='<div class="mc-no">'+(i+1)+'</div><div class="mc-cb"><h3>'+mzE(s.t)+(MZ.adm&&s.hid?' <small class="muted">(gizli)</small>':'')+'</h3><div class="mc-meta">'+bd+(dn?mcStarsHtml(dn):'')+'</div>'+(g==='seq'?'<small class="muted">Əvvəlki mərhələni keçin</small>':g==='prem'?'<small class="muted">Premium ilə açılır</small>':'')+'</div>'+ic;
       const card=g==='seq'?'<div class="card mc-st off">'+inner+'</div>':'<a class="card mc-st'+(dn?' dn':'')+(g==='prem'?' pr':'')+'" href="#macera?s='+ea(s.id)+'">'+inner+'</a>';
-      return {th:(s.th|0)%6,card};
+      return {th:(s.th|0)%8,card};
     });
     cards.forEach(c=>{
       if(c.th!==zi){
@@ -14758,7 +14843,9 @@ if(!FB.apiKey){
     '<svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="36" rx="12" ry="3" fill="rgba(0,0,0,.2)"/><rect x="15.5" y="6" width="9" height="30" rx="4.5" fill="#4aa564"/><rect x="6.5" y="15" width="5" height="12" rx="2.5" fill="#4aa564"/><rect x="6.5" y="23" width="12" height="4.5" rx="2.2" fill="#4aa564"/><rect x="28.5" y="11" width="5" height="12" rx="2.5" fill="#4aa564"/><rect x="21.5" y="19" width="12" height="4.5" rx="2.2" fill="#4aa564"/><rect x="18.8" y="8" width="1.6" height="26" rx=".8" fill="#6ec788" opacity=".8"/></svg>',
     '<svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="36" rx="12" ry="3" fill="rgba(0,50,100,.22)"/><path d="M20 2l10 14-10 20-10-20z" fill="#bfe8ff" stroke="#5aa9dd" stroke-width="1.4" stroke-linejoin="round"/><path d="M20 2l-10 14h20z" fill="#eaf8ff"/><path d="M20 16v20l10-20z" fill="#8fd0f5"/></svg>',
     '<svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="36" rx="13" ry="3" fill="rgba(0,0,0,.3)"/><path d="M4 35L14 13h12l10 22z" fill="#5c3b36"/><path d="M14 13h12l-1.6 4.4-3-1.4-2.4 2.2-2.4-2.2-3 1.4z" fill="#ff6a2a"/><path d="M16.5 13c0-4.6 1.5-7.4 3.5-10.5 2 3.1 3.5 5.9 3.5 10.5z" fill="#ffb347"/><path d="M20 17l-2.2 8 3.200 3-1.6 7M11 35l5-12M29 35l-5-12" stroke="#3a2320" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>',
-    '<svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="36" rx="12" ry="3" fill="rgba(0,0,40,.32)"/><circle cx="20" cy="21" r="14.5" fill="#8b80bd"/><circle cx="14" cy="17" r="4.2" fill="#6d629d"/><circle cx="25.5" cy="25" r="5.2" fill="#6d629d"/><circle cx="26.5" cy="13.5" r="2.3" fill="#6d629d"/><circle cx="13" cy="27" r="2" fill="#6d629d"/><path d="M9 15c3-6 9-9 15-8" stroke="#d3cdf3" stroke-width="2" fill="none" stroke-linecap="round"/></svg>'
+    '<svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="36" rx="12" ry="3" fill="rgba(0,0,40,.32)"/><circle cx="20" cy="21" r="14.5" fill="#8b80bd"/><circle cx="14" cy="17" r="4.2" fill="#6d629d"/><circle cx="25.5" cy="25" r="5.2" fill="#6d629d"/><circle cx="26.5" cy="13.5" r="2.3" fill="#6d629d"/><circle cx="13" cy="27" r="2" fill="#6d629d"/><path d="M9 15c3-6 9-9 15-8" stroke="#d3cdf3" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
+    '<svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="36" rx="12" ry="3" fill="rgba(0,30,70,.28)"/><path d="M20 35V21M20 28c-4-2-7-6-7-12M20 25c4-2 7-5 7-11M13 16c-1-3 0-6 2-8M27 14c1-3 0-6-2-9M20 21c0-5-1-9-3-12" stroke="#ff6f86" stroke-width="4.2" stroke-linecap="round" fill="none"/><circle cx="15" cy="8" r="2.5" fill="#ffc4cd"/><circle cx="25" cy="4.5" r="2.5" fill="#ffc4cd"/><circle cx="17" cy="8.5" r="2.5" fill="#ffc4cd"/><circle cx="13" cy="15.5" r="2" fill="#ffc4cd"/></svg>',
+    '<svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="36" rx="13" ry="3" fill="rgba(40,70,140,.22)"/><path d="M10 31a6.5 6.5 0 0 1 .6-12.9A9 9 0 0 1 28 15a7.5 7.5 0 0 1 2.5 16z" fill="#fff" stroke="#a9c2ea" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 27h13" stroke="#d6e3f8" stroke-width="2.6" stroke-linecap="round"/><path d="M16 18.5c1-2.4 3-3.8 5.4-3.8" stroke="#e8f0fd" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>'
   ];
   const MC_DECO=[
     '<svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="34" rx="10" ry="3" fill="rgba(0,0,0,.15)"/><path d="M5 33l5-9h20l5 9z" fill="#8b5a2b"/><rect x="19" y="6" width="2" height="19" fill="#5b4326"/><path d="M21 7l10 15H21z" fill="#fff"/><path d="M19 10L10 22h9z" fill="#ffe28a"/></svg>',
@@ -14767,7 +14854,7 @@ if(!FB.apiKey){
   ];
   function mcHash(str){let h=0;for(let i=0;i<str.length;i++)h=(h*31+str.charCodeAt(i))|0;return Math.abs(h)}
   function mcGrid(s){
-    const rows=s.h,H=rows.length,W=rows[0].length,th=(s.th|0)%6;
+    const rows=s.h,H=rows.length,W=rows[0].length,th=(s.th|0)%8;
     let x0=0,y0=0;
     const cells=[];
     for(let y=0;y<H;y++)for(let x=0;x<W;x++){
@@ -15070,7 +15157,7 @@ if(!FB.apiKey){
     h+='<label>Qısa video (YouTube linkləri, hər sətirdə bir link; boş buraxsanız video göstərilmir. Bir neçə link yazsanız, mərhələ açılanda təsadüfi biri təklif olunur və YouTube-da birbaşa açılır. Şagird 10 saniyədən sonra keçə bilər)<textarea id="mc-evd" class="mz-small" spellcheck="false" autocapitalize="none" maxlength="700">'+mzE((s.vid||[]).map(mcYu).join('\n'))+'</textarea></label>';
     h+='<label>Başlanğıc kod (istəyə görə)<textarea id="mc-ec" class="mz-small mz-code" spellcheck="false" maxlength="1000">'+mzE(s.code||'')+'</textarea></label>';
     h+='<div class="yq-row w4"><label>İdeal sətir sayı (3 ulduz üçün)<input type="number" id="mc-ep" min="1" max="99" value="'+(+s.par||5)+'"></label><label>Ən çox sətir (0 = limitsiz)<input type="number" id="mc-em" min="0" max="99" value="'+(+s.ml||0)+'"></label><label>Mühit<select id="mc-eth">'+MC_ZN.map((x,i)=>'<option value="'+i+'"'+((s.th|0)===i?' selected':'')+'>'+x+'</option>').join('')+'</select></label><label>Robotun baxdığı tərəf<select id="mc-edr">'+['Yuxarı','Sağa','Aşağı','Sola'].map((x,i)=>'<option value="'+i+'"'+((s.dir|0)===i?' selected':'')+'>'+x+'</option>').join('')+'</select></label></div>';
-    h+='<fieldset class="pm-fs"><legend>Məcburi konstruksiya</legend>'+['for','while','if','elif','var','def','break','return','and','range'].map(k=>'<label class="pm-o"><input type="checkbox" class="mc-en" value="'+k+'"'+((s.need||[]).includes(k)?' checked':'')+'><span>'+MC_KW[k]+'</span></label>').join('')+'</fieldset>';
+    h+='<fieldset class="pm-fs"><legend>Məcburi konstruksiya</legend>'+['for','while','if','elif','var','def','break','return','and','or','not','range','append','sum','max','len'].map(k=>'<label class="pm-o"><input type="checkbox" class="mc-en" value="'+k+'"'+((s.need||[]).includes(k)?' checked':'')+'><span>'+MC_KW[k]+'</span></label>').join('')+'</fieldset>';
     h+='<div class="yq-row eq"><label>Xəritənin eni<select id="mc-ew">'+[3,4,5,6,7,8,9,10,11,12,13,14,15,16].map(n=>'<option'+(n===W?' selected':'')+'>'+n+'</option>').join('')+'</select></label><label>Xəritənin hündürlüyü<select id="mc-eg">'+[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>'<option'+(n===H?' selected':'')+'>'+n+'</option>').join('')+'</select></label></div>';
     h+='<p><b>Xəritə:</b> alət seçib xanalara basın.</p><div class="mc-tools" id="mc-tools">'+Object.keys(MC_CH).map(k=>'<button type="button" class="st-btn'+(k==='#'?' on':'')+'" data-a="mctl" data-v="'+k+'">'+MC_CH[k]+'</button>').join('')+'</div><div id="mc-paint"></div>';
     h+='<label class="mc-chk"><input type="checkbox" id="mc-epd"'+(s.paid?' checked':'')+'> Premium mərhələdir</label><label class="mc-chk"><input type="checkbox" id="mc-ehd"'+(s.hid?' checked':'')+'> Gizli (şagirdlərə göstərilmir)</label>';
@@ -19950,9 +20037,108 @@ if(!FB.apiKey){
     const want=sel||MI.topSel||miParam('e'),x=L.find(e=>e.id===want)||L[L.length-1];
     MI.topSel=x.id;
     $('mi-tte').innerHTML=L.length>1?L.map(e=>'<button type="button" class="st-btn'+(e.id===x.id?' on':'')+'" data-te="'+esc(e.id)+'">'+esc(miNum(e.id))+'</button>').join(''):'';
-    $('mi-topb').innerHTML=x.top.map(r=>'<div class="lq-tr"><span class="lq-tp">'+r.r+'</span><span class="lq-tn">'+esc(r.n)+' <small class="muted">'+r.g+'-ci sinif</small></span><b>'+miF(r.t)+'</b></div>').join('');
+    $('mi-topb').innerHTML=x.top.map(r=>'<div class="lq-tr"><span class="lq-tp">'+r.r+'</span><span class="lq-tn">'+esc(r.n)+' <small class="muted">'+miSn(r.g)+'</small></span><b>'+miF(r.t)+'</b></div>').join('');
     box.hidden=false;
   }
+
+  /* ===== ANA SƏHİFƏ: FƏXRİ LÖVHƏ (#hof-box) =====
+     «Şagirdlərə açıq» edilmiş (op) sınaqların ilk 10-luğu mspub/{imtahan}.top sahəsindən oxunur (hamıya açıq sənəd). Yeni məlumat saxlanmır.
+     Admin imtahanı açıq etməyibsə və ya ilk 10-luq yoxdursa blok görünmür. Brauzerdə 15 dəqiqə yadda qalır.
+     Animasiya yalnız blok ekrana çıxanda bir dəfə oynayır; iki və daha çox imtahan varsa yavaş-yavaş növbələşir (tab basılsa dayanır). */
+  const HOF={a:null,t:0,sel:'',busy:false,seen:false,vis:false,cf:false,user:false,hov:false,tm:0,io:null,bound:false};
+  const HOF_K='iboHof1',HOF_TTL=900000;
+  const hofRm=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+  const hofIn=n=>{const w=String(n||'').trim().split(/\s+/).filter(Boolean);if(!w.length)return '?';return (w[0][0]+(w.length>1?w[w.length-1][0]:'')).toLocaleUpperCase('az')};
+  const miSn=g=>{const o=['','1-ci','2-ci','3-cü','4-cü','5-ci','6-cı','7-ci','8-ci','9-cu','10-cu','11-ci','12-ci'][g|0];return (o||(g+'-ci'))+' sinif'};
+  const HOF_CR='<svg viewBox="0 0 34 26" aria-hidden="true"><path d="M3 22L1.5 7l8 7L17 3l7.5 11 8-7L31 22z" fill="#ffc928" stroke="#c98a00" stroke-width="1.6" stroke-linejoin="round"/><circle cx="1.8" cy="6.5" r="2" fill="#ffe08a"/><circle cx="17" cy="3" r="2" fill="#ffe08a"/><circle cx="32.2" cy="6.5" r="2" fill="#ffe08a"/><rect x="3" y="22" width="28" height="3" rx="1.5" fill="#e09b00"/></svg>';
+  async function hofLoad(){
+    if(HOF.busy)return;
+    if(HOF.a&&Date.now()-HOF.t<HOF_TTL)return;
+    let a=null,t=0;
+    try{
+      const c=JSON.parse(lsGet(HOF_K)||'null');
+      if(c&&Array.isArray(c.a)&&c.t<=Date.now()&&Date.now()-c.t<HOF_TTL){a=c.a;t=c.t}
+    }catch(e){}
+    if(!a){
+      HOF.busy=true;
+      try{
+        const s=await getDocs(collection(db,'mspub'));
+        a=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.op===true&&Array.isArray(x.top)&&x.top.length).sort((x,y)=>(x.o|0)-(y.o|0)).map(x=>({id:String(x.id),top:x.top.filter(r=>r&&(r.r|0)>=1&&(r.r|0)<=10&&typeof r.n==='string'&&r.n.trim()).slice(0,13).map(r=>({r:r.r|0,n:r.n.trim().slice(0,60),g:r.g|0,t:+r.t||0}))})).filter(x=>x.top.length);
+        t=Date.now();
+        try{lsSet(HOF_K,JSON.stringify({t,a}))}catch(e){}
+      }catch(e){HOF.busy=false;return}
+      HOF.busy=false;
+    }
+    HOF.a=a;HOF.t=t;
+    hofDraw();
+    hofTick();
+  }
+  function hofBurst(){
+    const pod=$('hof-pod');
+    if(!pod||hofRm())return;
+    const cols=['#ffc107','#ffffff','#ff7043','#4fc3f7','#81c784','#ba68c8'],fr=document.createDocumentFragment();
+    for(let i=0;i<18;i++){
+      const e=document.createElement('i'),a=Math.random()*Math.PI*2,r=40+Math.random()*70;
+      e.className='hof-sp';
+      e.style.cssText='--c:'+cols[i%cols.length]+';--dx:'+Math.round(Math.cos(a)*r)+'px;--dy:'+Math.round(Math.sin(a)*r*.7-10)+'px;--d:'+(1.1+Math.random()*.25).toFixed(2)+'s';
+      fr.appendChild(e);
+    }
+    pod.appendChild(fr);
+    setTimeout(()=>{pod.querySelectorAll('.hof-sp').forEach(x=>x.remove())},2800);
+  }
+  function hofGo(){
+    const box=$('hof-box');
+    if(!box)return;
+    box.classList.remove('go');
+    void box.offsetWidth;
+    box.classList.add('go');
+    if(!HOF.cf){HOF.cf=true;setTimeout(hofBurst,900)}
+  }
+  function hofDraw(){
+    const box=$('hof-box');
+    if(!box)return;
+    const L=HOF.a||[];
+    if(!L.length){box.classList.add('off');return}
+    const x=L.find(e=>e.id===HOF.sel)||L[L.length-1];
+    HOF.sel=x.id;
+    $('hof-tabs').innerHTML=L.length>1?L.map(e=>'<button type="button" class="hof-tb'+(e.id===x.id?' on':'')+'" data-e="'+ea(e.id)+'" aria-pressed="'+(e.id===x.id?'true':'false')+'">'+esc(miNum(e.id))+'</button>').join(''):'';
+    $('hof-ti').textContent=miNum(x.id)+' · ilk 10-luq';
+    $('hof-more').href='#msi?e='+encodeURIComponent(x.id);
+    const p3=x.top.slice(0,3),rest=x.top.slice(3),dl=[.8,.45,.15];
+    $('hof-pod').innerHTML=[1,0,2].filter(i=>p3[i]).map(i=>{
+      const r=p3[i];
+      return '<div class="hof-p p'+(i+1)+'" style="--d:'+dl[i]+'s">'+(i===0?'<div class="hof-cr">'+HOF_CR+'</div>':'')+'<div class="hof-av" aria-hidden="true">'+esc(hofIn(r.n))+'</div><div class="hof-n" title="'+ea(r.n)+'">'+esc(r.n)+'</div>'+(r.g?'<div class="hof-g">'+esc(miSn(r.g))+'</div>':'')+'<div class="hof-t">'+miF(r.t)+' <small>bal</small></div><div class="hof-bar"><span>'+r.r+'</span></div></div>';
+    }).join('');
+    $('hof-ls').innerHTML=rest.map((r,i)=>'<li style="--d:'+(1.05+i*.09).toFixed(2)+'s"><span class="hof-r">'+r.r+'</span><span class="hof-nm" title="'+ea(r.n)+'">'+esc(r.n)+(r.g?'<small>'+esc(miSn(r.g))+'</small>':'')+'</span><b>'+miF(r.t)+'</b></li>').join('');
+    const was=box.classList.contains('off');
+    box.classList.remove('off');
+    if(!HOF.bound){
+      HOF.bound=true;
+      $('hof-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b)return;HOF.user=true;clearInterval(HOF.tm);HOF.tm=0;HOF.sel=b.dataset.e;HOF.seen=true;hofDraw()});
+      box.addEventListener('pointerenter',()=>{HOF.hov=true});
+      box.addEventListener('pointerleave',()=>{HOF.hov=false});
+      box.addEventListener('focusin',()=>{HOF.hov=true});
+      box.addEventListener('focusout',()=>{HOF.hov=false});
+      if(window.IntersectionObserver){
+        HOF.io=new IntersectionObserver(es=>{es.forEach(en=>{HOF.vis=en.isIntersecting;if(en.isIntersecting&&!HOF.seen){HOF.seen=true;hofGo()}})},{threshold:.2});
+        HOF.io.observe(box);
+      }else{HOF.seen=true;HOF.vis=true}
+    }
+    if(HOF.seen)hofGo();
+  }
+  function hofTick(){
+    clearInterval(HOF.tm);HOF.tm=0;
+    const L=HOF.a||[];
+    if(L.length<2||HOF.user||hofRm())return;
+    HOF.tm=setInterval(()=>{
+      if(here()!=='hazirliq'||!HOF.vis||HOF.hov||document.hidden)return;
+      const i=L.findIndex(e=>e.id===HOF.sel);
+      HOF.sel=L[(i+1)%L.length].id;
+      hofDraw();
+    },13000);
+  }
+  addEventListener('hashchange',()=>{if(here()==='hazirliq')hofLoad()});
+  setTimeout(()=>{if(here()==='hazirliq')hofLoad()},0);
   function miOpts(){
     const s=$('mi-aex'),cur=s.value,ids=new Set(['msi1','msi2','msi3','msi4','msi5','msi6']);
     MI.exams.forEach(x=>ids.add(x.id));
