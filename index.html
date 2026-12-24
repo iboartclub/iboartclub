@@ -53,6 +53,7 @@
 <meta name="google-site-verification" content="-X8hZn7-23xXU2LhIWtxdcj01qjHF2uyi7OttSiA4rk" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>iboArt Club Tədris Mərkəzi – İnformatika üzrə DİM hazırlığı</title>
+<script>(function(){try{var d=new Date(),m=d.getMonth()+1,g=d.getDate(),q=location.search||'',on=(m===12&&g>=25)||(m===1&&g<=7);if(/[?&]bayram=1\b/.test(q))on=true;if(/[?&]bayram=0\b/.test(q))on=false;if(on)document.documentElement.classList.add('xm')}catch(e){}})()</script>
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -187,6 +188,24 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .topbar{font-family:"Montserrat","Segoe UI",Tahoma,Geneva,Verdana,sans-serif;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--navy);color:#fff;border-bottom:3px solid var(--gold)}
 .tb-in{max-width:1100px;margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between;min-height:56px}
 .brand{color:var(--gold);font-weight:800;letter-spacing:.3px;text-decoration:none;font-size:1.05rem;white-space:nowrap}
+
+/* ===== YENİ İL BƏZƏYİ ===== qar və Şaxta Baba papağı. hər il 25 dekabrdan 7 yanvara qədər özü işləyir (html.xm sinfi, ildən asılı deyil).
+   Sınamaq üçün ünvanın sonuna ?bayram=1, söndürmək üçün ?bayram=0 yazın. Bütövlükdə silmək üçün bu bloku və «YENİ İL: QAR» skriptini silin. */
+:root{--hat:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20120%20100'%3E%3Cdefs%3E%3ClinearGradient%20id='r'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%23f04545'/%3E%3Cstop%20offset='1'%20stop-color='%23b01220'/%3E%3C/linearGradient%3E%3ClinearGradient%20id='w'%20x1='0'%20y1='0'%20x2='0'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%23fff'/%3E%3Cstop%20offset='1'%20stop-color='%23dfe8f5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d='M14%2074C14%2036%2040%208%2070%2012C92%2015%20104%2030%20106%2052C96%2042%2082%2042%2074%2050C68%2057%2068%2066%2076%2074Z'%20fill='url(%23r)'/%3E%3Cpath%20d='M22%2070C24%2042%2042%2020%2064%2018C50%2028%2040%2044%2038%2072Z'%20fill='%23fff'%20opacity='.16'/%3E%3Cpath%20d='M76%2074C68%2066%2068%2057%2074%2050C82%2042%2096%2042%20106%2052C102%2046%2096%2040%2086%2038C78%2040%2070%2048%2070%2060C70%2066%2072%2070%2076%2074Z'%20fill='%237d0b16'%20opacity='.35'/%3E%3Crect%20x='5'%20y='66'%20width='82'%20height='22'%20rx='11'%20fill='url(%23w)'%20stroke='%23c9d6ea'%20stroke-width='1'/%3E%3Ccircle%20cx='106'%20cy='53'%20r='10'%20fill='url(%23w)'%20stroke='%23c9d6ea'%20stroke-width='1'/%3E%3Ccircle%20cx='103'%20cy='50'%20r='3.5'%20fill='%23fff'/%3E%3C/svg%3E")}
+.xm .brand{position:relative}
+.xm .brand::before{content:"";position:absolute;left:-10px;top:-12px;width:30px;height:25px;background:var(--hat) no-repeat center/contain;transform:rotate(-14deg);pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.xm .plate-a{position:relative;display:inline-block}
+.xm .plate-a::before{content:"";position:absolute;left:2%;top:-12%;width:32%;aspect-ratio:6/5;background:var(--hat) no-repeat center/contain;transform:rotate(-12deg);transform-origin:50% 90%;pointer-events:none;z-index:2;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3));animation:xm-nod 5.5s ease-in-out infinite}
+@keyframes xm-nod{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(-8deg)}}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15}
+#snow[hidden]{display:none!important}
+.sn-t{position:fixed;left:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:16;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--navy);font-size:14px;line-height:1;cursor:pointer;opacity:.6;display:none;align-items:center;justify-content:center;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+:root[data-theme="dark"] .sn-t{color:#cfe3ff}
+.xm .sn-t{display:flex}
+.sn-t:hover,.sn-t:focus-visible{opacity:1}
+.sn-t[aria-pressed="false"]{opacity:.5;filter:grayscale(1)}
+.sn-t.nosn{display:none!important}
+@media(prefers-reduced-motion:reduce){.xm .plate-a::before{animation:none}}
 .menu ul{list-style:none;margin:0;padding:0}
 .menu>ul{display:flex;gap:2px}
 .menu a,.sub-btn{display:block;color:#fff;text-decoration:none;font-family:inherit;font-weight:600;font-size:.84rem;letter-spacing:.01em;line-height:1.4;padding:8px 9px;border-radius:8px;background:none;border:0;cursor:pointer;white-space:nowrap}
@@ -1404,6 +1423,20 @@ details.ol-c[open]{border-color:var(--gold)}
 .sq-kb{margin:10px 0;padding:10px 12px;border:1px dashed #9db4e6;border-radius:12px;background:rgba(80,120,255,.07)}
 .sq-kb b{display:block;margin-bottom:2px}
 .sq-kb p{margin:0 0 6px}
+.pay-box{margin:12px 0;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#0b2a5e,#1c4fa3);color:#fff;box-shadow:0 6px 18px rgba(3,45,108,.22)}
+.pay-h{font-size:.85rem;opacity:.88;margin-bottom:6px}
+.pay-no{font:700 1.3rem/1.25 ui-monospace,Consolas,monospace;letter-spacing:.05em;word-break:break-all;margin:2px 0 4px}
+.pay-nm{font-size:.95rem;margin-bottom:4px}
+.pay-am{margin:6px 0 8px;font-size:.98rem}
+.pay-am b{color:var(--gold)}
+.pay-box .pay-cp{display:inline-block;margin:4px 0;background:#fff;color:#0b2a5e;border:0}
+.pay-wn{margin:8px 0 0;font-size:.82rem;opacity:.92}
+.sq-rcv{margin:6px 0}
+.yr-qh{white-space:pre-wrap;overflow-wrap:anywhere}
+.yr-code{display:block;white-space:pre;overflow-x:auto;margin:8px 0;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(80,120,255,.08);font:600 .9rem/1.5 ui-monospace,Consolas,monospace;color:var(--ink)}
+:root[data-theme="dark"] .yr-code{background:rgba(120,150,255,.14)}
+.yq-tpl{align-items:center;margin:6px 0}
+.yq-hint{font-size:.82rem;margin:2px 0 8px}
 .sq-mg{margin:10px 0;padding:10px 12px;border:1px solid #7cc4a0;border-radius:12px;background:#eefaf3;color:#12402a}
 .sq-mg b{display:block;margin-bottom:3px}
 .sq-mg p{margin:0 0 4px;white-space:pre-line}
@@ -2101,7 +2134,7 @@ label.st-btn{display:inline-block;cursor:pointer}
           <p class="muted sq-h" id="se-scnote" hidden>Bal kalkulyatordakı Blok imtahanı ilə eyni hesablanır: qapalıda 4 səhv 1 düzü aparır, kodlaşdırılan (açıq və uyğunluq) hər sual 1, yazılı tapşırıq (İnformatikada Python və Alqoritm kod tapşırığı da) iki dəfə sayılır. Məsələn, 22 qapalı, 5 kodlaşdırılan və 3 yazılı tapşırıqlı fənndə (cəmi 100 bal) qapalı və kodlaşdırılan sualların hər biri 3,03, yazılı tapşırığın hər biri 6,06 bal edir. Tək fənn sınağında İnformatika və Kimya 100, Riyaziyyat və Fizika 150 baldır. I qrup variantlarında fənn balı 100-lük şkaladadır, ilk iki fənn ×1,5, üçüncü ×1 ilə toplanır (cəmi 400). Hər sualın fənnini aşağıda seçin.</p>
           <div class="yq-row eq">
             <label>Növ<select id="se-kind"><option value="free">Pulsuz</option><option value="paid">Ödənişli</option></select></label>
-            <label>Qiymət (yazı ilə)<input type="text" id="se-price" maxlength="30" placeholder="məs. 5 AZN" disabled></label>
+            <label>Qiymət (yazı ilə; boş qalsa, standart qiymət göstərilir)<input type="text" id="se-price" maxlength="30" placeholder="boş = standart (8 AZN)" disabled></label>
           </div>
           <div class="yq-row eq">
             <label>Müddət (dəqiqə, 0 = məhdudiyyətsiz)<input type="number" id="se-dur" min="0" max="300" value="0"></label>
@@ -2948,6 +2981,7 @@ label.st-btn{display:inline-block;cursor:pointer}
           <label>Hər sual üçün maksimum bal<input type="number" id="yh-pts" min="1" max="1000" value="100"></label>
           <label class="sq-chk"><input type="checkbox" id="yh-sp" checked> Sürətə görə bonus (cavab nə qədər tez olsa, bal o qədər çox)</label>
         </div>
+        <div class="yq-act yq-tpl" id="yq-tpl"></div>
         <h4 class="yq-h">Suallar (<span id="yq-count">0</span>)</h4>
         <div id="yq-list"></div>
         <div class="yq-form" id="yq-form">
@@ -2956,7 +2990,8 @@ label.st-btn{display:inline-block;cursor:pointer}
             <label>Sual növü<select id="yq-type"><option value="mcq">Test (A, B, C, D, E)</option><option value="tf">Doğru / Yanlış</option><option value="open">Açıq cavab</option><option value="match">Uyğunluq</option></select></label>
             <label>Vaxt (saniyə)<input type="number" id="yq-time" min="5" max="300" value="20"></label>
           </div>
-          <label>Sualın mətni<textarea id="yq-text" rows="2" maxlength="500"></textarea></label>
+          <label>Sualın mətni<textarea id="yq-text" rows="3" maxlength="500"></textarea></label>
+          <p class="muted yq-hint">Proqram kodu yazmaq üçün kodu üç tərs dırnaqdan (```) ibarət iki sətrin arasına alın. Kodun girintiləri saxlanılır və şagirdə kod şrifti ilə göstərilir.</p>
           <div class="yq-im">
             <div class="yq-imr"><label class="st-btn yq-imb">Şəkil əlavə et<input type="file" id="yq-imf" accept="image/*" hidden></label><span class="muted">və ya şəkli kopyalayıb səhifəyə yapışdırın (Ctrl+V)</span></div>
             <div id="yq-pv" hidden><img id="yq-imi" alt=""><button type="button" class="st-btn" id="yq-imx">Şəkli sil</button></div>
@@ -8548,6 +8583,22 @@ if(!FB.apiKey){
   };
   /* ===== ONLAYN YARIŞ (#yaris): şagird tərəfi =====
      PIN ilə qoşulma, sualların cavablanması, canlı sıralama */
+  function yrTx(t){
+    const L2=String(t==null?'':t).split('\n'),o=[];
+    let code=false,buf=[];
+    const fl=()=>{if(buf.length){o.push(esc(buf.join('\n').replace(/^\n+|\n+$/g,'')));buf=[]}};
+    L2.forEach(l=>{
+      if(/^\s*```/.test(l)){
+        if(code){o.push('<span class="yr-code">'+esc(buf.join('\n'))+'</span>');buf=[];code=false}
+        else{fl();code=true}
+        return;
+      }
+      buf.push(l);
+    });
+    if(code){o.push('<span class="yr-code">'+esc(buf.join('\n'))+'</span>');buf=[]}
+    fl();
+    return o.join('');
+  }
   const L=['A','B','C','D','E'],yr={pin:null,g:null,rec:0,ans:{},name:''},host={quiz:null,pin:null,players:{},g:null,ans:[],ansN:0};
   const yrOut='<button class="back" id="yr-out" type="button">Yarışdan çıx</button>';
   const ansText=(q,a)=>q.type==='mcq'?L[a]+'. '+q.options[a]:q.type==='tf'?q.options[a]:q.type==='match'?q.left.map((l,i)=>l+' → '+q.right[a[i]]).join('; '):a[0];
@@ -8575,7 +8626,7 @@ if(!FB.apiKey){
       else if(q.type==='match')inp=q.left.map(l=>`<label>${esc(l)}<select class="ms">${q.right.map((r,j)=>`<option value="${j}">${esc(r)}</option>`).join('')}</select></label>`).join('')+'<button class="submit-btn gap" id="yr-send">Göndər</button>';
       else inp='<input id="yr-open" type="text" autocomplete="off"><button class="submit-btn gap" id="yr-send">Göndər</button>';
       const qi=q.img&&YQ_IMG.test(q.img)?`<img class="yq-img" src="${ea(q.img)}" alt="Sualın şəkli">`:'';
-      box.innerHTML=`<div class="bar"><b>Sual ${g.qIndex+1}/${g.total}</b><b id="yr-t"></b></div><h3>${esc(q.text)}</h3>${qi}<div id="yr-in">${inp}</div>`+yrOut;
+      box.innerHTML=`<div class="bar"><b>Sual ${g.qIndex+1}/${g.total}</b><b id="yr-t"></b></div><h3 class="yr-qh">${yrTx(q.text)}</h3>${qi}<div id="yr-in">${inp}</div>`+yrOut;
       return;
     }
     if(g.status==='reveal'){
@@ -8785,7 +8836,7 @@ if(!FB.apiKey){
     if(g.status==='lobby')h+=n?`<div class="yh-pl">${hostList()}</div>`:'<p class="muted">Hələ heç kim qoşulmayıb. Şagirdlər PIN-i yazdıqca adları burada görünəcək.</p>';
     else if(g.status!=='end'&&n)h+=`<details class="yh-det"><summary>Qoşulanlar (${n})</summary><div class="yh-pl">${hostList()}</div></details>`;
     if(g.status==='lobby')h+='<button class="submit-btn" id="yh-go">Yarışı başlat</button><button class="back" id="yh-edit" type="button">Ləğv et və sualları dəyiş</button><button class="back" id="yh-lib" type="button">← Yarışlar siyahısı</button>';
-    if(g.status==='question')h+=`<p><b>Sual ${g.qIndex+1}/${g.total}:</b> ${esc(g.q.text)}</p>${g.q.img&&YQ_IMG.test(g.q.img)?`<img class="yq-img" src="${ea(g.q.img)}" alt="">`:''}<p class="muted">Cavab verən: <b id="yh-n">${host.ansN}</b> / ${n}</p><button class="submit-btn" id="yh-rev">Cavabı göstər</button><button class="back" id="yh-end" type="button">Yarışı indi bitir</button>`;
+    if(g.status==='question')h+=`<p class="yr-qh"><b>Sual ${g.qIndex+1}/${g.total}:</b> ${yrTx(g.q.text)}</p>${g.q.img&&YQ_IMG.test(g.q.img)?`<img class="yq-img" src="${ea(g.q.img)}" alt="">`:''}<p class="muted">Cavab verən: <b id="yh-n">${host.ansN}</b> / ${n}</p><button class="submit-btn" id="yh-rev">Cavabı göstər</button><button class="back" id="yh-end" type="button">Yarışı indi bitir</button>`;
     if(g.status==='reveal'){
       const sv=Object.values(g.scores||{}),okN=sv.filter(v=>v.p>0).length;
       let ca='';
@@ -8998,7 +9049,7 @@ if(!FB.apiKey){
   const yqSave=()=>{if(yq.on&&!yq.id)store('yhq',JSON.stringify({t:$('yh-title').value,l:yq.list,p:$('yh-pts').value,s:$('yh-sp').checked}))};
   function yqDraw(){
     $('yq-count').textContent=yq.list.length;
-    $('yq-list').innerHTML=yq.list.map((q,i)=>`<div class="yq-it${yq.edit===i?' on':''}"><span class="rk">${i+1}</span><div class="yq-b"><span class="bd nw-x">${TY[q.type]}</span>${q.img?' <span class="bd nw-x">Şəkilli</span>':''} <small class="muted">${q.time} s</small><div class="yq-t">${esc(q.text)}</div></div><div class="yq-a"><button type="button" class="st-btn" data-a="up" data-i="${i}" aria-label="Yuxarı">↑</button><button type="button" class="st-btn" data-a="dn" data-i="${i}" aria-label="Aşağı">↓</button><button type="button" class="st-btn" data-a="ed" data-i="${i}" aria-label="Dəyiş">✎</button><button type="button" class="st-btn" data-a="rm" data-i="${i}" aria-label="Sil">✕</button></div></div>`).join('')||'<p class="muted">Hələ sual yoxdur. Aşağıdan sual növünü seçib əlavə edin.</p>';
+    $('yq-list').innerHTML=yq.list.map((q,i)=>`<div class="yq-it${yq.edit===i?' on':''}"><span class="rk">${i+1}</span><div class="yq-b"><span class="bd nw-x">${TY[q.type]}</span>${q.img?' <span class="bd nw-x">Şəkilli</span>':''} <small class="muted">${q.time} s</small><div class="yq-t">${esc(String(q.text).replace(/```\w*/g,'').replace(/\s*\n\s*/g,' ⏎ ').trim())}</div></div><div class="yq-a"><button type="button" class="st-btn" data-a="up" data-i="${i}" aria-label="Yuxarı">↑</button><button type="button" class="st-btn" data-a="dn" data-i="${i}" aria-label="Aşağı">↓</button><button type="button" class="st-btn" data-a="ed" data-i="${i}" aria-label="Dəyiş">✎</button><button type="button" class="st-btn" data-a="rm" data-i="${i}" aria-label="Sil">✕</button></div></div>`).join('')||'<p class="muted">Hələ sual yoxdur. Aşağıdan sual növünü seçib əlavə edin.</p>';
     yqSave();
   }
   function yqFields(t,q){
@@ -9154,7 +9205,30 @@ if(!FB.apiKey){
     yqReset();
     yqDraw();
   };
-  $('yq-exp').onclick=()=>{$('yh-json').value=JSON.stringify({title:$('yh-title').value.trim(),questions:yq.list},null,1)};
+  const YQ_TPL=[{"title":"Şərt operatoru: if, elif, else və iç-içə şərtlər (20 sual)","pts":100,"sp":true,"questions":[{"type":"tf","text":"Python-da elif bloku else blokundan sonra yazıla bilər.","answer":false,"time":15},{"type":"mcq","text":"Python dilində yazılmış proqramın nəticəsini müəyyən edin.\n```\na = 5\nb = -5\nif a + b <= 0:\n    print('X', end='')\nif a < b:\n    print('Y', end='')\nelse:\n    print('Z')\n```","options":["X","YZ","Z","XY","XZ"],"answer":4,"time":40},{"type":"mcq","text":"Python dilində yazılmış proqramın nəticəsini müəyyən edin.\n```\nn = 8\nif n > 0:\n    if n % 3 == 0:\n        print('A')\n    elif n % 4 == 0:\n        print('B')\n    else:\n        print('C')\nelse:\n    print('D')\n```","options":["B","Heç nə çap olunmur","C","D","A"],"answer":0,"time":40},{"type":"open","text":"Python dilində yazılmış proqramın nəticəsini müəyyən edin. Nəticəni yazın.\n```\ns = 74\nif s >= 90:\n    r = 5\nelif s >= 80:\n    r = 4\nelif s >= 70:\n    r = 3\nelse:\n    r = 2\nprint(r + s // 10)\n```","answer":["10"],"time":45},{"type":"tf","text":"Python-da şərtin düzgün yazılışı: if x = 5:","answer":false,"time":15},{"type":"mcq","text":"a = 6 və b = 9 olduqda proqramın nəticəsini müəyyən edin.\n```\na = 6\nb = 9\nprint(a > b or a % 2 == 0 and b % 2 == 1)\n```","options":["False","0","True","1","Xəta verir"],"answer":2,"time":35},{"type":"mcq","text":"Python dilində yazılmış proqramın nəticəsini müəyyən edin.\n```\nx = 15\nk = 0\nif x % 3 == 0:\n    k += 1\nif x % 5 == 0:\n    k += 2\nelif x % 15 == 0:\n    k += 4\nelse:\n    k += 8\nprint(k)\n```","options":["1","3","5","7","11"],"answer":1,"time":50},{"type":"tf","text":"If-elif-else zəncirində bir neçə şərt doğru olsa belə, yalnız bir blok icra olunur.","answer":true,"time":20},{"type":"mcq","text":"a > 5 or b <= 3 şərtinin inkarı (əksi) hansıdır?","options":["a <= 5 and b > 3","a <= 5 or b > 3","a < 5 and b >= 3","a > 5 and b <= 3","a < 5 or b < 3"],"answer":0,"time":40},{"type":"mcq","text":"x ikirəqəmli natural ədəddir və 7-yə qalıqsız bölünür. Bu fikri hansı şərt düzgün yazır?","options":["x > 9 and x < 100 and x % 7 == 0","x > 9 or x < 100 and x % 7 == 0","9 < x < 100 and x / 7 == 0","x >= 10 and x <= 99 and x % 7 = 0","x >= 10 and x <= 99 or x % 7 == 0"],"answer":0,"time":45},{"type":"open","text":"Python dilində yazılmış proqramın nəticəsini müəyyən edin. Nəticəni yazın.\n```\ny = 2100\nif y % 400 == 0:\n    print('YES')\nelif y % 100 == 0:\n    print('NO')\nelif y % 4 == 0:\n    print('YES')\nelse:\n    print('NO')\n```","answer":["NO","no"],"time":35},{"type":"mcq","text":"Python dilində yazılmış proqramın nəticəsini müəyyən edin.\n```\na = 17\nb = 25\nc = 21\nif a > b:\n    if a > c:\n        m = a\n    else:\n        m = c\nelse:\n    if b > c:\n        m = b\n    else:\n        m = c\nprint(m + a)\n```","options":["34","38","42","46","50"],"answer":2,"time":60},{"type":"tf","text":"Proqram heç nə çap etmir.\n```\na = 3\nb = -1\nif a > 0:\n    if b > 0:\n        print('Hə')\nelse:\n    print('Yox')\n```","answer":true,"time":35},{"type":"mcq","text":"Python dilində yazılmış proqramın nəticəsini müəyyən edin.\n```\ns = 150\nif s >= 200:\n    s = s - 40\nelif s >= 100:\n    s = s - 15\nelif s >= 50:\n    s = s - 5\nif s > 120:\n    s = s - 10\nprint(s)\n```","options":["110","115","125","135","150"],"answer":2,"time":55},{"type":"open","text":"Python dilində yazılmış proqramın nəticəsini müəyyən edin. Nəticəni yazın.\n```\na = 7\nb = 3\nif a % b == 1:\n    a = a * b\n    if a > 20:\n        b = b + a\n    else:\n        b = b - a\nelif a % b == 2:\n    a = a + b\nelse:\n    a = a - b\nprint(a + b)\n```","answer":["45"],"time":70},{"type":"mcq","text":"Python dilində yazılmış proqramın nəticəsini müəyyən edin.\n```\nn = 5372\nx = n // 100 % 10\ny = n % 100 // 10\nz = n % 10\nif x > y and x > z:\n    print(x)\nelif y > x and y > z:\n    print(y)\nelse:\n    print(z)\n```","options":["2","3","5","7","9"],"answer":3,"time":55},{"type":"mcq","text":"Python dilində yazılmış proqramın nəticəsini müəyyən edin.\n```\na = 6\nb = 8\nc = 10\nif a + b <= c or a + c <= b or b + c <= a:\n    print('Yoxdur')\nelif a == b or b == c or a == c:\n    print('Bərabəryanlı')\nelif a * a + b * b == c * c:\n    print('Düzbucaqlı')\nelse:\n    print('İxtiyari')\n```","options":["Bərabəryanlı","Yoxdur","İxtiyari","Düzbucaqlı","Bərabərtərəfli"],"answer":3,"time":55},{"type":"open","text":"a-ya klaviaturadan natural ədəd daxil edilir. Proqram Level2 çap etməsi üçün a-nın ən böyük natural qiymətini tapın.\n```\na = int(input())\nc = a * a - 10\nif c < 0:\n    print('Level1')\nelif c < 40:\n    print('Level2')\nelif c < 100:\n    print('Level3')\nelse:\n    print('Level4')\n```","answer":["7"],"time":80},{"type":"open","text":"Aşağıdakı proqram x-in 1-dən 30-a qədər (30 daxil) hər natural qiyməti üçün ayrıca işə salınır. Neçə x üçün nəticə D olar?\n```\nx = int(input())\nif x % 2 == 0 and x % 3 == 0:\n    print('A')\nelif x % 2 == 0:\n    print('B')\nelif x % 3 == 0:\n    print('C')\nelse:\n    print('D')\n```","answer":["10"],"time":90},{"type":"open","text":"Python dilində yazılmış proqramın nəticəsini müəyyən edin. Nəticəni yazın.\n```\nx = 12\ny = 0\nif x > 10:\n    y += 1\nif x > 5:\n    y += 2\nelif x > 0:\n    y += 4\nif x % 4 == 0:\n    y += 8\nelse:\n    y += 16\nif y > 10:\n    y -= x\nprint(y)\n```","answer":["-1"],"time":75}]},{"title":"Dövrlər: while, for və iç-içə dövrlər (20 sual)","pts":100,"sp":true,"questions":[{"type":"tf","text":"Aşağıdakı proqram 1-dən 5-ə qədər ədədləri çap edir.\n```\nfor i in range(5):\n    print(i)\n```","answer":false,"time":20},{"type":"mcq","text":"Python dilində yazılmış proqramın nəticəsini müəyyən edin.\n```\ns = 0\nfor i in range(2, 20, 5):\n    s += i\nprint(s)\n```","options":["28","35","38","40","45"],"answer":2,"time":40},{"type":"open","text":"Python dilində yazılmış proqramın nəticəsini müəyyən edin. Nəticəni yazın.\n```\ni = 3\nk = 0\nwhile i < 50:\n    i = i * 2\n    k += 1\nprint(k)\n```","answer":["5"],"time":45},{"type":"mcq","text":"Python dilində yazılmış proqramın nəticəsini müəyyən edin.\n```\nn = 4825\ns = 0\nwhile n > 0:\n    s += n % 10\n    n //= 10\nprint(s)\n```","options":["4","14","19","20","24"],"answer":2,"time":45},{"type":"tf","text":"While dövrünün gövdəsi heç bir dəfə icra olunmaya bilər.","answer":true,"time":15},{"type":"open","text":"Python dilində yazılmış proqramın nəticəsini müəyyən edin. Nəticəni yazın.\n```\ns = 0\nfor i in range(1, 31):\n    if i % 2 == 0:\n        s += i\nprint(s)\n```","answer":["240"],"time":50},{"type":"mcq","text":"Python dilində yazılmış proqramın nəticəsini müəyyən edin.\n```\ns = 0\nfor i in range(1, 5):\n    for j in range(i):\n        s += 1\nprint(s)\n```","options":["4","6","10","12","16"],"answer":2,"time":50},{"type":"tf","text":"range(2, 11, 3) ardıcıllığı 2, 5, 8, 11 ədədlərindən ibarətdir.","answer":false,"time":25},{"type":"mcq","text":"Python dilində yazılmış proqramın nəticəsini müəyyən edin.\n```\ns = 0\nfor i in range(1, 4):\n    for j in range(1, 4):\n        if i == j:\n            continue\n        s += i * j\nprint(s)\n```","options":["12","14","18","22","36"],"answer":3,"time":65},{"type":"open","text":"Python dilində yazılmış proqramın nəticəsini müəyyən edin. Nəticəni yazın.\n```\nfor i in range(10, 0, -3):\n    pass\nprint(i)\n```","answer":["1"],"time":40},{"type":"mcq","text":"Python dilində yazılmış proqramın nəticəsini müəyyən edin.\n```\nn = 5238460\nk = 0\nwhile n > 0:\n    if n % 10 % 2 == 0:\n        k += 1\n    n //= 10\nprint(k)\n```","options":["2","4","5","6","7"],"answer":2,"time":55},{"type":"open","text":"1-dən 100-ə qədər (100 daxil) həm 4-ə, həm də 6-ya qalıqsız bölünən natural ədədlərin sayı neçədir?","answer":["8"],"time":60},{"type":"open","text":"3-ə bölünən, lakin 5-ə bölünməyən ilk 6 natural ədədin cəmini tapın.","answer":["69"],"time":80},{"type":"open","text":"1 + 2 + 3 + ... + n cəmi 200-dən kiçik olması üçün n-in ala biləcəyi ən böyük natural qiyməti tapın.","answer":["19"],"time":90},{"type":"mcq","text":"Python dilində yazılmış proqramın nəticəsini müəyyən edin.\n```\na = 100\nb = 1\nk = 0\nwhile a > b:\n    a -= 15\n    b *= 2\n    k += 1\nprint(a, b, k)\n```","options":["40 16 4","55 8 3","25 32 4","25 32 5"],"answer":3,"time":75},{"type":"mcq","text":"Python dilində yazılmış proqramın nəticəsini müəyyən edin.\n```\ns = 0\nfor i in range(20, 0, -4):\n    s = s * 2 + i\nprint(s)\n```","options":["56","100","124","256","516"],"answer":4,"time":60},{"type":"tf","text":"Aşağıdakı dövr sonsuzdur.\n```\ni = 10\nwhile i != 0:\n    i -= 3\n```","answer":true,"time":35},{"type":"mcq","text":"Python dilində yazılmış proqramın nəticəsini müəyyən edin.\n```\nk = 0\nfor i in range(1, 6):\n    for j in range(i, 6):\n        if (i + j) % 3 == 0:\n            k += 1\nprint(k)\n```","options":["3","4","5","6","7"],"answer":2,"time":70},{"type":"open","text":"Python dilində yazılmış proqramın nəticəsini müəyyən edin. Nəticəni yazın.\n```\na = 48\nb = 18\nk = 0\nwhile a != b:\n    if a > b:\n        a -= b\n    else:\n        b -= a\n    k += 1\nprint(k)\n```","answer":["4"],"time":80},{"type":"open","text":"Python dilində yazılmış proqramın nəticəsini müəyyən edin. Nəticəni yazın.\n```\nk = 0\nfor i in range(1, 8):\n    j = i\n    while j > 0:\n        if j % 2 == 1:\n            k += 1\n        j //= 2\nprint(k)\n```","answer":["12"],"time":100}]}];
+  $('yq-tpl').innerHTML='<span class="muted">Hazır yarışlar (yükləndən sonra redaktə etmək olar):</span>'+YQ_TPL.map((t,i)=>'<button type="button" class="st-btn" data-t="'+i+'">'+esc(t.title)+'</button>').join('');
+  $('yq-tpl').onclick=e=>{
+    const b=e.target.closest('button[data-t]');
+    if(!b)return;
+    if(yq.list.length&&b.dataset.c!=='1'){
+      b.dataset.c='1';
+      b.dataset.o=b.textContent;
+      b.textContent='Mövcud suallar silinəcək. Yenidən basın';
+      setTimeout(()=>{if(b.dataset.c==='1'){b.dataset.c='';b.textContent=b.dataset.o}},5000);
+      return;
+    }
+    const t=YQ_TPL[+b.dataset.t];
+    if(!t)return;
+    yq.list=JSON.parse(JSON.stringify(t.questions));
+    $('yh-title').value=t.title.slice(0,80);
+    $('yh-pts').value=t.pts||100;
+    $('yh-sp').checked=t.sp!==false;
+    $('yq-tpl').querySelectorAll('button').forEach(x=>{x.dataset.c='';if(x.dataset.o)x.textContent=x.dataset.o});
+    yqReset();
+    yqDraw();
+    say('yq-msg',t.questions.length+' sual yükləndi. İstədiyiniz sualı dəyişə, silə və ya yeni sual əlavə edə bilərsiniz.',true);
+  };
+  $('yq-exp').onclick=()=>{$('yh-json').value=JSON.stringify({title:$('yh-title').value.trim(),pts:Math.round(+$('yh-pts').value)||100,sp:$('yh-sp').checked,questions:yq.list},null,1)};
   $('yq-imp').onclick=()=>{
     try{
       const j=JSON.parse($('yh-json').value);
@@ -9163,6 +9237,8 @@ if(!FB.apiKey){
       if(bad>=0)return say('yj-msg',(bad+1)+'-ci sual düzgün deyil.');
       yq.list=j.questions.map(q=>({...q,time:Math.round(+q.time)}));
       if(j.title)$('yh-title').value=String(j.title).slice(0,80);
+      if(+j.pts>=1&&+j.pts<=1000)$('yh-pts').value=Math.round(+j.pts);
+      if(typeof j.sp==='boolean')$('yh-sp').checked=j.sp;
       yqReset();
       yqDraw();
       say('yj-msg',j.questions.length+' sual yükləndi.',true);
@@ -9548,9 +9624,101 @@ if(!FB.apiKey){
   }
   /*/G*/
 
+  /* ===== ÖDƏNİŞ KARTI VƏ ÇEK (sınaq, Premium, Python macəra) =====
+     pcfg/pay      : {card, holder, note, t}  admin Premium panelindəki «Ödəniş kartı» xanasından yazılır (hamı oxuyur, yalnız admin yazır).
+                     Kart yazılmayıbsa, saytda köhnə qayda qalır (kart məlumatı WhatsApp ilə istənilir).
+     prcpt/{uid_k} : {uid, k:'p'|'a', b, t}   Premium (p) və macəra (a) sorğusuna əlavə olunan çekin kiçildilmiş şəkli; yalnız admin və sahibi oxuyur.
+                     Sınağın çeki əvvəlki kimi rcpt/{uid_eid} sənədindədir. Admin sorğunu təsdiq və ya rədd edəndə çek silinir.
+     Sayt ödənişin gəldiyini yoxlaya bilmir: çek yalnız adminə kömək edir, Premium və sınaq həmişə admin təsdiqi ilə açılır. */
+  const PAY={card:'',holder:'',note:'',sprice:'',ld:0},PRC={};
+  const sqPrice=x=>String((x&&x.price)||PAY.sprice||'8 AZN');
+  const payDig=s=>String(s==null?'':s).replace(/\D/g,'');
+  const payFmt=s=>payDig(s).replace(/(\d{4})(?=\d)/g,'$1 ');
+  const payOk=()=>/^\d{12,19}$/.test(PAY.card);
+  const payLuhn=s=>{let t=0;s.split('').reverse().forEach((c,i)=>{let v=+c;if(i%2){v*=2;if(v>9)v-=9}t+=v});return t%10===0};
+  function payApply(d){PAY.card=payDig(d&&d.card);PAY.holder=String(d&&d.holder||'').slice(0,60);PAY.note=String(d&&d.note||'').slice(0,200);PAY.sprice=String(d&&d.sprice||'').slice(0,30)}
+  function payRefresh(){
+    try{pmxPaint()}catch(e){}
+    try{document.querySelectorAll('.mc-buy').forEach(f=>{const t=document.createElement('div');t.innerHTML=mcBuyHtml();f.replaceWith(t.firstChild)})}catch(e){}
+    try{if(here()==='sinaq'&&SQ.u&&SQ.exams.length&&!(SQ.run&&SQ.run.on)&&!$('sq-list').hidden)sqList()}catch(e){}
+  }
+  function payNeed(){
+    if(PAY.ld)return;
+    PAY.ld=1;
+    getDoc(doc(db,'pcfg','pay')).then(s=>{payApply(s.exists()?s.data():null);payRefresh()}).catch(()=>{setTimeout(()=>{PAY.ld=0},30000)});
+  }
+  function payBox(am){
+    payNeed();
+    if(!payOk())return '';
+    return '<div class="pay-box"><div class="pay-h">💳 Ödəniş kartı'+(PAY.note?' · '+esc(PAY.note):'')+'</div><div class="pay-no" dir="ltr">'+esc(payFmt(PAY.card))+'</div>'+(PAY.holder?'<div class="pay-nm">'+esc(PAY.holder)+'</div>':'')+(am?'<div class="pay-am">Ödəniləcək məbləğ: <b>'+esc(am)+'</b></div>':'')+'<button type="button" class="st-btn pay-cp" data-pcopy="'+ea(PAY.card)+'">Nömrəni kopyala</button><p class="pay-wn">Yalnız kart nömrəsi kifayətdir. Kartın arxasındakı 3 rəqəmi, SMS kodunu və ya bank şifrəsini heç kimə yazmayın.</p></div>';
+  }
+  const prcAttach=k=>'<div class="sq-rc prc"><label class="st-btn sq-rcb"><input type="file" class="prc-f" data-k="'+k+'" accept="image/*" hidden>📎 Çekin şəklini əlavə et</label> <span class="muted prc-n" data-k="'+k+'">'+(PRC[k]?'Çek əlavə olundu ✓':'İstəyə bağlıdır')+'</span></div><p class="muted sq-rch">Çekin şəklini əlavə etsəniz, ödənişin yoxlanması asan olur. Şəkil kiçildilərək göndərilir.</p>';
+  async function prcSend(k,uid){
+    const v=PRC[k];
+    delete PRC[k];
+    if(!v)return false;
+    try{await setDoc(doc(db,'prcpt',uid+'_'+k),{uid,k,b:v,t:serverTimestamp()});return true}catch(e){return false}
+  }
+  async function prcDel(uid,k){
+    try{const wb=writeBatch(db);wb.delete(doc(db,'prcpt',uid+'_'+k));await wb.commit()}catch(e){}
+  }
+  async function prcView(b){
+    const id=b.dataset.u+'_'+b.dataset.k,box=document.querySelector('.sq-rcv[data-id="'+id+'"]');
+    if(!box)return;
+    if(box.innerHTML){box.innerHTML='';return}
+    box.innerHTML='<small class="muted">Yüklənir…</small>';
+    try{
+      const sn=await getDoc(doc(db,'prcpt',id)),v=sn.exists()?sn.data().b:'';
+      box.innerHTML=typeof v==='string'&&v.indexOf('data:image/jpeg;base64,')===0?'<img class="sq-rci" alt="Ödəniş çeki" src="'+ea(v)+'"><small class="muted">Təsdiq və ya rədd edəndə çek avtomatik silinir.</small>':'<small class="err">Çek göndərilməyib. Ödənişi bankdan və ya WhatsApp-dan yoxlayın.</small>';
+    }catch(err){box.innerHTML='<small class="err">Çek oxunmadı.</small>'}
+  }
+  async function paySave(b){
+    const m=t=>{const e=$('pay-m');if(e)e.textContent=t};
+    const dg=payDig($('pay-card').value),hd=$('pay-holder').value.trim().slice(0,60),nt=$('pay-note').value.trim().slice(0,200),sp=$('pay-sprice').value.trim().slice(0,30);
+    if(dg===''){
+      if(b.dataset.c!=='1'){b.dataset.c='1';return m('Kart xanası boşdur: kart şagirdlərə göstərilməyəcək, köhnə qayda (WhatsApp ilə kart məlumatı) qalacaq. Təsdiq üçün yenidən basın.')}
+    }else{
+      if(dg.length<12||dg.length>19){b.dataset.c='';return m('Kart nömrəsi 12 ilə 19 rəqəm arasında olmalıdır.')}
+      if(!payLuhn(dg)&&b.dataset.c!=='2'){b.dataset.c='2';return m('Nömrənin yoxlama rəqəmi uyğun gəlmir, yazılış xətası ola bilər. Düzgündürsə yenidən basın.')}
+    }
+    b.dataset.c='';
+    b.disabled=true;
+    try{
+      await setDoc(doc(db,'pcfg','pay'),{card:dg,holder:hd,note:nt,sprice:sp,t:serverTimestamp()});
+      payApply({card:dg,holder:hd,note:nt,sprice:sp});
+      $('pay-card').value=payFmt(dg);
+      m(dg?'Saxlanıldı. Şagirdlər sınaq, Premium və macəra ödənişində bu kartı görəcək.':'Kart silindi. Köhnə qayda işləyir. Sınaq qiyməti saxlanıldı.');
+    }catch(e){m(saWhy(e,'Saxlanmadı'))}
+    b.disabled=false;
+  }
+  document.addEventListener('click',e=>{
+    const b=e.target.closest&&e.target.closest('[data-pcopy]');
+    if(!b)return;
+    const t=b.dataset.pcopy,ok=()=>{const o=b.textContent;b.textContent='Kopyalandı ✓';setTimeout(()=>{b.textContent=o},1800)};
+    const fb=()=>{try{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok()}catch(x){}};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb();
+  });
+  document.addEventListener('change',async e=>{
+    const i=e.target.closest&&e.target.closest('input.prc-f');
+    if(!i)return;
+    const k=i.dataset.k,f=i.files[0],tx=t=>document.querySelectorAll('.prc-n[data-k="'+k+'"]').forEach(x=>{x.textContent=t});
+    if(!f)return;
+    if(f.type&&f.type.indexOf('image/')!==0){tx('Yalnız şəkil seçin.');i.value='';return}
+    tx('Hazırlanır…');
+    try{
+      PRC[k]=await sfPhoto(f,150000,[[1000,.7],[900,.6],[800,.5],[700,.4],[600,.35]]);
+      tx('Çek əlavə olundu ✓ ('+Math.round(PRC[k].length*0.75/1024)+' KB)');
+    }catch(err){
+      delete PRC[k];
+      tx('Şəkil oxunmadı. Başqa şəkil seçin və ya çeki WhatsApp-dan yazın.');
+    }
+    i.value='';
+  });
+
   /* ===== SINAQ ƏLDƏ ET (#sinaq): şagird tərəfi =====
    sınaq siyahısı, PDF yükləmə, imtahan, nəticə */
   const ODENIS_MELUMAT='Ödənişi kart məlumatlarını aldıqdan sonra edin. Ödənişi etdikdən sonra "Ödəniş etdim, giriş istə" düyməsini basın. Təsdiqdən sonra sınaq açılacaq.';
+  const ODENIS_KARTLI='Ödənişi yuxarıdakı karta edin. Ödənişi etdikdən sonra "Ödəniş etdim, giriş istə" düyməsini basın. Təsdiqdən sonra sınaq açılacaq.';
   const SQ={u:null,adm:false,exams:[],gr:{},rq:{},at:{},tab:'free',subj:'',run:null,cfg:null,tabInit:false};
   const SQ_XM=30;
   const sqGrp=x=>x&&x.sc&&typeof BG!=='undefined'&&BG[x.sc]?BG[x.sc]:null;
@@ -9620,12 +9788,14 @@ if(!FB.apiKey){
   }
 
   function sqCard(x){
+    if(x.kind==='paid')payNeed();
     const paid=x.kind==='paid',at=SQ.at[x.id],fm=x.fmt||'online',hasP=fm!=='online'&&x.pdfN>0,hasQ=fm!=='pdf',gr=!!SQ.gr[x.id];
     const pdfAcc=hasP&&(SQ.adm||(paid?gr:!!x.open));
     const pay=()=>{
       const un=(SQ.me&&SQ.me.username)?' İstifadəçi adım: @'+SQ.me.username+'.':'';
-      const info=fm==='pdf'?ODENIS_MELUMAT.replace('sınaq açılacaq','PDF yükləmək mümkün olacaq'):fm==='both'?ODENIS_MELUMAT.replace('sınaq açılacaq','sınaq açılacaq və PDF yükləmək mümkün olacaq'):ODENIS_MELUMAT;
+      const bs=(payNeed(),payOk()?ODENIS_KARTLI:ODENIS_MELUMAT),info=fm==='pdf'?bs.replace('sınaq açılacaq','PDF yükləmək mümkün olacaq'):fm==='both'?bs.replace('sınaq açılacaq','sınaq açılacaq və PDF yükləmək mümkün olacaq'):bs;
       if(SQ.cf&&SQ.cf[x.id])return `<div class="sq-cf" role="alertdialog" aria-live="polite"><p><b>Ödəniş etdiyinizdən əminsinizmi?</b></p><p class="muted">Ödəniş edilməyibsə, sorğu göndərməyin. Ödənişi yoxlayıb təsdiq edəcəyik.</p><div class="sq-rc"><label class="st-btn sq-rcb"><input type="file" class="sq-rcf" data-e="${x.id}" accept="image/*" hidden>📎 Çekin şəklini əlavə et</label> <span class="muted sq-rcn" data-e="${x.id}">${SQ.rc&&SQ.rc[x.id]?'Çek əlavə olundu ✓':'İstəyə bağlıdır'}</span></div><p class="muted sq-rch">Şəkil kiçildilərək göndərilir. İstəsəniz çeki WhatsApp-dan da yaza bilərsiniz.</p><div class="yq-act"><button class="submit-btn sq-b" type="button" data-a="reqy" data-e="${x.id}">Bəli, ödəniş etmişəm</button><button class="st-btn" type="button" data-a="reqn" data-e="${x.id}">Xeyr, hələ etməmişəm</button></div></div>`;
+      if(payOk())return payBox(sqPrice(x))+`<p class="muted">${esc(info)}</p><div class="yq-act"><button class="submit-btn sq-b" type="button" data-a="req" data-e="${x.id}">Ödəniş etdim, giriş istə</button></div>`;
       return `<div class="sq-kb"><b>💳 Kart məlumatları</b><p class="muted">Ödənişi etməzdən əvvəl ödəniş kartının məlumatları üçün bizə yazın.</p><a class="wa-btn" target="_blank" rel="noopener" href="${ea(wa('Salam, "'+x.title+'" '+(fm==='pdf'?'materialı':'sınağı')+' üçün ödəniş kartının məlumatlarını istəyirəm.'+un))}">Kart məlumatları istəyirəm</a></div><p class="muted">${esc(info)}</p><div class="yq-act"><button class="submit-btn sq-b" type="button" data-a="req" data-e="${x.id}">Ödəniş etdim, giriş istə</button></div>`;
     };
     let btn='',msg='';
@@ -9646,7 +9816,7 @@ if(!FB.apiKey){
     const act=mgH+(btn?'<div class="yq-act">'+btn+'</div>':'')+msg;
     const meta=fm==='pdf'?'PDF'+(x.pdfSize?' · '+sqMb(x.pdfSize):''):(x.qn||0)+' sual'+(sqGrp(x)?' · '+sqGrp(x).n.split(':')[0]:'')+(fm==='both'?' · PDF':'')+(x.dur?' · '+((x.dur|0)+Math.min(SQ_XM,x.ext|0))+' dəq':'');
     const fb=fm==='pdf'?'<span class="bd nw-x">PDF</span>':fm==='both'?'<span class="bd nw-x">PDF + onlayn</span>':'';
-    return `<div class="card sq-card" id="sq-c-${ea(x.id)}"><h3>${esc(x.title)}</h3><div class="sq-meta">${x.subj?`<span class="bd sq-sj">${esc(x.subj)}</span>`:''}${fb}<span class="bd ${paid?'sc':'nw-x'}">${paid?'Ödənişli'+(x.price?' · '+esc(x.price):''):'Pulsuz'}</span><small class="muted">${meta}</small></div>${x.desc?`<p class="muted">${esc(x.desc)}</p>`:''}${sqTpH(x,false)}${act}<div class="sh-in"><button type="button" class="sh-btn" data-sh="sinaq?e=${ea(x.id)}"><svg class="i"><use href="#i-share"/></svg><span>Linki paylaş</span></button></div></div>`;
+    return `<div class="card sq-card" id="sq-c-${ea(x.id)}"><h3>${esc(x.title)}</h3><div class="sq-meta">${x.subj?`<span class="bd sq-sj">${esc(x.subj)}</span>`:''}${fb}<span class="bd ${paid?'sc':'nw-x'}">${paid?'Ödənişli · '+esc(sqPrice(x)):'Pulsuz'}</span><small class="muted">${meta}</small></div>${x.desc?`<p class="muted">${esc(x.desc)}</p>`:''}${sqTpH(x,false)}${act}<div class="sh-in"><button type="button" class="sh-btn" data-sh="sinaq?e=${ea(x.id)}"><svg class="i"><use href="#i-share"/></svg><span>Linki paylaş</span></button></div></div>`;
   }
 
   function sqList(){
@@ -14537,14 +14707,16 @@ if(!FB.apiKey){
     if(!u)return h+'<p>Premium mərhələləri açmaq üçün əvvəlcə <a href="#kabinet">kabinetdən daxil olun</a>.</p></div>';
     if(MC.rq){
       const x=MC_PK.find(y=>y.m===MC.rq.pk);
-      return h+'<p class="ok">Sorğunuz göndərildi'+(x?' ('+mzE(x.n)+' paket)':'')+'. Sistem tərəfindən ödənişin təsdiqi gözlənilir. Təsdiq edildikdən sonra mərhələlər açılacaq.</p><div class="yq-act"><button class="st-btn" type="button" data-a="mcrf">Vəziyyəti yenilə</button></div></div>';
+      return h+'<p class="ok">Sorğunuz göndərildi'+(x?' ('+mzE(x.n)+' paket)':'')+'. Sistem tərəfindən ödənişin təsdiqi gözlənilir. Təsdiq edildikdən sonra mərhələlər açılacaq.</p>'+(MC.rcm?'<p class="'+(MC.rcm.ok?'ok':'err')+'">'+mzE(MC.rcm.t)+'</p>':'')+'<div class="yq-act"><button class="st-btn" type="button" data-a="mcrf">Vəziyyəti yenilə</button><a class="wa-btn" target="_blank" rel="noopener" href="'+ea(wa('Salam, iboartclub saytında «Python macəra» Premium üçün ödəniş etdim.'+(MZ.un?' İstifadəçi adım: @'+MZ.un+'.':'')+' Çekin şəklini göndərirəm.'))+'">Çeki WhatsApp-a göndər</a></div></div>';
     }
     if(!pk.some(x=>x.m===MC.m))MC.m=pk[0].m;
     const sel=pk.find(x=>x.m===MC.m);
-    h+='<ol class="pm-st"><li>Paketi seçin.</li><li>«WhatsApp-a yaz» düyməsi ilə bizə yazın və ödəniş məlumatlarını alın.</li><li>Ödənişi etdikdən sonra «Ödəniş etdim, təsdiq istə» düyməsini basın.</li><li>Sistem tərəfindən təsdiq edildikdən sonra mərhələlər avtomatik açılacaq.</li></ol>';
+    payNeed();
+    const pc=payOk();
+    h+='<ol class="pm-st"><li>Paketi seçin.</li>'+(pc?'<li>Aşağıdakı karta seçdiyiniz məbləği köçürün.</li><li>İstəsəniz çekin şəklini əlavə edin, sonra «Ödəniş etdim, təsdiq istə» düyməsini basın.</li>':'<li>«WhatsApp-a yaz» düyməsi ilə bizə yazın və ödəniş məlumatlarını alın.</li><li>Ödənişi etdikdən sonra «Ödəniş etdim, təsdiq istə» düyməsini basın.</li>')+'<li>Sistem tərəfindən təsdiq edildikdən sonra mərhələlər avtomatik açılacaq.</li></ol>';
     h+='<fieldset class="pm-fs"><legend>Paket</legend>'+pk.map(x=>'<label class="pm-o"><input type="radio" name="mcpk" value="'+x.m+'"'+(x.m===MC.m?' checked':'')+'><span>'+mzE(x.n)+'</span><b>'+mcPrice(x.k)+' AZN</b></label>').join('')+'</fieldset>';
     const msg='Salam, iboartclub saytında «Python macəra» Premium abunəsini ('+sel.n+', '+mcPrice(sel.k)+' AZN) almaq istəyirəm.'+(MZ.un?' İstifadəçi adım: @'+MZ.un+'.':'');
-    h+='<div class="yq-act"><a class="wa-btn" target="_blank" rel="noopener" href="'+ea(wa(msg))+'">WhatsApp-a yaz</a>';
+    h+=(pc?payBox(mcPrice(sel.k)+' AZN'):'')+(MZ.un?prcAttach('a'):'')+'<div class="yq-act"><a class="wa-btn" target="_blank" rel="noopener" href="'+ea(wa(msg))+'">'+(pc?'Sualınız var? WhatsApp-a yazın':'WhatsApp-a yaz')+'</a>';
     if(MZ.un)h+='<button class="submit-btn" type="button" data-a="mcreq">Ödəniş etdim, təsdiq istə</button>';
     h+='</div>';
     if(!MZ.un)h+='<p class="muted">Sorğu göndərmək üçün profilinizdə istifadəçi adı olmalıdır. <a href="#kabinet">Kabinetdə profilinizi tamamlayın</a>.</p>';
@@ -15092,6 +15264,8 @@ if(!FB.apiKey){
     try{
       await setDoc(doc(db,'advreq',u.uid),{uid:u.uid,un:MZ.un,pk:MC.m,t:serverTimestamp()});
       MC.rq={uid:u.uid,un:MZ.un,pk:MC.m};
+      MC.rcm=null;
+      if(PRC.a){const rok=await prcSend('a',u.uid);MC.rcm=rok?{ok:true,t:'Çek də göndərildi ✓'}:{ok:false,t:'Sorğu göndərildi, amma çek yüklənmədi. Çeki WhatsApp-dan göndərin.'}}
       mcRedraw();
     }catch(e){
       b.disabled=false;
@@ -15137,7 +15311,7 @@ if(!FB.apiKey){
     h+='<div class="mc-al">'+vis.map((s,i)=>'<div class="mz-ar"><span class="mz-an">'+(i+1)+'. '+mzE(s.t)+(s.hid?' <small class="muted">(gizli)</small>':'')+(s.vid&&s.vid.length?' <small class="muted">(video: '+s.vid.length+')</small>':'')+'</span><span class="mc-aa"><button class="st-btn mc-tg'+(s.paid?' on':'')+'" type="button" data-a="mcpd" data-i="'+i+'">'+(s.paid?'Premium':'Pulsuz')+'</button><button class="st-btn" type="button" data-a="mcup" data-i="'+i+'"'+(i?'':' disabled')+' aria-label="Yuxarı">↑</button><button class="st-btn" type="button" data-a="mcdn" data-i="'+i+'"'+(i<vis.length-1?'':' disabled')+' aria-label="Aşağı">↓</button><button class="st-btn" type="button" data-a="mced" data-i="'+i+'">Redaktə</button><a class="st-btn" href="#macera?s='+ea(s.id)+'">Aç</a><button class="st-btn" type="button" data-a="mcdl" data-i="'+i+'">Sil</button></span></div>').join('')+'</div>';
     h+='<div class="yq-act"><button class="st-btn" type="button" data-a="mcnew">+ Yeni mərhələ</button><button class="st-btn" type="button" data-a="mcdef">Standart mərhələləri bərpa et</button></div><div id="mc-ef"></div></div>';
     h+='<div class="card mc-ac"><h4>Abunə sorğuları ('+MC.reqs.length+')</h4>';
-    h+=MC.reqs.length?MC.reqs.map(r=>{const x=MC_PK.find(y=>y.m===r.pk);return '<div class="mz-ar"><span class="mz-an">@'+mzE(r.un||r.id)+' <small class="muted">'+(x?mzE(x.n)+', '+mcPrice(x.k)+' AZN':'')+(r.t&&r.t.toMillis?' · '+mzE(mzDt(r.t.toMillis())):'')+'</small></span><span class="mc-aa"><button class="submit-btn mc-sm" type="button" data-a="mcok" data-u="'+ea(r.id)+'">Təsdiq et</button><button class="st-btn" type="button" data-a="mcno" data-u="'+ea(r.id)+'">Rədd et</button></span></div>'}).join(''):'<p class="muted">Gözləyən sorğu yoxdur.</p>';
+    h+=MC.reqs.length?MC.reqs.map(r=>{const x=MC_PK.find(y=>y.m===r.pk);return '<div class="mz-ar"><span class="mz-an">@'+mzE(r.un||r.id)+' <small class="muted">'+(x?mzE(x.n)+', '+mcPrice(x.k)+' AZN':'')+(r.t&&r.t.toMillis?' · '+mzE(mzDt(r.t.toMillis())):'')+'</small></span><span class="mc-aa"><button class="submit-btn mc-sm" type="button" data-a="mcok" data-u="'+ea(r.id)+'">Təsdiq et</button><button class="st-btn" type="button" data-a="mcno" data-u="'+ea(r.id)+'">Rədd et</button><button class="st-btn" type="button" data-a="mcrcv" data-k="a" data-u="'+ea(r.id)+'">Qəbzə bax</button></span></div><div class="sq-rcv" data-id="'+ea(r.id)+'_a"></div>'}).join(''):'<p class="muted">Gözləyən sorğu yoxdur.</p>';
     h+='</div>';
     const tot=MC.subs.reduce((a,b)=>a+(+b.a||0),0);
     h+='<div class="card mc-ac"><h4>Abunəçilər ('+MC.subs.length+')'+(tot?' · cəmi '+mzE(mcMoney(tot)):'')+'</h4>';
@@ -15221,6 +15395,7 @@ if(!FB.apiKey){
   }
   async function mcAdminClick(a,b){
     const i=+b.dataset.i;
+    if(a==='mcrcv')return prcView(b);
     if(a==='mccfg'){
       const f=id=>$(id).value.trim().replace(',','.');
       const c={on:$('mc-on').checked,p1:parseFloat(f('mc-p1'))||0,p6:parseFloat(f('mc-p6'))||0,p12:parseFloat(f('mc-p12'))||0,info:$('mc-info').value.trim()};
@@ -15265,6 +15440,7 @@ if(!FB.apiKey){
         }else if(a==='mcno')wb.delete(doc(db,'advreq',uid));
         else wb.delete(doc(db,'advsub',uid));
         await wb.commit();
+        if(a!=='mcrm')await prcDel(uid,'a');
         mcMsg(a==='mcok'?'Abunə verildi.':a==='mcno'?'Sorğu rədd edildi.':'Abunə ləğv edildi.',true);
         mcAdmin();
       }catch(e){mcMsg(saWhy(e,'Əməliyyat alınmadı'))}
@@ -15353,7 +15529,7 @@ if(!FB.apiKey){
       if(a==='sub')mzSubmit();
       else if(a==='premreq')mzPremReq(b);
       else if(a==='prefresh')mzPremRefresh(b);
-      else if(/^pm(cfg|ok|no|rm|gv)$/.test(a))mzPremAdminClick(a,b,two);
+      else if(/^pm(cfg|ok|no|rm|gv|rcv|pay)$/.test(a))mzPremAdminClick(a,b,two);
       else if(/^pr(rep|all|xl|bf|add|sv|dl)$/.test(a))pmRepClick(a,b,two);
       else if(a==='try')mzTry();
       else if(a==='sx'){mzSx();mzFcSave()}
@@ -16475,11 +16651,13 @@ if(!FB.apiKey){
     const id=++PMX.n,pk=pmxPk();
     if(!pk.some(x=>x.m===PMX.m&&x.ok))PMX.m=1;
     let h='<div class="pm-buy">';
-    h+='<p><b>Premium abunə necə alınır?</b></p><ol class="pm-st"><li>Bölməni və paketi seçin.</li><li>«WhatsApp-a yaz» düyməsi ilə bizə yazın və ödəniş məlumatlarını alın.</li><li>Ödənişi etdikdən sonra «Ödəniş etdim, təsdiq istə» düyməsini basın.</li><li>Sistem tərəfindən təsdiq edildikdən sonra Premium avtomatik aktiv olacaq və sizə bildiriləcək.</li></ol>';
+    payNeed();
+    const pc=payOk();
+    h+='<p><b>Premium abunə necə alınır?</b></p><ol class="pm-st"><li>Bölməni və paketi seçin.</li>'+(pc?'<li>Aşağıdakı karta seçdiyiniz məbləği köçürün.</li><li>İstəsəniz çekin şəklini əlavə edin, sonra «Ödəniş etdim, təsdiq istə» düyməsini basın.</li>':'<li>«WhatsApp-a yaz» düyməsi ilə bizə yazın və ödəniş məlumatlarını alın.</li><li>Ödənişi etdikdən sonra «Ödəniş etdim, təsdiq istə» düyməsini basın.</li>')+'<li>Sistem tərəfindən təsdiq edildikdən sonra Premium avtomatik aktiv olacaq və sizə bildiriləcək.</li></ol>';
     h+='<fieldset class="pm-fs"><legend>Bölmə</legend>'+['py','sx','both'].map(k=>'<label class="pm-o"><input type="radio" name="pmk'+id+'" value="'+k+'"'+(PMX.k===k?' checked':'')+'><span>'+PM_KN[k]+'</span></label>').join('')+'</fieldset>';
     h+='<fieldset class="pm-fs"><legend>Paket</legend>'+pk.map(x=>'<label class="pm-o'+(x.ok?'':' off')+'"><input type="radio" name="pmm'+id+'" value="'+x.m+'"'+(PMX.m===x.m?' checked':'')+(x.ok?'':' disabled')+'><span>'+mzE(x.n)+'</span><b data-pc="'+x.m+'">'+pmxCost(PMX.k,x)+'</b>'+(x.ok?'':'<small>(1 yanvardan)</small>')+'</label>').join('')+'</fieldset>';
     const sel=pk.find(y=>y.m===PMX.m)||pk[0];
-    h+='<p class="pm-sum" role="status">'+pmxSum(sel)+'</p><div class="yq-act"><a class="wa-btn" target="_blank" rel="noopener" href="'+ea(pmxWa(sel))+'">WhatsApp-a yaz</a>';
+    h+='<p class="pm-sum" role="status">'+pmxSum(sel)+'</p>'+(pc?payBox(pmxCost(PMX.k,sel)):'')+(PMX.un?prcAttach('p'):'')+'<div class="yq-act"><a class="wa-btn" target="_blank" rel="noopener" href="'+ea(pmxWa(sel))+'">'+(pc?'Sualınız var? WhatsApp-a yazın':'WhatsApp-a yaz')+'</a>';
     if(PMX.un)h+='<button class="submit-btn" type="button" '+(ctx==='mz'?'data-a="premreq"':'data-pm="req"')+'>Ödəniş etdim, təsdiq istə</button>';
     h+='</div>';
     if(!PMX.un)h+='<p class="muted">Sorğu göndərmək üçün profilinizdə istifadəçi adı olmalıdır. <a href="#kabinet">Kabinetdə profilinizi tamamlayın</a>.</p>';
@@ -16498,7 +16676,7 @@ if(!FB.apiKey){
     else if(st.html)h+='<div class="mz-pm bad"><b>Premium müddətiniz bitib.</b>'+st.html+'</div>';
     if(PMX.rq){
       const q=PMX.rq,x=pmxPk().find(y=>y.m===q.pk),kn=PM_KN[q.k]||'';
-      return h+'<p class="ok">Sorğunuz göndərildi'+(kn||x?' ('+(kn?mzE(kn):'')+(kn&&x?', ':'')+(x?mzE(x.n)+' paket':'')+')':'')+'. Sistem tərəfindən ödənişin təsdiqi gözlənilir. Təsdiq edildikdən sonra Premium avtomatik aktiv olacaq.</p><div class="yq-act"><button class="st-btn" type="button" '+(ctx==='mz'?'data-a="prefresh"':'data-pm="rf"')+'>Vəziyyəti yenilə</button></div>';
+      return h+'<p class="ok">Sorğunuz göndərildi'+(kn||x?' ('+(kn?mzE(kn):'')+(kn&&x?', ':'')+(x?mzE(x.n)+' paket':'')+')':'')+'. Sistem tərəfindən ödənişin təsdiqi gözlənilir. Təsdiq edildikdən sonra Premium avtomatik aktiv olacaq.</p>'+(PMX.rcm?'<p class="'+(PMX.rcm.ok?'ok':'err')+'">'+mzE(PMX.rcm.t)+'</p>':'')+'<div class="yq-act"><button class="st-btn" type="button" '+(ctx==='mz'?'data-a="prefresh"':'data-pm="rf"')+'>Vəziyyəti yenilə</button><a class="wa-btn" target="_blank" rel="noopener" href="'+ea(wa('Salam, iboartclub saytında Premium abunə üçün ödəniş etdim.'+(PMX.un?' İstifadəçi adım: @'+PMX.un+'.':'')+' Çekin şəklini göndərirəm.'))+'">Çeki WhatsApp-a göndər</a></div>';
     }
     const f=pmxForm(ctx)+(info?'<p class="muted">'+mzE(info)+'</p>':'');
     return h+(st.any?'<details class="mz-pmd"><summary>Müddəti uzat və ya digər bölməni əlavə et</summary>'+f+'</details>':f);
@@ -16510,6 +16688,8 @@ if(!FB.apiKey){
       f.querySelectorAll('[data-pc]').forEach(b=>{const y=pk.find(z=>String(z.m)===b.dataset.pc);if(y)b.textContent=pmxCost(PMX.k,y)});
       const sm=f.querySelector('.pm-sum');
       if(sm)sm.textContent=pmxSum(x);
+      const pa=f.querySelector('.pay-am b');
+      if(pa)pa.textContent=pmxCost(PMX.k,x);
       const a=f.querySelector('a.wa-btn');
       if(a)a.href=pmxWa(x);
     });
@@ -16551,6 +16731,8 @@ if(!FB.apiKey){
         }
       }
       PMX.rq={k,pk:m};
+      PMX.rcm=null;
+      if(PRC.p){const rok=await prcSend('p',uid);PMX.rcm=rok?{ok:true,t:'Çek də göndərildi ✓'}:{ok:false,t:'Sorğu göndərildi, amma çek yüklənmədi. Çeki WhatsApp-dan göndərin.'}}
       if(MZ&&MZ.pr){MZ.pr.rq=true;MZ.pr.rk=k==='sx'?'sx':'py'}
       pmxPaint();
       try{mzPremRedraw()}catch(e){}
@@ -16771,10 +16953,12 @@ if(!FB.apiKey){
   async function mzPremAdmin(){
     const box=$('mz-prem');
     if(!box)return;
-    let cfg={},rq=[],pm=[];
+    let cfg={},rq=[],pm=[],pay={};
     try{
-      const [c,r,p]=await Promise.all([getDoc(doc(db,'pcfg','main')),getDocs(collection(db,'prequests')),getDocs(collection(db,'premium'))]);
+      const [c,r,p,pc]=await Promise.all([getDoc(doc(db,'pcfg','main')),getDocs(collection(db,'prequests')),getDocs(collection(db,'premium')),getDoc(doc(db,'pcfg','pay'))]);
       cfg=c.exists()?c.data():{};
+      pay=pc.exists()?pc.data():{};
+      payApply(pay);
       rq=r.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>((a.t&&a.t.toMillis?a.t.toMillis():0)-(b.t&&b.t.toMillis?b.t.toMillis():0)));
       pm=p.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.un||'').localeCompare(String(b.un||'')));
     }catch(e){box.innerHTML='<p class="err">Premium məlumatı yüklənmədi. firestore.rules faylını yenilədiyinizi yoxlayın.</p>';return}
@@ -16790,9 +16974,11 @@ if(!FB.apiKey){
     h+='<div class="yq-row eq"><label>Ödəniş haqqında əlavə mətn (istəyə görə)<input type="text" id="pm-info" maxlength="300" value="'+ea(cfg.info||'')+'"></label></div>';
     h+='<p class="muted mz-note">İndi şagirdlərə göstərilən qiymət: <b>'+mzE(pr.now)+'</b> ('+(pr.on?'endirim davam edir':'endirim bitib')+'). Paketlər (hər bölmə üçün): 1 aylıq 5 AZN, 6 aylıq 12 AZN və illik 20 AZN (6 aylıq və illik 1 yanvardan); «hər ikisi» iki bölmənin qiymətidir. Endirim bitəndən sonra 1 aylıq qiymət 5 AZN olur.</p>';
     h+='<div class="yq-act"><button class="st-btn" type="button" data-a="pmcfg">Ayarları saxla</button></div><p id="pm-cm" class="muted" role="status"></p>';
+    h+='<h4 class="mz-h">Ödəniş kartı (sınaq, Premium və macəra üçün)</h4><p class="muted mz-note">Burada yazdığınız kart nömrəsi şagirdlərə ödəniş xanasında görünür və kopyalamaq düyməsi olur. Yalnız kart nömrəsini və sahibinin adını yazın. Kartın arxasındakı 3 rəqəm, bank şifrəsi və SMS kodu heç vaxt yazılmamalıdır. Xananı boş saxlasanız, kart göstərilmir və köhnə qayda (WhatsApp ilə kart məlumatı) işləyir. Ödənişin gəldiyini sayt yoxlaya bilmir: çek və təsdiq həmişə sizin əlinizdədir.</p>';
+    h+='<div class="yq-row eq"><label>Kart nömrəsi<input type="text" id="pay-card" inputmode="numeric" maxlength="23" autocomplete="off" value="'+ea(payFmt(pay.card||''))+'"></label><label>Kartın sahibi (istəyə görə)<input type="text" id="pay-holder" maxlength="60" autocomplete="off" value="'+ea(pay.holder||'')+'"></label></div><div class="yq-row eq"><label>Qeyd (istəyə görə, məsələn bank adı)<input type="text" id="pay-note" maxlength="200" autocomplete="off" value="'+ea(pay.note||'')+'"></label><label>Sınaq üçün standart qiymət (yazı ilə)<input type="text" id="pay-sprice" maxlength="30" autocomplete="off" placeholder="8 AZN" value="'+ea(pay.sprice||'')+'"></label></div><p class="muted mz-note">Standart qiymət: sınağın öz qiyməti boşdursa, ödənişli sınaqların kartında və ödəniş qutusunda bu qiymət göstərilir (burada yazmasanız, 8 AZN). Hansısa sınaq üçün fərqli qiymət lazımdırsa, Sınaq redaktorunda həmin sınağın «Qiymət» xanasına yazın, o qiymət standartdan üstün olur.</p><div class="yq-act"><button class="st-btn" type="button" data-a="pmpay">Kartı saxla</button></div><p id="pay-m" class="muted" role="status"></p>';
     h+='<h4 class="mz-h">Gözləyən sorğular ('+rq.length+')</h4>';
     if(rq.length)h+='<p class="muted mz-note">Təsdiq edəndə məbləğ hesabata yazılır. Məbləğ xanası boş qalsa, seçilmiş müddətin cari qiyməti yazılır (hər bölmə üçün ayrıca). Fərqli məbləğ ödənilibsə, xanaya yazın; pulsuz verirsinizsə 0 yazın.</p>';
-    h+=rq.length?rq.map(r=>'<div class="yq-it"><div class="yq-b"><div class="yq-t">'+pmWho(r)+'</div><small class="muted">'+(r.t&&r.t.toMillis?mzDt(r.t.toMillis()):'')+(r.k?' · istənilən bölmə: '+(r.k==='both'?'Python və Blok sxem':mzKN(r.k)):'')+(PM_PL[r.pk]&&r.pk?' · paket: '+PM_PL[r.pk]+' ('+pmxCost(r.k==='both'?'both':'py',pmxPk().find(x=>x.m===r.pk)||{p:0})+')':'')+'</small></div><div class="yq-a">'+ks('pm-k-'+ea(r.id),r.k==='sx'||r.k==='both'?r.k:'py')+du('pm-d-'+ea(r.id),r.pk)+pmAmIn('pm-a-'+ea(r.id))+'<button class="st-btn" type="button" data-a="pmok" data-u="'+ea(r.id)+'" data-n="'+ea(r.un||'')+'">Təsdiqlə, giriş icazəsi ver</button><button class="st-btn" type="button" data-a="pmno" data-u="'+ea(r.id)+'">Rədd et</button></div></div>').join(''):'<p class="muted">Gözləyən sorğu yoxdur.</p>';
+    h+=rq.length?rq.map(r=>'<div class="yq-it"><div class="yq-b"><div class="yq-t">'+pmWho(r)+'</div><small class="muted">'+(r.t&&r.t.toMillis?mzDt(r.t.toMillis()):'')+(r.k?' · istənilən bölmə: '+(r.k==='both'?'Python və Blok sxem':mzKN(r.k)):'')+(PM_PL[r.pk]&&r.pk?' · paket: '+PM_PL[r.pk]+' ('+pmxCost(r.k==='both'?'both':'py',pmxPk().find(x=>x.m===r.pk)||{p:0})+')':'')+'</small></div><div class="yq-a">'+ks('pm-k-'+ea(r.id),r.k==='sx'||r.k==='both'?r.k:'py')+du('pm-d-'+ea(r.id),r.pk)+pmAmIn('pm-a-'+ea(r.id))+'<button class="st-btn" type="button" data-a="pmok" data-u="'+ea(r.id)+'" data-n="'+ea(r.un||'')+'">Təsdiqlə, giriş icazəsi ver</button><button class="st-btn" type="button" data-a="pmno" data-u="'+ea(r.id)+'">Rədd et</button><button class="st-btn" type="button" data-a="pmrcv" data-k="p" data-u="'+ea(r.id)+'">Qəbzə bax</button></div></div><div class="sq-rcv" data-id="'+ea(r.id)+'_p"></div>').join(''):'<p class="muted">Gözləyən sorğu yoxdur.</p>';
     h+='<h4 class="mz-h">Premium istifadəçilər ('+pm.length+')</h4>';
     const st=(r,k)=>{const v=pmVal(r,k);if(v===undefined)return '';const on=!v||v>Date.now(),pp=r[k+'p'];return '<div class="yq-b"><small class="'+(on?'ok':'err')+'"><b>'+mzKN(k)+':</b> '+(typeof pp==='number'&&PM_PL[pp]?PM_PL[pp]+' paketi · ':'')+(v?(on?'bitmə tarixi ':'müddəti bitib: ')+pmDate(v):'müddətsiz')+'</small> <button class="st-btn" type="button" data-a="pmrm" data-u="'+ea(r.id)+'" data-k="'+k+'">Ləğv et</button></div>'};
     const act=(r,k)=>{const v=pmVal(r,k);return v!==undefined&&(!v||v>Date.now())},cnt={py:0,sx:0,both:0};
@@ -16827,6 +17013,7 @@ if(!FB.apiKey){
     wb.set(doc(db,'premium',uid),n);
     wb.delete(doc(db,'prequests',uid));
     await wb.commit();
+    await prcDel(uid,'p');
   }
   async function mzPremRevoke(uid,kd){
     let o={};
@@ -16839,6 +17026,8 @@ if(!FB.apiKey){
   }
   async function mzPremAdminClick(a,b,two){
     const m=t=>{const e=$('pm-cm');if(e)e.textContent=t};
+    if(a==='pmrcv')return prcView(b);
+    if(a==='pmpay')return paySave(b);
     if(a==='pmcfg'){
       const lim=parseInt($('pm-lim').value,10);
       const slim=parseInt($('pm-slim').value,10),de=$('pm-de').value;
@@ -16869,7 +17058,7 @@ if(!FB.apiKey){
     if(a==='pmno'){
       if(two('Rədd et'))return;
       b.disabled=true;
-      try{const wb=writeBatch(db);wb.delete(doc(db,'prequests',b.dataset.u));await wb.commit();await mzPremAdmin()}catch(e){b.disabled=false}
+      try{const wb=writeBatch(db);wb.delete(doc(db,'prequests',b.dataset.u));await wb.commit();await prcDel(b.dataset.u,'p');await mzPremAdmin()}catch(e){b.disabled=false}
       return;
     }
     if(a==='pmrm'){
@@ -20342,6 +20531,89 @@ if(!FB.apiKey){
   if(here()==='results')rsDraw();
 
 }
+</script>
+<script>
+/* ===== YENİ İL: QAR ===== yüngül qar yağışı (canvas). Yalnız html.xm sinfi varkən işləyir. Şəkil: qarın sıxlığı, sürəti və ölçüsü aşağıdakı rəqəmlərlə tənzimlənir. */
+(function(){
+  var root=document.documentElement;
+  if(!root.classList.contains('xm'))return;
+  var KEY='iboSnow',red=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var on=true;
+  try{on=localStorage.getItem(KEY)!=='off'}catch(e){}
+  var btn=document.createElement('button');
+  btn.type='button';btn.className='sn-t';btn.textContent='\u2744';
+  function lab(){btn.setAttribute('aria-pressed',on?'true':'false');btn.title=on?'Qarı söndür':'Qarı yandır';btn.setAttribute('aria-label',btn.title)}
+  lab();
+  document.body.appendChild(btn);
+  if(red){btn.classList.add('nosn');return}
+  var cv=document.createElement('canvas');
+  cv.id='snow';cv.setAttribute('aria-hidden','true');
+  document.body.appendChild(cv);
+  var cx=cv.getContext('2d'),W=0,H=0,DPR=1,fl=[],spr=[],last=0,raf=0,acc=0;
+  function dark(){var t=root.getAttribute('data-theme');return t==='dark'||(t!=='light'&&window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches)}
+  function mk(r){
+    var s=Math.ceil(r*2+12),c=document.createElement('canvas');
+    c.width=c.height=s*DPR;
+    var x=c.getContext('2d');x.scale(DPR,DPR);
+    var m=s/2;
+    if(!dark()){x.shadowColor='rgba(70,115,190,.75)';x.shadowBlur=r*1.6+1.5}
+    else{x.shadowColor='rgba(255,255,255,.6)';x.shadowBlur=r*1.2}
+    x.fillStyle='#fff';x.beginPath();x.arc(m,m,r,0,6.2832);x.fill();
+    x.shadowBlur=0;x.shadowColor='transparent';
+    return {c:c,s:s};
+  }
+  function sprites(){spr=[1.2,1.8,2.4,3].map(mk)}
+  function size(){
+    DPR=Math.min(window.devicePixelRatio||1,1.5);
+    W=window.innerWidth;H=window.innerHeight;
+    cv.width=W*DPR;cv.height=H*DPR;
+    cx.setTransform(DPR,0,0,DPR,0,0);
+    var n=Math.max(16,Math.min(52,Math.round(W*H/30000)));
+    while(fl.length<n)fl.push(mkf(true));
+    fl.length=n;
+    sprites();
+  }
+  function mkf(init){
+    var k=Math.floor(Math.random()*4);
+    return {x:Math.random()*W,y:init?Math.random()*H:-10,k:k,v:16+k*7+Math.random()*14,a:6+Math.random()*16,p:Math.random()*6.28,f:.4+Math.random()*.7,o:.5+Math.random()*.4};
+  }
+  function frame(t){
+    raf=requestAnimationFrame(frame);
+    if(t-last<32)return;
+    var dt=Math.min((t-last)/1000,.1);last=t;
+    cx.clearRect(0,0,W,H);
+    for(var i=0;i<fl.length;i++){
+      var f=fl[i];
+      f.y+=f.v*dt;f.p+=f.f*dt;
+      var x=f.x+Math.sin(f.p)*f.a;
+      if(f.y>H+10){fl[i]=f=mkf(false)}
+      var s=spr[f.k];
+      cx.globalAlpha=f.o;
+      cx.drawImage(s.c,x-s.s/2,f.y-s.s/2,s.s,s.s);
+    }
+    cx.globalAlpha=1;
+  }
+  function run(){if(!raf&&on&&!cv.hidden&&!document.hidden){last=performance.now();raf=requestAnimationFrame(frame)}}
+  function stop(){if(raf){cancelAnimationFrame(raf);raf=0}}
+  function vis(){
+    var r=(location.hash||'').slice(1).split('?')[0];
+    cv.hidden=!on||r==='baki-yaris';
+    btn.classList.toggle('nosn',r==='baki-yaris');
+    if(cv.hidden){stop();cx.clearRect(0,0,W,H)}else run();
+  }
+  btn.onclick=function(){
+    on=!on;
+    try{localStorage.setItem(KEY,on?'on':'off')}catch(e){}
+    lab();vis();
+  };
+  size();
+  window.addEventListener('resize',function(){size();});
+  window.addEventListener('hashchange',vis);
+  document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else vis()});
+  try{new MutationObserver(function(){sprites()}).observe(root,{attributes:true,attributeFilter:['data-theme']})}catch(e){}
+  try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',sprites)}catch(e){}
+  vis();
+})();
 </script>
 </body>
 </html>
