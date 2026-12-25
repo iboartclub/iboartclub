@@ -50,6 +50,9 @@
 -->
 <head>
 <meta charset="UTF-8">
+<script>/* Köhnə yarış linki (#baki-yaris) yeni ünvana (#grand-prix) yönəlir: əvvəl paylaşılan linklər də işləyir */
+(function(){function f(){var h=location.hash||'';if(/^#baki-yaris(\?|$)/.test(h))try{history.replaceState(null,'','#grand-prix'+h.slice(11))}catch(e){location.replace('#grand-prix'+h.slice(11))}}f();window.addEventListener('hashchange',f)})();
+</script>
 <meta name="google-site-verification" content="-X8hZn7-23xXU2LhIWtxdcj01qjHF2uyi7OttSiA4rk" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>iboArt Club Tədris Mərkəzi – İnformatika üzrə DİM hazırlığı</title>
@@ -199,7 +202,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @keyframes xm-nod{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(-8deg)}}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15}
 #snow[hidden]{display:none!important}
-/* ===== BAKI YARIŞI ===== oyun səhifəsinin üslubu (#baki-yaris) */
+/* ===== IBOARTCLUB GRAND PRIX ===== oyun səhifəsinin üslubu (#grand-prix) */
 .by-wrap{max-width:1000px;margin:12px auto 0}
 .by-stage{position:relative;aspect-ratio:16/9;max-height:74vh;width:100%;margin:0 auto;background:#030618;border:2px solid #0b2a63;border-radius:16px;overflow:hidden;container-type:inline-size;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:0 10px 30px rgba(3,10,40,.35)}
 #by-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -207,8 +210,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .by-hud[hidden]{display:none}
 .by-lap{position:absolute;left:2cqw;top:1.6cqw;font-weight:800;font-size:13px;font-size:clamp(11px,2cqw,18px);padding:.5cqw 1.4cqw;border-radius:1cqw;background:rgba(2,6,30,.6);border:1px solid rgba(0,229,255,.5);letter-spacing:.02em}
 .by-time{position:absolute;left:50%;top:1.2cqw;transform:translateX(-50%);font-weight:800;font-style:italic;font-size:22px;font-size:clamp(16px,4.2cqw,40px);line-height:1;padding:.7cqw 1.8cqw;border-radius:1.2cqw;background:rgba(2,6,30,.6);border:1px solid rgba(0,229,255,.5);text-shadow:0 0 10px #00e5ff;font-variant-numeric:tabular-nums}
-.by-pos{position:absolute;right:1.6cqw;top:1.4cqw;margin:0;padding:.6cqw 1cqw;list-style:none;background:rgba(2,6,30,.6);border:1px solid rgba(0,229,255,.5);border-radius:1cqw;font-size:12px;font-size:clamp(10px,1.9cqw,17px);font-weight:700}
-.by-pos li{display:flex;align-items:center;gap:.8cqw;padding:.2cqw .4cqw;white-space:nowrap}
+.by-pos{position:absolute;right:1.6cqw;top:1.4cqw;margin:0;padding:.6cqw 1cqw;list-style:none;background:rgba(2,6,30,.6);border:1px solid rgba(0,229,255,.5);border-radius:1cqw;font-size:10px;font-size:clamp(8px,1.55cqw,15px);font-weight:700}
+.by-pos li{display:flex;align-items:center;gap:.7cqw;padding:.08cqw .4cqw;white-space:nowrap;line-height:1.25}
 .by-pos li b{width:1.6em;text-align:center;font-style:italic;color:#9fe9ff}
 .by-pos li i{width:.9em;height:.9em;border-radius:50%;flex:none}
 .by-pos li.me{color:#ffd400}
@@ -252,7 +255,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .by-tm b{color:#fff;font-variant-numeric:tabular-nums}
 .by-new{background:#19a05a;color:#fff;border-radius:99px;padding:1px 9px;font-size:.8em;font-weight:700}
 .by-rl{list-style:none;margin:0;padding:6px 10px;width:100%;max-width:340px;background:rgba(8,20,70,.7);border-radius:12px;font-size:13px;font-size:clamp(11px,1.9cqw,16px)}
-.by-rl li{display:flex;align-items:center;gap:8px;padding:3px 2px;text-align:left}
+.by-rl li{display:flex;align-items:center;gap:8px;padding:1px 2px;text-align:left}
 .by-rl li b{width:1.4em;text-align:center;color:#9fe9ff;font-style:italic}
 .by-rl li i{width:.85em;height:.85em;border-radius:50%;flex:none}
 .by-rl li span{flex:1}
@@ -274,6 +277,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .by-pad .by-nt{background:linear-gradient(#ff8a1f,#b14a00);font-size:13px}
 .by-pad .on{filter:brightness(1.25)}
 @media(pointer:coarse),(max-width:700px){.by-pad{display:flex}}
+@media(max-width:440px){.by-pad,.by-pg{gap:6px}.by-pad button{min-width:50px;padding:0 7px;font-size:15px}.by-pad .by-gas{min-width:68px}.by-pad .by-nt{font-size:12px}}
 @media(max-width:700px) and (max-aspect-ratio:1/1){.by-stage{aspect-ratio:4/5;max-height:none}}
 .by-keys{max-width:1000px;margin:10px auto 0;font-size:13px}
 #by-wrap:fullscreen{max-width:none;width:100vw;height:100vh;margin:0;background:#02030c;display:flex;flex-direction:column;padding:0}
@@ -297,6 +301,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .by-code{margin:0 0 8px;padding:8px 10px;background:rgba(0,0,0,.45);border-radius:8px;font:13px/1.45 ui-monospace,Consolas,monospace;font-size:clamp(11px,1.9cqw,15px);white-space:pre-wrap;color:#d6ecff}
 .by-cpq{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .by-qb{display:flex;gap:8px;align-items:flex-start;text-align:left;padding:7px 10px;border-radius:12px;border:1.5px solid rgba(0,229,255,.6);background:rgba(8,20,70,.9);color:#fff;font:600 13px/1.3 system-ui,Arial,sans-serif;font-size:clamp(11px,1.9cqw,15px);cursor:pointer}
+.by-cpj{color:#ffe28a;font-style:italic}
 .by-qb:hover,.by-qb:focus-visible{background:rgba(20,50,130,.95);border-color:#ffd400;outline:none}
 .by-qb b{flex:none;width:1.5em;height:1.5em;border-radius:50%;background:#ffd400;color:#0b1f44;display:flex;align-items:center;justify-content:center;font-size:.85em}
 @container (max-width:560px){.by-cpq{grid-template-columns:1fr}}
@@ -2036,7 +2041,7 @@ label.st-btn{display:inline-block;cursor:pointer}
             <li><a href="#progyaris">Python və blok sxem yarışı</a></li>
             <li><a href="#battle">Python Battle</a></li>
             <li><a href="#macera">Python macəra</a></li>
-            <li><a href="#baki-yaris">iboartclub Grand Prix</a></li>
+            <li><a href="#grand-prix">iboartclub Grand Prix</a></li>
           </ul>
         </li>
         <!-- ===== MENYU BƏNDİ: Olimpiadalar ===== açılan siyahı: Ölkə daxili olimpiadalar (#olimp?t=loc), Beynəlxalq olimpiadalar (#olimp?t=int) · bölmə #olimp -->
@@ -2838,8 +2843,8 @@ label.st-btn{display:inline-block;cursor:pointer}
     <div id="mc-body"></div>
   </section>
 
-  <!-- ===== BAKI YARIŞI ===== menyu: İmtahan və yarış → Bakı yarışı · bölmə #baki-yaris · sürmə oyunu (canvas), nəticələr yalnız cihazın yaddaşında (localStorage: iboBY) · mərhələlər skriptdə STAGES siyahısındadır -->
-  <section id="baki-yaris" class="page">
+  <!-- ===== IBOARTCLUB GRAND PRIX ===== menyu: İmtahan və yarış → iboartclub Grand Prix · bölmə #grand-prix · sürmə oyunu (canvas), nəticələr yalnız cihazın yaddaşında (localStorage: iboBY) · mərhələlər skriptdə STAGES siyahısındadır -->
+  <section id="grand-prix" class="page">
     <h2>iboartclub Grand Prix</h2>
     <p class="muted">Gecə Bakısında rəqiblərlə yarışın: işıqlı küçələr, mağazalar, tıxaclar və məşhur yerlər sizi gözləyir.</p>
     <div class="by-wrap" id="by-wrap">
@@ -2859,7 +2864,8 @@ label.st-btn{display:inline-block;cursor:pointer}
       </div>
       <div class="by-bar">
         <button type="button" class="by-bb" id="by-pause">Fasilə</button>
-        <button type="button" class="by-bb" id="by-snd" aria-pressed="false">Səs: söndürülüb</button>
+        <button type="button" class="by-bb" id="by-snd">Səsi bağla</button>
+        <button type="button" class="by-bb" id="by-auto">Avtoqazı söndür</button>
         <button type="button" class="by-bb" id="by-fs">Tam ekran</button>
       </div>
       <div class="by-pad" id="by-pad" aria-label="Ekran düymələri">
@@ -3249,7 +3255,7 @@ label.st-btn{display:inline-block;cursor:pointer}
         <li><a href="#progyaris">Python və blok sxem yarışı</a></li>
         <li><a href="#battle">Python Battle</a></li>
         <li><a href="#macera">Python macəra</a></li>
-        <li><a href="#baki-yaris">iboartclub Grand Prix</a></li>
+        <li><a href="#grand-prix">iboartclub Grand Prix</a></li>
         <li><a href="#olimp">Olimpiadalar</a></li>
         <li><a href="#kabinet">Kabinet</a></li>
         <li><a href="#calc">Alətlər</a></li>
@@ -7301,8 +7307,8 @@ var FC_DELAY=[700,350,140,40,0];
 /* ===== YUXARI ZOLAQ VƏ MENYU: səhifə marşrutları =====
    Yeni səhifə əlavə etmək üçün: 1) <section id="ad" class="page"> yarat,
    2) aşağıdakı ROUTES siyahısına "ad" yaz, 3) menyuya <a href="#ad"> əlavə et. */
-var ROUTES=['hazirliq','meseleler','progyaris','battle','macera','sinaq','calc','calc-bal','calc-base','python','sxem','anim','results','alumni','teachers','materials','elan','news','about','kabinet','yaris','olimp','stat','users','mesajlar','lqt','msi','movzular','matpay','baki-yaris'];
-var PARENT={'elan':'nws','news':'nws','calc-bal':'calc','calc-base':'calc','python':'calc','sxem':'calc','anim':'calc','results':'nat','alumni':'nat','sinaq':'onl','yaris':'onl','meseleler':'onl','progyaris':'onl','battle':'onl','macera':'onl','lqt':'nat','msi':'nat','olimp':'olp','materials':'mat','movzular':'mat','matpay':'mat','baki-yaris':'onl'};
+var ROUTES=['hazirliq','meseleler','progyaris','battle','macera','sinaq','calc','calc-bal','calc-base','python','sxem','anim','results','alumni','teachers','materials','elan','news','about','kabinet','yaris','olimp','stat','users','mesajlar','lqt','msi','movzular','matpay','grand-prix'];
+var PARENT={'elan':'nws','news':'nws','calc-bal':'calc','calc-base':'calc','python':'calc','sxem':'calc','anim':'calc','results':'nat','alumni':'nat','sinaq':'onl','yaris':'onl','meseleler':'onl','progyaris':'onl','battle':'onl','macera':'onl','lqt':'nat','msi':'nat','olimp':'olp','materials':'mat','movzular':'mat','matpay':'mat','grand-prix':'onl'};
 var tb=document.getElementById('topbar'),burger=document.getElementById('burger');
 function closeMenus(){
   tb.classList.remove('open');burger.setAttribute('aria-expanded','false');
@@ -7939,7 +7945,7 @@ const MEZUN_SAYI='100+';
    SH_PAGES: bu səhifələrin yuxarısında "Linki paylaş" düyməsi görünür (yeni səhifə əlavə olunsa, adını bura yazın).
    Kartlardakı düymə data-sh="səhifə?açar=dəyər" ilə işləyir: xəbər və elan (k=), olimpiada (o=).
    Telefonda düymə paylaşma pəncərəsini (WhatsApp, Telegram və s.), kompüterdə linki kopyalayır. */
-var SH_PAGES=['movzular','meseleler','progyaris','battle','macera','sinaq','calc','calc-bal','calc-base','python','sxem','anim','results','alumni','teachers','materials','matpay','elan','news','about','yaris','olimp','lqt','msi','baki-yaris'];
+var SH_PAGES=['movzular','meseleler','progyaris','battle','macera','sinaq','calc','calc-bal','calc-base','python','sxem','anim','results','alumni','teachers','materials','matpay','elan','news','about','yaris','olimp','lqt','msi','grand-prix'];
 (function(){
   function baseUrl(){return location.origin+location.pathname}
   function mark(b,txt){
@@ -8078,7 +8084,7 @@ if(!FB.apiKey){
 
   /* ===== SAYT STATİSTİKASI (#stat): ziyarət qeydi + admin səhifəsi ===== */
   $('st-gate').hidden=false;
-  const NAMES={lqt:'LQT nəticələri',msi:'MSİ nəticələri',hazirliq:'İnformatika hazırlığı',elan:'Elanlar',news:'Xəbərlər',results:'Sınaq imtahan nəticələri',alumni:'Qəbul imtahan nəticələri',teachers:'Müəllimlər',sinaq:'Sınaq əldə et',movzular:'DİM Qəbul proqramı +',yaris:'Onlayn yarış',meseleler:'Python və blok sxem məsələləri',progyaris:'Python və blok sxem yarışı',battle:'Python Battle',macera:'Python macəra','baki-yaris':'iboartclub Grand Prix',kabinet:'Kabinet',calc:'Alətlər','calc-bal':'Bal hesablama','calc-base':'Say sistemləri',python:'Python redaktoru',sxem:'Blok sxem',anim:'Python animasiyalar',materials:'Sosial mediada biz',matpay:'Material paylaşımı',movzular:'DİM Qəbul proqramı +',about:'Haqqımızda'};
+  const NAMES={lqt:'LQT nəticələri',msi:'MSİ nəticələri',hazirliq:'İnformatika hazırlığı',elan:'Elanlar',news:'Xəbərlər',results:'Sınaq imtahan nəticələri',alumni:'Qəbul imtahan nəticələri',teachers:'Müəllimlər',sinaq:'Sınaq əldə et',movzular:'DİM Qəbul proqramı +',yaris:'Onlayn yarış',meseleler:'Python və blok sxem məsələləri',progyaris:'Python və blok sxem yarışı',battle:'Python Battle',macera:'Python macəra','grand-prix':'iboartclub Grand Prix',kabinet:'Kabinet',calc:'Alətlər','calc-bal':'Bal hesablama','calc-base':'Say sistemləri',python:'Python redaktoru',sxem:'Blok sxem',anim:'Python animasiyalar',materials:'Sosial mediada biz',matpay:'Material paylaşımı',movzular:'DİM Qəbul proqramı +',about:'Haqqımızda'};
   const rid=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,x=>(x%36).toString(36)).join('')};
   const here=()=>{const r=location.hash.slice(1).split('?')[0];return ROUTES.indexOf(r)<0?'hazirliq':r};
   /* QADAĞA: bans/{uid} sənədində a = ümumi, y = yarış, s = sınaq, m = qrup materialları (köhnə sənədlərdə a yoxdursa ümumi sayılır) */
@@ -15117,6 +15123,15 @@ if(!FB.apiKey){
      Səhifədə 22–34 san qalanda, 15 dəqiqədən tez-tez olmayaraq və gündə ən çox 3 dəfə, küncdə kiçik kart kimi çıxır.
      Admin hesabına göstərilmir. Video tövsiyələri adv/promo siyahısından götürülür. */
   const HT_LS='iboHt';
+  const HT_GP=['Belə bir oyun olduğunu bilirdinizmi? Bakıya gedən yollarda 8 maşınla yarışın, polisin DİM sualına düz cavab verin.','Gəncə – Bakı, Lerik – Bakı, Şamaxı – Şəki… Marşrutunuzu seçin və sükan arxasına keçin.','Dostunuzu duelə dəvət edin: eyni yol, eyni rəqiblər, eyni polis sualı. Kim daha sürətlidir?'];
+  /* YENİ VİDEOLAR: bildirişdə linki ilə çıxır. Ana səhifədəki «Videolar» bölməsinə əlavə etdiyiniz son 5 video bura özü düşür;
+     aşağıdakı siyahıya isə əl ilə əlavə etmək olar: ['video kodu','başlıq'] */
+  const HT_NV=[['OrsgrRkx1Mk','Python #15: bool (True / False) tipi'],['WuSS2FGZyJM','Python #14: Bölmə (/ və //) və float'],['yiPRHpF5Ytw','Python #13: float (kəsr ədəd) tipi'],['KqJ3IcZk6hI','Python #12: int (tam ədəd) tipi'],['5LoGzKeNLrY','Python #11: str (mətn) tipi'],['vdxmNQCCPU8','Pythonda məsələ yazıram yarışlarına start verdik'],['yojJAZkDmoI','DİM toplu: Dövr operatoru, tapşırıq 46']];
+  function htVid(){
+    const r=(typeof VD==='object'&&VD.remote||[]).slice().sort((a,b)=>(+b.o||0)-(+a.o||0)).slice(0,5).map(v=>[mcYid(v.u),String(v.t||'')]).filter(v=>v[0]);
+    const seen={},l=r.concat(HT_NV).filter(v=>!seen[v[0]]&&(seen[v[0]]=1));
+    return l[Math.floor(Math.random()*l.length)];
+  }
   const HT_TIPS=[
     {k:'sq',t:'Sınaqlar',x:()=>MZ.u?'Pulsuz və ödənişli onlayn sınaqlar Sınaqlar bölməsindədir.':'Pulsuz və ödənişli onlayn sınaqlar var. Əldə etmək üçün Kabinetə daxil olun.',h:()=>MZ.u?'#sinaq':'#kabinet',b:()=>MZ.u?'Sınaqlara bax':'Daxil ol'},
     {k:'cl',t:'Alətlər',x:()=>'Bal hesablama, say sistemləri, Python redaktoru və blok sxem Alətlər bölməsindədir.',h:()=>'#calc',b:()=>'Alətlərə bax'},
@@ -15124,6 +15139,9 @@ if(!FB.apiKey){
     {k:'bt',t:'Python Battle',x:()=>'Vaxta qarşı kod yazın, dostlarınızı dəvət edin və nəticəni paylaşın.',h:()=>'#battle',b:()=>'Battle-a bax'},
     {k:'ms',t:'Məsələlər',x:()=>'Python və blok sxem məsələlərini həll edin, balınız reytinqə düşsün.',h:()=>'#meseleler',b:()=>'Məsələlərə bax'},
     {k:'an',t:'Python animasiyalar',x:()=>'Dövrlər və şərtlər addım-addım animasiyalarla izah olunur.',h:()=>'#anim',b:()=>'Animasiyalara bax'},
+    {k:'gp',w:3,t:'iboartclub Grand Prix',x:()=>HT_GP[Math.floor(Math.random()*HT_GP.length)],h:()=>'#grand-prix',b:()=>'Yarışa başla'},
+    {k:'nq',w:2,t:'Yeni suallar',x:()=>'DİM proqramının bölmələri üzrə sual bankına yeni suallar əlavə olunub. Özünüzü yoxlayın.',h:()=>'#movzular',b:()=>'Suallara bax'},
+    {k:'nm',w:2,t:'Yeni məsələlər',x:()=>'Python və blok sxem bölmələrinə yeni məsələlər əlavə olunub.',h:()=>'#meseleler',b:()=>'Məsələlərə bax'},
     {k:'yp',t:'YouTube playlist',x:()=>'Python animasiyalı qısa videolarımız playlistdədir, yeni videolar avtomatik əlavə olunur.',h:()=>ytPlUrl(),b:()=>'YouTube-da bax',ext:1}
   ];
   const htDay=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
@@ -15140,10 +15158,12 @@ if(!FB.apiKey){
     if(!force&&(st.n>=3||Date.now()-st.t<900000))return false;
     await ytCfg();
     const P=await ibpLoad();
-    const L=HT_TIPS.map(x=>({k:x.k,t:x.t,x:x.x(),h:x.h(),b:x.b(),ext:x.ext}));
+    const nv=htVid(),L=HT_TIPS.map(x=>({k:x.k,w:x.w,t:x.t,x:x.x(),h:x.h(),b:x.b(),ext:x.ext}));
+    if(nv)L.push({k:'nv',w:3,t:'Yeni video',x:nv[1]||'Kanalımızda yeni video var. YouTube-da açılır.',h:'https://youtu.be/'+nv[0],b:'YouTube-da izlə',ext:1});
     if(P.on&&P.v.length){const id=ibpPick(P.v);L.push({k:'vd',t:'Python və alqoritm videosu',x:'Kanalımızdan qısa bir izah. YouTube-da açılır.',h:mcYu(id),b:'YouTube-da izlə',ext:1})}
     let c=L.filter(x=>x.k!==st.l&&!(pg==='kabinet'&&x.k==='sq'));
     if(!c.length)c=L;
+    c=c.reduce((a,x)=>{for(let i=x.w||1;i>0;i--)a.push(x);return a},[]); /* w: neçə dəfə tez-tez çıxsın */
     const tip=c[Math.floor(Math.random()*c.length)];
     const el=document.createElement('div');
     el.id='ht-tip';
@@ -20540,7 +20560,7 @@ if(!FB.apiKey){
   addEventListener('hashchange',()=>{if(here()==='hazirliq')hofLoad()});
   setTimeout(()=>{if(here()==='hazirliq')hofLoad()},0);
   const PUBC={t:0,a:null};
-  const BDS={bulvar:'Elmlərdən Bulvara',qiz:'Elmlərdən Qız qalasına',sumqayit:'Sumqayıtdan Bakıya',xirdalan:'Xırdalandan Bakıya',masazir:'Masazırdan Bakıya',gencnaf:'Gəncədən Naftalana',samaxi:'Şamaxıdan Bakıya',samseki:'Şamaxıdan Şəkiyə',qebele:'Qəbələdən Bakıya',nafbaki:'Naftalandan Bakıya',gence:'Gəncədən Bakıya'};
+  const BDS={bulvar:'Elmlər – Bulvar',qiz:'Elmlər – Qız qalası',sumqayit:'Sumqayıt – Bakı',xirdalan:'Xırdalan – Bakı',masazir:'Masazır – Bakı',gencnaf:'Gəncə – Naftalan',gencyev:'Gəncə – Yevlax',samaxi:'Şamaxı – Bakı',sirvan:'Şirvan – Bakı',samseki:'Şamaxı – Şəki',kurdemir:'Kürdəmir – Bakı',qebele:'Qəbələ – Bakı',lerik:'Lerik – Bakı',yevbaki:'Yevlax – Bakı',nafbaki:'Naftalan – Bakı',gence:'Gəncə – Bakı'};
   const bdMe=()=>MZ.u&&MZ.un&&!MZ.adm&&!MZ.ban?{uid:MZ.u.uid,un:MZ.un}:null;
   const bdM=v=>v&&v.toMillis?v.toMillis():(typeof v==='number'?v:0);
   const bdN=d=>{const x=d.data();return {id:d.id,hu:x.hu,hn:x.hn,to:x.to,tn:x.tn,sg:x.sg,sd:x.sd,qi:x.qi,t:bdM(x.t),hr:x.hr,gr:x.gr,hs:bdM(x.hs),gs:bdM(x.gs)}};
@@ -20557,7 +20577,7 @@ if(!FB.apiKey){
         const id=t.dataset.id,a=bdDis();
         if(!a.includes(id)){a.push(id);try{lsSet('iboBdX',JSON.stringify(a.slice(-60)))}catch(e2){}}
         t.hidden=true;
-        if(b.dataset.a==='go')location.hash='#baki-yaris?d='+id;
+        if(b.dataset.a==='go')location.hash='#grand-prix?d='+id;
       });
     }
     t.dataset.id=x.id;
@@ -20571,7 +20591,7 @@ if(!FB.apiKey){
     try{
       bdW=onSnapshot(query(collection(db,'bduel'),where('to','==',me.uid),limit(10)),s=>{
         const now=Date.now(),dis=bdDis(),q=location.hash.split('?')[1]||'';
-        const live=s.docs.map(bdN).filter(x=>x.gr===undefined&&!dis.includes(x.id)&&now-x.t<259200000&&!(here()==='baki-yaris'&&q.includes('d='+x.id)));
+        const live=s.docs.map(bdN).filter(x=>x.gr===undefined&&!dis.includes(x.id)&&now-x.t<259200000&&!(here()==='grand-prix'&&q.includes('d='+x.id)));
         if(live.length)bdToastShow(live[0]);else bdToastHide();
       },()=>{});
     }catch(e){}
@@ -20608,6 +20628,14 @@ if(!FB.apiKey){
 
   window.iboPub={duel:BD,
     hof:async()=>{try{await hofLoad()}catch(e){}return (HOF.a||[]).map(e=>({id:e.id,n:miNum(e.id),top:e.top}))},
+    /* «Şagirdlərə açıq» olan son LQT-nin siniflər üzrə ilk 10-luğu (#results səhifəsində görünən məlumatın eynisi) */
+    lqt:async()=>{
+      const s=await getDocs(collection(db,'lqpub'));
+      const x=s.docs.map(d=>({id:d.id,...d.data()})).filter(d=>d.op===true&&d.top).sort((a,b)=>saMs(b.ts)-saMs(a.ts))[0];
+      if(!x)return [];
+      const m=String(x.ti||'').match(/LQT\s*-?\s*\d+/i),n=m?m[0]:'LQT';
+      return [9,10,11].filter(g=>Array.isArray(x.top[g])&&x.top[g].length).map(g=>({n:n+' · '+lqGr(g)+' siniflər',top:x.top[g].slice(0,10).map(r=>({r:r.r|0,n:String(r.n||'').slice(0,60),t:r.t}))}));
+    },
     top:async()=>{
       if(PUBC.a&&Date.now()-PUBC.t<900000)return PUBC.a;
       const out={py:[],sx:[]};
@@ -20623,7 +20651,7 @@ if(!FB.apiKey){
     rank:async(id,ms)=>{
       const u=auth.currentUser;
       if(!u)return {g:1};
-      const SG=['bulvar','qiz','sumqayit','xirdalan','masazir','gencnaf','samaxi','samseki','qebele','nafbaki','gence'];
+      const SG=['bulvar','qiz','sumqayit','xirdalan','masazir','gencnaf','gencyev','samaxi','sirvan','samseki','kurdemir','qebele','lerik','yevbaki','nafbaki','gence'];
       if(SG.indexOf(id)<0||!(ms>=40000&&ms<=1800000))return null;
       try{
         const ref=doc(db,'byscore',u.uid),f='s_'+id,s=await getDoc(ref),o=s.exists()?s.data():{};
@@ -20907,8 +20935,8 @@ if(!FB.apiKey){
   function stop(){if(raf){cancelAnimationFrame(raf);raf=0}}
   function vis(){
     var r=(location.hash||'').slice(1).split('?')[0];
-    cv.hidden=!on||r==='baki-yaris';
-    btn.classList.toggle('nosn',r==='baki-yaris');
+    cv.hidden=!on||r==='grand-prix';
+    btn.classList.toggle('nosn',r==='grand-prix');
     if(cv.hidden){stop();cx.clearRect(0,0,W,H)}else run();
   }
   btn.onclick=function(){
@@ -20926,7 +20954,7 @@ if(!FB.apiKey){
 })();
 </script>
 <script>
-/* ===== BAKI YARIŞI (oyun) ===== gecə Bakısında sürmə oyunu: yol seqmentlərdən yığılır (psevdo-3D), rəqiblər və taksilər */
+/* ===== IBOARTCLUB GRAND PRIX (oyun) ===== gecə Bakısında sürmə oyunu: yol seqmentlərdən yığılır (psevdo-3D), rəqiblər və taksilər */
 (function(){
 "use strict";
 const cnv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
@@ -20995,6 +21023,34 @@ function mkBarrier(){
   for(let i=0;i<8;i++){g.fillStyle=i%2?'#ffd400':'#1750ff';g.fillRect(i*50,18,50,40)}
   g.fillStyle='rgba(255,255,255,.35)';g.fillRect(0,18,400,6);
   g.save();g.shadowColor='#00e5ff';g.shadowBlur=14;g.fillStyle='#bff6ff';g.fillRect(0,10,400,6);g.restore();
+  return c;
+}
+/* Yanacaqdoldurma məntəqəsi, kafe, çayxana, avtoyuma və bazar: şəhərlərarası yolun qırağında */
+function mkFuel(col,tx){
+  const w=520,h=260,c=cnv(w,h),g=c.getContext('2d');
+  g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(w/2,h-6,w*.48,8,0,0,7);g.fill();
+  g.fillStyle='#17224e';g.fillRect(330,110,170,144);g.fillStyle='#ffe9a8';g.fillRect(344,138,82,70);g.fillStyle='#bfe9ff';g.fillRect(438,138,48,116);
+  g.fillStyle=col;g.fillRect(330,104,170,20);g.fillStyle='#fff';g.font='800 15px system-ui,Arial';g.textAlign='center';g.textBaseline='middle';g.fillText('MARKET',415,115);
+  g.fillStyle='#c9d3ea';g.fillRect(46,70,12,184);g.fillRect(286,70,12,184);
+  g.fillStyle='#f4f7ff';g.fillRect(14,34,316,44);g.fillStyle=col;g.fillRect(14,34,316,30);
+  g.save();g.shadowColor=col;g.shadowBlur=14;g.fillStyle='#fff';g.font='900 25px system-ui,Arial';g.fillText(tx,172,50);g.restore();
+  for(let i=0;i<4;i++)glow(g,60+i*75,84,46,'rgba(255,255,225,A)',.6);
+  [110,196].forEach(function(x){g.fillStyle='#e9eefb';g.fillRect(x,158,44,92);g.fillStyle=col;g.fillRect(x,158,44,16);g.fillStyle='#0b1230';g.fillRect(x+7,182,30,20);g.fillStyle='#7cff6b';g.fillRect(x+11,188,22,7);g.strokeStyle='#10183a';g.lineWidth=5;g.beginPath();g.moveTo(x+44,190);g.quadraticCurveTo(x+62,212,x+46,236);g.stroke()});
+  g.fillStyle='#38456f';g.fillRect(90,248,172,8);
+  return c;
+}
+function mkCafe(col,tx,tx2){
+  const w=440,h=250,c=cnv(w,h),g=c.getContext('2d');
+  g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(w/2,h-5,w*.48,7,0,0,7);g.fill();
+  g.fillStyle='#5b3a24';g.fillRect(30,78,380,166);g.fillStyle='#7a5133';for(let i=0;i<9;i++)g.fillRect(30,82+i*18,380,3);
+  g.fillStyle=col;g.beginPath();g.moveTo(12,80);g.lineTo(60,26);g.lineTo(380,26);g.lineTo(428,80);g.closePath();g.fill();
+  g.save();g.shadowColor='#ffd400';g.shadowBlur=14;g.fillStyle='#fff';g.font='900 32px system-ui,Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(tx,220,54);g.restore();
+  for(let i=0;i<12;i++){g.fillStyle=i%2?'#fff':col;g.fillRect(22+i*33,80,33,16)}
+  g.fillStyle='#ffdf8c';g.fillRect(50,112,110,72);g.fillRect(282,112,108,72);g.fillStyle='#5b3a24';g.fillRect(103,112,5,72);g.fillRect(334,112,5,72);
+  g.fillStyle='#2a1a10';g.fillRect(190,112,62,132);g.fillStyle='#ffe9b0';g.fillRect(200,122,42,46);
+  g.fillStyle='#fff4d0';g.font='700 17px system-ui,Arial';g.textAlign='center';g.fillText(tx2,220,198);
+  [78,346].forEach(function(x){g.fillStyle='#d8dff0';g.fillRect(x-3,206,6,36);g.fillRect(x-26,204,52,6);g.fillStyle='#9aa7c8';g.fillRect(x-40,216,14,28);g.fillRect(x+26,216,14,28)});
+  for(let i=0;i<9;i++)glow(g,40+i*45,100,20,'rgba(255,220,120,A)',.8);
   return c;
 }
 function mkStand(seed){
@@ -21169,6 +21225,15 @@ function mkLandmark(id){
     g.fillStyle='#cdbb95';for(let i=0;i<5;i++)g.fillRect(180+i*37,base-150,14,150);
     g.fillStyle='#3a2a1a';g.fillRect(238,base-90,44,90);
     g.fillStyle='#5a3414';g.textAlign='center';g.font='800 34px system-ui,Arial';g.fillText('NAFTALAN',260,base-230);
+  }else if(id==='yevlax'){
+    glow(g,260,base-150,300,'rgba(140,200,255,A)',0.35);
+    g.fillStyle='#cfd8ea';g.fillRect(70,base-200,380,200);g.fillStyle='#eef3fb';g.fillRect(200,base-300,120,300);
+    g.fillStyle='#4a6fa8';g.beginPath();g.moveTo(190,base-300);g.lineTo(260,base-370);g.lineTo(330,base-300);g.closePath();g.fill();g.fillRect(56,base-212,408,14);
+    g.fillStyle='#fff';g.beginPath();g.arc(260,base-262,26,0,7);g.fill();g.strokeStyle='#1c2b4d';g.lineWidth=4;g.beginPath();g.arc(260,base-262,26,0,7);g.moveTo(260,base-262);g.lineTo(260,base-280);g.moveTo(260,base-262);g.lineTo(273,base-256);g.stroke();
+    g.fillStyle='#ffe08a';for(let r=0;r<2;r++)for(let i=0;i<8;i++){if(i===3||i===4)continue;g.fillRect(88+i*46,base-170+r*74,26,42)}
+    g.fillStyle='#24406e';g.fillRect(236,base-96,48,96);
+    g.fillStyle='#24406e';g.textAlign='center';g.font='800 24px system-ui,Arial';g.fillText('YEVLAX',260,base-180);
+    g.strokeStyle='#7f8fb0';g.lineWidth=8;g.beginPath();g.moveTo(0,base-4);g.lineTo(520,base-4);g.stroke();
   }else if(id==='seki'){
     glow(g,260,base-160,300,'rgba(255,190,110,A)',0.35);
     g.fillStyle='#c98f5a';g.fillRect(50,base-270,420,270);
@@ -21341,17 +21406,22 @@ var SEG=200,RW=2000,CAMH=1000,CAMD=1/Math.tan(50*Math.PI/180),RUMBLE=4,LANES=3,F
 var MAXS=SEG*60,ACCEL=MAXS/5,BRAKEA=-MAXS,DECEL=-MAXS/5,OFFDEC=-MAXS/2,OFFLIM=MAXS/4,CENT=0.3;
 var PZ=CAMH*CAMD,PW=0.3,CARW=600,ARCH=24,ENDLEN=170,GRID=9;
 var STAGES=[
-{id:'bulvar',name:'Elmlərdən Bulvara',sub:'Xəzərin sahili boyunca',laps:1,segs:4200,seed:23,curve:0.95,hill:0.8,land:'bulvar',fin:'Dənizkənarı Bulvar',fact:'Bakı Bulvarı Xəzər dənizinin sahili boyunca uzanır.',cop:1,cf:0.5,bbx:[['Elmlər','metro stansiyası'],['iboArt Club','tıxacda da test həll et']]},
-{id:'qiz',name:'Elmlərdən Qız qalasına',sub:'İçərişəhərə doğru',laps:1,segs:4800,seed:37,curve:1.05,hill:1,land:'qiz',fin:'Qız qalası',fact:'Qız qalası İçərişəhərdədir; İçərişəhər UNESCO-nun Dünya İrsi siyahısına daxildir.',goal:1,cop:1,cf:0.55,bbx:[['İçərişəhər','UNESCO irsi'],['DİM','İnformatika sualları']]},
-{id:'sumqayit',name:'Sumqayıtdan Bakıya',sub:'Uzun yol, səhər tıxacı',laps:1,segs:9000,seed:41,curve:1.12,hill:1.1,land:'alov',fin:'Alov qüllələri',fact:'Sumqayıt Abşeron yarımadasının şimalında, Xəzər sahilində yerləşən böyük sənaye şəhəridir.',jam:1,jamA:0.2,goal:1,cop:1,cf:0.8,bbx:[['Tıxac','Sumqayıt yolunda səbr et'],['iboArt Club','tıxacda test həll et']],msg:'Sumqayıt yolunda tıxac var!'},
-{id:'xirdalan',name:'Xırdalandan Bakıya',sub:'Orta məsafə, sıx tıxac',laps:1,segs:7500,seed:53,curve:1.2,hill:1.2,land:'tv',fin:'Bakı TV qülləsi',fact:'Xırdalan Abşeron rayonunun mərkəzidir və paytaxta ən yaxın böyük yaşayış məntəqələrindən biridir.',jam:2,jamA:0.2,cop:1,cf:0.66,bbx:[['Xırdalan','Tıxac tezliklə açılır'],['DİM','tıxacda da hazırlaş']],msg:'Xırdalan çıxışında tıxac!'},
-{id:'masazir',name:'Masazırdan Bakıya',sub:'Tıxac və polis postu',laps:1,segs:6000,seed:67,curve:1.3,hill:1.3,land:'heydar',fin:'Heydər Əliyev Mərkəzi',fact:'Masazır Bakının Binəqədi rayonunda qəsəbədir və Masazır gölü ilə tanınır.',goal:1,jam:1,jamA:0.16,cop:1,cf:0.5,bbx:[['Polis postu','Hazırlığa yazılmısınız?'],['iboArt Club','yazıl, sonra sür']],msg:'Masazır yolunda tıxac var, qabaqda polis postu!'},
-{id:'gencnaf',name:'Gəncədən Naftalana',sub:'Təxminən 50 km, qısa şəhərlərarası yol',laps:1,segs:6600,seed:71,curve:1.1,hill:1.2,hw:1,land:'naftalan',fin:'Naftalan',fact:'Naftalan müalicəvi nefti ilə tanınan kurort şəhəridir.',cop:1,cf:0.55,bbx:[['Naftalan','müalicəvi neft şəhəri'],['iboArt Club','yolda da məşq et']]},
-{id:'samaxi',name:'Şamaxıdan Bakıya',sub:'Təxminən 125 km, dağ yolu',laps:1,segs:9900,seed:79,curve:1.35,hill:1.6,hw:1,land:'heydar',fin:'Heydər Əliyev Mərkəzi',fact:'Şamaxı Şirvanşahlar dövlətinin paytaxtı olub, yaxınlığında Şamaxı Astrofizika Rəsədxanası yerləşir.',goal:1,jam:2,jamA:0.85,msg:'Xırdalan girişində tıxac var!',cop:1,cf:0.6,bbx:[['Şamaxı','rəsədxana şəhəri'],['DİM','İnformatika sualları']]},
-{id:'samseki',name:'Şamaxıdan Şəkiyə',sub:'Təxminən 180 km, meşəli dağ yolu',laps:1,segs:10800,seed:83,curve:1.45,hill:1.7,hw:1,land:'seki',fin:'Şəki Xan sarayı',fact:'Şəkinin tarixi mərkəzi Xan sarayı ilə birlikdə UNESCO-nun Dünya İrsi siyahısındadır.',cop:1,cf:0.5,bbx:[['Şəki','Xan sarayı'],['Python','öyrən, yarış, qazan']]},
-{id:'qebele',name:'Qəbələdən Bakıya',sub:'Təxminən 220 km, dağdan dənizə',laps:1,segs:11700,seed:89,curve:1.3,hill:1.5,hw:1,land:'tv',fin:'Bakı TV qülləsi',fact:'Qəbələ Qafqaz Albaniyasının qədim paytaxtı olub.',goal:1,jam:2,jamA:0.86,msg:'Xırdalan girişində tıxac var!',cop:1,cf:0.62,bbx:[['Qəbələ','dağlar və şəlalələr'],['MSİ-3','imtahanına hazırsan?']]},
-{id:'nafbaki',name:'Naftalandan Bakıya',sub:'Təxminən 330 km, uzun magistral',laps:1,segs:13800,seed:97,curve:0.95,hill:0.9,hw:1,land:'alov',fin:'Alov qüllələri',fact:'Naftalan Goranboy rayonu ilə əhatə olunan, respublika tabeliyində olan şəhərdir.',cop:1,cf:0.58,jam:2,jamA:0.86,bbx:[['Bakı','hələ çox var, səbr et'],['iboartclub.az','DİM İnformatika hazırlığı']],msg:'Bakının girişində tıxac var!'},
-{id:'gence',name:'Gəncədən Bakıya',sub:'Təxminən 360 km, ən uzun yarış',laps:1,segs:15000,seed:103,curve:1.05,hill:1,hw:1,land:'bulvar',fin:'Dənizkənarı Bulvar',fact:'Gəncə Azərbaycanın ən böyük şəhərlərindən biri və Nizami Gəncəvinin vətənidir.',goal:1,cop:1,cf:0.6,jam:2,jamA:0.87,bbx:[['Gəncə','Nizaminin vətəni'],['Hədəf','100% DİM İnformatika']],msg:'Bakının girişində tıxac var!'}
+{id:'bulvar',name:'Elmlər – Bulvar',sub:'Xəzərin sahili boyunca',laps:1,segs:4200,seed:23,curve:0.95,hill:0.8,land:'bulvar',fin:'Dənizkənarı Bulvar',fact:'Bakı Bulvarı Xəzər dənizinin sahili boyunca uzanır.',cop:1,cf:0.5,bbx:[['Elmlər','metro stansiyası'],['iboArt Club','tıxacda da test həll et']]},
+{id:'qiz',name:'Elmlər – Qız qalası',sub:'İçərişəhərə doğru',laps:1,segs:4800,seed:37,curve:1.05,hill:1,land:'qiz',fin:'Qız qalası',fact:'Qız qalası İçərişəhərdədir; İçərişəhər UNESCO-nun Dünya İrsi siyahısına daxildir.',goal:1,cop:1,cf:0.55,bbx:[['İçərişəhər','UNESCO irsi'],['DİM','İnformatika sualları']]},
+{id:'sumqayit',name:'Sumqayıt – Bakı',sub:'Uzun yol, səhər tıxacı',laps:1,segs:9000,seed:41,curve:1.12,hill:1.1,land:'alov',fin:'Alov qüllələri',fact:'Sumqayıt Abşeron yarımadasının şimalında, Xəzər sahilində yerləşən böyük sənaye şəhəridir.',jam:1,jamA:0.2,goal:1,cop:1,cf:0.8,bbx:[['Tıxac','Sumqayıt yolunda səbr et'],['iboArt Club','tıxacda test həll et']],msg:'Sumqayıt yolunda tıxac var!'},
+{id:'xirdalan',name:'Xırdalan – Bakı',sub:'Orta məsafə, sıx tıxac',laps:1,segs:7500,seed:53,curve:1.2,hill:1.2,land:'tv',fin:'Bakı TV qülləsi',fact:'Xırdalan Abşeron rayonunun mərkəzidir və paytaxta ən yaxın böyük yaşayış məntəqələrindən biridir.',jam:2,jamA:0.2,cop:1,cf:0.66,bbx:[['Xırdalan','Tıxac tezliklə açılır'],['DİM','tıxacda da hazırlaş']],msg:'Xırdalan çıxışında tıxac!'},
+{id:'masazir',name:'Masazır – Bakı',sub:'Tıxac və polis postu',laps:1,segs:6000,seed:67,curve:1.3,hill:1.3,land:'heydar',fin:'Heydər Əliyev Mərkəzi',fact:'Masazır Bakının Binəqədi rayonunda qəsəbədir və Masazır gölü ilə tanınır.',goal:1,jam:1,jamA:0.16,cop:1,cf:0.5,bbx:[['Polis postu','Hazırlığa yazılmısınız?'],['iboArt Club','yazıl, sonra sür']],msg:'Masazır yolunda tıxac var, qabaqda polis postu!'},
+{id:'gencnaf',name:'Gəncə – Naftalan',sub:'Təxminən 50 km, qısa şəhərlərarası yol',laps:1,segs:6600,seed:71,curve:1.1,hill:1.2,hw:1,land:'naftalan',fin:'Naftalan',fact:'Naftalan müalicəvi nefti ilə tanınan kurort şəhəridir.',cop:1,cf:0.55,bbx:[['Naftalan','müalicəvi neft şəhəri'],['iboArt Club','yolda da məşq et']]},
+{id:'gencyev',name:'Gəncə – Yevlax',sub:'Təxminən 90 km, Kür çayına doğru',laps:1,segs:7200,seed:107,curve:1,hill:0.8,hw:1,land:'yevlax',fin:'Yevlax',fact:'Yevlax Kür çayının sahilində yerləşir və mühüm dəmir yolu qovşağıdır.',goal:1,cop:1,cf:0.55,bbx:[['Yevlax','Kür sahili'],['Python','öyrən, yarış, qazan']]},
+{id:'samaxi',name:'Şamaxı – Bakı',sub:'Təxminən 125 km, dağ yolu',laps:1,segs:9900,seed:79,curve:1.35,hill:1.6,hw:1,land:'heydar',fin:'Heydər Əliyev Mərkəzi',fact:'Şamaxı Şirvanşahlar dövlətinin paytaxtı olub, yaxınlığında Şamaxı Astrofizika Rəsədxanası yerləşir.',goal:1,jam:2,jamA:0.85,msg:'Xırdalan girişində tıxac var!',cop:1,cf:0.6,bbx:[['Şamaxı','rəsədxana şəhəri'],['DİM','İnformatika sualları']]},
+{id:'sirvan',name:'Şirvan – Bakı',sub:'Təxminən 135 km, düz magistral',laps:1,segs:10200,seed:109,curve:0.9,hill:0.7,hw:1,land:'alov',fin:'Alov qüllələri',fact:'Şirvan şəhəri 2008-ci ilə qədər Əli Bayramlı adlanırdı.',cop:1,cf:0.55,bbx:[['Şirvan','magistrala çıxış'],['Sınaqlar','ödənişli və ödənişsiz']]},
+{id:'samseki',name:'Şamaxı – Şəki',sub:'Təxminən 180 km, meşəli dağ yolu',laps:1,segs:10800,seed:83,curve:1.45,hill:1.7,hw:1,land:'seki',fin:'Şəki Xan sarayı',fact:'Şəkinin tarixi mərkəzi Xan sarayı ilə birlikdə UNESCO-nun Dünya İrsi siyahısındadır.',cop:1,cf:0.5,bbx:[['Şəki','Xan sarayı'],['Python','öyrən, yarış, qazan']]},
+{id:'kurdemir',name:'Kürdəmir – Bakı',sub:'Təxminən 180 km, üzüm bağlarının arasından',laps:1,segs:11100,seed:113,curve:1,hill:0.8,hw:1,land:'tv',fin:'Bakı TV qülləsi',fact:'Kürdəmir üzümçülüyü və «Şirvanşahı» üzüm sortu ilə tanınır.',goal:1,jam:1,jamA:0.86,msg:'Lökbatan girişində tıxac var!',cop:1,cf:0.6,bbx:[['Kürdəmir','üzüm bağları'],['MSİ-3','imtahanına hazırsan?']]},
+{id:'qebele',name:'Qəbələ – Bakı',sub:'Təxminən 220 km, dağdan dənizə',laps:1,segs:11700,seed:89,curve:1.3,hill:1.5,hw:1,land:'tv',fin:'Bakı TV qülləsi',fact:'Qəbələ Qafqaz Albaniyasının qədim paytaxtı olub.',goal:1,jam:2,jamA:0.86,msg:'Xırdalan girişində tıxac var!',cop:1,cf:0.62,bbx:[['Qəbələ','dağlar və şəlalələr'],['MSİ-3','imtahanına hazırsan?']]},
+{id:'lerik',name:'Lerik – Bakı',sub:'Təxminən 265 km, Talış dağlarından',laps:1,segs:12600,seed:127,curve:1.35,hill:1.6,hw:1,land:'qiz',fin:'Qız qalası',fact:'Lerik Talış dağlarında yerləşir və uzunömürlü sakinləri ilə tanınır.',cop:1,cf:0.58,jam:2,jamA:0.86,msg:'Lökbatan girişində tıxac var!',bbx:[['Lerik','uzunömürlülər diyarı'],['iboartclub.az','DİM İnformatika hazırlığı']]},
+{id:'yevbaki',name:'Yevlax – Bakı',sub:'Təxminən 265 km, uzun magistral',laps:1,segs:12900,seed:131,curve:0.95,hill:0.8,hw:1,land:'heydar',fin:'Heydər Əliyev Mərkəzi',fact:'Yevlax Bakı ilə Gəncə arasındakı magistralın üzərində yerləşir.',goal:1,cop:1,cf:0.6,jam:1,jamA:0.86,msg:'Bakının girişində tıxac var!',bbx:[['Yevlax','yolunuz uğurlu olsun'],['Hədəf','100% DİM İnformatika']]},
+{id:'nafbaki',name:'Naftalan – Bakı',sub:'Təxminən 330 km, uzun magistral',laps:1,segs:13800,seed:97,curve:0.95,hill:0.9,hw:1,land:'alov',fin:'Alov qüllələri',fact:'Naftalan Goranboy rayonu ilə əhatə olunan, respublika tabeliyində olan şəhərdir.',cop:1,cf:0.58,jam:2,jamA:0.86,bbx:[['Bakı','hələ çox var, səbr et'],['iboartclub.az','DİM İnformatika hazırlığı']],msg:'Bakının girişində tıxac var!'},
+{id:'gence',name:'Gəncə – Bakı',sub:'Təxminən 360 km, ən uzun yarış',laps:1,segs:15000,seed:103,curve:1.05,hill:1,hw:1,land:'bulvar',fin:'Dənizkənarı Bulvar',fact:'Gəncə Azərbaycanın ən böyük şəhərlərindən biri və Nizami Gəncəvinin vətənidir.',goal:1,cop:1,cf:0.6,jam:2,jamA:0.87,bbx:[['Gəncə','Nizaminin vətəni'],['Hədəf','100% DİM İnformatika']],msg:'Bakının girişində tıxac var!'}
 ];
 var RIV=[
 {n:'Kəmalə',c:'#ff7a1a',hi:'#ffa24a',lo:'#d9560a',cr:0.77,sl:0.5,gz:1,pl:'101',pf:0.25},
@@ -21367,13 +21437,14 @@ function carMe(n){var key=cnKey('p',n);if(!CNM[key]){CNM[key]=mkF1('#ffc400',{ta
 function myName(){if(S.duel&&S.duel.me)return S.duel.me;var P=window.iboPub&&window.iboPub.duel,m=null;try{m=P&&P.me&&P.me()}catch(e){}return m&&m.un?String(m.un):'Sən'}
 function thinkSec(q){var t=String(q[0]),n=(t.match(/\n/g)||[]).length;return clamp(3.5+t.length*0.03+n*2.2,5,38)}
 function shuf(a,rn){rn=rn||Math.random;for(var i=a.length-1;i>0;i--){var j=Math.floor(rn()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+var NRIV=7; /* rəqiblərin sayı: sürücü ilə birlikdə 8 maşın yarışır */
 function rollRiv(){
-  var rn=S.duel?rng(S.duel.sd):Math.random,ni=[],pi=[],i,gz=[1,1,3],sl=[0.5,-0.5,0];
+  var rn=S.duel?rng(S.duel.sd):Math.random,ni=[],pi=[],i,gr=[[1,0.5],[1,-0.5],[3,0],[4,0.62],[4,-0.62],[6,0.3],[6,-0.3]];
   for(i=0;i<RN.length;i++)ni.push(i);
   for(i=0;i<RPAL.length;i++)pi.push(i);
-  shuf(ni,rn);shuf(pi,rn);shuf(gz,rn);shuf(sl,rn);
+  shuf(ni,rn);shuf(pi,rn);shuf(gr,rn);
   RIV.length=0;
-  for(i=0;i<3;i++){var p=RPAL[pi[i]];RIV.push({n:RN[ni[i]],c:p.c,hi:p.hi,lo:p.lo,cr:0.73+rn()*0.17,sl:sl[i],gz:gz[i],pl:String(101+pi[i]*101),pf:0.15+rn()*0.2,pi:pi[i]});var rv=RIV[i];rv.tow=rn()<rv.pf;rv.tm=0.8+rn()*0.5;rv.ix=i}
+  for(i=0;i<NRIV;i++){var p=RPAL[pi[i]];RIV.push({n:RN[ni[i]],c:p.c,hi:p.hi,lo:p.lo,cr:0.68+rn()*0.17,sl:gr[i][1],gz:gr[i][0],pl:String(101+pi[i]*101),pf:0.06+rn()*0.1,pi:pi[i]});var rv=RIV[i];rv.tow=rn()<rv.pf;rv.tm=0.8+rn()*0.5;rv.ix=i}
   if(S.duel&&S.duel.gh){var g0=RIV[0],th=thinkSec(QB[S.cqk>=0?S.cqk:0])*g0.tm;g0.n=S.duel.gh.n;g0.tow=false;g0.ghost=1;g0.cr=clamp(S.raceLen/Math.max(20,S.duel.gh.t/1000-th-8)/MAXS,0.5,0.985)}
 }
 var CHAT_P=['Əla sürürsən!','Keçdin məni, davam!','Tutacağam səni!','Bu dəfə sən öndəsən!'];
@@ -21390,23 +21461,31 @@ function pubLoad(){
   if(PUB.busy||PUB.h)return;
   if(!window.iboPub){if(PUB.tried++<40)setTimeout(pubLoad,700);return}
   PUB.busy=1;
-  Promise.all([window.iboPub.hof().catch(function(){return[]}),window.iboPub.top().catch(function(){return null})]).then(function(r){PUB.h=r[0]||[];PUB.t=r[1];PUB.busy=0}).catch(function(){PUB.busy=0});
+  Promise.all([window.iboPub.hof().catch(function(){return[]}),window.iboPub.top().catch(function(){return null}),window.iboPub.lqt?window.iboPub.lqt().catch(function(){return[]}):[]]).then(function(r){PUB.h=r[0]||[];PUB.t=r[1];PUB.l=r[2]||[];PUB.busy=0}).catch(function(){PUB.busy=0});
 }
 
-var root=document.getElementById('baki-yaris');
+var root=document.getElementById('grand-prix');
 if(!root)return;
 var $=function(id){return document.getElementById(id)};
 var CV=$('by-cv'),X=CV.getContext('2d'),STG=$('by-stage'),WRAP=$('by-wrap'),OV=$('by-ov'),HUD=$('by-hud');
 var W=960,H=540,A=null,A_ok=false;
 var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var COARSE=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
-var S={state:'menu',st:null,segs:[],N:0,TL:0,cars:[],rivals:[],pos:0,z:0,px:0,sp:0,t:0,fin:null,finT:0,shake:0,nit:1,nitOn:false,lastRank:4,chatT:0,laps:1,raceLen:0,finSeg:0,sk:[0,0,0],rank:4,ap:false,msgT:0,parts:[],dist:170,ph:0,rn:Math.random,duel:null};
-var K={l:0,r:0,g:0,b:0,n:0},T={l:0,r:0,g:0,b:0,n:0},AUTOGAS=COARSE,SND=false,PEND=false;
+var S={state:'menu',st:null,segs:[],N:0,TL:0,cars:[],rivals:[],pos:0,z:0,px:0,sp:0,t:0,fin:null,finT:0,shake:0,nit:1,nitOn:false,lastRank:8,chatT:0,laps:1,raceLen:0,finSeg:0,sk:[0,0,0],rank:8,ap:false,msgT:0,parts:[],dist:170,ph:0,rn:Math.random,duel:null};
+var K={l:0,r:0,g:0,b:0,n:0},T={l:0,r:0,g:0,b:0,n:0},AUTOGAS=true,SND=true,PEND=false;
 var SAVE={u:1,t:{},m:{}};
 SAVE.L={};
-try{var sv=JSON.parse(localStorage.getItem('iboBY')||'null');if(sv&&typeof sv==='object'){SAVE.u=Math.max(1,Math.min(STAGES.length,sv.u|0));SAVE.t=sv.t||{};SAVE.m=sv.m||{};SAVE.L=sv.L||{}}}catch(e){}
+try{var sv=JSON.parse(localStorage.getItem('iboBY')||'null');if(sv&&typeof sv==='object'){SAVE.u=Math.max(1,Math.min(STAGES.length,sv.u|0));SAVE.t=sv.t||{};SAVE.m=sv.m||{};SAVE.L=sv.L||{};SAVE.v=sv.v|0}}catch(e){}
 (function(){var OL={bulvar:4200,qiz:4800,sumqayit:5400,xirdalan:6000,masazir:6000};STAGES.forEach(function(s){var was=SAVE.L[s.id]===undefined?OL[s.id]:SAVE.L[s.id];if(was!==s.segs&&SAVE.t[s.id])delete SAVE.t[s.id];SAVE.L[s.id]=s.segs})})();
 if(SAVE.u===5&&SAVE.m.masazir>0&&SAVE.m.masazir<=3)SAVE.u=6;
+/* Siyahının ortasına yeni marşrut əlavə olunub: əvvəl açılmış mərhələlər açıq qalsın deyə köhnə sıra nömrəsi yenisinə çevrilir */
+(function(){
+  if(SAVE.v===2)return;
+  var o=['bulvar','qiz','sumqayit','xirdalan','masazir','gencnaf','samaxi','samseki','qebele','nafbaki','gence'],id=o[Math.min(SAVE.u,o.length)-1],i;
+  for(i=0;i<STAGES.length;i++)if(STAGES[i].id===id&&SAVE.u>6)SAVE.u=i+1;
+  while(SAVE.u<STAGES.length&&SAVE.m[STAGES[SAVE.u-1].id]>0&&SAVE.m[STAGES[SAVE.u-1].id]<=3)SAVE.u++;
+  SAVE.v=2;
+})();
 function saveP(){try{localStorage.setItem('iboBY',JSON.stringify(SAVE))}catch(e){}}
 
 function clamp(v,a,b){return v<a?a:v>b?b:v}
@@ -21415,7 +21494,7 @@ function incr(v,i,m){v=v+i;while(v>=m)v-=m;while(v<0)v+=m;return v}
 function eIn(a,b,p){return a+(b-a)*p*p}
 function eOut(a,b,p){return a+(b-a)*(1-(1-p)*(1-p))}
 function eIO(a,b,p){return a+(b-a)*((-Math.cos(p*Math.PI)/2)+0.5)}
-function ord(n){return n+(n>=3&&n<=4?'-cü':'-ci')}
+function ord(n){return n+(n===6?'-cı':n===3||n===4?'-cü':'-ci')}
 function pad2(n){return n<10?'0'+n:''+n}
 function fmt(ms,h){var m=Math.floor(ms/60000),s=Math.floor(ms/1000)%60;return m+':'+pad2(s)+'.'+(h?pad2(Math.floor(ms/10)%100):Math.floor(ms/100)%10)}
 function ovl(a,aw,b,bw,pc){var h=(pc||1)/2;return !((a+aw*h)<(b-bw*h)||(a-aw*h)>(b+bw*h))}
@@ -21453,7 +21532,8 @@ function initArt(){
   A.car.civ=[mkCar('#c9ced8','#c9ced8',{hi:'#e4e8ef',lo:'#9aa3b4',pl:'515'}),mkCar('#3a5a9a','#3a5a9a',{hi:'#5478bd',lo:'#243a6a',pl:'616'}),mkCar('#2f9e6a','#2f9e6a',{hi:'#4cc28a',lo:'#1d6d46',pl:'717'}),mkCar('#b34a4a','#b34a4a',{hi:'#d36a6a',lo:'#7a2a2a',pl:'818'})];
   A.car.taxi=mkCar('#7b2fd0','#8d46e6',{taxi:true,hi:'#9a58f0',lo:'#5a1fa0',pl:'404'});
   
-  ['bulvar','qiz','alov','heydar','tv','naftalan','seki'].forEach(function(id){A.land[id]=mkLandmark(id)});
+  ['bulvar','qiz','alov','heydar','tv','naftalan','seki','yevlax'].forEach(function(id){A.land[id]=mkLandmark(id)});
+  A.road=[mkFuel('#0a9e58','PETROL'),mkCafe('#b3372e','KAFE','çay · kabab'),mkFuel('#1769d2','YANACAQ'),mkCafe('#1f7a4d','ÇAYXANA','samovar çayı'),mkShop('AVTOYUMA','#1c8fd6',71),mkCafe('#8a5a1c','YOL KAFESİ','ləzzətli yemək'),mkShop('MEYVƏ BAZARI','#e0701c',72)];
   A.arch.cop=mkArch('POLİS POSTU','DİM İnformatika sualı',false);
   A.arch.start=mkArch('START','iboartclub Grand Prix',false);
   A.arch.lap=mkArch('START / FİNİŞ','iboartclub Grand Prix',true);
@@ -21536,6 +21616,16 @@ function deco(st,segs,fin,R){
   if(A.pub&&A.pub.length){
     var pk=0;
     for(i=ARCH+110;i<fin-120;i+=230){put(i,A.pub[pk%A.pub.length],(pk%2?1:-1)*1.42,4200,1,0.4);pk++}
+  }
+  if(A.road){ /* yol kənarı obyektlər; çevrələrindəki ağac və binalar silinir ki, üst-üstə düşməsinlər */
+    var gk=st.seed%A.road.length,gstep=Math.max(800,Math.floor((fin-ARCH)/6)); /* az olsun: marşrut boyu ən çox 6 obyekt */
+    for(i=ARCH+430;i<fin-160;i+=gstep){
+      var gs=gk%2?-1:1,gi=A.road[gk%A.road.length],gw=gi.width>500?5200:gi.width>400?4300:3000,gj,g2;
+      if(S.copSeg&&Math.abs(i-S.copSeg)<60){gk++;continue}
+      for(gj=i-9;gj<=i+9;gj++){g2=segs[gj%N];if(g2)g2.sp=g2.sp.filter(function(o){return !(o.al===1&&o.w>=1400&&o.off*gs>0&&o.im!==A.mosque&&A.bbf.indexOf(o.im)<0)})}
+      if(segs[i%N].sp.some(function(o){return o.im===A.mosque})){gk++;continue}
+      put(i,gi,gs*1.5,gw,1,0.4);gk++;
+    }
   }
   if(!lap){for(k=0;k<3;k++)put(fin-80+k*24,A.bbf[k],(k%2?1:-1)*1.9,3300,1,0.4)}
   for(i=ARCH+200;i<fin-100;i+=520){
@@ -21631,7 +21721,7 @@ function loadStage(idx){
   var arz=ARCH*SEG;
   S.rivals.forEach(function(c,i){var z0=arz-GRID*SEG+RIV[i].gz*SEG;c.z=z0;c.d=z0-arz;c.sp=0;c.ft=0;S.cars.push(c)});
   S.cars.forEach(attach);
-  S.z=arz-GRID*SEG-PZ;S.pos=S.z;S.px=0;S.sp=0;S.t=0;S.fin=null;S.finT=0;S.nit=1;S.nitOn=false;S.shake=0;S.parts=[];S.sk=[0,0,0];S.rank=4;S.lastRank=4;S.chatT=0;S.ph=0;S.myn=myName();S.pcar=carMe(S.myn);
+  S.z=arz-GRID*SEG-PZ;S.pos=S.z;S.px=0;S.sp=0;S.t=0;S.fin=null;S.finT=0;S.nit=1;S.nitOn=false;S.shake=0;S.parts=[];S.sk=[0,0,0];S.rank=8;S.lastRank=8;S.chatT=0;S.ph=0;S.myn=myName();S.pcar=carMe(S.myn);
   mkMap();
 }
 function resetRace(){
@@ -21645,20 +21735,22 @@ function resetRace(){
   S.cars.forEach(function(c){c.z=c.z0;c.off=c.o0});
   S.rivals.forEach(function(c,i){var z0=arz-GRID*SEG+RIV[i].gz*SEG;c.rv=RIV[i];c.n=RIV[i].n;c.im=carRiv(RIV[i].pi,RIV[i].n);c.z=z0;c.d=z0-arz;c.sp=0;c.ft=0;c.jt=0;c.off=RIV[i].sl;c.cn=0;c.tw=0;c.cp=0;c.jit=0;c.dnf=0;c.stopV=undefined;c.hw=0;S.cars.push(c)});
   S.cars.forEach(attach);
-  S.z=arz-GRID*SEG-PZ;S.pos=S.z;S.px=0;S.sp=0;S.t=0;S.fin=null;S.finT=0;S.nit=1;S.nitOn=false;S.shake=0;S.parts=[];S.sk=[0,0,0];S.rank=4;S.lastRank=4;S.chatT=0;S.ph=0;S.copD=0;S.jamM=0;S.askI=0;S.towed=0;S.cw=0;
+  S.z=arz-GRID*SEG-PZ;S.pos=S.z;S.px=0;S.sp=0;S.t=0;S.fin=null;S.finT=0;S.nit=1;S.nitOn=false;S.shake=0;S.parts=[];S.sk=[0,0,0];S.rank=8;S.lastRank=8;S.chatT=0;S.ph=0;S.copD=0;S.jamM=0;S.askI=0;S.towed=0;S.cw=0;
 }
 
 /* ===== KİÇİK XƏRİTƏ ===== yolun əyriliyindən sxematik xəritə çəkilir */
 var MAPC=null,MAPP=[],MB=null;
 function fmtS(t){return (Math.round((+t||0)*100)/100).toFixed(2).replace('.',',')}
 function mkPub(){
-  var k=JSON.stringify([PUB.h,PUB.t]);
+  var k=JSON.stringify([PUB.h,PUB.t,PUB.l]);
   if(PUB.key===k)return;
   PUB.key=k;
   var L=[];
-  (PUB.h||[]).forEach(function(e){
+  /* Yeni sınaq dərc olunub «Şagirdlərə açıq» ediləndə ilk 10-luğu bura özü gəlir; ən yeni sınaq birinci çıxır */
+  (PUB.h||[]).slice().reverse().forEach(function(e){
     if(e&&e.top&&e.top.length)L.push(mkBoard(e.n+' · ilk 10-luq',e.top.slice(0,10).map(function(r){return [r.r,r.n,fmtS(r.t)]}),'#ffd400'));
   });
+  (PUB.l||[]).forEach(function(e){L.push(mkBoard(e.n+' · ilk yerlər',e.top.map(function(r){return [r.r,r.n,String(r.t)]}),'#ff9ad5'))});
   if(PUB.t){
     if(PUB.t.py&&PUB.t.py.length)L.push(mkBoard('Python reytinqi · ilk 3',PUB.t.py.map(function(r,i){return [i+1,r.un,r.tot+' bal']}),'#7cff6b'));
     if(PUB.t.sx&&PUB.t.sx.length)L.push(mkBoard('Alqoritm reytinqi · ilk 3',PUB.t.sx.map(function(r,i){return [i+1,r.un,r.tot+' bal']}),'#00e5ff'));
@@ -21821,7 +21913,7 @@ function updCars(dt,ps){
     if(c.rv){
       if(go&&S.copSeg&&!c.cp){
         var sd=(S.copSeg-ARCH)*SEG-(4+3*c.rv.ix)*SEG,rem=sd-c.d;
-        if(rem<=SEG*0.3){c.cp=1;c.sp=0;c.hw=0;c.ht=thinkSec(QB[S.cqk])*c.rv.tm;chat(c.rv.n+' polisə cavab verir…')}
+        if(rem<=SEG*0.3){c.cp=1;c.sp=0;c.hw=0;c.ht=thinkSec(QB[S.cqk])*c.rv.tm;chat(c.rv.n+': «'+copJoke()+'»')}
         else{c.stopV=Math.sqrt(2*MAXS*0.9*rem)*0.9;if(rem<30*SEG){var sh=(c.rv.ix%2?-1:1)*0.82;c.off+=clamp(sh-c.off,-0.9*dt,0.9*dt)}}
       }
       if(c.cp===1){
@@ -21862,7 +21954,7 @@ function racers(){
   return l;
 }
 
-/* ===== SƏS ===== susqun açıqdır, yalnız düymə ilə qoşulur */
+/* ===== SƏS ===== başlanğıcda açıqdır, düymə ilə bağlanır (brauzer səsi yalnız ilk toxunuşdan sonra buraxır) */
 var AC=null,EN=null,EG=null;
 function sndInit(){
   if(AC){if(AC.state==='suspended')AC.resume();return}
@@ -22033,8 +22125,8 @@ function hud(){
   setT(HE['by-lap'],'l',lt);
   if(S.state==='race'){
     if(me&&S.rank!==me){
-      if(me<S.rank&&S.chatT<=0){chat(RIV[Math.floor(Math.random()*3)].n+': '+CHAT_P[Math.floor(Math.random()*CHAT_P.length)]);S.chatT=6}
-      else if(me>S.rank&&S.chatT<=0){chat(RIV[Math.floor(Math.random()*3)].n+': '+CHAT_N[Math.floor(Math.random()*CHAT_N.length)]);S.chatT=6}
+      if(me<S.rank&&S.chatT<=0){chat(RIV[Math.floor(Math.random()*RIV.length)].n+': '+CHAT_P[Math.floor(Math.random()*CHAT_P.length)]);S.chatT=6}
+      else if(me>S.rank&&S.chatT<=0){chat(RIV[Math.floor(Math.random()*RIV.length)].n+': '+CHAT_N[Math.floor(Math.random()*CHAT_N.length)]);S.chatT=6}
       S.rank=me;
     }
   }
@@ -22055,7 +22147,7 @@ function menuHtml(){
     var op=i<SAVE.u,bt=SAVE.t[s.id];
     h+='<button type="button" class="by-st" data-by="st" data-i="'+i+'"'+(op?'':' disabled')+'><span class="by-n">'+(i+1)+'</span><b>'+s.name+'</b><small>'+s.sub+'</small><em>'+(op?(bt?'Ən yaxşı: '+fmt(bt,1)+' '+medal(SAVE.m[s.id]):'Hələ keçilməyib'):'Bağlıdır: əvvəlki mərhələni ilk üçlükdə bitirin')+'</em></button>';
   });
-  h+='</div><button type="button" class="by-b by-bdl" data-by="dl">Dostla duel</button><div class="by-opt"><button type="button" class="by-o" data-by="snd">Səs: '+(SND?'açıqdır':'söndürülüb')+'</button><button type="button" class="by-o" data-by="auto">Avto qaz: '+(AUTOGAS?'açıqdır':'söndürülüb')+'</button></div><p class="by-note">Klaviatura: ← → və ya A D sür · ↑ və ya W qaz · ↓ və ya S əyləc · <b>Boşluq və ya Shift: nitro</b> · P fasilə. Telefonda ekran düymələri var.</p><p class="by-note">Ən yaxşı vaxtlar yalnız bu cihazda saxlanılır.</p></div>';
+  h+='</div><button type="button" class="by-b by-bdl" data-by="dl">Dostla duel</button><div class="by-opt"><button type="button" class="by-o" data-by="snd">'+sndTx()+'</button><button type="button" class="by-o" data-by="auto">'+autoTx()+'</button></div><p class="by-note">Klaviatura: ← → və ya A D sür · ↑ və ya W qaz · ↓ və ya S əyləc · <b>Boşluq və ya Shift: nitro</b> · P fasilə. Telefonda ekran düymələri var.</p><p class="by-note">Ən yaxşı vaxtlar yalnız bu cihazda saxlanılır.</p></div>';
   return h;
 }
 function toMenu(){
@@ -22073,11 +22165,17 @@ function pickStage(i){
   startCount();
 }
 function initAudio(){if(SND)sndInit()}
+/* Səs və avtoqaz başlanğıcda açıqdır; düymələr menyuda və oyunun altında eyni vaxtda yenilənir */
+function sndTx(){return SND?'Səsi bağla':'Səsi aç'}
+function autoTx(){return AUTOGAS?'Avtoqazı söndür':'Avtoqazı yandır'}
+function optTx(){[['by-snd','snd',sndTx()],['by-auto','auto',autoTx()]].forEach(function(o){$(o[0]).textContent=o[2];var m=OV.querySelector('[data-by="'+o[1]+'"]');if(m)m.textContent=o[2]})}
+function sndSw(){SND=!SND;if(SND)sndInit();sndTick();optTx()}
+function autoSw(){AUTOGAS=!AUTOGAS;optTx()}
 function startCount(){
   resetRace();
   S.state='count';S.cd=3.2;S.cdn=4;hideOv();setHud(true);
   HK={t:'',p:'',s:'',l:'',n:''};
-  S.rank=4;S.chatT=0;
+  S.rank=8;S.chatT=0;
   if(S.duel)chat(S.duel.gh?S.duel.opp+' ilə duel: eyni rəqiblər və eyni sual. '+S.duel.opp+' xəyal kimi sizinlə sürür.':S.duel.opp+' ilə duel: eyni rəqiblər və eyni sual. '+S.duel.opp+' hələ sürməyib.',5000);
 }
 function tick(dt){
@@ -22113,7 +22211,7 @@ function endRace(){
   saveP();
   var dl=S.duel;S.duel=null;
   S.state='over';S.place=me;
-  var h='<div class="by-res"><div class="by-pl p'+me+'">'+ord(me)+' yer</div><h3>'+S.st.name+'</h3><p class="by-tm">Vaxtınız: <b>'+fmt(ms,1)+'</b>'+(nb?' <span class="by-new">yeni rekord</span>':'')+'</p><ol class="by-rl">';
+  var h='<div class="by-res"><div class="by-pl p'+Math.min(me,4)+'">'+ord(me)+' yer</div><h3>'+S.st.name+'</h3><p class="by-tm">Vaxtınız: <b>'+fmt(ms,1)+'</b>'+(nb?' <span class="by-new">yeni rekord</span>':'')+'</p><ol class="by-rl">';
   rk.forEach(function(r,k){
     var tm=r.ft?fmt(Math.round(r.ft*1000),1):r.dnf?'bitirmədi':'≈ '+fmt(Math.round(r.est*1000),1);
     h+='<li'+(r.me?' class="me"':'')+'><b>'+(k+1)+'</b><i style="background:'+r.c+'"></i><span>'+ehtml(r.n)+'</span><em>'+tm+'</em></li>';
@@ -22154,13 +22252,16 @@ function qBody(q){
   if(n<0)return '<p class="by-cpt">'+ehtml(s)+'</p>';
   return '<p class="by-cpt">'+ehtml(s.slice(0,n))+'</p><pre class="by-code">'+ehtml(s.slice(n+1))+'</pre>';
 }
+/* Sualdan sonra sürücünün dediyi zarafatlı cümlə: hər dəfə təsadüfi seçilir, nəticəyə təsir etmir. Yenisini siyahıya əlavə etmək olar */
+var COPJ=['Bəli, komandir, dərsə gecikirəm!','Komandir, məşqə gecikirəm!','Komandir, sınağa gecikirəm!','Vallah, komandir, Zəka müəllim məni gözləyir!','Komandir, repetitora gecikirəm!','Anam yeməyi soyutmasın deyə tələsirəm, komandir!','Komandir, evdə 5 məsələm qalıb!','Komandir, dövr sonsuz olub, dayana bilmirəm!','Mən yox, komandir, avtoqaz sürürdü!','Komandir, futbolun ikinci hissəsinə çatmalıyam!','Komandir, kitabxana bağlanır, tələsirəm!'];
+function copJoke(){return COPJ[Math.floor(Math.random()*COPJ.length)]}
 function copTalk(){
   var k=S.cqk>=0&&S.cqk<QB.length?S.cqk:qpick(),q=QB[k],ord=[],i,h='',rn=S.duel?rng(S.duel.sd*5+7):Math.random;
   for(i=0;i<q[1].length;i++)ord.push(i);
   for(i=ord.length-1;i>0;i--){var j=Math.floor(rn()*(i+1)),t=ord[i];ord[i]=ord[j];ord[j]=t}
   S.cq={q:q,ord:ord};
   for(i=0;i<ord.length;i++)h+='<button type="button" class="by-qb" data-by="q'+i+'"><b>'+(i+1)+'</b><span>'+ehtml(q[1][ord[i]])+'</span></button>';
-  showCop(cpBox('<p class="by-cpt by-cpi">Saxlayın! Siz hazırlığa yazılmısınız? Yoxlayaq: düz cavab verənə yol açıqdır.</p>'+qBody(q[0]),'<div class="by-cpb by-cpq">'+h+'</div>'));
+  showCop(cpBox('<p class="by-cpt by-cpi">Saxlayın! Siz hazırlığa yazılmısınız? Yoxlayaq: düz cavab verənə yol açıqdır.</p>'+qBody(q[0])+'<p class="by-cpt by-cpj">🏎️ <b>'+ehtml(S.myn||'Sən')+':</b> «'+ehtml(copJoke())+'»</p>','<div class="by-cpb by-cpq">'+h+'</div>'));
 }
 function ordN(n){
   var d=n%10,t=Math.floor(n%100/10),s;
@@ -22313,7 +22414,7 @@ function duelInvite(id){
 
 /* ===== İDARƏETMƏ ===== klaviatura və ekran düymələri */
 var KM={ArrowLeft:'l',a:'l',A:'l',ArrowRight:'r',d:'r',D:'r',ArrowUp:'g',w:'g',W:'g',ArrowDown:'b',s:'b',S:'b',' ':'n',Shift:'n'};
-function routeOn(){return (location.hash||'').slice(1).split('?')[0]==='baki-yaris'}
+function routeOn(){return (location.hash||'').slice(1).split('?')[0]==='grand-prix'}
 function gameKeys(){var s=S.state;return s==='count'||s==='race'||s==='done'||s==='pause'}
 document.addEventListener('keydown',function(e){
   if(!routeOn()||e.ctrlKey||e.metaKey||e.altKey)return;
@@ -22346,12 +22447,12 @@ OV.addEventListener('click',function(e){
   else if(a==='menu')toMenu();
   else if(a==='next')pickStage(S.idx+1);
   else if(/^q[0-4]$/.test(a))copAns(+a.slice(1));
-  else if(a==='snd'){SND=!SND;if(SND)sndInit();b.textContent='Səs: '+(SND?'açıqdır':'söndürülüb')}
-  else if(a==='auto'){AUTOGAS=!AUTOGAS;b.textContent='Avto qaz: '+(AUTOGAS?'açıqdır':'söndürülüb')}
+  else if(a==='snd')sndSw();
+  else if(a==='auto')autoSw();
 });
 $('by-pause').addEventListener('click',function(){if(S.state==='pause')resume();else pauseGame()});
-var bsnd=$('by-snd');
-bsnd.addEventListener('click',function(){SND=!SND;if(SND)sndInit();bsnd.setAttribute('aria-pressed',SND?'true':'false');bsnd.textContent=SND?'Səs: aç':'Səs: söndürülüb'});
+$('by-snd').addEventListener('click',function(){sndSw();this.blur()});
+$('by-auto').addEventListener('click',function(){autoSw();this.blur()});
 var bfs=$('by-fs');
 if(!(WRAP.requestFullscreen||WRAP.webkitRequestFullscreen))bfs.hidden=true;
 bfs.addEventListener('click',function(){
@@ -22389,11 +22490,12 @@ function enter(){
   else if(S.state==='count'||S.state==='race'||S.state==='done'){pauseGame()}
   startLoop();
   var dq=dlParam();
-  if(dq){try{history.replaceState(null,'','#baki-yaris')}catch(x){}if(S.state==='attract')duelInvite(dq)}
+  if(dq){try{history.replaceState(null,'','#grand-prix')}catch(x){}if(S.state==='attract')duelInvite(dq)}
 }
 function leave(){
   if(S.state==='count'||S.state==='race'||S.state==='done')pauseGame();
-  stopLoop();K.l=K.r=K.g=K.b=K.n=0;T.l=T.r=T.g=T.b=T.n=0;
+  stopLoop();if(EG)try{EG.gain.value=0}catch(x){}
+  K.l=K.r=K.g=K.b=K.n=0;T.l=T.r=T.g=T.b=T.n=0;
   var d=document;try{if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d)}catch(x){}
 }
 function onRoute(){if(!routeOn())abandonDuel();if(routeOn()&&!document.hidden)enter();else leave()}
