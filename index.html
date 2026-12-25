@@ -3213,14 +3213,15 @@ label.st-btn{display:inline-block;cursor:pointer}
 <dialog id="pdlg" class="tdlg" aria-labelledby="pe-h">
   <form id="pe-form" class="pe">
     <h3 id="pe-h">Profili redaktə et</h3>
-    <label>İstifadəçi adı<input type="text" id="pe-un" disabled></label>
+    <label>İstifadəçi adı<input type="text" id="pe-un" maxlength="21" autocomplete="off" autocapitalize="none" spellcheck="false" disabled></label>
+    <p class="muted pe-note" id="pe-una" hidden>Admin kimi öz istifadəçi adınızı dəyişə bilərsiniz: 3-20 simvol, yalnız kiçik latın hərfləri, rəqəm və _. Nəticələriniz qalır.</p>
     <label>Email<input type="text" id="pe-mail" disabled></label>
     <label>Ad<input type="text" id="pe-ad" maxlength="40" autocomplete="given-name" required></label>
     <label>Soyad<input type="text" id="pe-soyad" maxlength="40" autocomplete="family-name" required></label>
     <label>Sinif<select id="pe-sinif"></select></label>
     <p id="pe-msg" class="err"></p>
     <div class="pe-act"><button class="submit-btn" type="submit">Yadda saxla</button><button class="st-btn" id="pe-cancel" type="button">Bağla</button></div>
-    <p class="muted pe-note">İstifadəçi adı, email və rol (şagird, məzun, müəllim) dəyişdirilmir. Şagird yalnız sinfini dəyişə bilər.</p>
+    <p class="muted pe-note" id="pe-uns">İstifadəçi adı, email və rol (şagird, məzun, müəllim) dəyişdirilmir. Şagird yalnız sinfini dəyişə bilər.</p>
   </form>
 </dialog>
 
@@ -8700,8 +8701,26 @@ if(!FB.apiKey){
   $('acct-out').onclick=()=>signOut(auth);
 
   const pd=$('pdlg');
-  const openEdit=()=>{
+  /* İSTİFADƏÇİ ADINI DƏYİŞMƏK: yalnız admin, yalnız öz hesabında. Nəticələr uid ilə saxlanır, ona görə itmir; ad həm də reytinq qeydlərinə yazılır.
+     Köhnə ad usernames-də sizə bağlı qalır: başqası götürə bilmir, köhnə qeydlər işləyir, istəsəniz ona qayıda bilərsiniz. */
+  let nmBad=false;
+  async function nmSync(u,un){
+    const jobs=[],own=(c,id,f)=>jobs.push(async()=>{const r=doc(db,c,id),x=await getDoc(r);if(x.exists()&&x.data()[f]!==un)await updateDoc(r,{[f]:un})}),
+      many=(c,by,f)=>jobs.push(async()=>{const s=await getDocs(query(collection(db,c),where(by,'==',u.uid)));const r=await Promise.allSettled(s.docs.filter(d=>d.data()[f]!==un).map(d=>updateDoc(doc(db,c,d.id),{[f]:un})));if(r.some(x=>x.status==='rejected'))throw new Error(c)});
+    ['pb','pbx','bstat'].forEach(c=>own(c,u.uid,'un'));
+    ['sprint','pbr','cb','yqos'].forEach(c=>many(c,'uid','un'));
+    many('pbt','hu','hn');many('bduel','hu','hn');many('bduel','to','tn');
+    return (await Promise.allSettled(jobs.map(j=>j()))).filter(x=>x.status==='rejected').length;
+  }
+  const openEdit=async()=>{
     if(!me.u)return;
+    const u0=me.u;
+    let adm=false;
+    try{adm=!!(await admChk(u0.uid))}catch(e){}
+    if(me.u!==u0)return;
+    $('pe-un').disabled=!(adm&&me.d.username);
+    $('pe-una').hidden=$('pe-un').disabled;
+    $('pe-uns').hidden=!$('pe-un').disabled;
     const d=me.d;
     const cat=catOf(d.sinif||'1');
     const all=[...$('rg-sinif').options].map(o=>o.value);
@@ -8725,13 +8744,34 @@ if(!FB.apiKey){
     const u=me.u,f={ad:$('pe-ad').value.trim(),soyad:$('pe-soyad').value.trim(),sinif:$('pe-sinif').value};
     if(!u)return;
     if(!f.ad||!f.soyad)return say('pe-msg','Ad və soyad boş ola bilməz.');
+    const old=me.d.username||'',un=$('pe-un').disabled?old:$('pe-un').value.trim().replace(/^@/,'').toLowerCase(),chg=un!==old;
+    if(chg&&!/^[a-z0-9_]{3,20}$/.test(un))return say('pe-msg','İstifadəçi adı 3-20 simvol olmalı, yalnız kiçik latın hərfləri, rəqəm və _ ola bilər.');
     say('pe-msg','Saxlanılır…',true);
+    if(chg){
+      try{
+        const x=await getDoc(doc(db,'usernames',un));
+        if(x.exists()&&x.data().uid!==u.uid)return say('pe-msg','Bu istifadəçi adı tutulub.');
+        const b=writeBatch(db);
+        if(!x.exists())b.set(doc(db,'usernames',un),{uid:u.uid});
+        b.update(doc(db,'profiles',u.uid),{username:un});
+        b.update(doc(db,'users',u.uid),{username:un});
+        await b.commit();
+        me.d.username=un;
+      }catch(err){return say('pe-msg',err&&err.code==='permission-denied'?'İstifadəçi adı dəyişmədi: firestore.rules faylı Firebase-də yenilənməlidir.':'Saxlanmadı. İnterneti yoxlayıb yenidən cəhd edin.')}
+    }
     try{
       const b=writeBatch(db);
       b.update(doc(db,'profiles',u.uid),f);
       b.update(doc(db,'users',u.uid),f);
       await b.commit();
     }catch(err){return say('pe-msg',err&&err.code==='permission-denied'?'Dəyişikliyə icazə yoxdur. Sayt sahibi Firebase qaydalarını yeniləməlidir.':'Saxlanmadı. İnterneti yoxlayıb yenidən cəhd edin.')}
+    if(chg||nmBad){
+      nmBad=(await nmSync(u,un))>0;
+      if(nmBad){await showUser(u);return say('pe-msg','Yeni ad saxlanıldı, amma bəzi reytinq qeydlərində hələ köhnə ad görünür. «Yadda saxla» düyməsini bir də basın.')}
+      closeEdit();
+      location.reload(); /* saytın bütün bölmələri yeni adı götürsün */
+      return;
+    }
     closeEdit();
     await showUser(u);
   };
@@ -20658,7 +20698,7 @@ if(!FB.apiKey){
         const nd={};
         SG.forEach(x=>{const v=x===id?(o['s_'+x]>0&&o['s_'+x]<ms?o['s_'+x]:ms):o['s_'+x];if(v>0)nd['s_'+x]=v});
         const ks=Object.keys(nd);
-        nd.k=ks.length;nd.sc=nd.k*10000000-ks.reduce((a,x)=>a+nd[x],0);nd.ts=serverTimestamp();
+        nd.k=ks.length;nd.sc=nd.k*10000000-ks.reduce((a,x)=>a+nd[x],0);nd.ts=serverTimestamp();nd.l=id;
         if(!(o[f]>0)||ms<o[f])await setDoc(ref,nd);
         const col=collection(db,'byscore'),cnt=async q=>(await getCountFromServer(q)).data().count;
         const r=await Promise.all([cnt(query(col,where(f,'<',nd[f]))),cnt(query(col,where(f,'>',0))),cnt(query(col,where('sc','>',nd.sc))),cnt(query(col,where('sc','>',0)))]);
