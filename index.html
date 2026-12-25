@@ -3213,15 +3213,14 @@ label.st-btn{display:inline-block;cursor:pointer}
 <dialog id="pdlg" class="tdlg" aria-labelledby="pe-h">
   <form id="pe-form" class="pe">
     <h3 id="pe-h">Profili redaktə et</h3>
-    <label>İstifadəçi adı<input type="text" id="pe-un" maxlength="21" autocomplete="off" autocapitalize="none" spellcheck="false" disabled></label>
-    <p class="muted pe-note" id="pe-una" hidden>Admin kimi öz istifadəçi adınızı dəyişə bilərsiniz: 3-20 simvol, yalnız kiçik latın hərfləri, rəqəm və _. Nəticələriniz qalır.</p>
+    <label>İstifadəçi adı<input type="text" id="pe-un" disabled></label>
     <label>Email<input type="text" id="pe-mail" disabled></label>
     <label>Ad<input type="text" id="pe-ad" maxlength="40" autocomplete="given-name" required></label>
     <label>Soyad<input type="text" id="pe-soyad" maxlength="40" autocomplete="family-name" required></label>
     <label>Sinif<select id="pe-sinif"></select></label>
     <p id="pe-msg" class="err"></p>
     <div class="pe-act"><button class="submit-btn" type="submit">Yadda saxla</button><button class="st-btn" id="pe-cancel" type="button">Bağla</button></div>
-    <p class="muted pe-note" id="pe-uns">İstifadəçi adı, email və rol (şagird, məzun, müəllim) dəyişdirilmir. Şagird yalnız sinfini dəyişə bilər.</p>
+    <p class="muted pe-note">İstifadəçi adı, email və rol (şagird, məzun, müəllim) dəyişdirilmir. Şagird yalnız sinfini dəyişə bilər.</p>
   </form>
 </dialog>
 
@@ -8701,26 +8700,8 @@ if(!FB.apiKey){
   $('acct-out').onclick=()=>signOut(auth);
 
   const pd=$('pdlg');
-  /* İSTİFADƏÇİ ADINI DƏYİŞMƏK: yalnız admin, yalnız öz hesabında. Nəticələr uid ilə saxlanır, ona görə itmir; ad həm də reytinq qeydlərinə yazılır.
-     Köhnə ad usernames-də sizə bağlı qalır: başqası götürə bilmir, köhnə qeydlər işləyir, istəsəniz ona qayıda bilərsiniz. */
-  let nmBad=false;
-  async function nmSync(u,un){
-    const jobs=[],own=(c,id,f)=>jobs.push(async()=>{const r=doc(db,c,id),x=await getDoc(r);if(x.exists()&&x.data()[f]!==un)await updateDoc(r,{[f]:un})}),
-      many=(c,by,f)=>jobs.push(async()=>{const s=await getDocs(query(collection(db,c),where(by,'==',u.uid)));const r=await Promise.allSettled(s.docs.filter(d=>d.data()[f]!==un).map(d=>updateDoc(doc(db,c,d.id),{[f]:un})));if(r.some(x=>x.status==='rejected'))throw new Error(c)});
-    ['pb','pbx','bstat'].forEach(c=>own(c,u.uid,'un'));
-    ['sprint','pbr','cb','yqos'].forEach(c=>many(c,'uid','un'));
-    many('pbt','hu','hn');many('bduel','hu','hn');many('bduel','to','tn');
-    return (await Promise.allSettled(jobs.map(j=>j()))).filter(x=>x.status==='rejected').length;
-  }
-  const openEdit=async()=>{
+  const openEdit=()=>{
     if(!me.u)return;
-    const u0=me.u;
-    let adm=false;
-    try{adm=!!(await admChk(u0.uid))}catch(e){}
-    if(me.u!==u0)return;
-    $('pe-un').disabled=!(adm&&me.d.username);
-    $('pe-una').hidden=$('pe-un').disabled;
-    $('pe-uns').hidden=!$('pe-un').disabled;
     const d=me.d;
     const cat=catOf(d.sinif||'1');
     const all=[...$('rg-sinif').options].map(o=>o.value);
@@ -8744,34 +8725,13 @@ if(!FB.apiKey){
     const u=me.u,f={ad:$('pe-ad').value.trim(),soyad:$('pe-soyad').value.trim(),sinif:$('pe-sinif').value};
     if(!u)return;
     if(!f.ad||!f.soyad)return say('pe-msg','Ad və soyad boş ola bilməz.');
-    const old=me.d.username||'',un=$('pe-un').disabled?old:$('pe-un').value.trim().replace(/^@/,'').toLowerCase(),chg=un!==old;
-    if(chg&&!/^[a-z0-9_]{3,20}$/.test(un))return say('pe-msg','İstifadəçi adı 3-20 simvol olmalı, yalnız kiçik latın hərfləri, rəqəm və _ ola bilər.');
     say('pe-msg','Saxlanılır…',true);
-    if(chg){
-      try{
-        const x=await getDoc(doc(db,'usernames',un));
-        if(x.exists()&&x.data().uid!==u.uid)return say('pe-msg','Bu istifadəçi adı tutulub.');
-        const b=writeBatch(db);
-        if(!x.exists())b.set(doc(db,'usernames',un),{uid:u.uid});
-        b.update(doc(db,'profiles',u.uid),{username:un});
-        b.update(doc(db,'users',u.uid),{username:un});
-        await b.commit();
-        me.d.username=un;
-      }catch(err){return say('pe-msg',err&&err.code==='permission-denied'?'İstifadəçi adı dəyişmədi: firestore.rules faylı Firebase-də yenilənməlidir.':'Saxlanmadı. İnterneti yoxlayıb yenidən cəhd edin.')}
-    }
     try{
       const b=writeBatch(db);
       b.update(doc(db,'profiles',u.uid),f);
       b.update(doc(db,'users',u.uid),f);
       await b.commit();
     }catch(err){return say('pe-msg',err&&err.code==='permission-denied'?'Dəyişikliyə icazə yoxdur. Sayt sahibi Firebase qaydalarını yeniləməlidir.':'Saxlanmadı. İnterneti yoxlayıb yenidən cəhd edin.')}
-    if(chg||nmBad){
-      nmBad=(await nmSync(u,un))>0;
-      if(nmBad){await showUser(u);return say('pe-msg','Yeni ad saxlanıldı, amma bəzi reytinq qeydlərində hələ köhnə ad görünür. «Yadda saxla» düyməsini bir də basın.')}
-      closeEdit();
-      location.reload(); /* saytın bütün bölmələri yeni adı götürsün */
-      return;
-    }
     closeEdit();
     await showUser(u);
   };
@@ -11906,6 +11866,28 @@ if(!FB.apiKey){
   /* ===== QEYDİYYATDAN KEÇƏNLƏR (#users): admin siyahısı ===== */
   const US={adm:false,list:[],loaded:false,bans:{},gm:{},gn:{},rm:[]};
   const usDate=t=>t&&t.toMillis?ylDate(t):'';
+  /* İSTİFADƏÇİ ADINI DƏYİŞMƏK: admin yalnız bu bir hesabın adını dəyişə bilər (firestore.rules-da renUid eyni adı yoxlayır).
+     Nəticələr uid ilə saxlanır, ona görə itmir. Köhnə ad həmin hesaba bağlı qalır: başqası götürə bilmir, köhnə qeydlər işləyir. */
+  const US_REN='adsoyad',US_NEW='ibo33'; /* düymə bir basışla US_REN adını US_NEW edir; tutulubsa, başqa ad yazmaq üçün xana açılır */
+  async function usRename(u,un){
+    const x=await getDoc(doc(db,'usernames',un));
+    if(x.exists()&&x.data().uid!==u.id)return {err:'@'+un+' adı tutulub.'};
+    if(un!==u.username){
+      const b=writeBatch(db);
+      if(!x.exists())b.set(doc(db,'usernames',un),{uid:u.id});
+      b.update(doc(db,'profiles',u.id),{username:un});
+      b.update(doc(db,'users',u.id),{username:un});
+      await b.commit();
+      u.username=un;
+    }
+    /* reytinq, Battle, yarış və duel qeydlərində görünən ad */
+    const jobs=[],own=(c,f)=>jobs.push(async()=>{const r=doc(db,c,u.id),d=await getDoc(r);if(d.exists()&&d.data()[f]!==un)await updateDoc(r,{[f]:un})}),
+      many=(c,by,f)=>jobs.push(async()=>{const q=await getDocs(query(collection(db,c),where(by,'==',u.id)));const r=await Promise.allSettled(q.docs.filter(d=>d.data()[f]!==un).map(d=>updateDoc(doc(db,c,d.id),{[f]:un})));if(r.some(y=>y.status==='rejected'))throw new Error(c)});
+    ['pb','pbx','bstat','advsub'].forEach(c=>own(c,'un'));own('bans','n');
+    ['sprint','pbr','cb','yqos'].forEach(c=>many(c,'uid','un'));
+    many('pbt','hu','hn');many('bduel','hu','hn');many('bduel','to','tn');
+    return {bad:(await Promise.allSettled(jobs.map(j=>j()))).filter(y=>y.status==='rejected').length};
+  }
   async function usLoad(){
     $('us-msg').textContent='Yüklənir…';
     try{
@@ -11922,6 +11904,8 @@ if(!FB.apiKey){
         g2.docs.forEach(d=>{US.gn[d.id]=d.data().name||d.id});
         g1.docs.forEach(d=>{const x=d.data();(US.gm[x.uid]=US.gm[x.uid]||[]).push({id:d.id,g:x.g})});
       }catch(e2){}
+      US.ren='';
+      try{const r=await getDoc(doc(db,'usernames',US_REN));if(r.exists())US.ren=r.data().uid}catch(e2){}
       US.loaded=true;
     }catch(e){
       US.list=[];
@@ -11957,13 +11941,14 @@ if(!FB.apiKey){
     $('us-kpi').innerHTML=`<b>Cəmi: ${US.list.length}</b> · Son 7 gündə: <b>${wk}</b>${Object.keys(by).length?' · '+Object.keys(by).sort((a,b)=>a.localeCompare(b,'az',{numeric:true})).map(k=>esc(k)+': <b>'+by[k]+'</b>').join(' · '):''}`;
     if(US.loaded)$('us-msg').textContent=(l.length===US.list.length?'':'Süzgəcə uyğun: '+l.length+' nəfər');
     usRmDraw();
-    $('us-tbl').innerHTML=l.length?`<thead><tr><th>№</th><th>Ad Soyad</th><th>İstifadəçi</th><th>Email</th><th>Sinif</th><th>Qeydiyyat</th><th>Qrup</th><th>Qadağa</th><th>Əməliyyat</th></tr></thead><tbody>${l.map((u,i)=>`<tr${banAny(banNorm(US.bans[u.id]))?' class="us-ban"':''}><td>${i+1}</td><td>${esc(sqName(u))}</td><td>@${esc(u.username||'')}</td><td>${esc(u.email||'')}</td><td>${esc(u.sinif||'')}</td><td>${usDate(u.createdAt)}</td><td>${usGrpCell(u)}</td><td>${usBanCell(u)}</td><td><div class="us-ops"><button type="button" class="us-bb" data-op="rs" data-u="${ea(u.id)}" title="Profili silir, şəxs yenidən qeydiyyatdan keçə bilər">Sıfırla</button><button type="button" class="us-bb us-del" data-op="rm" data-u="${ea(u.id)}" title="Şəxsi sistemdən çıxarır">Sil</button></div></td></tr>`).join('')}</tbody>`:'<tbody><tr><td>Heç kim tapılmadı.</td></tr></tbody>';
+    $('us-tbl').innerHTML=l.length?`<thead><tr><th>№</th><th>Ad Soyad</th><th>İstifadəçi</th><th>Email</th><th>Sinif</th><th>Qeydiyyat</th><th>Qrup</th><th>Qadağa</th><th>Əməliyyat</th></tr></thead><tbody>${l.map((u,i)=>`<tr${banAny(banNorm(US.bans[u.id]))?' class="us-ban"':''}><td>${i+1}</td><td>${esc(sqName(u))}</td><td>@${esc(u.username||'')}</td><td>${esc(u.email||'')}</td><td>${esc(u.sinif||'')}</td><td>${usDate(u.createdAt)}</td><td>${usGrpCell(u)}</td><td>${usBanCell(u)}</td><td><div class="us-ops">${u.id===US.ren?`<button class="st-btn" type="button" data-ren="${ea(u.id)}">${u.username===US_REN?'Adını «'+US_NEW+'» et':'İstifadəçi adını dəyiş'}</button>`:''}<button type="button" class="us-bb" data-op="rs" data-u="${ea(u.id)}" title="Profili silir, şəxs yenidən qeydiyyatdan keçə bilər">Sıfırla</button><button type="button" class="us-bb us-del" data-op="rm" data-u="${ea(u.id)}" title="Şəxsi sistemdən çıxarır">Sil</button></div></td></tr>`).join('')}</tbody>`:'<tbody><tr><td>Heç kim tapılmadı.</td></tr></tbody>';
   }
   const usNk=u=>u.nk||nameKey(u.ad,u.soyad);
   const usOthers=u=>US.list.some(x=>x.id!==u.id&&usNk(x)===usNk(u));
   function usOps(u,mode){
     const id=u.id,ops=[['del',doc(db,'profiles',id)],['del',doc(db,'users',id)]];
     if(u.username)ops.push(['del',doc(db,'usernames',u.username)]);
+    if(id===US.ren&&u.username!==US_REN)ops.push(['del',doc(db,'usernames',US_REN)]);
     if(!usOthers(u))ops.push(['del',doc(db,'persons',usNk(u))]);
     if(mode==='rm'){
       (US.gm[id]||[]).forEach(x=>ops.push(['del',doc(db,'gmembers',x.id)]));
@@ -12010,6 +11995,32 @@ if(!FB.apiKey){
         $('us-msg').textContent=k==='ok'?'Təsdiqləndi: '+sqName(r)+' indi bu hesabla profilini yenidən yarada bilər.':'Birdəfəlik qadağa qoyuldu: '+sqName(r);
       }catch(err){$('us-msg').textContent=saWhy(err,'Alınmadı')}
     });
+  });
+  $('us-tbl').addEventListener('click',async e=>{
+    const b=e.target.closest('button[data-ren]');
+    if(!b)return;
+    const u=US.list.find(x=>x.id===b.dataset.ren),box=b.parentNode,m=$('us-msg');
+    if(!u)return;
+    let i=box.querySelector('input');
+    const open=()=>{
+      i=document.createElement('input');
+      i.type='text';i.maxLength=21;i.value=u.username||'';i.autocomplete='off';i.autocapitalize='none';i.spellcheck=false;
+      i.setAttribute('aria-label','Yeni istifadəçi adı');
+      i.addEventListener('keydown',k=>{if(k.key==='Enter'){k.preventDefault();b.click()}});
+      box.insertBefore(i,b);
+      b.textContent='Yeni adı saxla';
+      i.focus();i.select();
+    };
+    if(!i&&u.username!==US_REN)return open();
+    const un=i?i.value.trim().replace(/^@/,'').toLowerCase():US_NEW;
+    if(!/^[a-z0-9_]{3,20}$/.test(un)){m.textContent='İstifadəçi adı 3-20 simvol olmalı, yalnız kiçik latın hərfləri, rəqəm və _ ola bilər.';return}
+    b.disabled=true;m.textContent='Saxlanılır…';
+    try{
+      const r=await usRename(u,un);
+      if(r.err){m.textContent=r.err+' Başqa ad yazın.';b.disabled=false;if(!i){open();i.value=un}return}
+      usDraw();
+      m.textContent=r.bad?'Yeni ad saxlanıldı: @'+un+'. Bəzi reytinq qeydlərində hələ köhnə ad görünür, eyni adla bir də saxlayın.':'İstifadəçi adı dəyişdi: '+sqName(u)+' indi @'+un+'. Nəticələri yerindədir.';
+    }catch(err){m.textContent=saWhy(err,'Alınmadı');b.disabled=false}
   });
   $('us-tbl').addEventListener('click',e=>{
     const b=e.target.closest('button[data-op]');
