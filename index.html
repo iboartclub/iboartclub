@@ -2036,7 +2036,7 @@ label.st-btn{display:inline-block;cursor:pointer}
             <li><a href="#progyaris">Python və blok sxem yarışı</a></li>
             <li><a href="#battle">Python Battle</a></li>
             <li><a href="#macera">Python macəra</a></li>
-            <li><a href="#baki-yaris">iboArt Club Bakı yarışı</a></li>
+            <li><a href="#baki-yaris">iboartclub Grand Prix</a></li>
           </ul>
         </li>
         <!-- ===== MENYU BƏNDİ: Olimpiadalar ===== açılan siyahı: Ölkə daxili olimpiadalar (#olimp?t=loc), Beynəlxalq olimpiadalar (#olimp?t=int) · bölmə #olimp -->
@@ -2840,7 +2840,7 @@ label.st-btn{display:inline-block;cursor:pointer}
 
   <!-- ===== BAKI YARIŞI ===== menyu: İmtahan və yarış → Bakı yarışı · bölmə #baki-yaris · sürmə oyunu (canvas), nəticələr yalnız cihazın yaddaşında (localStorage: iboBY) · mərhələlər skriptdə STAGES siyahısındadır -->
   <section id="baki-yaris" class="page">
-    <h2>iboArt Club Bakı yarışı</h2>
+    <h2>iboartclub Grand Prix</h2>
     <p class="muted">Gecə Bakısında rəqiblərlə yarışın: işıqlı küçələr, mağazalar, tıxaclar və məşhur yerlər sizi gözləyir.</p>
     <div class="by-wrap" id="by-wrap">
       <div class="by-stage" id="by-stage">
@@ -3249,7 +3249,7 @@ label.st-btn{display:inline-block;cursor:pointer}
         <li><a href="#progyaris">Python və blok sxem yarışı</a></li>
         <li><a href="#battle">Python Battle</a></li>
         <li><a href="#macera">Python macəra</a></li>
-        <li><a href="#baki-yaris">iboArt Club Bakı yarışı</a></li>
+        <li><a href="#baki-yaris">iboartclub Grand Prix</a></li>
         <li><a href="#olimp">Olimpiadalar</a></li>
         <li><a href="#kabinet">Kabinet</a></li>
         <li><a href="#calc">Alətlər</a></li>
@@ -8078,7 +8078,7 @@ if(!FB.apiKey){
 
   /* ===== SAYT STATİSTİKASI (#stat): ziyarət qeydi + admin səhifəsi ===== */
   $('st-gate').hidden=false;
-  const NAMES={lqt:'LQT nəticələri',msi:'MSİ nəticələri',hazirliq:'İnformatika hazırlığı',elan:'Elanlar',news:'Xəbərlər',results:'Sınaq imtahan nəticələri',alumni:'Qəbul imtahan nəticələri',teachers:'Müəllimlər',sinaq:'Sınaq əldə et',movzular:'DİM Qəbul proqramı +',yaris:'Onlayn yarış',meseleler:'Python və blok sxem məsələləri',progyaris:'Python və blok sxem yarışı',battle:'Python Battle',macera:'Python macəra','baki-yaris':'iboArt Club Bakı yarışı',kabinet:'Kabinet',calc:'Alətlər','calc-bal':'Bal hesablama','calc-base':'Say sistemləri',python:'Python redaktoru',sxem:'Blok sxem',anim:'Python animasiyalar',materials:'Sosial mediada biz',matpay:'Material paylaşımı',movzular:'DİM Qəbul proqramı +',about:'Haqqımızda'};
+  const NAMES={lqt:'LQT nəticələri',msi:'MSİ nəticələri',hazirliq:'İnformatika hazırlığı',elan:'Elanlar',news:'Xəbərlər',results:'Sınaq imtahan nəticələri',alumni:'Qəbul imtahan nəticələri',teachers:'Müəllimlər',sinaq:'Sınaq əldə et',movzular:'DİM Qəbul proqramı +',yaris:'Onlayn yarış',meseleler:'Python və blok sxem məsələləri',progyaris:'Python və blok sxem yarışı',battle:'Python Battle',macera:'Python macəra','baki-yaris':'iboartclub Grand Prix',kabinet:'Kabinet',calc:'Alətlər','calc-bal':'Bal hesablama','calc-base':'Say sistemləri',python:'Python redaktoru',sxem:'Blok sxem',anim:'Python animasiyalar',materials:'Sosial mediada biz',matpay:'Material paylaşımı',movzular:'DİM Qəbul proqramı +',about:'Haqqımızda'};
   const rid=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,x=>(x%36).toString(36)).join('')};
   const here=()=>{const r=location.hash.slice(1).split('?')[0];return ROUTES.indexOf(r)<0?'hazirliq':r};
   /* QADAĞA: bans/{uid} sənədində a = ümumi, y = yarış, s = sınaq, m = qrup materialları (köhnə sənədlərdə a yoxdursa ümumi sayılır) */
@@ -20561,7 +20561,7 @@ if(!FB.apiKey){
       });
     }
     t.dataset.id=x.id;
-    t.innerHTML='<div><b>🏁 iboArt Club Bakı yarışı: duel dəvəti</b><br><span><b>'+esc(x.hn)+'</b> sizi «'+esc(BDS[x.sg]||x.sg)+'» mərhələsində duelə çağırır.</span></div><div class="bt-tb"><button class="submit-btn" type="button" data-a="go">Aç</button><button class="st-btn" type="button" data-a="x">Bağla</button></div>';
+    t.innerHTML='<div><b>🏁 iboartclub Grand Prix: duel dəvəti</b><br><span><b>'+esc(x.hn)+'</b> sizi «'+esc(BDS[x.sg]||x.sg)+'» mərhələsində duelə çağırır.</span></div><div class="bt-tb"><button class="submit-btn" type="button" data-a="go">Aç</button><button class="st-btn" type="button" data-a="x">Bağla</button></div>';
     t.hidden=false;
   }
   function bdWatch(){
@@ -21455,8 +21455,8 @@ function initArt(){
   
   ['bulvar','qiz','alov','heydar','tv','naftalan','seki'].forEach(function(id){A.land[id]=mkLandmark(id)});
   A.arch.cop=mkArch('POLİS POSTU','DİM İnformatika sualı',false);
-  A.arch.start=mkArch('START','iboArt Club Bakı yarışı',false);
-  A.arch.lap=mkArch('START / FİNİŞ','iboArt Club Bakı yarışı',true);
+  A.arch.start=mkArch('START','iboartclub Grand Prix',false);
+  A.arch.lap=mkArch('START / FİNİŞ','iboartclub Grand Prix',true);
   A.tree=[mkTree(0),mkTree(1)];A.mt=[mkMount(5,1700,230,'#4a56a8','#141c56'),mkMount(8,1700,200,'#27347e','#0e1644'),mkMount(13,1700,170,'#16304a','#081a26')];
   A.sky=[mkSkyline(5,1700,230,true),mkSkyline(8,1700,200,false),mkSkyline(13,1700,170,false)];
   A_ok=true;
@@ -22050,7 +22050,7 @@ function hideOv(){OV.hidden=true;OV.innerHTML='';OV.className='by-ov'}
 function setHud(on){HUD.hidden=!on}
 function medal(m){return m?'<span class="by-md m'+m+'" title="'+ord(m)+' yer"></span>':''}
 function menuHtml(){
-  var h='<div class="by-menu"><h3>iboArt Club Bakı yarışı</h3><p class="by-sub">Gecə Bakısında və bölgələrin yollarında rəqiblərlə yarışın. Mərhələni seçin; növbəti mərhələni açmaq üçün əvvəlkini ilk üçlükdə bitirin.</p><div class="by-sg">';
+  var h='<div class="by-menu"><h3>iboartclub Grand Prix</h3><p class="by-sub">Gecə Bakısında və bölgələrin yollarında rəqiblərlə yarışın. Mərhələni seçin; növbəti mərhələni açmaq üçün əvvəlkini ilk üçlükdə bitirin.</p><div class="by-sg">';
   STAGES.forEach(function(s,i){
     var op=i<SAVE.u,bt=SAVE.t[s.id];
     h+='<button type="button" class="by-st" data-by="st" data-i="'+i+'"'+(op?'':' disabled')+'><span class="by-n">'+(i+1)+'</span><b>'+s.name+'</b><small>'+s.sub+'</small><em>'+(op?(bt?'Ən yaxşı: '+fmt(bt,1)+' '+medal(SAVE.m[s.id]):'Hələ keçilməyib'):'Bağlıdır: əvvəlki mərhələni ilk üçlükdə bitirin')+'</em></button>';
