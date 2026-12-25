@@ -334,6 +334,22 @@ a.by-b{text-decoration:none;display:inline-block}
 .by-rk{margin:0;padding:6px 10px;border-radius:10px;background:rgba(0,229,255,.12);border:1px solid rgba(0,229,255,.4);color:#d6f6ff;font-size:13px;font-size:clamp(11px,1.9cqw,15px);font-weight:700;text-align:center;line-height:1.4}
 .by-rk a{color:#ffd400}
 .by-rk:empty{display:none}
+
+.by-bdl{margin:8px auto 4px;display:block}
+.by-dl h4{margin:10px 0 4px;color:#ffd400;font-size:15px}
+.by-dr{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+.by-dr input,.by-dr select{padding:8px 10px;border-radius:10px;border:1.5px solid rgba(0,229,255,.6);background:rgba(8,20,70,.9);color:#fff;font:600 14px system-ui,Arial,sans-serif;min-width:0;max-width:100%}
+.by-dr input{flex:1 1 150px}
+.by-dr select{flex:1 1 180px}
+.by-dm{min-height:1.2em;margin:4px 0;color:#ffe28a;font-size:13px;text-align:center}
+.by-dls{display:flex;flex-direction:column;gap:6px;max-height:34cqh;overflow:auto;margin-bottom:8px}
+.by-di{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:7px 10px;border-radius:10px;border:1px solid rgba(0,229,255,.35);background:rgba(8,20,70,.7);text-align:left;font-size:13px}
+.by-dt small{color:#b8d0f2}
+.by-dw{font-weight:800;color:#ffd400}
+.by-dw.wlose,.by-dw.wdraw0{color:#ff9a9a}
+.by-dbn{display:flex;gap:6px;flex:none}
+.by-dbn .by-b{padding:6px 12px;font-size:12px}
+@container (max-width:560px){.by-di{flex-direction:column;align-items:stretch}.by-dbn{justify-content:flex-end}.by-dl .by-sub{font-size:11px}}
 .sn-t{position:fixed;left:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:16;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--navy);font-size:14px;line-height:1;cursor:pointer;opacity:.6;display:none;align-items:center;justify-content:center;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 :root[data-theme="dark"] .sn-t{color:#cfe3ff}
 .xm .sn-t{display:flex}
@@ -2020,7 +2036,7 @@ label.st-btn{display:inline-block;cursor:pointer}
             <li><a href="#progyaris">Python və blok sxem yarışı</a></li>
             <li><a href="#battle">Python Battle</a></li>
             <li><a href="#macera">Python macəra</a></li>
-            <li><a href="#baki-yaris">Bakı yarışı</a></li>
+            <li><a href="#baki-yaris">iboArt Club Bakı yarışı</a></li>
           </ul>
         </li>
         <!-- ===== MENYU BƏNDİ: Olimpiadalar ===== açılan siyahı: Ölkə daxili olimpiadalar (#olimp?t=loc), Beynəlxalq olimpiadalar (#olimp?t=int) · bölmə #olimp -->
@@ -2824,7 +2840,7 @@ label.st-btn{display:inline-block;cursor:pointer}
 
   <!-- ===== BAKI YARIŞI ===== menyu: İmtahan və yarış → Bakı yarışı · bölmə #baki-yaris · sürmə oyunu (canvas), nəticələr yalnız cihazın yaddaşında (localStorage: iboBY) · mərhələlər skriptdə STAGES siyahısındadır -->
   <section id="baki-yaris" class="page">
-    <h2>Bakı yarışı</h2>
+    <h2>iboArt Club Bakı yarışı</h2>
     <p class="muted">Gecə Bakısında rəqiblərlə yarışın: işıqlı küçələr, mağazalar, tıxaclar və məşhur yerlər sizi gözləyir.</p>
     <div class="by-wrap" id="by-wrap">
       <div class="by-stage" id="by-stage">
@@ -3233,7 +3249,7 @@ label.st-btn{display:inline-block;cursor:pointer}
         <li><a href="#progyaris">Python və blok sxem yarışı</a></li>
         <li><a href="#battle">Python Battle</a></li>
         <li><a href="#macera">Python macəra</a></li>
-        <li><a href="#baki-yaris">Bakı yarışı</a></li>
+        <li><a href="#baki-yaris">iboArt Club Bakı yarışı</a></li>
         <li><a href="#olimp">Olimpiadalar</a></li>
         <li><a href="#kabinet">Kabinet</a></li>
         <li><a href="#calc">Alətlər</a></li>
@@ -8062,7 +8078,7 @@ if(!FB.apiKey){
 
   /* ===== SAYT STATİSTİKASI (#stat): ziyarət qeydi + admin səhifəsi ===== */
   $('st-gate').hidden=false;
-  const NAMES={lqt:'LQT nəticələri',msi:'MSİ nəticələri',hazirliq:'İnformatika hazırlığı',elan:'Elanlar',news:'Xəbərlər',results:'Sınaq imtahan nəticələri',alumni:'Qəbul imtahan nəticələri',teachers:'Müəllimlər',sinaq:'Sınaq əldə et',movzular:'DİM Qəbul proqramı +',yaris:'Onlayn yarış',meseleler:'Python və blok sxem məsələləri',progyaris:'Python və blok sxem yarışı',battle:'Python Battle',macera:'Python macəra','baki-yaris':'Bakı yarışı',kabinet:'Kabinet',calc:'Alətlər','calc-bal':'Bal hesablama','calc-base':'Say sistemləri',python:'Python redaktoru',sxem:'Blok sxem',anim:'Python animasiyalar',materials:'Sosial mediada biz',matpay:'Material paylaşımı',movzular:'DİM Qəbul proqramı +',about:'Haqqımızda'};
+  const NAMES={lqt:'LQT nəticələri',msi:'MSİ nəticələri',hazirliq:'İnformatika hazırlığı',elan:'Elanlar',news:'Xəbərlər',results:'Sınaq imtahan nəticələri',alumni:'Qəbul imtahan nəticələri',teachers:'Müəllimlər',sinaq:'Sınaq əldə et',movzular:'DİM Qəbul proqramı +',yaris:'Onlayn yarış',meseleler:'Python və blok sxem məsələləri',progyaris:'Python və blok sxem yarışı',battle:'Python Battle',macera:'Python macəra','baki-yaris':'iboArt Club Bakı yarışı',kabinet:'Kabinet',calc:'Alətlər','calc-bal':'Bal hesablama','calc-base':'Say sistemləri',python:'Python redaktoru',sxem:'Blok sxem',anim:'Python animasiyalar',materials:'Sosial mediada biz',matpay:'Material paylaşımı',movzular:'DİM Qəbul proqramı +',about:'Haqqımızda'};
   const rid=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,x=>(x%36).toString(36)).join('')};
   const here=()=>{const r=location.hash.slice(1).split('?')[0];return ROUTES.indexOf(r)<0?'hazirliq':r};
   /* QADAĞA: bans/{uid} sənədində a = ümumi, y = yarış, s = sınaq, m = qrup materialları (köhnə sənədlərdə a yoxdursa ümumi sayılır) */
@@ -15707,6 +15723,7 @@ if(!FB.apiKey){
     if(!u||MZ.adm){KY.act=null;try{sessionStorage.removeItem('iboYrAct')}catch(e){}}
     kyPill();
     btInvWatch();
+    try{bdWatch()}catch(e){}
     mzGo();
   });
   addEventListener('hashchange',mzGo);
@@ -20523,7 +20540,73 @@ if(!FB.apiKey){
   addEventListener('hashchange',()=>{if(here()==='hazirliq')hofLoad()});
   setTimeout(()=>{if(here()==='hazirliq')hofLoad()},0);
   const PUBC={t:0,a:null};
-  window.iboPub={
+  const BDS={bulvar:'Elmlərdən Bulvara',qiz:'Elmlərdən Qız qalasına',sumqayit:'Sumqayıtdan Bakıya',xirdalan:'Xırdalandan Bakıya',masazir:'Masazırdan Bakıya'};
+  const bdMe=()=>MZ.u&&MZ.un&&!MZ.adm&&!MZ.ban?{uid:MZ.u.uid,un:MZ.un}:null;
+  const bdM=v=>v&&v.toMillis?v.toMillis():(typeof v==='number'?v:0);
+  const bdN=d=>{const x=d.data();return {id:d.id,hu:x.hu,hn:x.hn,to:x.to,tn:x.tn,sg:x.sg,sd:x.sd,qi:x.qi,t:bdM(x.t),hr:x.hr,gr:x.gr,hs:bdM(x.hs),gs:bdM(x.gs)}};
+  const bdDis=()=>{try{const a=JSON.parse(lsGet('iboBdX')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}};
+  let bdW=null;
+  function bdToastHide(){const t=$('bd-toast');if(t)t.hidden=true}
+  function bdToastShow(x){
+    let t=$('bd-toast');
+    if(!t){
+      t=document.createElement('div');t.id='bd-toast';t.className='bt-toast';t.setAttribute('role','alert');t.hidden=true;
+      document.body.appendChild(t);
+      t.addEventListener('click',e=>{
+        const b=e.target.closest('[data-a]');if(!b)return;
+        const id=t.dataset.id,a=bdDis();
+        if(!a.includes(id)){a.push(id);try{lsSet('iboBdX',JSON.stringify(a.slice(-60)))}catch(e2){}}
+        t.hidden=true;
+        if(b.dataset.a==='go')location.hash='#baki-yaris?d='+id;
+      });
+    }
+    t.dataset.id=x.id;
+    t.innerHTML='<div><b>🏁 iboArt Club Bakı yarışı: duel dəvəti</b><br><span><b>'+esc(x.hn)+'</b> sizi «'+esc(BDS[x.sg]||x.sg)+'» mərhələsində duelə çağırır.</span></div><div class="bt-tb"><button class="submit-btn" type="button" data-a="go">Aç</button><button class="st-btn" type="button" data-a="x">Bağla</button></div>';
+    t.hidden=false;
+  }
+  function bdWatch(){
+    if(bdW){try{bdW()}catch(e){}bdW=null}
+    bdToastHide();
+    const me=bdMe();if(!me)return;
+    try{
+      bdW=onSnapshot(query(collection(db,'bduel'),where('to','==',me.uid),limit(10)),s=>{
+        const now=Date.now(),dis=bdDis(),q=location.hash.split('?')[1]||'';
+        const live=s.docs.map(bdN).filter(x=>x.gr===undefined&&!dis.includes(x.id)&&now-x.t<259200000&&!(here()==='baki-yaris'&&q.includes('d='+x.id)));
+        if(live.length)bdToastShow(live[0]);else bdToastHide();
+      },()=>{});
+    }catch(e){}
+  }
+  const BD={
+    me:bdMe,
+    list:async()=>{
+      const me=bdMe();if(!me)return [];
+      const c=collection(db,'bduel'),m={};
+      const r=await Promise.all([getDocs(query(c,where('hu','==',me.uid),limit(20))),getDocs(query(c,where('to','==',me.uid),limit(20)))]);
+      r.forEach(s=>s.docs.forEach(d=>{m[d.id]=bdN(d)}));
+      return Object.values(m).sort((a,b)=>b.t-a.t);
+    },
+    get:async id=>{const s=await getDoc(doc(db,'bduel',id));return s.exists()?bdN(s):null},
+    invite:async(un,sg,sd,qi)=>{
+      const me=bdMe();if(!me)return {err:'Duel üçün saytda daxil olun.'};
+      un=String(un||'').trim().toLowerCase().replace(/^@/,'');
+      if(!/^[a-z0-9_]{3,20}$/.test(un))return {err:'Ləqəb yalnız kiçik latın hərfləri, rəqəm və _ ola bilər.'};
+      if(un===String(me.un).toLowerCase())return {err:'Özünüzü dəvət edə bilməzsiniz.'};
+      if(!BDS[sg])return {err:'Mərhələ seçilməyib.'};
+      try{
+        const s=await getDoc(doc(db,'usernames',un));
+        if(!s.exists())return {err:'«'+un+'» ləqəbli şagird tapılmadı.'};
+        const to=s.data().uid,id=me.uid+'_'+to;
+        if((await getDoc(doc(db,'bduel',id))).exists())return {err:'Bu şagirdlə duel artıq var. «Duellərim» siyahısında baxın; yenisi üçün əvvəlkini silin.'};
+        await setDoc(doc(db,'bduel',id),{hu:me.uid,hn:me.un,to,tn:un,sg,sd,qi,t:serverTimestamp()});
+        return {ok:1,id};
+      }catch(e){return {err:e&&e.code==='permission-denied'?'Dəvət göndərilmədi (icazə yoxdur). firestore.rules faylı hələ yenilənməyib ola bilər.':'Dəvət göndərilmədi.'}}
+    },
+    start:async(id,role)=>{await updateDoc(doc(db,'bduel',id),role==='h'?{hr:-1,hs:serverTimestamp()}:{gr:-1,gs:serverTimestamp()});return 1},
+    finish:async(id,role,ms)=>{await updateDoc(doc(db,'bduel',id),role==='h'?{hr:ms}:{gr:ms});return 1},
+    del:async id=>{await writeBatchDel([doc(db,'bduel',id)]);return 1}
+  };
+
+  window.iboPub={duel:BD,
     hof:async()=>{try{await hofLoad()}catch(e){}return (HOF.a||[]).map(e=>({id:e.id,n:miNum(e.id),top:e.top}))},
     top:async()=>{
       if(PUBC.a&&Date.now()-PUBC.t<900000)return PUBC.a;
@@ -20967,10 +21050,16 @@ function mkCar(body,roof,opt){
   const gl=g.createLinearGradient(0,22,0,66);gl.addColorStop(0,'#1d2a52');gl.addColorStop(1,'#0a1030');
   g.fillStyle=gl;g.beginPath();g.moveTo(56,62);g.quadraticCurveTo(66,28,102,26);g.lineTo(w-102,26);g.quadraticCurveTo(w-66,28,w-56,62);g.closePath();g.fill();
   g.fillStyle='rgba(255,255,255,.14)';g.beginPath();g.moveTo(70,56);g.lineTo(92,30);g.lineTo(104,30);g.lineTo(84,56);g.fill();
+  if(opt.taxi||opt.nm){
+    let tx=opt.nm||'TAKSİ';if(tx.length>14)tx=tx.slice(0,13)+'…';
+    let fs=12;g.font='800 '+fs+'px system-ui,Arial';let tw=g.measureText(tx).width;
+    if(tw>92){fs=Math.max(8,Math.floor(12*92/tw));g.font='800 '+fs+'px system-ui,Arial';tw=g.measureText(tx).width}
+    const sw=Math.max(52,Math.min(112,tw+18));
+    g.fillStyle='#0b0f22';rr(g,w/2-sw/2,2,sw,16,4);g.fill();
+    g.fillStyle='#ffe066';g.textAlign='center';g.textBaseline='middle';g.fillText(tx,w/2,10.5);
+    glow(g,w/2,10,sw*0.65,'rgba(255,230,120,A)',0.5);
+  }
   if(opt.taxi){
-    g.fillStyle='#0b0f22';rr(g,w/2-34,2,68,16,4);g.fill();
-    g.fillStyle='#ffe066';g.font='800 12px system-ui,Arial';g.textAlign='center';g.textBaseline='middle';g.fillText('TAKSİ',w/2,10.5);
-    glow(g,w/2,10,44,'rgba(255,230,120,A)',0.5);
     for(let i=0;i<14;i++){g.fillStyle=i%2?'#111':'#fff';g.fillRect(18+i*((w-36)/14),100,(w-36)/14,10)}
   }
   g.fillStyle='rgba(0,0,0,.28)';g.fillRect(40,136,w-80,10);
@@ -21156,7 +21245,7 @@ function mkAsk(tx,col,gl){
   glow(g,75,64,70,gl,0.45);
   g.fillStyle='#0b1233';g.beginPath();g.arc(75,64,54,0,7);g.fill();
   g.strokeStyle=col;g.lineWidth=6;g.shadowColor=col;g.shadowBlur=18;g.beginPath();g.arc(75,64,50,0,7);g.stroke();g.shadowBlur=0;
-  g.fillStyle=col;g.font=(tx.length>1?'900 46px':'900 74px')+' system-ui,Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(tx,75,tx.length>1?66:68);
+  g.fillStyle=col;g.font=(tx.length>3?'900 34px':tx.length>1?'900 46px':'900 74px')+' system-ui,Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(tx,75,tx.length>1?66:68);
   return c;
 }
 
@@ -21183,8 +21272,8 @@ var PZ=CAMH*CAMD,PW=0.3,CARW=600,ARCH=24,ENDLEN=170,GRID=9;
 var STAGES=[
 {id:'bulvar',name:'Elmlərdən Bulvara',sub:'Xəzərin sahili boyunca',laps:1,segs:4200,seed:23,curve:0.95,hill:0.8,land:'bulvar',fin:'Dənizkənarı Bulvar',fact:'Bakı Bulvarı Xəzər dənizinin sahili boyunca uzanır.',cop:1,cf:0.5,bbx:[['Elmlər','metro stansiyası'],['iboArt Club','tıxacda da test həll et']]},
 {id:'qiz',name:'Elmlərdən Qız qalasına',sub:'İçərişəhərə doğru',laps:1,segs:4800,seed:37,curve:1.05,hill:1,land:'qiz',fin:'Qız qalası',fact:'Qız qalası İçərişəhərdədir; İçərişəhər UNESCO-nun Dünya İrsi siyahısına daxildir.',goal:1,cop:1,cf:0.55,bbx:[['İçərişəhər','UNESCO irsi'],['DİM','İnformatika sualları']]},
-{id:'sumqayit',name:'Sumqayıtdan Bakıya',sub:'Səhər tıxacı, çoxlu maşın',laps:1,segs:5400,seed:41,curve:1.12,hill:1.1,land:'alov',fin:'Alov qüllələri',fact:'Sumqayıt Abşeron yarımadasının şimalında, Xəzər sahilində yerləşən böyük sənaye şəhəridir.',jam:1,jamA:0.2,jamB:0.58,goal:1,cop:1,cf:0.8,bbx:[['Tıxac','Sumqayıt yolunda səbr et'],['iboArt Club','tıxacda test həll et']],msg:'Sumqayıt yolunda tıxac var!'},
-{id:'xirdalan',name:'Xırdalandan Bakıya',sub:'Qısa, amma sıx tıxac',laps:1,segs:6000,seed:53,curve:1.2,hill:1.2,land:'tv',fin:'Bakı TV qülləsi',fact:'Xırdalan Abşeron rayonunun mərkəzidir və paytaxta ən yaxın böyük yaşayış məntəqələrindən biridir.',jam:2,jamA:0.2,jamB:0.42,cop:1,cf:0.66,bbx:[['Xırdalan','Tıxac: sabaha qədər'],['DİM','tıxacda da hazırlaş']],msg:'Xırdalan çıxışında tıxac!'},
+{id:'sumqayit',name:'Sumqayıtdan Bakıya',sub:'Uzun yol, səhər tıxacı',laps:1,segs:9000,seed:41,curve:1.12,hill:1.1,land:'alov',fin:'Alov qüllələri',fact:'Sumqayıt Abşeron yarımadasının şimalında, Xəzər sahilində yerləşən böyük sənaye şəhəridir.',jam:1,jamA:0.2,jamB:0.58,goal:1,cop:1,cf:0.8,bbx:[['Tıxac','Sumqayıt yolunda səbr et'],['iboArt Club','tıxacda test həll et']],msg:'Sumqayıt yolunda tıxac var!'},
+{id:'xirdalan',name:'Xırdalandan Bakıya',sub:'Orta məsafə, sıx tıxac',laps:1,segs:7500,seed:53,curve:1.2,hill:1.2,land:'tv',fin:'Bakı TV qülləsi',fact:'Xırdalan Abşeron rayonunun mərkəzidir və paytaxta ən yaxın böyük yaşayış məntəqələrindən biridir.',jam:2,jamA:0.2,jamB:0.42,cop:1,cf:0.66,bbx:[['Xırdalan','Tıxac: sabaha qədər'],['DİM','tıxacda da hazırlaş']],msg:'Xırdalan çıxışında tıxac!'},
 {id:'masazir',name:'Masazırdan Bakıya',sub:'Yolda polis postu',laps:1,segs:6000,seed:67,curve:1.3,hill:1.3,land:'heydar',fin:'Heydər Əliyev Mərkəzi',fact:'Masazır Bakının Binəqədi rayonunda qəsəbədir və Masazır gölü ilə tanınır.',goal:1,cop:1,cf:0.5,bbx:[['Polis postu','Hazırlığa yazılmısınız?'],['iboArt Club','yazıl, sonra sür']],msg:'Qabaqda polis postu var!'}
 ];
 var RIV=[
@@ -21194,24 +21283,31 @@ var RIV=[
 ];
 var RN=['Kəmalə','Elçin','Murad','Aysel','Rauf','Nigar','Tural','Leyla','Orxan','Səbinə','Fərid','Günel','Samir','Nərmin','Vüsal','Zəhra','Kamran','Ülviyyə','Emin','Aynur'];
 var RPAL=[{c:'#ff7a1a',hi:'#ffa24a',lo:'#d9560a'},{c:'#e0243a',hi:'#ff5468',lo:'#a8122a'},{c:'#2d6bff',hi:'#6a98ff',lo:'#1a3fb0'},{c:'#ff4fa3',hi:'#ff86c1',lo:'#c4256f'},{c:'#16c7d9',hi:'#5ce6f2',lo:'#0c8996'},{c:'#9be31a',hi:'#c4f45a',lo:'#6aa00c'},{c:'#e8eef8',hi:'#ffffff',lo:'#b9c4d8'},{c:'#1fb58f',hi:'#4fdcb8',lo:'#117a60'}];
-function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+var CNM={};
+function cnKey(k,n){return k+'|'+n}
+function carRiv(pi,n){var key=cnKey('r'+pi,n);if(!CNM[key]){var p=RPAL[pi];CNM[key]=mkCar(p.c,p.c,{hi:p.hi,lo:p.lo,pl:String(101+pi*101),nm:n})}return CNM[key]}
+function carMe(n){var key=cnKey('p',n);if(!CNM[key]){CNM[key]=mkCar('#ffc400','#ffd84a',{taxi:true,hi:'#ffd84a',lo:'#e09a00',pl:'777',nm:n})}return CNM[key]}
+function myName(){if(S.duel&&S.duel.me)return S.duel.me;var P=window.iboPub&&window.iboPub.duel,m=null;try{m=P&&P.me&&P.me()}catch(e){}return m&&m.un?String(m.un):'Sən'}
+function thinkSec(q){var t=String(q[0]),n=(t.match(/\n/g)||[]).length;return clamp(3.5+t.length*0.03+n*2.2,5,38)}
+function shuf(a,rn){rn=rn||Math.random;for(var i=a.length-1;i>0;i--){var j=Math.floor(rn()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function rollRiv(){
-  var ni=[],pi=[],i,gz=[1,1,3],sl=[0.5,-0.5,0];
+  var rn=S.duel?rng(S.duel.sd):Math.random,ni=[],pi=[],i,gz=[1,1,3],sl=[0.5,-0.5,0];
   for(i=0;i<RN.length;i++)ni.push(i);
   for(i=0;i<RPAL.length;i++)pi.push(i);
-  shuf(ni);shuf(pi);shuf(gz);shuf(sl);
+  shuf(ni,rn);shuf(pi,rn);shuf(gz,rn);shuf(sl,rn);
   RIV.length=0;
-  for(i=0;i<3;i++){var p=RPAL[pi[i]];RIV.push({n:RN[ni[i]],c:p.c,hi:p.hi,lo:p.lo,cr:0.73+Math.random()*0.17,sl:sl[i],gz:gz[i],pl:String(101+pi[i]*101),pf:0.15+Math.random()*0.2,pi:pi[i]})}
+  for(i=0;i<3;i++){var p=RPAL[pi[i]];RIV.push({n:RN[ni[i]],c:p.c,hi:p.hi,lo:p.lo,cr:0.73+rn()*0.17,sl:sl[i],gz:gz[i],pl:String(101+pi[i]*101),pf:0.15+rn()*0.2,pi:pi[i]});var rv=RIV[i];rv.tow=rn()<rv.pf;rv.tm=0.8+rn()*0.5;rv.ix=i}
+  if(S.duel&&S.duel.gh){var g0=RIV[0],th=thinkSec(QB[S.cqk>=0?S.cqk:0])*g0.tm;g0.n=S.duel.gh.n;g0.tow=false;g0.ghost=1;g0.cr=clamp(S.raceLen/Math.max(20,S.duel.gh.t/1000-th-8)/MAXS,0.5,0.985)}
 }
 var CHAT_P=['Əla sürürsən!','Keçdin məni, davam!','Tutacağam səni!','Bu dəfə sən öndəsən!'];
 var CHAT_N=['Salam, mən öndəyəm!','Gəl tutmağa çalış!','Sağ ol, yol açıqdır!'];
 var SHOPN=['MARKET','ÇÖRƏK','KİTAB','ÇAP','GÜL','APTEK','KAFE','ÇAP MƏRKƏZİ'];
 var SHOPC=['#ff5a5a','#ffb21f','#36d1ff','#7cff6b','#ff7ad9','#a78bfa'];
-var BBS=[['iboartclub.az','DİM İnformatika hazırlığı'],['MSİ-3','imtahanına hazırsan?'],['Python','öyrən, yarış, qazan'],['Sınaqlar','ödənişli və ödənişsiz'],['iboArt Club','İnformatika'],['DİM','abituriyent hazırlığı'],['Hədəf','150 bal DİM İnformatika']];
+var BBS=[['iboartclub.az','DİM İnformatika hazırlığı'],['MSİ-3','imtahanına hazırsan?'],['Python','öyrən, yarış, qazan'],['Sınaqlar','ödənişli və ödənişsiz'],['iboArt Club','İnformatika'],['DİM','abituriyent hazırlığı'],['Hədəf','100% DİM İnformatika']];
 var QB=[["Aşağıdakı proqramlardan hansı faylları və disklərin sistem sahələrinin ilkin vəziyyətini yadda saxlayıb sonra cari vəziyyətlə müqayisə edir?",["Detektorlar","Vaksinlər","Monitorlar (filtrlər)","Revizorlar","Skanerlər"],3],["Yazılı materiallar kompüterin sərt diskində yerləşir. Bu, informasiyanın hansı prosesinə aiddir?",["Toplanması","Ötürülməsi","Saxlanması","Emalı","Məhv edilməsi"],2],["Biometrik müdafiə üsuluna aid olanı seçin.",["Barmaq izi ilə kilidin açılması","Parolun kağızda saxlanması","Faylın arxivləşdirilməsi","Diskin defraqmentasiyası","Ekran qoruyucusunun yandırılması"],0],["Ramin 3 hərfli söz seçdi: hər hərfi k = 2 ilə şifrələdi, sonra alınan simvolların ardıcıllığını tərsinə çevirdi. Nəticə \"amu\" oldu. Ramin hansı sözü seçmişdi? (Əlifba: abcdefghijklmnopqrstuvwxyz)",["sky","yks","woc","cow","rjx"],0],["Yalnız kiçik latın hərflərindən (26 hərf) ibarət 3 simvollu parolların sayı neçədir?",["78","676","2028","15600","17576"],4],["Hazırlanmış hesabatın elektron poçtla başqa şəhərə göndərilməsi informasiyanın hansı prosesinə aiddir?",["Toplanması","Saxlanması","Emalı","Axtarışı","Ötürülməsi"],4],["Futbol oyununun hesabı (məsələn, 3:1) informasiyanın hansı növünə aiddir (təqdim formasına görə)?",["Mətn informasiyası","Qrafik informasiya","Ədədi informasiya","Səs informasiyası","Video informasiya"],2],["Yol hərəkəti nişanı informasiyanın hansı növünə aiddir (təqdim formasına görə)?",["Qrafik informasiya","Mətn informasiyası","Ədədi informasiya","Səs informasiyası","Video informasiya"],0],["İnformasiyanı təsadüfi itkidən (məsələn, diskin sıradan çıxmasından) qorumaq üçün hansı üsul ən effektivdir?",["Faylların adını dəyişmək","Disklərin təmizlənməsi","Ehtiyat nüsxənin (backup) yaradılması","Ekranın parlaqlığını azaltmaq","Faylları masaüstünə köçürmək"],2],["Aşağıdakılardan hansı biometrik müdafiə üsuluna aid deyil?",["Barmaq izinə görə tanıma","Gözün qüzehli qişasına görə tanıma","Səsin tembrinə görə tanıma","Parolla daxil olma","Üzün təsvirinə görə tanıma"],3],["Alınan informasiyanın daha aydın, başa düşülən formada olması onun hansı xassəsidir?",["Etibarlılıq","Anlaşıqlılıq","Aktuallıq","Tamlıq","Obyektivlik"],1],["Yalnız rəqəmlərdən ibarət 4 simvollu PİN-kodun mümkün variantlarının sayı neçədir?",["40","1000","4000","9999","10000"],4],["Dilək sözü Unicode ilə kodlaşdırılıb (hər simvol 16 bit). Sözün informasiya həcmi neçə baytdır?",["5 bayt","10 bayt","20 bayt","40 bayt","80 bayt"],1],["Kod uzunluğu 4 elementdən ibarətdir. Elementlərin hər biri 3 müxtəlif qiymət ala bilərsə, mümkün kodların maksimal sayı neçədir?",["7","12","27","64","81"],4],["Ölçüsü 1024×512 piksel olan təsvir 16 rəngli palitrada hazırlanıb. Təsvirin həcmini (Kbaytla) tapın.",["128","256","512","1024","2048"],1],["Yalnız qara və ağ rəngdən ibarət 1024×512 ölçülü təsvirin həcmi neçə Kbaytdır?",["32 Kbayt","64 Kbayt","128 Kbayt","512 Kbayt","1024 Kbayt"],1],["Kitabda 50 səhifə var. Hər səhifədə 40 sətir, hər sətirdə 64 simvol yerləşir, 1 simvol 1 bayt tutur. Kitabın həcmi neçə Kbaytdır?",["128 Kbayt","125 Kbayt","125 Mbayt","100 Kbayt","1000 Kbayt"],1],["\"iboArt Club\" ifadəsi (boşluq da simvoldur) hər simvolu 8 bit olan kodla yazılıb. İfadənin həcmi neçə bitdir?",["11 bit","44 bit","80 bit","88 bit","176 bit"],3],["Çiçək adlı kitabın mətni 16 simvollu əlifba ilə yazılıb və 1024 simvoldan ibarətdir. Mətnin həcmi neçə baytdır?",["128 bayt","256 bayt","512 bayt","1024 bayt","4096 bayt"],2],["Mətn faylının hər səhifəsində 32 sətir, hər sətirdə 64 simvol var. 40 səhifədən ibarət bu fayl Unicode (hər simvol 2 bayt) kodlaşdırmasında yazılıbsa, onun həcmi neçə Kbaytdır?",["20","40","80","160","320"],3],["Mətnin həcmi 2 Kbaytdır. Hər simvol 16 bitlə kodlaşdırılıbsa, mətndə neçə simvol var?",["256","512","1024","2048","4096"],2],["Rəng çalarlarının sayı 65536-dan 256-ya endirilərsə, qrafik təsvirin həcmi necə dəyişər?",["2 dəfə artar","2 dəfə azalar","4 dəfə azalar","8 dəfə azalar","256 dəfə azalar"],1],["2¹³ bit neçə Kbaytdır?",["1 Kbayt","2 Kbayt","8 Kbayt","13 Kbayt","1024 Kbayt"],0],["Aşağıdakı proqramlardan hansı vektor qrafikası redaktorudur?",["Adobe Photoshop","TuxPaint","Adobe Illustrator","Paint.NET","Corel PHOTO-PAINT"],2],["2F₁₆ + 1A₁₆ əməlinin nəticəsini on altılıq say sistemində yazın.",["45₁₆","4A₁₆","39₁₆","59₁₆","49₁₆"],4],["110010₂ − 1011₂ əməlinin nəticəsini ikilik say sistemində yazın.",["100011₂","100101₂","100110₂","100111₂","101111₂"],3],["127₁₀ ədədinin ikilik yazılışında neçə vahid (1) rəqəmi var?",["5","6","7","8","127"],2],["Aşağıdakı yazılışlardan hansı yanlışdır?",["758₈","101₂","9F₁₆","2103₄","1A₁₁"],0],["Neçə müxtəlif 4 rəqəmli ikilik kod (baş sıfırlar da daxil olmaqla) mövcuddur?",["4","8","15","16","32"],3],["2F₁₆ ədədinin onluq say sistemindəki qiymətini müəyyən edin.",["37","45","47","57","215"],2],["345₈ ədədinin onluq say sistemindəki qiymətini müəyyən edin.",["45","197","229","233","543"],2],["2201₃ ədədinin onluq say sistemindəki qiymətini tapın.",["68","70","73","75","81"],2],["255₁₀ ədədi ikilik say sistemində neçə rəqəmlə yazılır?",["7","8","9","10","255"],1],["A3₁₆ ədədinin onluq say sistemindəki qiymətini müəyyən edin.",["103","153","163","173","193"],2],["3A₁₆ ədədinin ikilik say sistemindəki yazılışını müəyyən edin.",["011010","101010","110110","111001","111010"],4],["45₁₀ ədədinin ikilik say sistemindəki yazılışını müəyyən edin.",["101011","110101","100101","101101","101111"],3],["Anar, Tural, Elçin, Kamil və Nigar qaçış yarışında ilk beş yeri tutdular. Nigar Kamildən yüksək yer tutub. Elçin Anardan dərhal əvvəl finişə çatıb. Tural ikinci olub. Anar sonuncu deyil. Kamil neçənci yeri tutub?",["1","2","3","4","5"],4],["Şəhərlər arasındakı yolların uzunluğu (km): A–B 3, A–C 7, B–C 2, B–D 6, C–D 3, C–E 8, D–E 2. A şəhərindən E şəhərinə ən qısa yolun uzunluğunu tapın.",["8","9","10","11","12"],2],["Yolların uzunluğu (km): A–B 5, A–C 2, B–C 2, B–D 4, C–D 9, C–E 8, D–E 1. A-dan E-yə ən qısa yolun uzunluğu nə qədərdir?",["7","8","9","10","11"],2],["Qrafın 12 təpəsi və 30 tili var (ilgək yoxdur). Qonşuluq matrisində neçə vahid var?",["30","60","72","90","120"],1],["Ağac modelində 20 təpə varsa, tillərin sayı neçədir?",["10","18","19","20","21"],2],["Qrafın təpələri A, B, C, D, E, tilləri isə A–B, A–C, B–D, C–D və D–E-dir. Qrafın qonşuluq matrisində neçə sıfır var?",["10","12","13","15","20"],3],["Ağac modelində A kök təpəsidir. A-nın övladları B, C, D; B-nin övladları E, F; D-nin övladı G; F-in övladları H, I-dir. Ağacın yarpaqlarının (övladı olmayan təpələrin) sayı neçədir?",["4","5","6","7","9"],1],["Yönlü qrafda yollar yalnız ox istiqamətindədir: A→B, A→C, A→D, B→E, C→E, D→E, B→F, E→F, D→F. A təpəsindən F təpəsinə neçə müxtəlif yol var?",["4","5","6","7","8"],1],["Qrafın qonşuluq matrisində (A, B, C, D, E təpələri) sətirlər aşağıdakı kimidir: A: 0 1 1 0 0; B: 1 0 0 1 0; C: 1 0 0 1 1; D: 0 1 1 0 0; E: 0 0 1 0 0. Qrafın neçə tili var?",["4","5","6","7","8"],1],["Həmin ağacda B təpəsinin bütün nəsillərinin (övladları, nəvələri və s.) sayı neçədir?",["3","4","5","6","8"],1],["Yönlü qrafın tilləri: 1→2, 1→3, 2→4, 3→4, 4→5, 2→5, 3→5. 1 təpəsindən 5 təpəsinə neçə müxtəlif yol var?",["3","4","5","6","7"],1],["A, B, C, D şəhərləri arasındakı yolların uzunluğu: A–B 4 km, A–C 2 km, B–C 1 km, B–D 5 km, C–D 8 km. A şəhərindən D şəhərinə ən qısa yolun uzunluğu neçə km-dir?",["6","8","9","10","12"],1],["Böyük ölçülü çertyoj və xəritələrin çapı üçün hansı qurğudan istifadə olunur?",["Skaner","Modem","Mikrofon","Plotter","Klaviatura"],3],["Prosessorun takt tezliyinin ölçü vahidi hansıdır?",["Bayt","Piksel","Hers (Hz)","Vatt","Dyum"],2],["Elektrik enerjisi kəsildikdə məlumatları saxlayan yaddaş qurğusu hansıdır?",["Operativ yaddaş","Flaş-yaddaş","Keş-yaddaş","Registr","Videoyaddaş"],1],["Monitorun keyfiyyətinə təsir edən əsas amil hansıdır?",["Klaviaturanın ölçüsü","Siçanın düymələrinin sayı","Ekranın qətnaməsi (piksellərin sayı)","Diskin tutumu","Printerin sürəti"],2],["Kompüter söndürüldükdə məlumatları silinən yaddaş hansıdır?",["Sərt disk (HDD)","Operativ yaddaş (RAM)","SSD","Fləş kart","Kompakt disk (CD)"],1],["Kompüter aşağıdakı qurğulardan hansısız işləyə bilməz?",["Prosessorsuz","Printersiz","Skanersiz","Veb-kamerasız","Kolonkasız"],0],["Aşağıdakılardan hansı monitor növü deyil?",["Maye-kristal (LCD)","Matrisli (nöqtəli) monitor","Elektron-şüa borulu (CRT)","Plazma","OLED"],1],["Aşağıdakılardan hansı yalnız çıxış qurğusudur?",["Skaner","Mikrofon","Klaviatura","Plotter","Veb-kamera"],3],["Aşağıdakılardan hansı sistem lövhəsi (ana plata) üzərində yerləşir?",["Printer","Skaner","Klaviatura","Mikroprosessor","Monitor"],3],["Aşağıdakı düymələrdən hansı klaviaturanın funksional düymələrinə aiddir?",["Ctrl","Alt","F5","Shift","Delete"],2],["Klaviaturanın kursoru idarə edən düymələrinə aid olanı seçin.",["Esc","F3","Tab","Home","Ctrl"],3],["Hansı qurğu rəqəmsal siqnalları telefon xətti ilə ötürülə bilən analoq siqnallara və əksinə çevirir?",["Skaner","Modem","Plotter","Videoadapter","Mikrofon"],1],["Faylın tam adını düzgün ardıcıllıqla göstərin: 1) report  2) C:\\  3) .docx  4) Sənədlər\\  5) 2026\\",["2, 5, 4, 1, 3","2, 4, 5, 1, 3","1, 3, 2, 4, 5","4, 5, 2, 1, 3","2, 4, 1, 5, 3"],1],["Aşağıdakılardan hansı xidməti (utilit) proqramdır?",["MS Word","Python","Photoshop","PowerPoint","Disk Cleanup"],4],["Faylları sıxmaq (arxivləşdirmək) üçün hansı proqram növündən istifadə olunur?",["Arxivator (məs., WinRAR)","Antivirus","Kompilyator","Brauzer","Mətn redaktoru"],0],["Diskdə klasterin ölçüsü 6 Kbaytdır. Həcmləri 6, 10 və 15 Kbayt olan üç fayl diskdə cəmi neçə Kbayt yer tutur?",["30","31","36","39","42"],2],["Sənəd üzərində işləyərkən hələ diskə yazılmamış məlumat kompüter söndürüləndə hansı yaddaşda itir?",["Operativ yaddaşda","Sərt diskdə","Flaş-yaddaşda","DVD-də","SSD-də"],0],["D:\\Informatika\\Testlər qovluğunda yerləşən \"cavab.txt\" faylı \"Arxiv\" adlı alt qovluğa köçürülərsə (Arxiv qovluğu Testlər qovluğunun içindədir), faylın yeni tam adı nə olar?",["D:\\Informatika\\Arxiv\\cavab.txt","D:\\Arxiv\\Testlər\\cavab.txt","D:\\Informatika\\Testlər\\cavab.txt\\Arxiv","C:\\Informatika\\Testlər\\Arxiv\\cavab.txt","D:\\Informatika\\Testlər\\Arxiv\\cavab.txt"],4],["Aşağıdakı fayl adlarından neçəsi Windows-da düzgün yazılıb? foto_1.jpg, plan*2.txt, ders?.docx, hesab-2026.xlsx, kod|v2.py, cavab_3.txt",["1","2","3","4","5"],2],["Aşağıdakılardan hansı antivirus proqramıdır?",["WinRAR","Photoshop","Kaspersky","Excel","Linux"],2],["Diskdə klasterin ölçüsü 4 Kbaytdır. Həcmləri 2, 9 və 14 Kbayt olan üç fayl diskdə cəmi neçə Kbayt yer tutur?",["25","28","32","34","36"],2],["Proqram mətnini maşın koduna çevirən proqram necə adlanır?",["Kompilyator","Brauzer","Arxivator","Antivirus","Redaktor"],0],["Klasterin ölçüsü 4 Kbayt olarsa, həcmi 21 Kbayt olan fayl neçə klasterdə yerləşər?",["4","5","6","7","8"],2],["Tətbiqi proqram təminatına aid olanı seçin.",["Linux","Python","Disk Defragmenter","Drayver","Microsoft PowerPoint"],4],["Mətn redaktorunda \"Informatika\" sözü yazılıb və kursor sözün sonundadır. Aşağıdakı əməliyyatlar ardıcıl yerinə yetirilir: 3 dəfə Backspace, sonra 3 dəfə ←, sonra 1 dəfə Delete. Nəticədə hansı mətn alınar?",["Informat","Infoat","Inforat","Informti","Infort"],2],["Hazır sənədi başqa adla saxlamaq üçün File menyusunda hansı əmrdən istifadə olunur?",["Save","Open","Save As","Print","New"],2],["Mətnin altından xətt çəkmək üçün hansı düymədən istifadə olunur?",["B (Bold)","I (Italic)","Ctrl + A","Ctrl + S","U (Underline)"],4],["Hazır sənədi başqa adla və ya başqa qovluqda saxlamaq üçün File menyusunda hansı əmrdən istifadə olunur?",["Open","New","Print","Close","Save As"],4],["Mətn redaktorunda \"Kompüter\" sözü yazılıb və kursor sözün sonundadır. Aşağıdakı əməliyyatlar ardıcıl yerinə yetirilir: 1 dəfə Home, sonra 3 dəfə Delete. Nəticədə hansı mətn alınar?",["mpüter","Kompüter","üter","ompüter","püter"],4],["Mətni kursiv (maili) şriftlə yazmaq üçün hansı düymə kombinasiyasından istifadə olunur?",["Ctrl+B","Ctrl+U","Ctrl+E","Ctrl+R","Ctrl+I"],4],["Mətn redaktorunda \"123\" yazılıb, kursor sonundadır. Sonra <Ctrl+A>, <Ctrl+C>, <→>, <Ctrl+V> basılır (→ seçimi ləğv edib kursoru sona aparır). Nəticə hansıdır?",["123","1231","312","123123","123 123"],3],["Mətn redaktorunda \"Temperament\" sözü yazılıb və kursor sözün sonundadır. Aşağıdakı əməliyyatlar ardıcıl yerinə yetirilir: 3 dəfə Backspace, sonra 2 dəfə ←, sonra 1 dəfə Delete. Nəticədə hansı mətn alınar?",["Temperam","Tempem","Temperae","Temperm","Temper"],3],["Mətn redaktorunda yazılmış mətndə səhvlərin düzəldilməsi, simvolların əlavə edilməsi və silinməsi hansı əməliyyata aiddir?",["Redaktə","Formatlaşdırma","Çap","Arxivləşdirmə","Skanerləmə"],0],["Mətn redaktorunda \"Salam\" sözü yazılıb və kursor sözün sonundadır. Backspace düyməsi 2 dəfə basılır, sonra \"ar\" yazılır. Nəticədə hansı söz alınar?",["Salar","Salamar","Saar","Alar","Salarm"],0],["Mətni səhifənin ortasına düzləndirmək üçün hansı düzləndirmə növü seçilir?",["Sola görə","Mərkəzə görə","Sağa görə","Enə görə (tam)","Abzasa görə"],1],["Mətnin başlanğıcına (sənədin əvvəlinə) keçmək üçün hansı klaviş kombinasiyasından istifadə olunur?",["Ctrl+End","Ctrl+Home","Ctrl+PgDn","Alt+Home","Shift+Home"],1],["B5 xanasında =SUM(A1:A3) düsturu yazılıb. Bu düstur D5 xanasına kopyalanarsa, orada hansı düstur olacaq?",["=SUM(C1:C3)","=SUM(A1:A3)","=SUM(A3:A5)","=SUM($A$1:A3)","=SUM(C2:C4)"],0],["PI() funksiyası nəyi qaytarır?",["Cari tarixi","Təsadüfi ədədi","Sinus qiymətini","π ədədinin qiymətini","Orta qiyməti"],3],["Aşağıdakı funksiyalardan hansı cari tarixi qaytarır?",["COS()","TODAY()","RAND()","PI()","SUM()"],1],["A1 xanasında 3, B1 xanasında 9 yazılıb. =IF(A1>B1;A1;B1) düsturu hansı qiyməti qaytarır?",["0","3","6","9","12"],3],["D5 xanasında =B$2+$C5 düsturu yazılıb. Bu düstur F7 xanasına köçürülsə hansı düstur alınar?",["=B$2+$C5","=D$7+$C7","=D$2+$E7","=B$4+$C7","=D$2+$C7"],4],["C1 xanasında =A1*B1 düsturu yazılıb. Bu düstur C4 xanasına kopyalanarsa, orada hansı düstur olacaq?",["=A1*B1","=D1*E1","=$A$1*B1","=A5*B5","=A4*B4"],4],["D1 xanasında =$A1*B$2 düsturu yazılıb. Bu düstur F3 xanasına kopyalanarsa, orada hansı düstur olacaq?",["=$A3*B$2","=$A1*D$2","=$A1*B$2","=A3*D2","=$A3*D$2"],4],["B2 xanasında =A1+$C$1 düsturu yazılıb. Bu düstur C3 xanasına köçürülsə hansı düstur alınar?",["=A1+$C$1","=B2+$C$1","=B2+C2","=B2+$D$2","=A1+C1"],1],["A1 xanasında 6, B1 xanasında 4 yazılıb. C1 xanasında =IF(A1>B1;A1-B1;B1-A1) düsturu var. C1-in qiyməti nə olar?",["0","2","4","6","10"],1],["A1 = 4 olduqda =IF(A1>5;\"Keçdi\";\"Qaldı\") düsturu hansı nəticəni qaytarır?",["Keçdi","4","Qaldı","5","Yalan"],2],["C1 xanasında =SUM(A1:B1) düsturu yazılıb. Bu düstur C6 xanasına kopyalanarsa, orada hansı düstur olacaq?",["=SUM(A1:B1)","=SUM(F1:G1)","=SUM(A6:B6)","=SUM($A$1:B1)","=SUM(A7:B7)"],2],["A1, A2, A3 xanalarında uyğun olaraq 4, 6, 8 ədədləri yazılıb. =SUM(A1:A3)*2-MAX(A1:A3) düsturunun nəticəsi neçədir?",["10","18","26","28","36"],3],["Şagirdin \"Qəbul olunub?\" (hə/yox) məlumatını saxlamaq üçün hansı sahə tipi uyğundur?",["Tarix","Ədəd","Foto","Məntiqi (Yes/No)","Valyuta"],3],["Mətn sahəsində \"Ad\" sahəsinə görə əlifba qaydası ilə sıralama zamanı hansı ad birinci olacaq: Samir, Aygün, Nigar, Əli, Leyla?",["Əli","Leyla","Nigar","Aygün","Samir"],3],["Verilənlər bazasında şagirdin doğum tarixini saxlamaq üçün hansı sahə tipi seçilməlidir?",["Tarix/Vaxt","Məntiqi","Mətn","Ədəd","Obyekt"],0],["Şagirdin imtahanda iştirak edib-etməməsini (bəli/xeyr) saxlamaq üçün hansı sahə tipi seçilməlidir?",["Text","Number","Yes/No (məntiqi)","Date/Time","Currency"],2],["Verilənlər bazasında yazıların unikal identifikatoru kimi istifadə olunan sahəyə nə ad verilir?",["Xarici açar","Alternativ açar","Sort açarı","Mətn sahəsi","Əsas açar"],4],["Verilənlər bazasında verilənləri daha rahat daxil etmək və redaktə etmək üçün hansı obyekt istifadə olunur?",["Hesabat","Forma","Sorğu","Açar","Əlaqə"],1],["Aşağıdakılardan hansı verilənlər bazasını idarəetmə sistemidir (VBİS)?",["Microsoft Word","Microsoft Paint","Microsoft PowerPoint","Notepad","Microsoft Access"],4],["Alqoritmin sonlu sayda addımdan sonra nəticə verməsi hansı xassəyə aiddir?",["Kütləvilik","Nəticəlilik","Müəyyənlik","Diskretlik","Tamlıq"],1],["a = 10 və b = 4 olduqda addımlar ardıcıl yerinə yetirilir: 1) a = a + b; 2) b = a − b; 3) c = (a + b) / 4. c dəyişəninin qiyməti neçə olar?",["4","5","6","7","8"],2],["n = 2345 və s = 0 qiymətləri ilə başlayan alqoritmdə n > 0 şərti ödənildikcə s = s + n mod 10 və n = n div 10 əmrləri yerinə yetirilir. Sonda s neçə olar?",["11","12","13","14","15"],3],["a = 5, b = 3 olduqda: əgər a > b isə a = a − b, əks halda b = b − a; bu əmr 3 dəfə təkrar olunur. Sonda a + b neçə olar?",["1","2","3","4","5"],1],["Alqoritmin sonlu sayda addımdan sonra dayanmaması hansı xassənin pozulmasıdır?",["Anlaşıqlılıq","Kütləvilik","Sonluluq","Diskretlik","Dəqiqlik"],2],["a = 1, b = 1 qiymətləri ilə başlayan alqoritmdə aşağıdakı əmrlər 5 dəfə təkrarlanır: c = a + b; a = b; b = c. Sonda b neçə olar?",["8","10","13","21","34"],2],["Alqoritmin hər bir addımının dəqiq və birmənalı olması hansı xassəyə aiddir?",["Müəyyənlik","Diskretlik","Kütləvilik","Nəticəlilik","Tamlıq"],0],["x = 7 və y = 3 olduqda ardıcıl yerinə yetirilir: 1) x = x + y; 2) y = x − y; 3) x = x − y; 4) z = x · y. z neçə olar?",["17","18","19","20","21"],4],["i = 3 qiyməti ilə başlayan alqoritmdə i < 40 şərti ödənildikcə i = i · 2 əmri yerinə yetirilir. Dövrün gövdəsi neçə dəfə təkrarlanır?",["3","4","5","6","7"],1],["s = 0, k = 1 qiymətləri ilə başlayan alqoritmdə k ≤ 6 şərti ödənildikcə s = s + k·k və k = k + 1 əmrləri yerinə yetirilir. Sonda s-in qiyməti neçə olar?",["21","55","81","91","105"],3],["a = 84, b = 36 qiymətləri ilə başlayan alqoritmdə a ≠ b şərti ödənildikcə aşağıdakılar yerinə yetirilir: əgər a > b isə a = a − b, əks halda b = b − a. Sonda a-nın qiyməti neçə olar?",["6","12","24","36","48"],1],["x = 3 qiyməti ilə başlayan alqoritmdə x < 100 şərti ödənildikcə x = x · 3 əmri yerinə yetirilir. Sonda x neçə olar?",["216","234","240","242","243"],4],["Python dilində yazılmış proqramın nəticəsini müəyyən edin.",["3.4 2","3 2","3 5","0 2","3 3"],1],["Python-da aşağıdakı ifadələrdən hansı tam ədəd (int) tipli nəticə verir?",["7 / 2","7 // 2","7 * 1.0","\"7\" * 2","float(7)"],1],["Proqram ekrana nə çap edəcək?",["55","27","37","25","127"],2],["Aşağıdakılardan hansı Python-da düzgün dəyişən adıdır?",["2ad","ilk ad","ilk_ad","class","a-b"],2],["Klaviaturadan 4729 daxil edilərsə Python proqramı ekrana nə çap edər?",["22","4729","9","20","24"],0],["\"https://iboartclub.az/python/dim.html\" ünvanında fayl adı hansıdır?",["python","iboartclub.az","dim.html","https","python/dim"],2],["Həcmi 4 Mbayt olan fayl 2^19 bit/san sürətli kanalla ötürülür. Ötürülmə neçə saniyə çəkər?",["63","64","65","66","68"],1],["Axtarış sistemində \"Dəniz\" sorğusu üzrə 3600, \"Göl\" üzrə 2400, \"Dəniz OR Göl\" üzrə 5200 səhifə tapılıb. \"Dəniz AND Göl\" sorğusu üzrə neçə səhifə tapılar?",["400","600","800","1000","1200"],2],["Kanalın sürəti 1024 bit/san-dir. 16 Kbayt informasiya neçə saniyəyə ötürülər?",["16 saniyə","64 saniyə","128 saniyə","256 saniyə","1024 saniyə"],2],["Modem 2¹² bit/san sürətlə məlumat ötürür. Mətn 16 simvollu əlifba ilə yazılıb. 40 saniyədə neçə simvol ötürülər?",["5120","10240","40960","81920","163840"],2],["Veb-səhifələrin brauzerə ötürülməsi üçün hansı protokoldan istifadə olunur?",["FTP","SMTP","POP3","HTTP","DNS"],3],["Aşağıdakılardan hansı düzgün IPv4 ünvanı deyil?",["10.0.0.1","172.16.254.3","192.168.300.1","8.8.8.8","127.0.0.1"],2],["\"https://iboartclub.az/python/dim.html\" ünvanında domen adı hansıdır?",["https","python","dim.html","az","iboartclub.az"],4],["Kanalın sürəti 2048 bit/san-dir. 32 Kbayt informasiya neçə saniyəyə ötürülər?",["127","128","129","130","136"],1],["Şəbəkədə məlumatların kompüterlər arasında düzgün ötürülməsi qaydalarının məcmusu necə adlanır?",["Domen","Brauzer","Protokol","Server","Modem"],2],["Şəbəkə topologiyalarından hansında bütün kompüterlər bir mərkəzi qurğuya qoşulur?",["Ulduz","Şin","Halqa","Ağac","Xətti"],0],["IP-ünvanın üçüncü ədədi 10-dir. Bu ədədin 8 rəqəmli ikilik yazılışı hansıdır?",["00001011","00001000","00001110","00011010","00001010"],4],["Ən kiçik başlıq hansı HTML teqi ilə yaradılır?",["<h1>","<h3>","<head>","<small>","<h6>"],4],["Səhifənin brauzerdə göstərilən əsas məzmunu hansı teqin içində yazılır?",["<head>","<title>","<body>","<html>","<meta>"],2],["Ən böyük başlığı yaratmaq üçün hansı HTML teqindən istifadə olunur?",["<h6>","<h1>","<head>","<title>","<p>"],1],["HTML-kod: <ol><li>Alma</li><li>Armud</li><li>Gilas</li></ol> Siyahıda ikinci bəndin qarşısında hansı işarə görünəcək?",["2.","•","b)","II","Armud"],0],["HTML nədir?",["Proqramlaşdırma dili","Əməliyyat sistemi","Verilənlər bazası","Veb-səhifələrin yaradılması üçün işarələmə dili","Antivirus proqramı"],3],["Səhifədə üfüqi xətt çəkmək üçün hansı HTML teqindən istifadə olunur?",["<br>","<p>","<tr>","<u>","<hr>"],4],["Başqa səhifəyə keçid yaratmaq üçün hansı teq istifadə olunur?",["<img src=\"...\">","<link>","<li>","<a href=\"...\">","<p>"],3],["Abzas yaratmaq üçün hansı HTML teqindən istifadə olunur?",["<br>","<a>","<p>","<li>","<td>"],2],["HTML-kod: <ul><li>Qırmızı</li><li>Mavi</li><li>Yaşıl</li><li>Sarı</li></ul> Brauzerdə neçə bənd göstəriləcək və onların qarşısında nə olacaq?",["3 bənd, nömrələrlə","4 bənd, 1-dən 4-ə qədər nömrələrlə","4 bənd, nömrələrlə","4 bənd, hər birinin qarşısında dairəvi marker","3 bənd, dairəvi markerlə"],3],["<h1>Salam</h1><p>Dünya</p> kodunda hansı mətn daha böyük şriftlə göstəriləcək?",["Dünya","Salam","Hər ikisi eyni","Heç biri","Yalnız birinci hərf"],1],["HTML-kod: <ol><li>Alma</li><li>Armud</li></ol><ul><li>Gilas</li><li>Heyva</li><li>Nar</li></ul>. Brauzerdə nömrələnmiş siyahı neçə sətirdən ibarət olacaq?",["1","2","3","4","5"],1],["<img> teqinin hansı atributu şəklin faylının adını göstərir?",["alt","href","width","title","src"],4],["print(bool(\"0\")) nəyi çap edəcək?",["True","\"0\"","0","False"],0],["print(8/2/2) nəyi çap edəcək?",["2.0","1.0","8.0","2"],0],["Kodun nəticəsi nədir?\nc=0\nfor i in range(2):\n    for j in range(5):\n        c+=1\nprint(c)",["12","11","9","10"],3],["print(-5.2//2) nəyi çap edəcək?",["-2.6","-3","-3.0","-2.0"],2],["print(type(float(3))) nəyi çap edəcək?",["<class 'bool'>","<class 'str'>","<class 'float'>","<class 'int'>"],2],["Kodun nəticəsi nədir?\ns=0\nfor i in range(1,6):\n    s+=i\nprint(s)",["16","17","15","14"],2],["print(type(7==7.0)) nəyi çap edəcək?",["<class 'bool'>","<class 'int'>","<class 'float'>","<class 'str'>"],0],["Kodun nəticəsi nədir?\nk=0\nfor i in range(1,10):\n    if i%2==0:\n        k+=1\nprint(k)",["5","3","6","4"],3],["Kodun nəticəsi nədir?\nn=1234\ns=0\nwhile n>0:\n    s+=n%10\n    n//=10\nprint(s)",["11","9","12","10"],3],["print(type(divmod(7,2))) nəyi çap edəcək?",["<class 'str'>","<class 'int'>","<class 'tuple'>","<class 'float'>"],2],["print(type(max(2,5.5))) nəyi çap edəcək?",["<class 'int'>","<class 'float'>","<class 'bool'>","<class 'str'>"],1],["Kodun nəticəsi nədir?\na=[10, 3, 8, 1]\nprint(max(a)-min(a))",["9","10","8","11"],0],["print(type(round(3.6))) nəyi çap edəcək?",["<class 'float'>","<class 'int'>","<class 'bool'>","<class 'str'>"],1],["print(10//3*3) nəyi çap edəcək?",["10","10.0","9","9.0"],2],["print(5.2//2) nəyi çap edəcək?",["2.0","2.6","2","3.0"],0],["print(type(\"5\"+\"2\")) nəyi çap edəcək?",["<class 'bool'>","<class 'float'>","<class 'str'>","<class 'int'>"],2],["print(type(1e3)) nəyi çap edəcək?",["<class 'bool'>","<class 'str'>","<class 'int'>","<class 'float'>"],3],["Kodun nəticəsi nədir?\nx=3\nif x>10:\n    print('A')\nelif x>5:\n    print('B')\nelse:\n    print('C')",["B","C","A","Heç nə çap olunmaz"],1],["print(type(10/2)) nəyi çap edəcək?",["<class 'float'>","<class 'int'>","<class 'bool'>","<class 'str'>"],0],["print(bool(0)) nəyi çap edəcək?",["False","True","0","None"],0],["Kodun nəticəsi nədir?\nc=0\nfor i in range(5):\n    for j in range(5):\n        c+=1\nprint(c)",["25","24","27","26"],0],["Kodun nəticəsi nədir?\ns=0\nfor i in range(0,7):\n    s+=i\nprint(s)",["21","22","23","20"],0],["print(5//2) nəyi çap edəcək?",["2.5","3","2.0","2"],3],["print(10%3**2) nəyi çap edəcək?",["100","2","0","1"],3],["print(type(3>2)) nəyi çap edəcək?",["<class 'str'>","<class 'bool'>","<class 'int'>","<class 'float'>"],1],["print(-7//2) nəyi çap edəcək?",["-3.5","-4","-3","-4.0"],1],["print(type(10//3.0)) nəyi çap edəcək?",["<class 'float'>","<class 'str'>","<class 'int'>","<class 'bool'>"],0],["print(type(round(3.6,1))) nəyi çap edəcək?",["<class 'float'>","<class 'int'>","<class 'str'>","<class 'bool'>"],0],["Kodun nəticəsi nədir?\nk=0\nfor i in range(2,13):\n    if i%2==0:\n        k+=1\nprint(k)",["7","5","8","6"],3],["print(10-4/2) nəyi çap edəcək?",["3.0","8","3","8.0"],3],["print(len(\"salam\")) nəyi çap edəcək?",["6","4","\"salam\"","5"],3],["print(\"ab\"*3) nəyi çap edəcək?",["ababab ab","ababab","aaabbb","ab3"],1],["print(type(2**3)) nəyi çap edəcək?",["<class 'float'>","<class 'int'>","<class 'str'>","<class 'bool'>"],1],["print(type(\"5\"*2)) nəyi çap edəcək?",["<class 'int'>","<class 'bool'>","<class 'str'>","<class 'float'>"],2],["print(type(2**-1)) nəyi çap edəcək?",["<class 'float'>","<class 'int'>","<class 'str'>","<class 'bool'>"],0],["print(type(7.0%2)) nəyi çap edəcək?",["<class 'float'>","<class 'int'>","<class 'str'>","<class 'bool'>"],0],["print(type(5.2//2)) nəyi çap edəcək?",["<class 'bool'>","<class 'int'>","<class 'float'>","<class 'str'>"],2],["print(2**3) nəyi çap edəcək?",["6","9","8","5"],2],["Kodun nəticəsi nədir?\nk=0\nfor i in range(5,16):\n    if i%2==0:\n        k+=1\nprint(k)",["5","7","4","6"],0],["print(min(4,2.5)) nəyi çap edəcək?",["2","4.0","2.5","4"],2],["print(max(3,7.0)) nəyi çap edəcək?",["3","7.0","7","3.0"],1],["print(int(7.9)) nəyi çap edəcək?",["7","7.0","8","7.9"],0],["print(round(7.5)) nəyi çap edəcək?",["7.5","7","7.0","8"],3],["print(type(5//2)) nəyi çap edəcək?",["<class 'bool'>","<class 'int'>","<class 'str'>","<class 'float'>"],1],["print(divmod(7,2)) nəyi çap edəcək?",["(3, 1)","(2, 3)","(3, 2)","3.5"],0],["Kodun nəticəsi nədir?\nx=7\nif x>10:\n    print('A')\nelif x>5:\n    print('B')\nelse:\n    print('C')",["A","C","B","Heç nə çap olunmaz"],2],["print(3*2**2) nəyi çap edəcək?",["18","12","36","12.0"],1],["print(type(len(\"abc\"))) nəyi çap edəcək?",["<class 'int'>","<class 'str'>","<class 'float'>","<class 'bool'>"],0],["print(type(\"a\"*3)) nəyi çap edəcək?",["<class 'bool'>","<class 'int'>","<class 'str'>","<class 'float'>"],2],["Kodun nəticəsi nədir?\ns=0\nfor i in range(1,11):\n    s+=i\nprint(s)",["57","56","55","54"],2],["print(9//2.0) nəyi çap edəcək?",["4","4.0","5.0","4.5"],1],["print(type(True+1)) nəyi çap edəcək?",["<class 'bool'>","<class 'int'>","<class 'float'>","<class 'str'>"],1],["Kodun nəticəsi nədir?\na=[4, 9, 2, 7]\nprint(max(a)-min(a))",["8","6","7","9"],2],["Kodun nəticəsi nədir?\nn=9999\ns=0\nwhile n>0:\n    s+=n%10\n    n//=10\nprint(s)",["38","37","35","36"],3],["print(abs(-3.5)) nəyi çap edəcək?",["3","3.5","-3.5","4.5"],1],["print(-7%3) nəyi çap edəcək?",["1","-1","2.0","2"],3],["Kodun nəticəsi nədir?\nn=2024\ns=0\nwhile n>0:\n    s+=n%10\n    n//=10\nprint(s)",["7","10","9","8"],3],["Kodun nəticəsi nədir?\nk=0\nfor i in range(0,9):\n    if i%2==0:\n        k+=1\nprint(k)",["6","7","5","4"],2],["print(7%3) nəyi çap edəcək?",["0","2","2.33","1"],3],["Kodun nəticəsi nədir?\ns=0\nfor i in range(3,8):\n    s+=i\nprint(s)",["27","24","26","25"],3],["Kodun nəticəsi nədir?\nn=64\nc=0\nwhile n>0:\n    n//=2\n    c+=1\nprint(c)",["9","7","6","8"],1],["Kodun nəticəsi nədir?\ns='program'\nprint(s[1]+s[-1])",["rr","mm","mr","rm"],3],["Kodun nəticəsi nədir?\nx=10\nif x>10:\n    print('A')\nelif x>5:\n    print('B')\nelse:\n    print('C')",["Heç nə çap olunmaz","C","B","A"],2],["print(type(str(12))) nəyi çap edəcək?",["<class 'bool'>","<class 'str'>","<class 'float'>","<class 'int'>"],1],["print(3>2 and 2>5) nəyi çap edəcək?",["None","1","False","True"],2],["print(7//2) nəyi çap edəcək?",["3.5","4","3","3.0"],2],["Kodun nəticəsi nədir?\nx=12\nif x>10:\n    print('A')\nelif x>5:\n    print('B')\nelse:\n    print('C')",["Heç nə çap olunmaz","B","C","A"],3],["print(round(2.5)) nəyi çap edəcək?",["2.5","2","2.0","3"],1],["Kodun nəticəsi nədir?\nc=0\nfor i in range(4):\n    for j in range(3):\n        c+=1\nprint(c)",["12","13","11","14"],0],["print(\"5\"+\"3\") nəyi çap edəcək?",["8","5 3","\"8\"","53"],3],["print((3+2)*2) nəyi çap edəcək?",["12","7","10.0","10"],3],["Kodun nəticəsi nədir?\nn=507\ns=0\nwhile n>0:\n    s+=n%10\n    n//=10\nprint(s)",["11","12","13","14"],1],["print(type(int(3.9))) nəyi çap edəcək?",["<class 'bool'>","<class 'float'>","<class 'str'>","<class 'int'>"],3],["print(1+True) nəyi çap edəcək?",["2","1","True","1.0"],0],["print(7.5%2) nəyi çap edəcək?",["1","3.75","1.0","1.5"],3],["print(str(5)+\"3\") nəyi çap edəcək?",["\"53\"","8","5 3","53"],3],["print(type(-5.2/2.15)) nəyi çap edəcək?",["<class 'bool'>","<class 'float'>","<class 'int'>","<class 'str'>"],1],["print(2+3*4) nəyi çap edəcək?",["14","9","24","20"],0],["print(type(5*2.0)) nəyi çap edəcək?",["<class 'float'>","<class 'int'>","<class 'bool'>","<class 'str'>"],0],["print(not 3>2) nəyi çap edəcək?",["False","True","0","1"],0],["Kodun nəticəsi nədir?\ns='algoritm'\nprint(s[3]+s[-1])",["mm","mo","om","oo"],2],["Kodun nəticəsi nədir?\ns='python'\nprint(s[2]+s[-1])",["tt","nn","tn","nt"],2],["Kodun nəticəsi nədir?\nn=9\nc=0\nwhile n>0:\n    n//=2\n    c+=1\nprint(c)",["6","4","5","3"],1],["Kodun nəticəsi nədir?\nn=20\nc=0\nwhile n>0:\n    n//=2\n    c+=1\nprint(c)",["4","5","6","7"],1],["print(2**5) nəyi çap edəcək?",["7","25","32","10"],2],["Kodun nəticəsi nədir?\nn=100\nc=0\nwhile n>0:\n    n//=2\n    c+=1\nprint(c)",["6","9","8","7"],3],["print(int(\"5\")+3) nəyi çap edəcək?",["8","8.0","\"8\"","53"],0],["Kodun nəticəsi nədir?\na=[5, 5, 6, 2]\nprint(max(a)-min(a))",["6","5","3","4"],3],["Kodun nəticəsi nədir?\nc=0\nfor i in range(3):\n    for j in range(4):\n        c+=1\nprint(c)",["11","12","13","14"],1],["print(type(int(\"5\")+1)) nəyi çap edəcək?",["<class 'bool'>","<class 'float'>","<class 'int'>","<class 'str'>"],2],["Kodun nəticəsi nədir?\ns=0\nfor i in range(2,9):\n    s+=i\nprint(s)",["37","35","34","36"],1]];
-var LIFE=['Bu gün hansı yaxşılığı etmisən?','Su içməyi unutma! Susuz qalmaq diqqəti zəiflədir.','Valideynlərinə «sağ ol» dedin?','Sürücü kəmərini bağladın?','Kiməsə kömək etdin? Yaxşılıq geri qayıdır.','Sabah üçün hansı hədəfin var?','Dostuna xoş söz yazdın?'],FACT=['Alqoritm sözü böyük alim əl-Xarəzminin adından yaranıb.','İlk proqramçı Ada Lovelace hesab olunur.','Python dili «Monty Python» komediya şousunun adı ilə adlandırılıb.','1 bayt 8 bitdən ibarətdir.','Kompüter bütün məlumatı 0 və 1 ilə saxlayır.','İlk kompüter siçanını Duqlas Engelbart icad edib.','Proqram səhvinə «bag» (bug) deyilir. Bu söz 1947-ci ildə kompüter relesində tapılan güvə ilə məşhurlaşıb.','Python-da 5 // 2 nəticəsi 2, 5 / 2 isə 2.5-dir.','Python-da input() həmişə str tipli qiymət qaytarır.','ASCII cədvəlində «A» hərfinin kodu 65-dir.','Blok sxemdə qərar romb, əməliyyat düzbucaqlı ilə göstərilir.','Python-da siyahının və sətrin indeksi 0-dan başlayır.','Dünyanın ilk veb saytı 1991-ci ildə CERN-də yayımlanıb.','Bir kilobayt ənənəvi olaraq 1024 baytdır.','İkilik 1010 ədədi onluqda 10-a bərabərdir.'],LASTM={l:-1,f:-1,g:-1};
+var LIFE=['Bu gün hansı yaxşılığı etmisən?','Su içməyi unutma! Susuz qalmaq diqqəti zəiflədir.','Valideynlərinə «sağ ol» dedin?','Sürücü kəmərini bağladın?','Kiməsə kömək etdin? Yaxşılıq geri qayıdır.','Zəka müəllim sizə güvənir!','Sabah üçün hansı hədəfin var?','Dostuna xoş söz yazdın?'],FACT=['Alqoritm sözü böyük alim əl-Xarəzminin adından yaranıb.','İlk proqramçı Ada Lovelace hesab olunur.','Python dili «Monty Python» komediya şousunun adı ilə adlandırılıb.','1 bayt 8 bitdən ibarətdir.','Kompüter bütün məlumatı 0 və 1 ilə saxlayır.','İlk kompüter siçanını Duqlas Engelbart icad edib.','Proqram səhvinə «bag» (bug) deyilir. Bu söz 1947-ci ildə kompüter relesində tapılan güvə ilə məşhurlaşıb.','Python-da 5 // 2 nəticəsi 2, 5 / 2 isə 2.5-dir.','Python-da input() həmişə str tipli qiymət qaytarır.','ASCII cədvəlində «A» hərfinin kodu 65-dir.','Blok sxemdə qərar romb, əməliyyat düzbucaqlı ilə göstərilir.','Python-da siyahının və sətrin indeksi 0-dan başlayır.','Dünyanın ilk veb saytı 1991-ci ildə CERN-də yayımlanıb.','Bir kilobayt ənənəvi olaraq 1024 baytdır.','İkilik 1010 ədədi onluqda 10-a bərabərdir.'],LASTM={l:-1,f:-1,g:-1};
 function pickM(k,pool){var n,t=0;do{n=Math.floor(Math.random()*pool.length)}while(n===LASTM[k]&&pool.length>1&&++t<20);LASTM[k]=n;return pool[n]}
-var GOALS=['Hədəf: DİM İnformatikadan 150 bal!','150 bal üçün hər gün bir məsələ həll et!','DİM İnformatika hədəfin 150 bal olsun, yoldan çıxma!','Hədəf 150 bal: sınaqlar, məsələlər, təkrar!'];
+var GOALS=['Hədəf: DİM İnformatikadan 100%!','100% üçün hər gün bir məsələ həll et!','DİM İnformatika hədəfin 100% olsun, yoldan çıxma!','Hədəf 100%: sınaqlar, məsələlər, təkrar!'];
 var PUB={h:null,t:null,busy:0,tried:0,key:''};
 function pubLoad(){
   if(PUB.busy||PUB.h)return;
@@ -21227,10 +21323,12 @@ var CV=$('by-cv'),X=CV.getContext('2d'),STG=$('by-stage'),WRAP=$('by-wrap'),OV=$
 var W=960,H=540,A=null,A_ok=false;
 var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var COARSE=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
-var S={state:'menu',st:null,segs:[],N:0,TL:0,cars:[],rivals:[],pos:0,z:0,px:0,sp:0,t:0,fin:null,finT:0,shake:0,nit:1,nitOn:false,lastRank:4,chatT:0,laps:1,raceLen:0,finSeg:0,sk:[0,0,0],rank:4,ap:false,msgT:0,parts:[],dist:170,ph:0};
+var S={state:'menu',st:null,segs:[],N:0,TL:0,cars:[],rivals:[],pos:0,z:0,px:0,sp:0,t:0,fin:null,finT:0,shake:0,nit:1,nitOn:false,lastRank:4,chatT:0,laps:1,raceLen:0,finSeg:0,sk:[0,0,0],rank:4,ap:false,msgT:0,parts:[],dist:170,ph:0,rn:Math.random,duel:null};
 var K={l:0,r:0,g:0,b:0,n:0},T={l:0,r:0,g:0,b:0,n:0},AUTOGAS=COARSE,SND=false,PEND=false;
 var SAVE={u:1,t:{},m:{}};
-try{var sv=JSON.parse(localStorage.getItem('iboBY')||'null');if(sv&&typeof sv==='object'){SAVE.u=Math.max(1,Math.min(STAGES.length,sv.u|0));SAVE.t=sv.t||{};SAVE.m=sv.m||{}}}catch(e){}
+SAVE.L={};
+try{var sv=JSON.parse(localStorage.getItem('iboBY')||'null');if(sv&&typeof sv==='object'){SAVE.u=Math.max(1,Math.min(STAGES.length,sv.u|0));SAVE.t=sv.t||{};SAVE.m=sv.m||{};SAVE.L=sv.L||{}}}catch(e){}
+(function(){var OL={bulvar:4200,qiz:4800,sumqayit:5400,xirdalan:6000,masazir:6000};STAGES.forEach(function(s){var was=SAVE.L[s.id]===undefined?OL[s.id]:SAVE.L[s.id];if(was!==s.segs&&SAVE.t[s.id])delete SAVE.t[s.id];SAVE.L[s.id]=s.segs})})();
 function saveP(){try{localStorage.setItem('iboBY',JSON.stringify(SAVE))}catch(e){}}
 
 function clamp(v,a,b){return v<a?a:v>b?b:v}
@@ -21250,7 +21348,7 @@ var PALM=null;
 function initArt(){
   if(A)return;
   PALM=mkPalm();
-  A={bld:[],lamp:{L:[],R:[]},palm:PALM,shops:[],stand:[mkStand(3),mkStand(9)],bb:[],barrier:mkBarrier(),car:{},bbx:{},pub:[],mosque:mkMosque(),ask:mkAsk(),goal:mkAsk('150','#7cff6b'),inf:mkAsk('i','#46d9ff','rgba(70,217,255,A)'),truck:[mkTruck(0),mkTruck(1)],pol:[mkPolice(0),mkPolice(1)],cop:mkCop(),cone:mkCone(),land:{},arch:{},sky:[]};
+  A={bld:[],lamp:{L:[],R:[]},palm:PALM,shops:[],stand:[mkStand(3),mkStand(9)],bb:[],barrier:mkBarrier(),car:{},bbx:{},pub:[],mosque:mkMosque(),ask:mkAsk(),goal:mkAsk('100%','#7cff6b'),inf:mkAsk('i','#46d9ff','rgba(70,217,255,A)'),truck:[mkTruck(0),mkTruck(1)],pol:[mkPolice(0),mkPolice(1)],cop:mkCop(),cone:mkCone(),land:{},arch:{},sky:[]};
   var hues=[215,228,245,262,200,285,232,255],dims=[[260,380],[300,520],[240,620],[320,360],[280,470],[260,700],[300,430],[250,560]],i;
   for(i=0;i<16;i++){var d=dims[i%8];A.bld.push(mkBuilding(101+i*13,hues[(i*3)%8],d[0],d[1]))}
   var lc=['rgba(0,229,255,A)','rgba(255,70,200,A)','rgba(255,200,70,A)'];
@@ -21406,20 +21504,23 @@ function loadStage(idx){
   deco(st,S.segs,b.fin,R);
   S.cars=mkCars(st,S.segs,R);
   rollRiv();
-  S.rivals=RIV.map(function(r){return {n:r.n,im:A.rc[r.pi],w:CARW,off:r.sl,sp:0,z:0,d:0,pct:0,rv:r,ft:0,cn:0,jit:0,tw:0,cp:0}});
+  S.rivals=RIV.map(function(r){return {n:r.n,im:carRiv(r.pi,r.n),w:CARW,off:r.sl,sp:0,z:0,d:0,pct:0,rv:r,ft:0,cn:0,jit:0,tw:0,cp:0}});
   var arz=ARCH*SEG;
   S.rivals.forEach(function(c,i){var z0=arz-GRID*SEG+RIV[i].gz*SEG;c.z=z0;c.d=z0-arz;c.sp=0;c.ft=0;S.cars.push(c)});
   S.cars.forEach(attach);
-  S.z=arz-GRID*SEG-PZ;S.pos=S.z;S.px=0;S.sp=0;S.t=0;S.fin=null;S.finT=0;S.nit=1;S.nitOn=false;S.shake=0;S.parts=[];S.sk=[0,0,0];S.rank=4;S.lastRank=4;S.chatT=0;S.ph=0;
+  S.z=arz-GRID*SEG-PZ;S.pos=S.z;S.px=0;S.sp=0;S.t=0;S.fin=null;S.finT=0;S.nit=1;S.nitOn=false;S.shake=0;S.parts=[];S.sk=[0,0,0];S.rank=4;S.lastRank=4;S.chatT=0;S.ph=0;S.myn=myName();S.pcar=carMe(S.myn);
   mkMap();
 }
 function resetRace(){
+  S.rn=S.duel?rng(S.duel.sd*3+11):Math.random;
+  S.cqk=S.duel&&S.duel.qi>=0&&S.duel.qi<QB.length?S.duel.qi:qpick();S.launch=0;
+  S.myn=myName();S.pcar=carMe(S.myn);
   rollRiv();
   S.segs.forEach(function(s){s.cars.length=0});
   var arz=ARCH*SEG;
   S.cars=S.cars.filter(function(c){return !c.rv});
   S.cars.forEach(function(c){c.z=c.z0;c.off=c.o0});
-  S.rivals.forEach(function(c,i){var z0=arz-GRID*SEG+RIV[i].gz*SEG;c.rv=RIV[i];c.n=RIV[i].n;c.im=A.rc[RIV[i].pi];c.z=z0;c.d=z0-arz;c.sp=0;c.ft=0;c.off=RIV[i].sl;c.cn=0;c.tw=0;c.cp=0;c.jit=0;S.cars.push(c)});
+  S.rivals.forEach(function(c,i){var z0=arz-GRID*SEG+RIV[i].gz*SEG;c.rv=RIV[i];c.n=RIV[i].n;c.im=carRiv(RIV[i].pi,RIV[i].n);c.z=z0;c.d=z0-arz;c.sp=0;c.ft=0;c.off=RIV[i].sl;c.cn=0;c.tw=0;c.cp=0;c.jit=0;c.dnf=0;c.stopV=undefined;c.hw=0;S.cars.push(c)});
   S.cars.forEach(attach);
   S.z=arz-GRID*SEG-PZ;S.pos=S.z;S.px=0;S.sp=0;S.t=0;S.fin=null;S.finT=0;S.nit=1;S.nitOn=false;S.shake=0;S.parts=[];S.sk=[0,0,0];S.rank=4;S.lastRank=4;S.chatT=0;S.ph=0;S.copD=0;S.jamM=0;S.askI=0;S.towed=0;S.cw=0;
 }
@@ -21527,7 +21628,7 @@ function step(dt){
     S.nitOn=nit;
     if(nit)S.nit=Math.max(0,S.nit-dt*0.22);else if(st==='race')S.nit=Math.min(1,S.nit+dt*0.03);
     var cap=MAXS*(nit?1.22:1);
-    if(c.g&&st==='race')S.sp+=ACCEL*(nit?2.2:1)*dt;else if(c.b)S.sp+=BRAKEA*dt*(fn?0.8:1);else S.sp+=DECEL*dt;
+    if(c.g&&st==='race'){var am=nit?2.2:1;if(S.launch>0){am=Math.max(am,3.2);S.launch-=dt}S.sp+=ACCEL*am*dt}else if(c.b)S.sp+=BRAKEA*dt*(fn?0.8:1);else S.sp+=DECEL*dt;
     if((S.px<-1||S.px>1)&&S.sp>OFFLIM)S.sp+=OFFDEC*dt;
     if(S.sp>cap)S.sp=Math.max(cap,S.sp-MAXS*0.6*dt);
     var i,j;
@@ -21537,7 +21638,7 @@ function step(dt){
     if(!fn){
       for(j=0;j<ps.cars.length;j++){
         var cr=ps.cars[j];
-        if(S.sp>cr.sp&&ovl(S.px,PW,cr.off,cr.w/RW,0.8)){
+        if(cr.cp!==1&&S.sp>cr.sp&&ovl(S.px,PW,cr.off,cr.w/RW,0.8)){
           S.sp=cr.sp*(cr.rv?0.96:0.85);
           var np=incr(cr.z,-PZ,S.TL),dl=np-S.pos;if(dl>S.TL/2)dl-=S.TL;else if(dl<-S.TL/2)dl+=S.TL;S.z+=dl;S.pos=np;
           S.px+=(S.px>=cr.off?1:-1)*0.07;S.shake=cr.rv?0.18:0.35;hit(cr.rv?1:0);break;
@@ -21559,7 +21660,7 @@ function step(dt){
   if(st==='race'&&S.copAt&&!S.copD&&S.z+PZ>=S.copAt){S.copD=1;S.state='cop';showMsg('POLİS!',1.6);beep(520,0.3,0.07)}
   if(st==='cop'&&S.sp<MAXS*0.02){S.sp=0;S.state='talk';copTalk()}
   if(st==='tow'){S.cw-=dt;if(S.cw<=0)towEnd()}
-  if(st==='cwait'){S.cw-=dt;var twn=$('by-twn');if(twn){var tv=String(Math.max(0,Math.ceil(S.cw)));if(twn.textContent!==tv)twn.textContent=tv}if(S.cw<=0){S.state='race';hideOv();showMsg('KEÇİN!',1)}}
+  if(st==='cwait'){S.cw-=dt;var twn=$('by-twn');if(twn){var tv=String(Math.max(0,Math.ceil(S.cw)));if(twn.textContent!==tv)twn.textContent=tv}if(S.cw<=0){S.state='race';S.launch=2.2;hideOv();showMsg('KEÇİN!',1)}}
   if(st==='race'&&S.askAt&&S.askI<S.askAt.length&&S.z+PZ>=S.askAt[S.askI]){var gk=S.askK[S.askI];S.askI++;chat(gk==='g'?pickM('g',GOALS):gk==='f'?'Bilirsinizmi? '+pickM('f',FACT):pickM('l',LIFE),6000)}
   if(st==='race'&&S.jamBt&&S.jamM===1&&S.z+PZ>=S.jamBt){S.jamM=2;showMsg('AÇIQ YOL!',1.2);chat('Tıxacdan çıxdınız, qaz verin!')}
   if(st==='race'&&S.jamAt&&!S.jamM&&S.z+PZ>=S.jamAt){S.jamM=1;showMsg('TIXAC!',1.4);chat(S.st.msg||'Tıxac!')}
@@ -21596,22 +21697,32 @@ function updCars(dt,ps){
     if(c.tw>0){c.tw-=dt;if(c.tw<=0){c.tw=0;c.sp=0;findSeg(c.z).cars.push(c)}continue}
     var os=findSeg(c.z);
     if(c.rv){
-      if(go&&S.copSeg&&!c.cp&&c.d>=(S.copSeg-ARCH)*SEG){
-        c.cp=1;
-        if(Math.random()<c.rv.pf){c.tw=5+Math.random()*3;c.sp=0;var k0=os.cars.indexOf(c);if(k0>=0)os.cars.splice(k0,1);chat(c.rv.n+' evakuatora düşdü!');continue}
-        chat(c.rv.n+': Mən hazırlığa yazılmışam, keçirəm!');
+      if(go&&S.copSeg&&!c.cp){
+        var sd=(S.copSeg-ARCH)*SEG-(4+3*c.rv.ix)*SEG,rem=sd-c.d;
+        if(rem<=SEG*0.3){c.cp=1;c.sp=0;c.hw=0;c.ht=thinkSec(QB[S.cqk])*c.rv.tm;chat(c.rv.n+' polisə cavab verir…')}
+        else{c.stopV=Math.sqrt(2*MAXS*0.9*rem)*0.9;if(rem<30*SEG){var sh=(c.rv.ix%2?-1:1)*0.82;c.off+=clamp(sh-c.off,-0.9*dt,0.9*dt)}}
       }
+      if(c.cp===1){
+        c.sp=0;c.hw+=dt;
+        if(c.hw>=c.ht){
+          if(c.rv.tow){c.dnf=1;c.cp=3;c.tw=1e9;var k0=os.cars.indexOf(c);if(k0>=0)os.cars.splice(k0,1);chat(c.rv.n+' yanlış cavab verdi, evakuatora düşdü!');continue}
+          c.cp=2;chat(c.rv.n+': Düz cavab verdim, gedirəm!');
+        }
+        continue;
+      }
+      if(c.cp===2&&c.off!==c.rv.sl)c.off+=clamp(c.rv.sl-c.off,-0.45*dt,0.45*dt);
       if(go){
         var gap=c.d-pd,tg=c.rv.cr,cs=Math.abs(os.curve);
-        if(gap>9000)tg-=0.07;else if(gap<-5000)tg+=0.06;else if(gap<-1500)tg+=0.025;
+        if(!c.rv.ghost){if(gap>9000)tg-=0.07;else if(gap<-5000)tg+=0.06;else if(gap<-1500)tg+=0.025}
         tg-=cs*0.012;
-        c.cn-=dt;if(c.cn<=0){c.cn=2+Math.random()*3;c.jit=(Math.random()-0.5)*0.04}
+        c.cn-=dt;if(c.cn<=0){c.cn=2+S.rn()*3;c.jit=(S.rn()-0.5)*0.04}
         tg+=c.jit||0;
         tg=clamp(tg,0.5,0.985);
         if(S.st.jam){var bl=blockSp(c,os);if(bl>=0)tg=Math.min(tg,bl)}
         if(c.d>=S.raceLen)tg=0.2;
         var ts=tg*MAXS,da=ACCEL*0.95*dt;
-        c.sp+=clamp(ts-c.sp,-da*2,da);
+        if(!c.cp&&c.stopV!==undefined&&S.copSeg)ts=Math.min(ts,c.stopV);
+        c.sp+=clamp(ts-c.sp,-(!c.cp&&c.stopV!==undefined&&S.copSeg?MAXS*0.9*dt:da*2),da);
       }else c.sp=0;
     }
     {
@@ -21623,9 +21734,9 @@ function updCars(dt,ps){
   }
 }
 function racers(){
-  var pd=S.z+PZ-ARCH*SEG,l=[{n:'Sən',me:1,d:pd,ft:S.fin||0,c:'#ffc400'}];
-  S.rivals.forEach(function(r){l.push({n:r.n,me:0,d:r.d,ft:r.ft,c:r.rv.c})});
-  l.sort(function(a,b){if(a.ft&&b.ft)return a.ft-b.ft;if(a.ft)return -1;if(b.ft)return 1;return b.d-a.d});
+  var pd=S.z+PZ-ARCH*SEG,l=[{n:S.myn||'Sən',me:1,d:pd,ft:S.fin||0,c:'#ffc400',dnf:S.towed?2:0}];
+  S.rivals.forEach(function(r){var es=S.t+Math.max(0,S.raceLen-r.d)/(r.rv.cr*MAXS*0.93)+(S.copSeg&&r.cp<2?(r.cp===1?Math.max(0,r.ht-r.hw):thinkSec(QB[S.cqk>=0?S.cqk:0])*r.rv.tm):0);l.push({n:r.n,me:0,d:r.d,ft:r.ft,c:r.rv.c,dnf:r.dnf?1:0,est:es})});
+  l.sort(function(a,b){if(a.dnf!==b.dnf)return a.dnf-b.dnf;if(a.ft&&b.ft)return a.ft-b.ft;if(a.ft)return -1;if(b.ft)return 1;if(a.est!==undefined&&b.est!==undefined&&(S.state==='done'||S.state==='over'||S.state==='tow'))return a.est-b.est;return b.d-a.d});
   return l;
 }
 
@@ -21754,11 +21865,11 @@ function drawTow(g,by,dw,dh){
   else{ly=lift;u=ez((p-0.42)/0.58);gy=by+(H*0.5-by)*u;sx=1-0.9*u;al=1-0.5*u}
   g.save();g.globalAlpha=al;g.translate(W/2,gy);g.scale(sx,sx);
   g.drawImage(A.truck[Math.floor(S.ph*6)%2],-tw/2,-th+oy,tw,th);
-  g.drawImage(A.car.player,-dw/2,-dh-ly,dw,dh);
+  g.drawImage(S.pcar||A.car.player,-dw/2,-dh-ly,dw,dh);
   g.restore();
 }
 function drawPlayer(g,ps,pp,spct){
-  var im=A.car.player,sc=CAMD/PZ,dw=CARW*1.08*sc*W/2,dh=dw*im.height/im.width,by=H/2-sc*lerp(ps.p1.camera.y,ps.p2.camera.y,pp)*H/2;
+  var im=S.pcar||A.car.player,sc=CAMD/PZ,dw=CARW*1.08*sc*W/2,dh=dw*im.height/im.width,by=H/2-sc*lerp(ps.p1.camera.y,ps.p2.camera.y,pp)*H/2;
   if(!RM&&spct>0)by+=Math.random()*1.5*spct*H/480*(Math.random()<0.5?-1:1);
   by-=H*0.02;
   if(S.towed){if(S.state==='tow')drawTow(g,by,dw,dh);return}
@@ -21790,7 +21901,7 @@ function hud(){
   if(HK.n!==nv){HK.n=nv;HE['by-nit'].style.width=nv+'%'}
   var rk=racers(),key=rk.map(function(r){return r.n}).join('|'),me=0;
   rk.forEach(function(r,i){if(r.me)me=i+1});
-  if(HK.p!==key){HK.p=key;HE['by-pos'].innerHTML=rk.map(function(r,i){return '<li'+(r.me?' class="me"':'')+'><b>'+(i+1)+'</b><i style="background:'+r.c+'"></i>'+r.n+'</li>'}).join('')}
+  if(HK.p!==key){HK.p=key;HE['by-pos'].innerHTML=rk.map(function(r,i){return '<li'+(r.me?' class="me"':'')+'><b>'+(i+1)+'</b><i style="background:'+r.c+'"></i>'+ehtml(r.n)+'</li>'}).join('')}
   var pd=S.z+PZ-ARCH*SEG,lt;
   if(S.laps>1)lt='Dövrə '+clamp(Math.floor(pd/S.TL)+1,1,S.laps)+'/'+S.laps;else lt='Yol: '+clamp(Math.round(pd/S.raceLen*100),0,100)+'%';
   setT(HE['by-lap'],'l',lt);
@@ -21813,15 +21924,16 @@ function hideOv(){OV.hidden=true;OV.innerHTML='';OV.className='by-ov'}
 function setHud(on){HUD.hidden=!on}
 function medal(m){return m?'<span class="by-md m'+m+'" title="'+ord(m)+' yer"></span>':''}
 function menuHtml(){
-  var h='<div class="by-menu"><h3>Bakı yarışı</h3><p class="by-sub">Gecə Bakısında rəqiblərlə yarışın. Mərhələni seçin; növbəti mərhələni açmaq üçün əvvəlkini ilk üçlükdə bitirin.</p><div class="by-sg">';
+  var h='<div class="by-menu"><h3>iboArt Club Bakı yarışı</h3><p class="by-sub">Gecə Bakısında rəqiblərlə yarışın. Mərhələni seçin; növbəti mərhələni açmaq üçün əvvəlkini ilk üçlükdə bitirin.</p><div class="by-sg">';
   STAGES.forEach(function(s,i){
     var op=i<SAVE.u,bt=SAVE.t[s.id];
     h+='<button type="button" class="by-st" data-by="st" data-i="'+i+'"'+(op?'':' disabled')+'><span class="by-n">'+(i+1)+'</span><b>'+s.name+'</b><small>'+s.sub+'</small><em>'+(op?(bt?'Ən yaxşı: '+fmt(bt,1)+' '+medal(SAVE.m[s.id]):'Hələ keçilməyib'):'Bağlıdır: əvvəlki mərhələni ilk üçlükdə bitirin')+'</em></button>';
   });
-  h+='</div><div class="by-opt"><button type="button" class="by-o" data-by="snd">Səs: '+(SND?'açıqdır':'söndürülüb')+'</button><button type="button" class="by-o" data-by="auto">Avto qaz: '+(AUTOGAS?'açıqdır':'söndürülüb')+'</button></div><p class="by-note">Ən yaxşı vaxtlar yalnız bu cihazda saxlanılır.</p></div>';
+  h+='</div><button type="button" class="by-b by-bdl" data-by="dl">Dostla duel</button><div class="by-opt"><button type="button" class="by-o" data-by="snd">Səs: '+(SND?'açıqdır':'söndürülüb')+'</button><button type="button" class="by-o" data-by="auto">Avto qaz: '+(AUTOGAS?'açıqdır':'söndürülüb')+'</button></div><p class="by-note">Klaviatura: ← → və ya A D sür · ↑ və ya W qaz · ↓ və ya S əyləc · <b>Boşluq və ya Shift: nitro</b> · P fasilə. Telefonda ekran düymələri var.</p><p class="by-note">Ən yaxşı vaxtlar yalnız bu cihazda saxlanılır.</p></div>';
   return h;
 }
 function toMenu(){
+  abandonDuel();
   S.state='attract';setHud(false);
   if(!S.st)loadStage(0);else loadStage(S.idx);
   S.sp=0;S.state='attract';
@@ -21829,6 +21941,7 @@ function toMenu(){
 }
 function pickStage(i){
   if(i<0||i>=STAGES.length||i>=SAVE.u)return;
+  abandonDuel();
   loadStage(i);
   initAudio();
   startCount();
@@ -21839,6 +21952,7 @@ function startCount(){
   S.state='count';S.cd=3.2;S.cdn=4;hideOv();setHud(true);
   HK={t:'',p:'',s:'',l:'',n:''};
   S.rank=4;S.chatT=0;
+  if(S.duel)chat(S.duel.gh?S.duel.opp+' ilə duel: eyni rəqiblər və eyni sual. '+S.duel.opp+' xəyal kimi sizinlə sürür.':S.duel.opp+' ilə duel: eyni rəqiblər və eyni sual. '+S.duel.opp+' hələ sürməyib.',5000);
 }
 function tick(dt){
   var st=S.state;
@@ -21858,7 +21972,7 @@ function tick(dt){
 function pauseGame(){
   if(S.state==='count'||S.state==='race'||S.state==='done'){
     S.pv=S.state;S.state='pause';
-    showOv('<div class="by-pz"><h3>Fasilə</h3><button type="button" class="by-b" data-by="resume">Davam et</button><button type="button" class="by-b by-b2" data-by="restart">Yenidən başla</button><button type="button" class="by-b by-b2" data-by="menu">Mərhələlər</button></div>');
+    showOv('<div class="by-pz"><h3>Fasilə</h3>'+(S.duel?'<p class="by-fact">Duel gedir: yenidən başlasan və ya çıxsan, duelə uduzmuş sayılırsan.</p>':'')+'<button type="button" class="by-b" data-by="resume">Davam et</button><button type="button" class="by-b by-b2" data-by="restart">Yenidən başla</button><button type="button" class="by-b by-b2" data-by="menu">Mərhələlər</button></div>');
   }
 }
 function resume(){if(S.state==='pause'){S.state=S.pv||'race';hideOv();HE['by-msg'].classList.remove('on')}}
@@ -21871,16 +21985,18 @@ function endRace(){
   var un=false;
   if(me<=3&&S.idx+2>SAVE.u&&S.idx+1<STAGES.length){SAVE.u=S.idx+2;un=true}
   saveP();
+  var dl=S.duel;S.duel=null;
   S.state='over';S.place=me;
   var h='<div class="by-res"><div class="by-pl p'+me+'">'+ord(me)+' yer</div><h3>'+S.st.name+'</h3><p class="by-tm">Vaxtınız: <b>'+fmt(ms,1)+'</b>'+(nb?' <span class="by-new">yeni rekord</span>':'')+'</p><ol class="by-rl">';
   rk.forEach(function(r,k){
-    var tm=r.ft?fmt(Math.round(r.ft*1000),1):'≈ '+fmt(Math.round((S.t+(S.raceLen-r.d)/Math.max(MAXS*0.4,1)*0.95)*1000),1);
-    h+='<li'+(r.me?' class="me"':'')+'><b>'+(k+1)+'</b><i style="background:'+r.c+'"></i><span>'+r.n+'</span><em>'+tm+'</em></li>';
+    var tm=r.ft?fmt(Math.round(r.ft*1000),1):r.dnf?'bitirmədi':'≈ '+fmt(Math.round(r.est*1000),1);
+    h+='<li'+(r.me?' class="me"':'')+'><b>'+(k+1)+'</b><i style="background:'+r.c+'"></i><span>'+ehtml(r.n)+'</span><em>'+tm+'</em></li>';
   });
   h+='</ol><p class="by-fact"><b>'+S.st.fin+'.</b> '+S.st.fact+'</p>';
   if(un)h+='<p class="by-un">Yeni mərhələ açıldı: '+STAGES[S.idx+1].name+'</p>';
   else if(me>3&&S.idx+1<STAGES.length&&S.idx+1>=SAVE.u)h+='<p class="by-un by-un0">Növbəti mərhələni açmaq üçün ilk üçlükdə bitirin.</p>';
-  var PR=['Saytımızda ödənişli və ödənişsiz sınaqlar mövcuddur.','DİM İnformatika hazırlığı: iboartclub.az','MSİ-3 imtahanına hazırsan?','Python və blok sxem məsələlərini həll et, reytinqdə yüksəl.','Sınaqlar, DİM sualları və məsələlər bir saytda.','Hədəf: DİM İnformatikadan 150 bal.'],pi=Math.floor(Math.random()*PR.length);
+  var PR=['Saytımızda ödənişli və ödənişsiz sınaqlar mövcuddur.','DİM İnformatika hazırlığı: iboartclub.az','MSİ-3 imtahanına hazırsan?','Python və blok sxem məsələlərini həll et, reytinqdə yüksəl.','Sınaqlar, DİM sualları və məsələlər bir saytda.','Hədəf: DİM İnformatikadan 100%.'],pi=Math.floor(Math.random()*PR.length);
+  if(dl)h+='<p class="by-rk" id="by-dr">Duel nəticəsi yazılır…</p>';
   h+='<p class="by-rk" id="by-rk">Reytinq hesablanır…</p>';
   h+='<div class="by-promo"><p>'+PR[pi]+'</p><div class="by-rb"><a class="by-b by-b2" href="#sinaq">Sınaqlara bax</a><a class="by-b by-b2" href="#meseleler">Məsələlər</a></div></div>';
   h+='<div class="by-rb">';
@@ -21888,12 +22004,13 @@ function endRace(){
   h+='<button type="button" class="by-b'+(S.idx+1<STAGES.length&&S.idx+1<SAVE.u?' by-b2':'')+'" data-by="restart">Yenidən</button><button type="button" class="by-b by-b2" data-by="menu">Mərhələlər</button></div></div>';
   showOv(h);
   rankLoad(id,ms);
+  if(dl)dlDone(dl,ms);
   beep(me===1?990:660,0.4,0.06);
 }
 
 
 /* ===== POLİS POSTU ===== hər mərhələdə polis saxlayır və DİM İnformatika sualı verir; səhv cavaba evakuator gəlir */
-var PRAISE=['Afərin! İmtahanda da belə olsun.','Düz cavab! Keçin, yolunuz açıq olsun.','Doğrudur! Deməli, hazırlığa yazılmısınız.'];
+var PRAISE=['Afərin! İmtahanda da belə olsun.','Düz cavab! Keçin, yolunuz açıqdır.','Düz cavab! Zəka müəllim sizə güvənir.','Doğrudur! Deməli, hazırlığa yazılmısınız.'];
 function ehtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function qpick(){
   var seen={},pool=[],i,k;
@@ -21912,9 +22029,9 @@ function qBody(q){
   return '<p class="by-cpt">'+ehtml(s.slice(0,n))+'</p><pre class="by-code">'+ehtml(s.slice(n+1))+'</pre>';
 }
 function copTalk(){
-  var k=qpick(),q=QB[k],ord=[],i,h='';
+  var k=S.cqk>=0&&S.cqk<QB.length?S.cqk:qpick(),q=QB[k],ord=[],i,h='',rn=S.duel?rng(S.duel.sd*5+7):Math.random;
   for(i=0;i<q[1].length;i++)ord.push(i);
-  for(i=ord.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=ord[i];ord[i]=ord[j];ord[j]=t}
+  for(i=ord.length-1;i>0;i--){var j=Math.floor(rn()*(i+1)),t=ord[i];ord[i]=ord[j];ord[j]=t}
   S.cq={q:q,ord:ord};
   for(i=0;i<ord.length;i++)h+='<button type="button" class="by-qb" data-by="q'+i+'"><b>'+(i+1)+'</b><span>'+ehtml(q[1][ord[i]])+'</span></button>';
   showCop(cpBox('<p class="by-cpt by-cpi">Saxlayın! Siz hazırlığa yazılmısınız? Yoxlayaq: düz cavab verənə yol açıqdır.</p>'+qBody(q[0]),'<div class="by-cpb by-cpq">'+h+'</div>'));
@@ -21938,10 +22055,14 @@ function rankLoad(id,ms){
   },function(){var e=$('by-rk');if(e)e.textContent='Reytinq hazırda əlçatmazdır.'});
 }
 function towEnd(){
+  var dl=S.duel;S.duel=null;
   S.state='over';S.place=0;S.dnf=1;
   var PR=['Saytımızda ödənişli və ödənişsiz sınaqlar mövcuddur.','DİM İnformatika hazırlığı: iboartclub.az','MSİ-3 imtahanına hazırsan?','Python və blok sxem məsələlərini həll et, reytinqdə yüksəl.'],pi=Math.floor(Math.random()*PR.length);
-  showOv('<div class="by-res"><div class="by-pl p4 by-pls">Yarış bitdi</div><h3>Maşın cərimə meydançasındadır</h3><p class="by-fact by-fkeep"><b>Sizin cavabınız yanlışdır.</b> İnformatika üzrə yaxşı hazırlaşmalısınız. Maşını sonra sürərsiniz.</p><p class="by-fact by-fkeep">Düzgün cavab: «'+ehtml(S.tq||'')+'»</p><div class="by-promo"><p>'+PR[pi]+'</p><div class="by-rb"><a class="by-b by-b2" href="#sinaq">Sınaqlara bax</a><a class="by-b by-b2" href="#meseleler">Məsələlər</a></div></div><div class="by-rb"><button type="button" class="by-b" data-by="restart">Yenidən başla</button><button type="button" class="by-b by-b2" data-by="menu">Mərhələlər</button></div></div>');
+  var rk=racers(),lh='<ol class="by-rl">';
+  rk.forEach(function(r,k){var tmx=r.me||r.dnf?'bitirmədi':'≈ '+fmt(Math.round(r.est*1000),1);lh+='<li'+(r.me?' class="me"':'')+'><b>'+(k+1)+'</b><i style="background:'+r.c+'"></i><span>'+ehtml(r.n)+'</span><em>'+tmx+'</em></li>'});lh+='</ol>';
+  showOv('<div class="by-res"><div class="by-pl p4 by-pls">'+ord(rk.length)+' yer · sonuncu</div><h3>Maşın cərimə meydançasındadır</h3>'+lh+'<p class="by-fact by-fkeep"><b>Sizin cavabınız yanlışdır.</b> İnformatika üzrə yaxşı hazırlaşmalısınız. Maşını sonra sürərsiniz.</p><p class="by-fact by-fkeep">Düzgün cavab: «'+ehtml(S.tq||'')+'»</p>'+(dl?'<p class="by-rk" id="by-dr">Duel: bu yarışı uduzdunuz, nəticə yazılır…</p>':'')+'<div class="by-promo"><p>'+PR[pi]+'</p><div class="by-rb"><a class="by-b by-b2" href="#sinaq">Sınaqlara bax</a><a class="by-b by-b2" href="#meseleler">Məsələlər</a></div></div><div class="by-rb"><button type="button" class="by-b" data-by="restart">Yenidən başla</button><button type="button" class="by-b by-b2" data-by="menu">Mərhələlər</button></div></div>');
   beep(180,0.5,0.07);
+  if(dl)dlDone(dl,0);
 }
 function copAns(k){
   if(S.state!=='talk'||!S.cq||k<0||k>=S.cq.ord.length)return;
@@ -21949,13 +22070,119 @@ function copAns(k){
   if(ok){
     S.nit=Math.min(1,S.nit+0.35);
     showCop(cpBox('<p class="by-cpt">'+PRAISE[Math.floor(Math.random()*PRAISE.length)]+'</p>'));
-    S.cw=0.9;beep(990,0.25,0.06);
+    S.cw=1;beep(990,0.25,0.06);
   }else{
-    showCop(cpBox('<p class="by-cpt"><b>Sizin cavabınız yanlışdır.</b> İnformatika üzrə yaxşı hazırlaşmalısınız. Maşını sonra sürərsiniz.</p><p class="by-cpt by-cpk">Düzgün cavab: «'+ehtml(q[1][q[2]])+'»</p>','<p class="by-cpt by-cpw">Maşın cərimə meydançasına aparılır.</p>','by-tw'),1);
+    showCop(cpBox('<p class="by-cpt"><b>Sizin cavabınız yanlışdır.</b> İnformatika üzrə yaxşı hazırlaşmalısınız. Maşını sonra sürərsiniz.</p><p class="by-cpt by-cpk">Düzgün cavab: «'+ehtml(q[1][q[2]])+'»</p>','<p class="by-cpt by-cpw">Maşın cərimə meydançasına aparılır.</p>'+(Math.random()<0.6?'<p class="by-cpt by-cpm">Yanlış cavab verəndə müəllimimin üzünə necə baxacam?</p>':''),'by-tw'),1);
     S.cq=null;S.towed=1;S.cw=TOWT;S.tq=q[1][q[2]];S.state='tow';beep(220,0.5,0.07);
     return;
   }
   S.cq=null;S.state='cwait';
+}
+
+
+/* ===== DOSTLA DUEL ===== dəvət göndərilir; ikisi də eyni rəqiblərlə və eyni polis sualı ilə sürür; tez bitirən qalib */
+function dlP(){return window.iboPub&&window.iboPub.duel||null}
+function dlParam(){var q=(location.hash||'').split('?')[1]||'',m=/(?:^|&)d=([A-Za-z0-9_-]{3,120})/.exec(q);return m?m[1]:null}
+function dlRes(v,s){
+  if(v===undefined||v===null)return {k:'none'};
+  if(v>0)return {k:'time',ms:v};
+  if(v===0)return {k:'dnf'};
+  if(s&&Date.now()-s>1200000)return {k:'dnf'};
+  return {k:'play'};
+}
+function dlInfo(d,me){
+  var rl=d.hu===me.uid?'h':'g',mv=rl==='h'?d.hr:d.gr,ov=rl==='h'?d.gr:d.hr,ms=rl==='h'?d.hs:d.gs,os=rl==='h'?d.gs:d.hs,a=dlRes(mv,ms),b=dlRes(ov,os),w='';
+  if((a.k==='time'||a.k==='dnf')&&(b.k==='time'||b.k==='dnf')){
+    if(a.k==='time'&&b.k==='time')w=a.ms<b.ms?'win':a.ms>b.ms?'lose':'draw';
+    else if(a.k==='time')w='win';
+    else if(b.k==='time')w='lose';
+    else w='draw0';
+  }
+  return {rl:rl,a:a,b:b,opp:rl==='h'?d.tn:d.hn,w:w};
+}
+function dlSt(r,x){return r.k==='time'?fmt(r.ms,1):r.k==='dnf'?'bitirmədi':r.k==='play'?'sürür…':'hələ sürməyib'}
+function dlLine(d,me){
+  var i=dlInfo(d,me),t='Duel, '+ehtml(i.opp)+': sən '+dlSt(i.a)+', '+ehtml(i.opp)+' '+dlSt(i.b)+'. ';
+  if(i.w==='win')t+='<b>Qalib sənsən!</b>';
+  else if(i.w==='lose')t+='<b>'+ehtml(i.opp)+' qalib oldu.</b>';
+  else if(i.w==='draw')t+='<b>Bərabərlik.</b>';
+  else if(i.w==='draw0')t+='<b>İkiniz də bitirə bilmədiniz.</b>';
+  else t+='Rəqibin nəticəsini gözləyirsən. «Dostla duel» bölməsindən baxa bilərsən.';
+  return t;
+}
+function dlStName(id){var n=id;STAGES.forEach(function(s){if(s.id===id)n=s.name});return n}
+function abandonDuel(){
+  var d=S.duel;if(!d)return;S.duel=null;
+  var P=dlP();if(P)P.finish(d.id,d.role,0).catch(function(){});
+}
+function dlDone(dl,ms){
+  var P=dlP(),me=P&&P.me();
+  if(!P||!me)return;
+  P.finish(dl.id,dl.role,ms).then(function(){return P.get(dl.id)}).then(function(d){
+    var e=$('by-dr');if(!e||S.state!=='over'||!d)return;
+    e.innerHTML=dlLine(d,me);
+  }).catch(function(){var e=$('by-dr');if(e)e.textContent='Duel nəticəsi yazılmadı. Sonra «Dostla duel» bölməsindən baxın.'});
+}
+function dlBack(){return '<div class="by-rb"><button type="button" class="by-b by-b2" data-by="menu">Geri</button></div>'}
+function duelHome(msg){
+  var P=dlP(),me=P&&P.me();
+  if(!P){showOv('<div class="by-menu by-dl"><h3>Dostla duel</h3><p class="by-sub">Bağlantı qurulur… bir az sonra yenidən cəhd edin.</p>'+dlBack()+'</div>');return}
+  if(!me){showOv('<div class="by-menu by-dl"><h3>Dostla duel</h3><p class="by-sub">Duel üçün saytda <a href="#kabinet">şagird hesabı ilə daxil olun</a>. Adminlər və bloklanmış hesablar duelə qoşula bilmir.</p>'+dlBack()+'</div>');return}
+  var so='';STAGES.forEach(function(s,i){so+='<option value="'+s.id+'">'+(i+1)+'. '+s.name+'</option>'});
+  showOv('<div class="by-menu by-dl"><h3>Dostla duel</h3><p class="by-sub">Dostunun ləqəbini yaz və mərhələni seç. İkiniz də eyni rəqiblərlə və eyni polis sualı ilə sürürsünüz. Daha tez bitirən qalib olur; yanlış cavab verib evakuatora düşən uduzur.</p><div class="by-dr"><input id="by-du" type="text" maxlength="20" placeholder="Dostun ləqəbi" autocomplete="off" autocapitalize="none" spellcheck="false"><select id="by-ds">'+so+'</select><button type="button" class="by-b" data-by="dsend">Dəvət göndər</button></div><p class="by-dm" id="by-dm">'+(msg?ehtml(msg):'')+'</p><h4>Duellərim</h4><div id="by-dls" class="by-dls">Yüklənir…</div>'+dlBack()+'</div>');
+  P.list().then(function(l){
+    var e=$('by-dls');if(!e)return;
+    if(!l.length){e.textContent='Hələ duel yoxdur.';return}
+    var h='';
+    l.forEach(function(d){
+      var i=dlInfo(d,me);
+      h+='<div class="by-di"><div class="by-dt"><b>'+ehtml(dlStName(d.sg))+'</b> · '+ehtml(i.opp)+'<br><small>Sən: '+dlSt(i.a)+' · '+ehtml(i.opp)+': '+dlSt(i.b)+'</small>'+(i.w?'<br><span class="by-dw w'+i.w+'">'+(i.w==='win'?'Qalib sənsən':i.w==='lose'?ehtml(i.opp)+' qalib oldu':i.w==='draw'?'Bərabərlik':'İkiniz də bitirə bilmədiniz')+'</span>':'')+'</div><div class="by-dbn">'+(i.a.k==='none'?'<button type="button" class="by-b" data-by="dgo" data-id="'+ehtml(d.id)+'">Sür</button>':'')+'<button type="button" class="by-b by-b2" data-by="ddel" data-id="'+ehtml(d.id)+'">Sil</button></div></div>';
+    });
+    e.innerHTML=h;
+  }).catch(function(){var e=$('by-dls');if(e)e.textContent='Siyahı yüklənmədi.'});
+}
+function dlSend(){
+  var P=dlP();if(!P)return;
+  var un=$('by-du'),sg=$('by-ds'),m=$('by-dm');
+  if(!un||!sg||!m)return;
+  m.textContent='Göndərilir…';
+  P.invite(un.value,sg.value,1+Math.floor(Math.random()*2000000000),Math.floor(Math.random()*QB.length)).then(function(r){
+    if(r.err){var e=$('by-dm');if(e)e.textContent=r.err;return}
+    duelHome('Dəvət göndərildi. Dostunuz saytda olanda ekranda bildiriş görəcək. İstəsəniz, siz indi də sürə bilərsiniz.');
+  });
+}
+function dlGo(id){
+  var P=dlP(),me=P&&P.me();if(!me)return;
+  P.get(id).then(function(d){
+    if(!d||(d.hu!==me.uid&&d.to!==me.uid)){duelHome('Duel tapılmadı.');return}
+    var i=dlInfo(d,me),si=-1;
+    if(i.a.k!=='none'){duelHome('Bu duelə artıq sürmüsünüz.');return}
+    STAGES.forEach(function(s,k){if(s.id===d.sg)si=k});
+    if(si<0)return;
+    return P.start(id,i.rl).then(function(){
+      S.duel={id:id,role:i.rl,sd:d.sd,qi:d.qi,opp:i.opp,sg:d.sg,me:me.un,gh:i.b.k==='time'?{n:i.opp,t:i.b.ms}:null};
+      loadStage(si);initAudio();startCount();
+    });
+  }).catch(function(){duelHome('Duel başladıla bilmədi. İnterneti yoxlayın və ya sonra cəhd edin.')});
+}
+function dlDel(id){
+  var P=dlP();if(!P)return;
+  P.del(id).then(function(){duelHome('Duel silindi.')},function(){duelHome('Duel silinmədi.')});
+}
+function duelInvite(id){
+  var n=0,tm=setInterval(function(){
+    var P=dlP(),me=P&&P.me();n++;
+    if(!(P&&me)&&n<28)return;
+    clearInterval(tm);
+    if(S.state!=='attract')return;
+    if(!me){duelHome();return}
+    P.get(id).then(function(d){
+      if(!d||(d.hu!==me.uid&&d.to!==me.uid)){duelHome('Duel tapılmadı. Silinmiş ola bilər.');return}
+      var i=dlInfo(d,me);
+      if(i.a.k!=='none'){duelHome('Bu duelə artıq sürmüsünüz.');return}
+      showOv('<div class="by-menu by-dl"><h3>Duel dəvəti</h3><p class="by-sub"><b>'+ehtml(i.opp)+'</b> ilə «'+ehtml(dlStName(d.sg))+'» mərhələsində duel. İkiniz də eyni rəqiblərlə və eyni polis sualı ilə sürürsünüz. Daha tez bitirən qalib olur; yanlış cavab verib evakuatora düşən uduzur. Başlayandan sonra çıxsanız, duelə uduzmuş sayılırsınız.</p><div class="by-rb"><button type="button" class="by-b" data-by="dgo" data-id="'+ehtml(d.id)+'">Qəbul et və sür</button><button type="button" class="by-b by-b2" data-by="ddel" data-id="'+ehtml(d.id)+'">Rədd et</button><button type="button" class="by-b by-b2" data-by="dl">Duellərim</button></div></div>');
+    }).catch(function(){duelHome('Duel yüklənmədi.')});
+  },300);
 }
 
 /* ===== İDARƏETMƏ ===== klaviatura və ekran düymələri */
@@ -21985,7 +22212,11 @@ OV.addEventListener('click',function(e){
   var a=b.dataset.by;
   if(a==='st')pickStage(+b.dataset.i);
   else if(a==='resume')resume();
-  else if(a==='restart'){startCount()}
+  else if(a==='restart'){abandonDuel();startCount()}
+  else if(a==='dl')duelHome();
+  else if(a==='dsend')dlSend();
+  else if(a==='dgo')dlGo(b.dataset.id);
+  else if(a==='ddel')dlDel(b.dataset.id);
   else if(a==='menu')toMenu();
   else if(a==='next')pickStage(S.idx+1);
   else if(/^q[0-4]$/.test(a))copAns(+a.slice(1));
@@ -22031,17 +22262,19 @@ function enter(){
   if(!S.st){loadStage(0);toMenu()}
   else if(S.state==='count'||S.state==='race'||S.state==='done'){pauseGame()}
   startLoop();
+  var dq=dlParam();
+  if(dq){try{history.replaceState(null,'','#baki-yaris')}catch(x){}if(S.state==='attract')duelInvite(dq)}
 }
 function leave(){
   if(S.state==='count'||S.state==='race'||S.state==='done')pauseGame();
   stopLoop();K.l=K.r=K.g=K.b=K.n=0;T.l=T.r=T.g=T.b=T.n=0;
   var d=document;try{if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d)}catch(x){}
 }
-function onRoute(){if(routeOn()&&!document.hidden)enter();else leave()}
+function onRoute(){if(!routeOn())abandonDuel();if(routeOn()&&!document.hidden)enter();else leave()}
 window.addEventListener('hashchange',onRoute);
 document.addEventListener('visibilitychange',function(){if(document.hidden){if(routeOn())leave()}else if(routeOn())enter()});
 onRoute();
-window.iboBY={ordN:ordN,run:function(){return running},qb:QB,qpick:qpick,A:function(){return A},S:S,STAGES:STAGES,tick:tick,step:step,render:render,hud:hud,pick:pickStage,menu:toMenu,fit:fit,stop:stopLoop,go:startLoop,pause:pauseGame,resume:resume,racers:racers,save:SAVE,pe:function(){return SAVE}};
+window.iboBY={duel:{home:duelHome,go:dlGo,send:dlSend,abandon:abandonDuel,info:dlInfo,line:dlLine,invite:duelInvite},ordN:ordN,run:function(){return running},qb:QB,qpick:qpick,A:function(){return A},S:S,STAGES:STAGES,tick:tick,step:step,render:render,hud:hud,pick:pickStage,menu:toMenu,fit:fit,stop:stopLoop,go:startLoop,pause:pauseGame,resume:resume,racers:racers,save:SAVE,pe:function(){return SAVE}};
 })();
 
 </script>
