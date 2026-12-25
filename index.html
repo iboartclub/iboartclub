@@ -21146,6 +21146,16 @@ function mkArch(t1,t2,chk){
   for(let i=0;i<10;i++)glow(g,40+i*91,120,30,'rgba(255,240,200,A)',0.5);
   return c;
 }
+/* Dövlət nömrə nişanı: 240 enli maşın şəklinin üstündə, solda AZ zolağı */
+function drawPlate(g,w,t){
+  const x=w/2-64,y=111;
+  g.fillStyle='#10131f';rr(g,x-2,y-2,132,35,6);g.fill();
+  g.fillStyle='#f4f6fb';rr(g,x,y,128,31,4);g.fill();
+  g.fillStyle='#1f8fd0';g.fillRect(x+3,y+5,11,5);g.fillStyle='#e0344a';g.fillRect(x+3,y+10,11,5);g.fillStyle='#2f9e4a';g.fillRect(x+3,y+15,11,5);
+  g.fillStyle='#10131f';g.textAlign='center';g.textBaseline='middle';
+  g.font='800 7px system-ui,Arial';g.fillText('AZ',x+8.5,y+25);
+  g.font='800 21px system-ui,Arial';g.fillText(t,x+71,y+16.8,108);
+}
 function mkCar(body,roof,opt){
   opt=opt||{};
   const w=240,h=170,c=cnv(w,h),g=c.getContext('2d');
@@ -21170,7 +21180,7 @@ function mkCar(body,roof,opt){
     for(let i=0;i<14;i++){g.fillStyle=i%2?'#111':'#fff';g.fillRect(18+i*((w-36)/14),100,(w-36)/14,10)}
   }
   g.fillStyle='rgba(0,0,0,.28)';g.fillRect(40,136,w-80,10);
-  g.fillStyle='#e9eefc';rr(g,w/2-30,120,60,18,3);g.fill();g.fillStyle='#223';g.font='700 11px system-ui,Arial';g.textAlign='center';g.textBaseline='middle';g.fillText('10-BK-'+(opt.pl||'777'),w/2,129.5);
+  drawPlate(g,w,'10-BK-'+(opt.pl||'777'));
   g.save();g.shadowColor='#ff1d1d';g.shadowBlur=18;g.fillStyle='#ff3b3b';rr(g,22,92,52,16,6);g.fill();rr(g,w-74,92,52,16,6);g.fill();g.restore();
   g.fillStyle='#ffd0d0';g.fillRect(30,96,34,5);g.fillRect(w-64,96,34,5);
   glow(g,48,100,56,'rgba(255,40,40,A)',0.6);glow(g,w-48,100,56,'rgba(255,40,40,A)',0.6);
@@ -21461,7 +21471,7 @@ var STAGES=[
 {id:'qiz',name:'Elmlər – Qız qalası',sub:'İçərişəhərə doğru',laps:1,segs:4800,seed:37,curve:1.05,hill:1,land:'qiz',fin:'Qız qalası',fact:'Qız qalası İçərişəhərdədir; İçərişəhər UNESCO-nun Dünya İrsi siyahısına daxildir.',goal:1,cop:1,cf:0.55,bbx:[['İçərişəhər','UNESCO irsi'],['DİM','İnformatika sualları']]},
 {id:'sumqayit',name:'Sumqayıt – Bakı',sub:'Uzun yol, səhər tıxacı',laps:1,segs:9000,seed:41,curve:1.12,hill:1.1,land:'alov',fin:'Alov qüllələri',fact:'Sumqayıt Abşeron yarımadasının şimalında, Xəzər sahilində yerləşən böyük sənaye şəhəridir.',jam:1,jamA:0.2,goal:1,cop:1,cf:0.8,bbx:[['Tıxac','Sumqayıt yolunda səbr et'],['iboArt Club','tıxacda test həll et']],msg:'Sumqayıt yolunda tıxac var!'},
 {id:'xirdalan',name:'Xırdalan – Bakı',sub:'Orta məsafə, sıx tıxac',laps:1,segs:7500,seed:53,curve:1.2,hill:1.2,land:'tv',fin:'Bakı TV qülləsi',fact:'Xırdalan Abşeron rayonunun mərkəzidir və paytaxta ən yaxın böyük yaşayış məntəqələrindən biridir.',jam:2,jamA:0.2,cop:1,cf:0.66,bbx:[['Xırdalan','Tıxac tezliklə açılır'],['DİM','tıxacda da hazırlaş']],msg:'Xırdalan çıxışında tıxac!'},
-{id:'masazir',name:'Masazır – Bakı',sub:'Tıxac və polis postu',laps:1,segs:6000,seed:67,curve:1.3,hill:1.3,land:'heydar',fin:'Heydər Əliyev Mərkəzi',fact:'Masazır Bakının Binəqədi rayonunda qəsəbədir və Masazır gölü ilə tanınır.',goal:1,jam:1,jamA:0.16,cop:1,cf:0.5,bbx:[['Polis postu','Hazırlığa yazılmısınız?'],['iboArt Club','yazıl, sonra sür']],msg:'Masazır yolunda tıxac var, qabaqda polis postu!'},
+{id:'masazir',name:'Masazır – Bakı',sub:'Tıxac və polis postu',laps:1,segs:6000,seed:67,curve:1.3,hill:1.3,land:'heydar',fin:'Heydər Əliyev Mərkəzi',fact:'Masazır Abşeron rayonunda yaşayış məntəqəsidir və Masazır gölü ilə tanınır.',goal:1,jam:1,jamA:0.16,cop:1,cf:0.5,bbx:[['Polis postu','Hazırlığa yazılmısınız?'],['iboArt Club','yazıl, sonra sür']],msg:'Masazır yolunda tıxac var, qabaqda polis postu!'},
 {id:'gencnaf',name:'Gəncə – Naftalan',sub:'Təxminən 50 km, qısa şəhərlərarası yol',laps:1,segs:6600,seed:71,curve:1.1,hill:1.2,hw:1,land:'naftalan',fin:'Naftalan',fact:'Naftalan müalicəvi nefti ilə tanınan kurort şəhəridir.',cop:1,cf:0.55,bbx:[['Naftalan','müalicəvi neft şəhəri'],['iboArt Club','yolda da məşq et']]},
 {id:'gencyev',name:'Gəncə – Yevlax',sub:'Təxminən 90 km, Kür çayına doğru',laps:1,segs:7200,seed:107,curve:1,hill:0.8,hw:1,land:'yevlax',fin:'Yevlax',fact:'Yevlax Kür çayının sahilində yerləşir və mühüm dəmir yolu qovşağıdır.',goal:1,cop:1,cf:0.55,bbx:[['Yevlax','Kür sahili'],['Python','öyrən, yarış, qazan']]},
 {id:'samaxi',name:'Şamaxı – Bakı',sub:'Təxminən 125 km, dağ yolu',laps:1,segs:9900,seed:79,curve:1.35,hill:1.6,hw:1,land:'heydar',fin:'Heydər Əliyev Mərkəzi',fact:'Şamaxı Şirvanşahlar dövlətinin paytaxtı olub, yaxınlığında Şamaxı Astrofizika Rəsədxanası yerləşir.',goal:1,jam:2,jamA:0.85,msg:'Xırdalan girişində tıxac var!',cop:1,cf:0.6,bbx:[['Şamaxı','rəsədxana şəhəri'],['DİM','İnformatika sualları']]},
@@ -21711,6 +21721,46 @@ function deco(st,segs,fin,R){
     var s=segs[i];
     if(Math.abs(s.curve)>=2.2&&i%3===0&&i>ARCH+20)put(i,A.barrier,s.curve>0?-1.16:1.16,820,0,0.4);
   }
+}
+/* Nömrə nişanları yolun yerinə görə: bölgənin içində həmin bölgənin kodu, aralarda qarışıq, Bakıya yaxınlaşdıqca Bakı kodları.
+   z: [başlanğıc, son, kod] yolun payı ilə (0 start, 1 finiş); mix: aralardakı digər kodlar; bk:1 yol Bakıda bitir. */
+var PLZ={
+  bulvar:{bk:1,z:[[0,1,'10']],mix:['01','50','20','42','33']},
+  qiz:{bk:1,z:[[0,1,'10']],mix:['01','50','20','55','66']},
+  sumqayit:{bk:1,z:[[0,0.3,'50'],[0.4,0.55,'01']],mix:['50','01','50','27','40']},
+  xirdalan:{bk:1,z:[[0,0.35,'01']],mix:['01','50','01','56','37']},
+  masazir:{bk:1,z:[[0,0.35,'01']],mix:['01','50','01','37','56']},
+  gencnaf:{z:[[0,0.3,'20'],[0.4,0.76,'22'],[0.8,1,'46']],mix:['20','22','25','51','66','10']},
+  gencyev:{z:[[0,0.25,'20'],[0.35,0.65,'22'],[0.74,1,'66']],mix:['20','22','25','45','09','10']},
+  samaxi:{bk:1,z:[[0,0.25,'56'],[0.33,0.55,'37']],mix:['56','37','06','31','36','01']},
+  sirvan:{bk:1,z:[[0,0.22,'18'],[0.28,0.5,'24']],mix:['18','24','52','47','12','33']},
+  samseki:{z:[[0,0.16,'56'],[0.2,0.32,'06'],[0.37,0.55,'31'],[0.6,0.74,'36'],[0.76,0.84,'48'],[0.86,1,'55']],mix:['56','06','31','36','48','55','10']},
+  kurdemir:{bk:1,z:[[0,0.2,'33'],[0.32,0.55,'24']],mix:['33','24','61','18','66','20','06']},
+  qebele:{bk:1,z:[[0,0.16,'36'],[0.21,0.35,'31'],[0.39,0.47,'06'],[0.5,0.62,'56'],[0.66,0.75,'37']],mix:['36','31','06','56','48','55']},
+  lerik:{bk:1,z:[[0,0.19,'43'],[0.21,0.25,'42'],[0.26,0.34,'44'],[0.37,0.45,'15'],[0.48,0.56,'12'],[0.59,0.67,'52'],[0.7,0.78,'24']],mix:['43','42','44','15','12','52','18','07']},
+  yevbaki:{bk:1,z:[[0,0.17,'66'],[0.19,0.25,'03'],[0.28,0.38,'61'],[0.42,0.54,'33'],[0.6,0.76,'24']],mix:['66','45','20','09','55','33','18']},
+  nafbaki:{bk:1,z:[[0,0.15,'46'],[0.17,0.22,'22'],[0.23,0.33,'66'],[0.36,0.42,'03'],[0.45,0.52,'61'],[0.55,0.65,'33'],[0.69,0.8,'24']],mix:['46','22','20','66','45','09','55','18']},
+  gence:{bk:1,z:[[0,0.16,'20'],[0.18,0.24,'22'],[0.28,0.37,'66'],[0.4,0.45,'03'],[0.48,0.54,'61'],[0.57,0.67,'33'],[0.71,0.81,'24']],mix:['20','25','22','66','45','60','55','18']}
+};
+var PLL='ABCEFHKLMNPRSTVXYZ',PLR=[],PLI=0;
+function pick1(a){return a[Math.floor(Math.random()*a.length)]}
+function bakuCode(){var r=Math.random();return r<0.66?'10':r<0.84?'90':r<0.94?'99':'77'}
+function plCode(st,p){
+  var q=PLZ[st.id],i,z,loc;if(!q)return bakuCode();
+  p=Math.max(0,Math.min(1,p));
+  for(i=0;i<q.z.length;i++){z=q.z[i];if(p>=z[0]&&p<=z[1])loc=z[2]}
+  // Bakı payı: yolun ilk yarısında az, sonra artır, girişdə hər on maşından səkkizi
+  var bk=q.bk?(p<0.4?0.12:0.12+0.7*Math.min(1,(p-0.4)/0.5)):0.1;
+  if(loc&&Math.random()<(p<=q.z[0][1]?0.88:0.75))return loc==='10'?bakuCode():loc;
+  return Math.random()<bk?bakuCode():pick1(q.mix);
+}
+/* Maşın ilk dəfə görünəndə nömrəsini alır. Şəkillər 64 kətanlıq halqada təkrar işlənir ki, telefonda yaddaş dolmasın. */
+function platesOn(c){
+  var o=PLR[PLI];if(!o){o=PLR[PLI]={im:cnv(240,170),own:null}}
+  PLI=(PLI+1)%64;if(o.own&&o.own!==c)o.own.pl=null;o.own=c;
+  if(!c.bs)c.bs=S.st.hw&&!c.jm&&Math.random()<0.7?pick1(A.car.civ):c.im;
+  c.pl=plCode(S.st,(c.z/SEG-ARCH)/(S.finSeg-ARCH))+'-'+pick1(PLL)+pick1(PLL)+'-'+('00'+(1+Math.floor(Math.random()*999))).slice(-3);
+  var g=o.im.getContext('2d');g.clearRect(0,0,240,170);g.drawImage(c.bs,0,0);drawPlate(g,240,c.pl);c.im=o.im;
 }
 function mkCars(st,segs,R){
   var N=segs.length,cars=[],i,n=Math.floor(N/115),lanes=[-0.62,0,0.62];
@@ -22106,6 +22156,7 @@ function render(){
     }
     for(i=0;i<seg.cars.length;i++){
       var c=seg.cars[i],cs2=lerp(seg.p1.screen.scale,seg.p2.screen.scale,c.pct),cxx=lerp(seg.p1.screen.x,seg.p2.screen.x,c.pct)+cs2*c.off*RW*W/2,cyy=lerp(seg.p1.screen.y,seg.p2.screen.y,c.pct);
+      if(!c.rv&&!c.pl)platesOn(c);
       drawSpr(g,c.im,cs2,cxx,cyy,-0.5,c.w*1.08,seg.clip);
     }
   }
