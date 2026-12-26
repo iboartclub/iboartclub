@@ -2918,11 +2918,11 @@ label.st-btn{display:inline-block;cursor:pointer}
       </div>
       <div class="by-pad" id="by-pad" aria-label="Ekran düymələri">
         <div class="by-pg"><button type="button" data-k="l" aria-label="Sola">◀</button><button type="button" data-k="r" aria-label="Sağa">▶</button></div>
-        <div class="by-pg"><button type="button" data-k="n" class="by-nt">NİTRO</button><button type="button" data-k="b" class="by-br">ƏYLƏC</button><button type="button" data-k="g" class="by-gas">QAZ</button></div>
+        <div class="by-pg"><button type="button" data-k="x" class="by-nt" id="by-nx" hidden>NİTRO</button><button type="button" data-k="n" class="by-nt">NİTRO</button><button type="button" data-k="b" class="by-br">ƏYLƏC</button><button type="button" data-k="g" class="by-gas">QAZ</button></div>
       </div>
       <div class="by-yt" id="by-yt" hidden></div>
     </div>
-    <p class="muted by-keys">Klaviatura: ← → sükan · ↑ və ya W qaz · ↓ və ya S əyləc · Boşluq və ya Shift nitro · P fasilə. Helikopterdə Boşluq irəli uçurur, ↑ qalxır, ↓ enir, ← → döndərir, heç nə basmayanda helikopter havada dayanır. Radionu gedişdə ekranın yuxarısındakı düymə ilə açıb söndürmək olar. Telefonda ekrandakı düymələrdən istifadə edin. Yoldan çıxmayın, taksilərə və yol kənarındakı əşyalara toxunmayın.</p>
+    <p class="muted by-keys">Klaviatura: ← → sükan · ↑ və ya W qaz · ↓ və ya S əyləc · Boşluq və ya Shift nitro · P fasilə. Helikopterdə Boşluq irəli uçurur, Shift nitrodur, ↑ qalxır, ↓ enir, ← → döndərir, heç nə basmayanda helikopter havada dayanır. Finişdən sonra helikopteri H sahəsinə özünüz endirirsiniz. Radionu gedişdə ekranın yuxarısındakı düymə ilə açıb söndürmək olar. Telefonda ekrandakı düymələrdən istifadə edin. Yoldan çıxmayın, taksilərə və yol kənarındakı əşyalara toxunmayın.</p>
   </section>
 
   <!-- ===== ELANLAR ===== menyu: Elan və xəbərlər → Elanlar · bölmə #elan · məlumat ELANLAR siyahısındadır -->
@@ -21626,7 +21626,7 @@ var W=960,H=540,A=null,A_ok=false;
 var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var COARSE=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
 var S={state:'menu',st:null,segs:[],N:0,TL:0,cars:[],rivals:[],pos:0,z:0,px:0,sp:0,t:0,fin:null,finT:0,shake:0,nit:1,nitOn:false,lastRank:8,chatT:0,laps:1,raceLen:0,finSeg:0,sk:[0,0,0],rank:8,ap:false,msgT:0,parts:[],dist:170,ph:0,rn:Math.random,duel:null};
-var K={l:0,r:0,g:0,b:0,n:0},T={l:0,r:0,g:0,b:0,n:0},AUTOGAS=true,HAG=false,SND=true,PEND=false;
+var K={l:0,r:0,g:0,b:0,n:0,x:0},T={l:0,r:0,g:0,b:0,n:0,x:0},AUTOGAS=true,HAG=false,SND=true,PEND=false;
 var SAVE={u:1,t:{},m:{},hl:0,ht:0,hs:0,hd:[]};
 SAVE.L={};
 try{var sv=JSON.parse(localStorage.getItem('iboBY')||'null');if(sv&&typeof sv==='object'){SAVE.u=Math.max(1,Math.min(STAGES.length,sv.u|0));SAVE.t=sv.t||{};SAVE.m=sv.m||{};SAVE.L=sv.L||{};SAVE.v=sv.v|0;SAVE.ct=sv.ct===1?1:0;SAVE.tm=sv.tm===1||sv.tm===2?sv.tm:0;SAVE.hl=sv.hl?1:0;SAVE.hb=Math.max(0,sv.hb|0);SAVE.ht=sv.ht===undefined?600:Math.max(0,Math.min(600,+sv.ht||0));if(SAVE.hl&&!SAVE.ht)SAVE.hl=0;SAVE.hs=Math.max(0,Math.min(STAGES.length-1,sv.hs|0));SAVE.hd=Array.isArray(sv.hd)?sv.hd:[];if(sv.hq&&Array.isArray(sv.hq.v)&&sv.hq.v.length===5&&Array.isArray(sv.hq.ok))SAVE.hq={v:sv.hq.v,ok:[0,1,2,3,4].map(function(i){return sv.hq.ok[i]?1:0})}}}catch(e){}
@@ -21915,9 +21915,10 @@ function jamStep(dt){
 function attach(c){var s=findSeg(c.z);s.cars.push(c);c.pct=(c.z%SEG)/SEG}
 
 /* ekrandakı düymələrin adı: helikopterdə İRƏLİ, EN, QALX */
-function heliBt(h){[['n','NİTRO','İRƏLİ'],['b','ƏYLƏC','EN'],['g','QAZ','QALX']].forEach(function(x){var b=WRAP.querySelector('.by-pg [data-k="'+x[0]+'"]');if(b)b.textContent=h?x[2]:x[1]})}
+/* avtoqaz yananda İRƏLİ düyməsi NİTRO olur, sönülü olanda nitro üçün ayrıca düymə görünür */
+function heliBt(h){$('by-nx').hidden=!h||HAG;[['n','NİTRO',HAG?'NİTRO':'İRƏLİ'],['b','ƏYLƏC','EN'],['g','QAZ','QALX']].forEach(function(x){var b=WRAP.querySelector('.by-pg [data-k="'+x[0]+'"]');if(b)b.textContent=h?x[2]:x[1]})}
 function loadStage(idx){
-  heliBt(0);S.heli=0;HAG=false;optTx();HE['by-pos'].style.display='';HE['by-nit'].parentNode.previousElementSibling.textContent='NİTRO';HK.n='';HK.f='';$('by-fuw').hidden=true;
+  S.heli=0;HAG=false;heliBt(0);optTx();HE['by-pos'].style.display='';HE['by-nit'].parentNode.previousElementSibling.textContent='NİTRO';HK.n='';HK.f='';$('by-fuw').hidden=true;
   S.hrc=idx==='r';S.hv=[];if(S.hrc)idx=0;
   var st=S.hrc?HRC:STAGES[idx],R=rng(st.seed*31+5),b=build(st);
   S.st=st;S.idx=idx;S.segs=b.segs;S.N=b.segs.length;S.TL=S.N*SEG;S.finSeg=b.fin;S.laps=st.laps;
@@ -22607,6 +22608,7 @@ function renderDay(){
     maxy=tp;lastF=seg.fog;
   }
   if(maxy>hz+1){var lf=lastF<0?0:lastF,gb=rur&&seg?(grn?[117,128,63]:[177,154,107]):[166,158,138],mx=function(k){return 'rgb('+gb.map(function(v,j){return Math.round(HZC[j]+(v-HZC[j])*k)}).join(',')+')'},gq=g.createLinearGradient(0,hz,0,maxy);gq.addColorStop(0,mx(0.12));gq.addColorStop(1,mx(0.12+0.5*lf));g.fillStyle=gq;g.fillRect(-20,hz,W+40,maxy-hz+0.5)}
+  if(fly&&S.finSeg+PADQ-bs.i<150)padDraw(g,bs);
   var ns=Math.min(DN-1,130);
   for(n=ns;n>0;n--){
     seg=S.segs[(bs.i+n)%S.N];var sc=seg.p1.screen.scale,sxx=seg.p1.screen.x,syy=seg.p1.screen.y;
@@ -22630,7 +22632,7 @@ function renderDay(){
       if(WXD>0.15&&n<110&&cy2<seg.clip+4){var tw2=(c2.im.ww||648)*cs2*W/2;GLW.push([cx2-tw2*0.36,cy2-tw2*0.34,tw2*0.13+1,1],[cx2+tw2*0.36,cy2-tw2*0.34,tw2*0.13+1,1])}
     }
   }
-  if(!fly&&!RM&&(spct>0.86||S.nitOn)){
+  if(!RM&&(!fly&&spct>0.86||S.nitOn)){
     g.strokeStyle='rgba(255,250,235,'+(S.nitOn?0.42:0.16)+')';g.lineWidth=Math.max(1,W/800);g.beginPath();
     for(i=0;i<14;i++){var a=Math.random()*6.283,r1=H*(0.34+Math.random()*0.22),r2=r1+H*(0.1+Math.random()*0.22)*(S.nitOn?1.5:1);g.moveTo(W/2+Math.cos(a)*r1*1.5,hz+Math.sin(a)*r1*0.9);g.lineTo(W/2+Math.cos(a)*r2*1.5,hz+Math.sin(a)*r2*0.9)}
     g.stroke();
@@ -22662,7 +22664,7 @@ function heliHome(msg){
   var h='<div class="by-menu"><h3>Helikopter</h3>';
   if(msg)h+='<p class="by-un">'+msg+'</p>';
   if(SAVE.hl){
-    h+='<p class="by-sub">Uçuş vaxtınız: <b>'+hMin()+' dəqiqə</b>. Vaxt yalnız siz uçanda gedir, helikopter dayananda dayanır. Yolu axıra qədər uçanda növbəti yol açılır. Vaxt bitəndə davam etmək üçün 5 yeni məsələ qurulur. İRƏLİ (Boşluq) uçurur, ↑ qalxır, ↓ enir, ← → döndərir.</p><button type="button" class="by-b by-bdl" data-by="hf" data-i="r">Helikopter yarışı: '+HRC.name+(SAVE.hb?' · ən yaxşı '+fmt(SAVE.hb,1):'')+'</button><div class="by-sg">';
+    h+='<p class="by-sub">Uçuş vaxtınız: <b>'+hMin()+' dəqiqə</b>. Vaxt yalnız siz uçanda gedir, helikopter dayananda dayanır. Yolu axıra qədər uçanda növbəti yol açılır. Vaxt bitəndə davam etmək üçün 5 yeni məsələ qurulur. İRƏLİ (Boşluq) uçurur, NİTRO (Shift) sürəti artırır, ↑ qalxır, ↓ enir, ← → döndərir. Finişdə vaxtınız yazılır, sonra helikopteri H sahəsinə özünüz endirirsiniz.</p><button type="button" class="by-b by-bdl" data-by="hf" data-i="r">Helikopter yarışı: '+HRC.name+(SAVE.hb?' · ən yaxşı '+fmt(SAVE.hb,1):'')+'</button><div class="by-sg">';
     STAGES.forEach(function(s,i){var lk=i>SAVE.hs;h+='<button type="button" class="by-st" data-by="hf" data-i="'+i+'"'+(lk?' disabled':'')+'><span class="by-n">'+(i+1)+'</span><b>'+s.name+'</b><small>'+(lk?'Əvvəlki yolu uçun':s.sub)+'</small></button>'});
     h+='</div>';
   }else{
@@ -22716,7 +22718,7 @@ function heliBuild(){
 function heliFly(ix){
   if(!SAVE.hl||ix!=='r'&&ix>SAVE.hs){heliHome(SAVE.hl?'':'Uçuş vaxtı bitib. Davam etmək üçün 5 yeni məsələ qurun.');return}abandonDuel();loadStage(ix);resetRace();
   S.heli=1;S.cars=S.cars.filter(function(c){if(!c.rv)return true;var l=findSeg(c.z).cars,k=l.indexOf(c);if(k>=0)l.splice(k,1);return false});S.rivals=[];heliTraf();
-  S.hcr=0;S.hx=0;S.alt=1500;S.va=0;S.vx=0;S.vb=0;S.bk=0;S.cs=0;S.pi=0;S.hp=100;S.hf=0;S.hg=2;S.ho=[];S.hn=7;S.hr=0;S.ls=Math.floor(S.pos/SEG)+HZN;S.plc.sort(function(a,b){return a[0]-b[0]});S.state='race';hideOv();setHud(true);HK={t:'',p:'',s:'',l:'',n:''};HE['by-pos'].innerHTML='';initAudio();heliSnd();heliBt(1);optTx();HE['by-pos'].style.display='none';if(S.hrc){heliRace();return}showMsg('UÇUŞ!',1.2);chat('İRƏLİ (Boşluq) saxlayanda uçur, buraxanda dayanır. ↑ qalxır, ↓ enir, ← → döndərir. İstəsəniz, avtoqazı yandırın.',8000);
+  S.ld=0;S.ftm=0;S.nitOn=false;S.hcr=0;S.hx=0;S.alt=1500;S.va=0;S.vx=0;S.vb=0;S.bk=0;S.cs=0;S.pi=0;S.hp=100;S.hf=0;S.hg=2;S.ho=[];S.hn=7;S.hr=0;S.ls=Math.floor(S.pos/SEG)+HZN;S.plc.sort(function(a,b){return a[0]-b[0]});S.state='race';hideOv();setHud(true);HK={t:'',p:'',s:'',l:'',n:''};HE['by-pos'].innerHTML='';initAudio();heliSnd();heliBt(1);optTx();HE['by-pos'].style.display='none';if(S.hrc){heliRace();return}showMsg('UÇUŞ!',1.2);chat('İRƏLİ (Boşluq) saxlayanda uçur, buraxanda dayanır. NİTRO (Shift) sürəti artırır. ↑ qalxır, ↓ enir, ← → döndərir. İstəsəniz, avtoqazı yandırın.',8000);
 }
 /* uçuşda aşağıdakı yolda maşın daha çox olur: hər maşına iki maşın da əlavə edilir */
 function heliTraf(){
@@ -22730,12 +22732,12 @@ var HWD=13,HRK=[['b','#2458b8'],['w','#e9ebee'],['o','#e8861a'],['g','#2f7d55'],
 function heliRace(){
   var z=S.pos+HZN*SEG,sl=[-5.2,-3.6,-2,2,3.6,5.2,7];
   HRK.forEach(function(q){if(!A.hel[q[0]])A.hel[q[0]]={s:{heli:paintC('heli',q[1])},k:q[1]}});
-  S.hv=RIV.slice(0,7).map(function(r,i){return {rv:1,n:r.n,k:HRK[i][0],c:HRK[i][1],z:z+(i%3)*SEG,x:sl[i],h:2300+i*260,sp:0,tx:sl[i],th:3200+Math.random()*3000,t:2+Math.random()*3,v:0.97+i*0.022,p:Math.random()*6,ft:0,bk:0}});
+  S.hv=RIV.slice(0,7).map(function(r,i){return {rv:1,n:r.n,k:HRK[i][0],c:HRK[i][1],z:z+(i%3)*SEG,x:sl[i],h:2300+i*260,sp:0,tx:sl[i],th:3200+Math.random()*3000,t:2+Math.random()*3,v:1.03+i*0.03,p:Math.random()*6,ft:0,bk:0}});
   S.alt=3300;S.rank=8;S.state='count';S.cd=3.2;S.cdn=4;HK.p='';HE['by-pos'].style.display='';
-  chat('Helikopter yarışı! İRƏLİ düyməsini saxlayın, saxladıqca sürət artır. Meydança genişdir, rəqiblərin üstündən, altından və yanından keçə bilərsiniz.',7000);
+  chat('Helikopter yarışı! İRƏLİ (Boşluq) uçurur, NİTRO (Shift) sürəti artırır. Meydança genişdir, rəqiblərin üstündən, altından və yanından keçə bilərsiniz.',7000);
 }
 function heliRk(){
-  var fz=(S.finSeg-22+HZN)*SEG,l=[{n:S.myn||'Sən',me:1,d:S.pos+HZN*SEG,ft:S.pos/SEG>=S.finSeg-22?S.t:0,c:'#ffc400'}];
+  var fz=(S.finSeg-22+HZN)*SEG,l=[{n:S.myn||'Sən',me:1,d:S.pos+HZN*SEG,ft:S.ld?S.ftm:0,c:'#ffc400'}];
   S.hv.forEach(function(h){l.push({n:h.n,d:h.z,ft:h.ft,c:h.c,est:S.t+Math.max(0,fz-h.z)/(MAXS*h.v)})});
   return l.sort(function(a,b){if(a.ft&&b.ft)return a.ft-b.ft;return a.ft?-1:b.ft?1:b.d-a.d});
 }
@@ -22746,15 +22748,16 @@ function rivHeli(dt){
     if(h.t<=0){h.t=2.5+Math.random()*4;h.tx=clamp(h.tx+(Math.random()-0.5)*7,-9,9);h.th=2600+Math.random()*4800}
     // öndəki rəqib bir az gözləyir, geridə qalan bir az sürətlənir
     var g=(h.z-me)/(SEG*100),v=MAXS*h.v*(1-clamp(g,-1,1)*0.1)*clamp(S.t/3.5,0.05,1);
+    if(h.ft){v=MAXS*0.6*clamp((fz+(14+i%3*9)*SEG-h.z)/(20*SEG),0,1);h.tx=(i%2?1:-1)*(3+i*0.8);h.th=2600+i*250}
     h.sp+=clamp(v-h.sp,-MAXS*0.4*dt,MAXS*0.4*dt);h.z+=h.sp*dt;
     S.hv.forEach(function(o,j){if(j!==i&&Math.abs(o.z-h.z)<SEG*5&&Math.abs(o.x-h.x)<1.2&&Math.abs(o.h-h.h)<900)h.tx+=(h.x>=o.x?1:-1)*dt*3});
     var dx=clamp(h.tx-h.x,-1.3,1.3)*dt;h.x+=dx;h.bk+=(clamp(dx/dt,-1.3,1.3)*0.22-h.bk)*Math.min(1,dt*3);h.h+=clamp(h.th-h.h,-1500,1500)*dt;
     if(!h.ft&&h.z>=fz)h.ft=S.t;
-    if(!S.hf&&S.hg<=0&&Math.abs(h.z-me)<SEG*3&&Math.abs(h.x-hx)*RW<950&&Math.abs(h.h+findSeg(h.z).p1.world.y-py-(S.alt-HLOW))<760){var q=hx>=h.x?1:-1;S.vx+=q*1.6;h.tx=h.x-q*2.5;heliDmg(20,'Rəqib helikopterə')}
+    if(!S.hf&&!S.ld&&S.hg<=0&&Math.abs(h.z-me)<SEG*3&&Math.abs(h.x-hx)*RW<950&&Math.abs(h.h+findSeg(h.z).p1.world.y-py-(S.alt-HLOW))<760){var q=hx>=h.x?1:-1;S.vx+=q*1.6;h.tx=h.x-q*2.5;heliDmg(20,'Rəqib helikopterə')}
   });
 }
 function heliRes2(){
-  var L=heliRk(),me=0,ms=Math.round(S.t*1000),nb=!SAVE.hb||ms<SAVE.hb;L.forEach(function(r,i){if(r.me)me=i+1});if(nb)SAVE.hb=ms;saveP();
+  var L=heliRk(),me=0,ms=Math.round(S.ftm*1000),nb=S.nb;L.forEach(function(r,i){if(r.me)me=i+1});
   showOv('<div class="by-res"><div class="by-pl p'+Math.min(me,4)+'">'+ord(me)+' yer</div><h3>'+S.st.name+'</h3><p class="by-tm">Vaxtınız: <b>'+fmt(ms,1)+'</b>'+(nb?' <span class="by-new">yeni rekord</span>':' · ən yaxşı '+fmt(SAVE.hb,1))+'</p><ol class="by-rl">'+L.map(function(r,k){return '<li'+(r.me?' class="me"':'')+'><b>'+(k+1)+'</b><i style="background:'+r.c+'"></i><span>'+ehtml(r.n)+'</span><em>'+(r.ft?fmt(Math.round(r.ft*1000),1):'≈ '+fmt(Math.round(r.est*1000),1))+'</em></li>'}).join('')+'</ol><p class="by-fact"><b>'+S.st.fin+'.</b> '+S.st.fact+'</p>'+vidBtn()+'<div class="by-rb">'+(SAVE.hl?'<button type="button" class="by-b" data-by="restart">Yenidən</button><button type="button" class="by-b by-b2" data-by="hl">Yollar</button>':'<button type="button" class="by-b" data-by="hl">5 yeni məsələ</button>')+'<button type="button" class="by-b by-b2" data-by="menu">Mərhələlər</button></div></div>');
   beep(me===1?990:660,0.4,0.06);
 }
@@ -22778,7 +22781,7 @@ function sprHit(o,hx,hb){
   return n;
 }
 function heliDmg(d,why){
-  if(S.hf||S.hg>0)return;
+  if(S.hf||S.ld||S.hg>0)return;
   S.hp=Math.max(0,S.hp-d);S.shake=0.5;S.hg=1.1;
   if(S.hp<=0){S.hf=1;S.hw=why;S.sp*=0.25;S.va=Math.min(S.va,-300);crashSnd(1);showMsg('QƏZA!',2);chat(why+' dəydiniz. Helikopter düşür!',4000)}
   else{crashSnd(0.45);showMsg('ZƏDƏ!',1);chat(why+' dəydiniz. Diqqətli olun!',2600)}
@@ -22790,18 +22793,23 @@ function spawnHo(){
   chat('Kənarda başqa helikopter uçur.',2200);
 }
 function stepHeli(dt){
-  var ap=S.ap,c=ap?{l:S.px>0.75,r:S.px<0.65,g:S.alt<10200,b:0,n:1}:{l:K.l||T.l,r:K.r||T.r,g:K.g||T.g,b:K.b||T.b,n:K.n||T.n},ps=findSeg(S.pos+PZ),i,j,fl=S.hf;
-  if(fl)c={l:0,r:0,g:0,b:0,n:0};
+  var ap=S.ap,c=ap?S.ld?{l:S.px>0.2,r:S.px<-0.2,g:0,b:1,n:1}:{l:S.px>0.75,r:S.px<0.65,g:S.alt<10200,b:0,n:1}:{l:K.l||T.l,r:K.r||T.r,g:K.g||T.g,b:K.b||T.b,n:K.n||T.n,x:K.x||T.x},ps=findSeg(S.pos+PZ),i,j,fl=S.hf;
+  if(fl||S.ld===2)c={l:0,r:0,g:0,b:0,n:0};
+  // nitro: ayrıca düymə (Shift), avtoqaz yananda İRƏLİ düyməsi də nitrodur
+  if(!ap&&HAG&&c.n)c.x=1;if(c.x)c.n=1;if(S.ld)c.x=0;S.nitOn=!!c.x;
   /* vaxt yalnız oyunçu idarə edəndə və ya helikopter irəli gedəndə azalır */
-  if(SAVE.hl&&!ap&&!fl&&(c.n||c.g||c.b||c.l||c.r||S.sp>MAXS*0.02)){var h0=SAVE.ht;SAVE.ht-=dt;if(Math.floor(h0/5)!==Math.floor(SAVE.ht/5))saveP();if(SAVE.ht<=0){SAVE.hl=0;SAVE.ht=0;SAVE.hq=null;saveP();chat('10 dəqiqə bitdi. Bu yolu axıra qədər uça bilərsiniz, sonra 5 yeni məsələ qurulur.',6000)}}
+  if(SAVE.hl&&!ap&&!fl&&!S.ld&&(c.n||c.g||c.b||c.l||c.r||S.sp>MAXS*0.02)){var h0=SAVE.ht;SAVE.ht-=dt;if(Math.floor(h0/5)!==Math.floor(SAVE.ht/5))saveP();if(SAVE.ht<=0){SAVE.hl=0;SAVE.ht=0;SAVE.hq=null;saveP();chat('10 dəqiqə bitdi. Bu yolu axıra qədər uça bilərsiniz, sonra 5 yeni məsələ qurulur.',6000)}}
   S.ph+=dt;S.hr+=dt*(fl?14:31);S.t+=dt;S.shake=Math.max(0,S.shake-dt);S.hg=Math.max(0,S.hg-dt);
-  /* irəli yalnız İRƏLİ düyməsi aparır (saxladıqca sürət artır). Qalxma, enmə və dönmə düymələri mövcud sürəti saxlayır,
+  /* irəli yalnız İRƏLİ düyməsi aparır (avtoqaz yananda özü gedir), nitro sürəti yarıdan çox artırır. Qalxma, enmə və dönmə düymələri mövcud sürəti saxlayır,
      heç nə basılmayanda helikopter yavaşlayıb havada dayanır */
-  S.hfw=c.n?Math.min(4,(S.hfw||0)+dt):0;
-  var sp=fl?0:c.n||(HAG&&!ap)?MAXS*(0.8+0.4*clamp((S.hfw-1.5)/2.5,0,1))*clamp((S.alt-1100)/1700,0.25,1)*(0.7+0.3*S.hp/100):c.g||c.b||c.l||c.r?S.sp:0;
-  S.sp=Math.max(0,S.sp+clamp(sp-S.sp,-(fl?ACCEL*2:MAXS*0.45)*dt,ACCEL*2*dt));
+  S.hfw=c.x?1.2*(S.hrc?1:1.17):ap?1.17:0.85;
+  var sp=fl||S.ld===2?0:c.n||(HAG&&!ap)?MAXS*S.hfw*clamp((S.alt-1100)/1700,0.25,1)*(0.7+0.3*S.hp/100):c.g||c.b||c.l||c.r?S.sp:0;
+  S.sp=Math.max(0,S.sp+clamp(sp-S.sp,-(fl?ACCEL*2:MAXS*0.45)*dt,ACCEL*(c.x?3:2)*dt));
+  // finişdən sonra helikopter enmə sahəsinin üstündə dayanır
+  if(S.ld)S.sp=Math.min(S.sp,Math.sqrt(Math.max(0,padZ()-S.pos)*MAXS*0.5));
   if(fl){S.va-=6200*dt;S.vx+=Math.sin(S.ph*5)*3*dt}
   else S.va+=(((c.g?1:0)-(c.b?1:0))*3400-S.va)*Math.min(1,dt*2.6);
+  if(S.ld)S.va=Math.max(S.va,-(S.alt-HMIN)*1.6-260);
   S.alt+=S.va*dt;
   if(S.alt>HMAX){S.alt=HMAX;S.va=0}
   if(S.alt<=HMIN){
@@ -22830,12 +22838,13 @@ function stepHeli(dt){
         if(S.hf)break;
       }
       if(S.hf){S.pos=Math.max(0,S.pos-3*SEG);break}
-      if(hb<620)for(j=0;j<hs.cars.length;j++)if(Math.abs(hs.cars[j].off-hx)*RW<520){heliDmg(40,'Maşına');S.va=1500}
+      if(hb<620&&!S.ld)for(j=0;j<hs.cars.length;j++)if(Math.abs(hs.cars[j].off-hx)*RW<520){heliDmg(40,'Maşına');S.va=1500}
     }
     S.ls=Math.max(S.ls,Math.floor(z1));
     S.hn-=dt;if(!S.hrc&&S.hn<=0){S.hn=16+Math.random()*12;if(S.ho.length<1&&S.alt>2600)spawnHo()}
   }
   if(S.hrc)rivHeli(dt);
+  if(S.ld){heliLand(dt);return}
   for(i=S.ho.length-1;i>=0;i--){
     var h=S.ho[i],zz=h.z;h.z+=h.v*dt;h.p+=dt*31;
     if(h.fall){h.vy-=5200*dt;h.h+=h.vy*dt;h.v*=1-dt;if(h.h<=0){S.ho.splice(i,1);continue}}
@@ -22846,7 +22855,34 @@ function stepHeli(dt){
   if((S.hp<100&&Math.random()<(100-S.hp)/160)||fl===1)heliP('k',0);if(fl===1&&Math.random()<0.6)heliP('f',0);
   if(fl===2){if(Math.random()<0.8)heliP(Math.random()<0.5?'k':'f',0);S.hft-=dt;if(S.hft<=0){heliOver();return}}
   while(S.pi<S.plc.length&&S.pos/SEG>S.plc[S.pi][0]-75){if(S.plc[S.pi][1]&&!fl)chat(S.plc[S.pi][1],3200);S.pi++}
-  if(!fl&&S.pos/SEG>=S.finSeg-22){S.state='over';if(S.hrc){heliRes2();return}if(S.idx+1>SAVE.hs&&S.idx+1<STAGES.length)SAVE.hs=S.idx+1;saveP();showOv('<div class="by-res"><h3>Uçuş bitdi</h3><p class="by-tm">'+S.st.name+', '+fmt(Math.round(S.t*1000))+', zədə '+(100-S.hp)+'%</p><p class="by-fact"><b>'+S.st.fin+'.</b> '+S.st.fact+'</p>'+vidBtn()+'<div class="by-rb">'+(SAVE.hl&&S.idx+1<STAGES.length?'<button type="button" class="by-b" data-by="hf" data-i="'+(S.idx+1)+'">Növbəti yol</button><button type="button" class="by-b by-b2" data-by="hl">Yollar</button>':'<button type="button" class="by-b" data-by="hl">'+(SAVE.hl?'Yollar':'5 yeni məsələ')+'</button>')+'<button type="button" class="by-b by-b2" data-by="menu">Mərhələlər</button></div></div>')}
+  if(!fl&&S.pos/SEG>=S.finSeg-22){
+    // nəticə vaxtı elə bu anda qeyd olunur, enmə ora əlavə olunmur
+    S.ftm=S.t;S.ld=1;S.ldt=0;var ms=Math.round(S.t*1000);S.nb=false;
+    if(S.hrc){S.nb=!SAVE.hb||ms<SAVE.hb;if(S.nb)SAVE.hb=ms}else if(S.idx+1>SAVE.hs&&S.idx+1<STAGES.length)SAVE.hs=S.idx+1;
+    saveP();showMsg('FİNİŞ!',2);beep(990,0.4,0.06);chat('Vaxtınız: '+fmt(ms)+'. İndi helikopteri H yazılmış sahəyə endirin: ↓ enir, ← → düzəldir.',8000);
+  }
+}
+/* ---- enmə: finişdən sonra oyunçu helikopteri özü sahəyə endirir, uçuş yerə toxunanda yekunlaşır ---- */
+var PADQ=30,PADR=0.95;
+function padZ(){return (S.finSeg+PADQ-HZN)*SEG}
+function heliLand(dt){
+  var on=Math.abs(heliX(findSeg(S.pos)))<PADR,near=padZ()-S.pos<4*SEG;S.ldt+=dt;
+  if(S.ld===1){
+    if(S.alt<=HMIN+4&&near&&on){S.ld=2;S.ldt=0;S.sp=0;S.vx=0;S.va=0;showMsg('ENDİ!',1.6);beep(1320,0.45,0.06);for(var i=0;i<14;i++)heliP('d',1);return}
+    var m=near?on?3:heliX(findSeg(S.pos))>0?1:2:0;if(S.ldt>8||m!==S.ldm&&near&&S.ldt>1.5){S.ldt=0;S.ldm=m;chat(!near?'Enmə sahəsi qabaqdadır, İRƏLİ düyməsi ilə yaxınlaşın.':!on?(heliX(findSeg(S.pos))>0?'Sahə bir az solda qalıb.':'Sahə bir az sağda qalıb.'):'Sahənin üstündəsiniz. ↓ (EN) düyməsini saxlayın.',5000)}
+  }else if(S.ldt>1.8){S.state='over';if(S.hrc)heliRes2();else heliFin()}
+}
+/* yerdəki enmə sahəsi: dairə və H hərfi yolun perspektivinə görə çəkilir */
+function padDraw(g,bs){
+  var q=Math.floor(S.finSeg+PADQ-bs.i),R=5.5,rx=PADR*1.15,i;
+  function P(x,z){var n=q+z*R,k=Math.floor(n),a=S.segs[(bs.i+k)%S.N],p=a.p1.screen,o=a.p2.screen,t=n-k;if(k<0||a.p1.camera.z<150)return null;var s=lerp(p.scale,o.scale,t);return [lerp(p.x,o.x,t)+s*x*rx*RW*W/2,lerp(p.y,o.y,t)]}
+  function poly(l,c){var a=l.map(function(v){return P(v[0],v[1])});if(a.some(function(v){return !v}))return;g.fillStyle=c;g.beginPath();a.forEach(function(v,j){g[j?'lineTo':'moveTo'](v[0],v[1])});g.closePath();g.fill()}
+  function ring(r){var l=[];for(i=0;i<40;i++)l.push([Math.cos(i*Math.PI/20)*r,Math.sin(i*Math.PI/20)*r]);return l}
+  poly(ring(1),'#ffc400');poly(ring(0.92),'#1d3f86');poly(ring(0.8),'#fff');poly(ring(0.74),'#1d3f86');
+  [[-0.4,-0.24,-0.5,0.5],[0.24,0.4,-0.5,0.5],[-0.24,0.24,-0.09,0.09]].forEach(function(b){poly([[b[0],b[2]],[b[1],b[2]],[b[1],b[3]],[b[0],b[3]]],'#fff')});
+}
+function heliFin(){
+  showOv('<div class="by-res"><h3>Uçuş bitdi</h3><p class="by-tm">'+S.st.name+', '+fmt(Math.round(S.ftm*1000))+', zədə '+(100-S.hp)+'%</p><p class="by-fact"><b>'+S.st.fin+'.</b> '+S.st.fact+'</p>'+vidBtn()+'<div class="by-rb">'+(SAVE.hl&&S.idx+1<STAGES.length?'<button type="button" class="by-b" data-by="hf" data-i="'+(S.idx+1)+'">Növbəti yol</button><button type="button" class="by-b by-b2" data-by="hl">Yollar</button>':'<button type="button" class="by-b" data-by="hl">'+(SAVE.hl?'Yollar':'5 yeni məsələ')+'</button>')+'<button type="button" class="by-b by-b2" data-by="menu">Mərhələlər</button></div></div>');
 }
 /* qəzalar: birincidə xəbərdarlıq, ikincidə bir blok sxem məsələsi, üçüncüdə yol əvvəldən başlayır */
 function heliOver(){
@@ -22902,9 +22938,10 @@ function drawHeli(g){
   if(sy<H*1.1){g.globalAlpha=0.34;g.fillStyle='#14161f';g.beginPath();g.ellipse(p[0]+s*0.25,sy,s*0.6,s*0.09,0,0,7);g.fill();g.globalAlpha=1}
   g.save();g.translate(p[0],p[1]-s*1.28);
   g.save();g.rotate(fl+(bk-(j-10)/10)*HBK);g.drawImage(mipD(im,dw),-dw*a[0],-dh*a[1],dw,dh);g.restore();
-  g.rotate(fl+bk*HBK);rotor(g,0,-s*0.02,s*1.75,S.hf===2?0.4:S.hr,S.hf===2?0.2:0.15);g.restore();
+  g.rotate(fl+bk*HBK);if(S.nitOn&&!RM){var nq=s*(0.2+Math.random()*0.06);glow(g,-s*0.17,s*0.42,nq,'rgba(90,190,255,A)',0.85);glow(g,s*0.17,s*0.42,nq,'rgba(90,190,255,A)',0.85)}
+  rotor(g,0,-s*0.02,s*1.75,S.hf===2?0.4:S.hr,S.hf===2?0.2:0.15);g.restore();
 }
-function hudHeli(){setT(HE['by-time'],'t',fmt(Math.round(S.t*1000)));setT(HE['by-spd'],'s',String(Math.round(S.sp/MAXS*KMH)));setT(HE['by-lap'],'l',(COARSE?'':'Hündürlük: ')+Math.max(0,Math.round((S.alt-HMIN)/60))+' m · '+(SAVE.hl?hMin()+' dəq qalıb':'vaxt bitdi'));HE['by-nit'].style.width=S.hp+'%';HE['by-nit'].parentNode.previousElementSibling.textContent='VƏZİYYƏT '+S.hp+'%';
+function hudHeli(){setT(HE['by-time'],'t',fmt(Math.round((S.ld?S.ftm:S.t)*1000)));setT(HE['by-spd'],'s',String(Math.round(S.sp/MAXS*KMH)));setT(HE['by-lap'],'l',(COARSE?'':'Hündürlük: ')+Math.max(0,Math.round((S.alt-HMIN)/60))+' m · '+(SAVE.hl?hMin()+' dəq qalıb':'vaxt bitdi'));HE['by-nit'].style.width=S.hp+'%';HE['by-nit'].parentNode.previousElementSibling.textContent='VƏZİYYƏT '+S.hp+'%';
   if(S.hrc){var L=heliRk(),k=L.map(function(r){return r.n}).join('|');if(HK.p!==k){HK.p=k;HE['by-pos'].innerHTML=L.map(function(r,i){return '<li'+(r.me?' class="me"':'')+'><b>'+(i+1)+'</b><i style="background:'+r.c+'"></i>'+ehtml(r.n)+'</li>'}).join('')}}
   drawMap()}
 /* ---- səslər: helikopterin pər vurması və turbini, qəza ---- */
@@ -22945,8 +22982,12 @@ function wxNew(){
   RAN=0;RNX=RT+25;
   var r=S.duel?rng(S.duel.sd*5+1):Math.random,a=0.04+r()*0.8,b=0.04+r()*0.8,c=0.1+r()*0.3,d=0.1+r()*0.28,rn=r()<(WXR&&!S.duel?0.18:0.4);WXR=rn?1:0;
   // hava elanı 20-ci saniyədə oxunur, yağış və külək ondan sonra başlayır ki, elan həmişə düz çıxsın
-  var e0=Math.min(0.5,2400/S.N);a=Math.max(a,e0);b=Math.max(b,e0);if(S.st.id==='susa'){rn=1;a=0.5;c=0.385}
-  S.wx={p:[0,0,0.22,0.22,0.6][Math.floor(r()*5)],rain:rn?[a,a+c]:null,wind:r()<0.4?[b,b+d]:null,g:0,gt:0,r:0,w:0,ra:0,wa:0};WXD=0;
+  var e0=Math.min(0.5,2400/S.N);a=Math.max(a,e0);b=Math.max(b,e0);
+  // Bakı – Şuşa: iki yarışdan təxminən birində yağır, onda yağış elandan dərhal sonra başlayıb Şuşaya qədər davam edir
+  var ss=S.st.id==='susa';if(ss){rn=r()<0.5;WXR=rn?1:0;a=e0+0.005;c=0.885-a}
+  // hər yeni başlanğıcda mahnı da dəyişir: yolun öz mahnısı varsa, o, yoxdursa siyahıdan başqası
+  RP=null;RPL['*'+S.st.id]=0;
+  S.wx={p:[0,0,0.22,0.22,0.6][Math.floor(r()*5)],rain:rn?[a,a+c]:null,wind:r()<0.4&&!(ss&&rn)?[b,b+d]:null,g:0,gt:0,r:0,w:0,ra:0,wa:0};WXD=0;
 }
 function wxPr(){return clamp((S.pos/SEG-ARCH)/Math.max(1,S.finSeg-ARCH),0,1)}
 /* qaranlıq 0..1: axşam 0.34-dən başlayır, səhər 0.98-dən */
@@ -23064,7 +23105,7 @@ var RTK={'kürdəmir':{kurdemir:1,mingkur:1},'naftalan':{nafbaki:1},'şamaxı':{
 var RDV={kurdemir:'GAVvyqWa1jM',mingkur:'GAVvyqWa1jM',nafbaki:'xdInNRA_W9k',samaxi:'8lYU3g7xlLE'},CRV='WgeM1tLq4c8';
 function vidBox(id){return '<div class="by-vid"><iframe title="Video" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen" src="https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0"></iframe></div>'}
 function vidBtn(){var v=RDV[S.st.id];return v?'<div class="by-vb"><button type="button" class="by-b by-b2" data-by="vd" data-v="'+v+'">Bu yolun mahnısına bax</button></div>':''}
-var RAD=false,RG=null,RP=null,RI=0,RAN=0,RSP=0,RAU=null,RAE=null,KSB={},RT=0,RNX=40,RLD=0,RLT=0,RPL={},RADL=[],YF=null,YM=0,YR=0,YBAD=0,RST='';
+var RAD=false,RG=null,RP=null,RI=0,RAN=0,RSP=0,RAU=null,RAE=null,KSB={},RT=0,RNX=40,RLD=0,RLT=0,RPL={},RADL=[],YF=null,YM=0,YR=0,YBAD=0,RST='',RLS='';
 var MOD=[['Şur üstündə',[0,2,3,5,7,8,10],196],['Segah üstündə',[0,1.5,3.5,5,7,8.5,10.5],174.6],['Bayatı-Şiraz üstündə',[0,2,3,5,7,8,11],185],['Rast üstündə',[0,2,3.9,5,7,9,10],196]];
 function radTx(){return RAD?'Radionu söndür':'Radionu aç'}
 function radPars(t){
@@ -23086,7 +23127,7 @@ function radSw(){
   initAudio();if(!SND)chat('Radionu eşitmək üçün səsi açın.',3000);
   // telefonda səs yalnız toxunuşla açılır, ona görə pleyerlər elə burada hazırlanır
   if(!RAU){RAU=new Audio();RAU.onended=function(){if(RP&&RP.a)RP=null};RAU.onerror=function(){if(RP&&RP.a){RP.a.bad=1;RP=null}};
-    RAE=new Audio();RAE.src='radio/elan1.mp3?v=3';RAE.muted=true;var q=RAE.play();if(q&&q.then)q.then(function(){if(!RSP)RAE.pause();RAE.muted=false}).catch(function(){RAE.muted=false})}
+    RAE=new Audio();RAE.src='radio/elan1.mp3?v=4';RAE.muted=true;var q=RAE.play();if(q&&q.then)q.then(function(){if(!RSP)RAE.pause();RAE.muted=false}).catch(function(){RAE.muted=false})}
   if(!RLD)radLoad();
   RP=null;RT=0;RNX=20;radTick();
 }
@@ -23155,10 +23196,10 @@ var RADT={
   9:'Saytımızda blok sxem və Python məsələləri mövcuddur. Sayta daxil olaraq o sualları işləyə bilərsiniz.',
   11:'Say sistemlərinə aid hesablama bölməsi saytımızda yerləşdirilib. Ora daxil olub hesablamalarınızı düzgün edib-etmədiyinizi yoxlaya bilərsiniz.',
   14:'Saytda DİM qəbul proqramının informatika üzrə 13 bölməsi var. Qrupa qoşulan şagirdlər test suallarını həll edə bilər.',
-  15:'Saytda Python animasiyaları var. Kodun necə işlədiyini addım-addım izləyə bilərsiniz.',
+  15:'Saytımızda Python animasiyaları bölməsi var. Orada Python kodlarının necə işlədiyini addım-addım görə bilərsiniz.',
   16:'Dostunuzla yarışmaq istəyirsinizsə, saytdakı Python Battle bölməsinə daxil olun.'
 };
-var RADS={bulvar:[0,1],qiz:[9,3],sumqayit:[4,11],xirdalan:[0,2],masazir:[9,8],gencnaf:[15,3],gencyev:[16,9],samaxi:[0,14],sirvan:[1,11],samseki:[15,9],kurdemir:[8,16],qebele:[0,2],lerik:[9,3],yevbaki:[4,14],nafbaki:[1,9],gence:[2,15],susa:[0,8],mingkur:[0,9]},RSN=0;
+var RADS={bulvar:[0,1],qiz:[9,3],sumqayit:[4,11],xirdalan:[0,2],masazir:[9,8],gencnaf:[15,3],gencyev:[16,9],samaxi:[0,14],sirvan:[1,11],samseki:[15,9],kurdemir:[8,16],qebele:[0,15],lerik:[9,3],yevbaki:[4,14],nafbaki:[1,9],gence:[2,15],susa:[0,8],mingkur:[0,9]},RSN=0;
 function radAds(){
   var x=S.wx||{};
   // elan deyilən anda qabaqda nə varsa, o deyilir: 5 yağış, 6 külək, 7 yağmursuz
@@ -23167,7 +23208,7 @@ function radAds(){
 }
 function radSay(){
   var a=radAds()[RAN++],k=++RSN;if(!a)return;var end=function(){if(RSP===k)RSP=0};RSP=k;if(RP&&RP.a)RAU.pause();if(RP&&RP.y){RP.p=1;ytCmd('pauseVideo')}chat('Radio: '+a[1],Math.max(6000,a[1].length*75));
-  try{RAE.src='radio/elan'+a[0]+'.mp3?v=3';RAE.muted=false;RAE.volume=1;RAE.onended=end;RAE.onerror=end;var q=RAE.play();if(q&&q.catch)q.catch(end)}catch(e){end()}
+  try{RAE.src='radio/elan'+a[0]+'.mp3?v=4';RAE.muted=false;RAE.volume=1;RAE.onended=end;RAE.onerror=end;var q=RAE.play();if(q&&q.catch)q.catch(end)}catch(e){end()}
   setTimeout(end,30000);
 }
 /* növbəti mahnı: w 'w' külək, 'r' yağış; q verilsə, həmin yola bağlı mahnı; yolun öz mahnısı birinci səslənir */
@@ -23175,12 +23216,12 @@ function radNext(w,q){
   var ok=RADL.filter(function(x){return !x.bad&&!(x.y&&YBAD>1)}),id=S.st.id,b,n;
   if(w)return ok.filter(function(x){return x.w===w})[0]||null;
   if(q)return ok.filter(function(x){return x.rt===q})[0]||null;
-  n=ok.filter(function(x){return x.rt&&x.rt!=='şuşa'&&RTK[x.rt][id]})[0];if(n&&!RPL['*'+id]){RPL={};RPL['*'+id]=1;return n}
+  n=ok.filter(function(x){return x.rt&&x.rt!=='şuşa'&&RTK[x.rt][id]})[0];if(n&&!RPL['*'+id]){RPL={};RPL['*'+id]=1;RPL[n.t]=1;return n}
   n=ok.filter(function(x){return !x.w&&!x.rt});if(!n.length)return ok.filter(function(x){return x.rt&&x.rt!=='şuşa'&&RTK[x.rt][id]})[0]||null;
-  b=n.filter(function(x){return !RPL[x.t]});if(!b.length){n.forEach(function(x){RPL[x.t]=0});b=n}
+  b=n.filter(function(x){return !RPL[x.t]});if(!b.length){n.forEach(function(x){RPL[x.t]=0});b=n.length>1?n.filter(function(x){return x.t!==RLS}):n}
   return b[(S.idx+RI)%b.length];
 }
-function radStart(tr){RAU.pause();RPL[tr.t]=1;chat('Radio: '+tr.t,3500);if(tr.y){RP={y:tr,s:Date.now()};ytPlay(tr);return}ytOff();RP={a:tr};RAU.src=tr.f;var p=RAU.play();if(p&&p.catch)p.catch(function(){})}
+function radStart(tr){RAU.pause();RPL[tr.t]=1;RLS=tr.t;chat('Radio: '+tr.t,3500);if(tr.y){RP={y:tr,s:Date.now()};ytPlay(tr);return}ytOff();RP={a:tr};RAU.src=tr.f;var p=RAU.play();if(p&&p.catch)p.catch(function(){})}
 function radMel(k){RAU.pause();ytOff();RP=radComp(k);RP.t=AC.currentTime+0.3;chat('Radio: milli musiqi, '+RP.n,3000)}
 function radTick(){
   if(!RAD||!AC||!RAU)return;
@@ -23192,14 +23233,14 @@ function radTick(){
   RAU.volume=vl;ytCmd('setVolume',[Math.round(vl*100)]);
   if(RP&&RP.y){$('by-yt').style.visibility='';if(RP.p){RP.s=Date.now();if(!RSP){RP.p=0;ytCmd('playVideo')}}
     var yt=Date.now()-RP.s;if(!YR&&yt>9000&&YM&&!RP.h){RP.h=1;chat('Mahnı başlamadısa, videonun üstündəki düyməyə bir dəfə toxunun.',6000)}
-    if(!YR&&yt>(YM?35000:12000)){YBAD++;RP=null;ytOff()}else if(yt>600000)RP=null}
+    if(!YR&&yt>(YM?35000:12000)){YBAD++;if(RP.y.rt==='şuşa')x.qs=0;RP=null;ytOff()}else if(yt>600000)RP=null}
   if(!RSP&&RP&&RP.a&&RAU.paused&&!RAU.ended&&RAU.readyState>1){var pp=RAU.play();if(pp&&pp.catch)pp.catch(function(){})}
   if(!RSP&&RAN<2&&RT>RNX){RNX=RT+60;radSay();return}
   // hava dəyişəndə uyğun mahnıya keçilir
   var w=x.wa&&x.w>0.4&&!x.ws?'w':x.ra&&x.r>0.4&&!x.rs?'r':'';
-  if(w&&!RSP){x[w==='w'?'ws':'rs']=1;var tw=radNext(w);if(tw){radStart(tw);return}}
-  // Şuşaya girəndə Qarabağ mahnısı, açılmırsa segah üstündə milli melodiya
-  if(S.st.id==='susa'&&!x.qs&&!RSP&&wxPr()>0.905){x.qs=1;var tq=radNext('','şuşa');if(tq)radStart(tq);else radMel(1);return}
+  if(w&&!RSP&&!x.qs){x[w==='w'?'ws':'rs']=1;var tw=radNext(w);if(tw){radStart(tw);return}}
+  // Qarabağ mahnısı Şuşaya tam sürətlə 95 saniyəlik yol qalmış başlayır (adi sürüşdə 2 dəqiqəyə yaxın), açılmırsa segah üstündə milli melodiya
+  if(S.st.id==='susa'&&!x.qs&&!RSP&&S.finSeg-S.pos/SEG<95*MAXS/SEG){x.qs=1;var tq=radNext('','şuşa');if(tq)radStart(tq);else radMel(1);return}
   // başqa yola keçiləndə həmin yolun öz mahnısı başlayır
   if(RST!==S.st.id&&!RSP){var pt=RP&&(RP.y||RP.a);RST=S.st.id;if(RP&&(pt&&pt.rt&&!RTK[pt.rt][RST]||RADL.some(function(z){return z.rt&&z.rt!=='şuşa'&&RTK[z.rt][RST]&&z!==pt&&!z.bad}))){RPL['*'+RST]=0;RP=null}}
   if(!RP&&!RSP){
@@ -23373,7 +23414,7 @@ function initAudio(){if(SND)sndInit()}
 /* Səs və avtoqaz başlanğıcda açıqdır; düymələr menyuda və oyunun altında eyni vaxtda yenilənir */
 function sndTx(){return SND?'Səsi bağla':'Səsi aç'}
 function autoTx(){return (S.heli?HAG:AUTOGAS)?'Avtoqazı söndür':'Avtoqazı yandır'}
-function optTx(){var ag=$('by-agb');ag.hidden=!S.heli;ag.textContent=autoTx();ag.classList.toggle('on',HAG);$('by-rdb').textContent=radTx();$('by-rdb').classList.toggle('on',RAD);[['by-snd','snd',sndTx()],['by-rad','rad',radTx()],['by-auto','auto',autoTx()]].forEach(function(o){$(o[0]).textContent=o[2];var m=OV.querySelector('[data-by="'+o[1]+'"]');if(m)m.textContent=o[2]})}
+function optTx(){if(S.heli)heliBt(1);var ag=$('by-agb');ag.hidden=!S.heli;ag.textContent=autoTx();ag.classList.toggle('on',HAG);$('by-rdb').textContent=radTx();$('by-rdb').classList.toggle('on',RAD);[['by-snd','snd',sndTx()],['by-rad','rad',radTx()],['by-auto','auto',autoTx()]].forEach(function(o){$(o[0]).textContent=o[2];var m=OV.querySelector('[data-by="'+o[1]+'"]');if(m)m.textContent=o[2]})}
 function sndSw(){SND=!SND;if(SND)sndInit();sndTick();optTx()}
 /* helikopterdə avtoqaz ayrıdır: başlanğıcda sönülüdür, yandıranda helikopter özü irəli uçur */
 function autoSw(){if(S.heli)HAG=!HAG;else AUTOGAS=!AUTOGAS;optTx()}
@@ -23630,10 +23671,11 @@ document.addEventListener('keydown',function(e){
   var k=KM[e.key];
   if(S.state==='talk'&&/^[1-5]$/.test(e.key)){copAns(+e.key-1);e.preventDefault();return}
   if(e.key==='p'||e.key==='P'||e.key==='Escape'){if(S.state==='pause')resume();else pauseGame();if(gameKeys())e.preventDefault();return}
+  if(S.heli&&e.key==='Shift')k='x';
   if(k&&gameKeys()){K[k]=1;e.preventDefault()}
 });
-document.addEventListener('keyup',function(e){var k=KM[e.key];if(k)K[k]=0});
-window.addEventListener('blur',function(){K.l=K.r=K.g=K.b=K.n=0;
+document.addEventListener('keyup',function(e){var k=KM[e.key];if(e.key==='Shift'){K.x=0;if(S.heli)return}if(k)K[k]=0});
+window.addEventListener('blur',function(){K.l=K.r=K.g=K.b=K.n=K.x=0;
   if(routeOn())pauseGame()});
 function padBind(){
   var pad=$('by-pad');if(!pad)return;
@@ -23721,7 +23763,7 @@ function enter(){
 function leave(){
   if(S.state==='count'||S.state==='race'||S.state==='done')pauseGame();
   stopLoop();try{radOff();if(WG)WG.forEach(function(x){x[0].gain.value=0})}catch(x){}if(EG)try{EG.gain.value=0;if(HG){HG.gain.cancelScheduledValues(0);HG.gain.value=0}}catch(x){}
-  K.l=K.r=K.g=K.b=K.n=0;T.l=T.r=T.g=T.b=T.n=0;
+  K.l=K.r=K.g=K.b=K.n=K.x=0;T.l=T.r=T.g=T.b=T.n=T.x=0;
   var d=document;try{if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d)}catch(x){}
 }
 function onRoute(){if(!routeOn())abandonDuel();if(routeOn()&&!document.hidden)enter();else leave()}
