@@ -1,15 +1,19 @@
-# iboartclub Grand Prix radiosunun siyahısı
-# Hər sətir: fayl adı və ya YouTube linki | mahnının adı | hava (külək, yağış və ya boş)
-# Əvvəlində # olan sətirlər oxunmur. Yeni mp3 faylını bu qovluğa qoyub buraya bir sətir əlavə edin, məsələn: lacin.mp3 | Laçın
-# Siyahıda ən azı bir mp3 mahnı olsa, YouTube linkləri işlədilmir və ekranda video görünmür, yalnız səs gedir.
+# iboartclub Grand Prix radiosunun mahnıları
+# Hər sətir: YouTube linki | mahnının adı | nə vaxt səslənir (külək, yağış, yolun adı və ya boş)
+# Yeni mahnı üçün sona bir sətir əlavə edin. Əvvəlində # olan sətirlər oxunmur.
+# Linkin yerinə bu qovluqdakı mp3 faylının adını da yazmaq olar.
 
-https://www.youtube.com/watch?v=hY8jsdsfnJ0 | Eyyub Yaqubov, Yağış | yağış
-https://www.youtube.com/watch?v=M5d15g3EQZo | Abgül Mirzəliyev, Külək | külək
-https://www.youtube.com/watch?v=xcRc1X6hkKI | Alim Qasımov, Muğam
-https://www.youtube.com/watch?v=hNRfaX5kkxk | Təyyar Bayramov, Heyratı zərb muğamı
-https://www.youtube.com/watch?v=d55Zklfhat8 | Rəşid Behbudov, Evləri var xana-xana
-https://www.youtube.com/watch?v=zcN15J_aQXY | Alim Qasımov, Bayatı-Şiraz
-https://www.youtube.com/watch?v=IH1oPRSn6fI | Mənsum İbrahimov, Laçın
-https://www.youtube.com/watch?v=eF4ylUswPYQ | Zeynəb Xanlarova, Azərbaycan
-https://www.youtube.com/watch?v=8crqyLkj7Pk | Məhəbbət Kazımov, İlk məhəbbətim
-https://www.youtube.com/watch?v=T4ZlhEsomBU | Rübabə Muradova, Qaragilə
+https://youtu.be/hY8jsdsfnJ0 | Eyyub Yaqubov, Yağış | yağış
+https://youtu.be/M5d15g3EQZo | Abgül Mirzəliyev, Külək | külək
+https://youtu.be/pacadC0gjuo | Təyyar Bayramov, Qarabağ | Şuşa
+https://youtu.be/GAVvyqWa1jM | Aşıq Qəlbinur İbrahimli, Kürdəmirdədir | Kürdəmir
+https://youtu.be/xdInNRA_W9k | Aşıq Qəlbinur İbrahimli, Əli Səfəroğludan şeir | Naftalan
+https://youtu.be/8lYU3g7xlLE | Aşıq Qəlbinur İbrahimli, Desin | Şamaxı
+https://youtu.be/xcRc1X6hkKI | Alim Qasımov, Muğam
+https://youtu.be/hNRfaX5kkxk | Təyyar Bayramov, Heyratı zərb muğamı
+https://youtu.be/d55Zklfhat8 | Rəşid Behbudov, Evləri var xana-xana
+https://youtu.be/zcN15J_aQXY | Alim Qasımov, Bayatı-Şiraz
+https://youtu.be/IH1oPRSn6fI | Mənsum İbrahimov, Laçın
+https://youtu.be/eF4ylUswPYQ | Zeynəb Xanlarova, Azərbaycan
+https://youtu.be/8crqyLkj7Pk | Məhəbbət Kazımov, İlk məhəbbətim
+https://youtu.be/T4ZlhEsomBU | Rübabə Muradova, Qaragilə

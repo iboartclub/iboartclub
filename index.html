@@ -227,6 +227,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .by-chat.on{opacity:1;transform:none}
 @container (max-width:600px){.by-chat{top:62px;max-width:56cqw}}
 .by-rdb{position:absolute;left:50%;top:8cqw;top:max(8cqw,32px);transform:translateX(-50%);pointer-events:auto;cursor:pointer;padding:5px 12px;border-radius:99px;border:1px solid rgba(255,185,0,.75);background:rgba(3,45,108,.72);color:#ffd766;font:700 12px/1.2 system-ui,"Segoe UI",Arial,sans-serif;font-size:clamp(10px,1.6cqw,14px);white-space:nowrap;touch-action:manipulation}
+.by-agb{margin-top:34px}@container (max-width:600px){.by-agb{left:auto;right:2cqw;transform:none;top:132px;margin-top:0}}.by-agb[hidden]{display:none}
 .by-rdb.on{background:#ffb900;color:#032d6c}
 .by-msg{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);font-weight:900;font-style:italic;font-size:56px;font-size:clamp(44px,15cqw,170px);line-height:1;color:#ffd400;text-shadow:0 0 24px rgba(255,200,0,.65),0 5px 0 #b36b00;opacity:0;white-space:nowrap}
 .by-msg.on{animation:byPop 1s ease-out both}
@@ -272,7 +273,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .by-un{margin:0;color:#7cffb0;font-weight:700;font-size:13px}
 .by-un0{color:#ffd98a}
 .by-rb{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.by-yt{margin:12px auto 0;width:356px;max-width:100%}.by-yt iframe{display:block;width:100%;height:200px;border:0;border-radius:12px;background:#000}.by-yt small{display:block;margin-top:4px;text-align:center}
+/* radio pleyeri: YouTube-un icazə verdiyi ən kiçik ölçü 200x200-dür, üstünü heç nə örtməməlidir */
+.by-yt{margin:10px auto 0;width:200px}.by-yt iframe{display:block;width:200px;height:200px;border:0;background:#000}.by-yt small{display:block;padding:3px 4px;font-size:12px;line-height:1.25;text-align:center;background:#0b2a66;color:#fff}
+@media(min-width:680px) and (max-width:1239px) and (orientation:landscape){.by-wrap.yt{position:relative;padding-right:208px;box-sizing:border-box}.by-yt{position:absolute;right:0;bottom:0;margin:0}}
+body:has(.by-wrap.yt) :is(.bt-toast,.ky-clock){bottom:260px}
+@media(min-width:1240px){.by-wrap.yt{max-width:min(1000px,calc(100vw - 440px))}.by-yt{position:fixed;right:6px;bottom:6px;margin:0;z-index:40}}
+.by-vid{margin:10px auto;width:420px;max-width:100%}.by-vid iframe{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;border-radius:12px;background:#000}.by-vb{margin:8px 0;text-align:center}
 .by-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 0}
 .by-bb{background:var(--card);color:var(--ink);border-color:var(--line)}
 .by-bb:hover{background:var(--bg)}
@@ -292,10 +298,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 #by-wrap:fullscreen .by-stage{aspect-ratio:auto;max-height:none;flex:1;border-radius:0;border:0}
 #by-wrap:-webkit-full-screen{max-width:none;width:100vw;height:100vh;margin:0;background:#02030c;display:flex;flex-direction:column;padding:0}
 #by-wrap:-webkit-full-screen .by-stage{aspect-ratio:auto;max-height:none;flex:1;border-radius:0;border:0}
-/* tam ekranda radio pleyeri: böyük ekranda sol kənarda, telefonda oyunun yanında və ya altında */
-:fullscreen>.by-yt{flex:none;margin:6px auto;color:#cfe0fb}:fullscreen>.by-yt small{color:#cfe0fb}
-@media(min-width:1000px) and (min-height:640px){:fullscreen>.by-yt{position:absolute;left:1.6vw;top:50%;margin:-120px 0 0;width:300px;z-index:4}}
-@media(max-height:639px) and (orientation:landscape){#by-wrap.yt:fullscreen{padding-right:212px;box-sizing:border-box}:fullscreen>.by-yt{position:absolute;right:4px;top:4px;margin:0;width:204px}}
+/* tam ekranda radio pleyeri: kompüterdə sol aşağı küncdə, köndələn telefonda oyunun sağında, dik telefonda oyunun altında */
+:fullscreen>.by-yt{position:static;flex:none;margin:4px auto}
+@media(orientation:landscape){:fullscreen>.by-yt{position:absolute;left:8px;right:auto;bottom:8px;margin:0;z-index:4}}
+@media(max-height:639px) and (orientation:landscape){#by-wrap.yt:fullscreen{max-width:none;padding-right:208px;box-sizing:border-box}:fullscreen>.by-yt{left:auto;right:4px;bottom:4px}}
+#by-wrap.yt:fullscreen{max-width:none}
+@media(min-height:640px) and (orientation:landscape){#by-wrap.yt:fullscreen .by-map{bottom:215px}}
 .by-ov.by-cp{align-items:flex-end;background:transparent;pointer-events:none;padding:2cqw}
 .by-ov.by-cp>*{pointer-events:auto}
 .by-cpd{width:100%;max-width:560px;margin:0 auto;background:rgba(6,14,52,.94);border:2px solid #ffd400;border-radius:16px;padding:10px 14px;color:#fff;text-align:left;box-shadow:0 8px 30px rgba(0,0,0,.5)}
@@ -2890,6 +2898,7 @@ label.st-btn{display:inline-block;cursor:pointer}
           <span class="by-lap" id="by-lap"></span>
           <div class="by-time" id="by-time">0:00.0</div>
           <button type="button" class="by-rdb" id="by-rdb">Radionu aç</button>
+          <button type="button" class="by-rdb by-agb" id="by-agb" hidden>Avtoqazı yandır</button>
           <ol class="by-pos" id="by-pos"></ol>
           <canvas class="by-map" id="by-map" width="300" height="200"></canvas>
           <div class="by-spd"><b id="by-spd">0</b><small>km/saat</small></div>
@@ -21617,10 +21626,10 @@ var W=960,H=540,A=null,A_ok=false;
 var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var COARSE=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
 var S={state:'menu',st:null,segs:[],N:0,TL:0,cars:[],rivals:[],pos:0,z:0,px:0,sp:0,t:0,fin:null,finT:0,shake:0,nit:1,nitOn:false,lastRank:8,chatT:0,laps:1,raceLen:0,finSeg:0,sk:[0,0,0],rank:8,ap:false,msgT:0,parts:[],dist:170,ph:0,rn:Math.random,duel:null};
-var K={l:0,r:0,g:0,b:0,n:0},T={l:0,r:0,g:0,b:0,n:0},AUTOGAS=true,SND=true,PEND=false;
+var K={l:0,r:0,g:0,b:0,n:0},T={l:0,r:0,g:0,b:0,n:0},AUTOGAS=true,HAG=false,SND=true,PEND=false;
 var SAVE={u:1,t:{},m:{},hl:0,ht:0,hs:0,hd:[]};
 SAVE.L={};
-try{var sv=JSON.parse(localStorage.getItem('iboBY')||'null');if(sv&&typeof sv==='object'){SAVE.u=Math.max(1,Math.min(STAGES.length,sv.u|0));SAVE.t=sv.t||{};SAVE.m=sv.m||{};SAVE.L=sv.L||{};SAVE.v=sv.v|0;SAVE.ct=sv.ct===1?1:0;SAVE.tm=sv.tm===1||sv.tm===2?sv.tm:0;SAVE.hl=sv.hl?1:0;SAVE.ht=sv.ht===undefined?600:Math.max(0,Math.min(600,+sv.ht||0));if(SAVE.hl&&!SAVE.ht)SAVE.hl=0;SAVE.hs=Math.max(0,Math.min(STAGES.length-1,sv.hs|0));SAVE.hd=Array.isArray(sv.hd)?sv.hd:[];if(sv.hq&&Array.isArray(sv.hq.v)&&sv.hq.v.length===5&&Array.isArray(sv.hq.ok))SAVE.hq={v:sv.hq.v,ok:[0,1,2,3,4].map(function(i){return sv.hq.ok[i]?1:0})}}}catch(e){}
+try{var sv=JSON.parse(localStorage.getItem('iboBY')||'null');if(sv&&typeof sv==='object'){SAVE.u=Math.max(1,Math.min(STAGES.length,sv.u|0));SAVE.t=sv.t||{};SAVE.m=sv.m||{};SAVE.L=sv.L||{};SAVE.v=sv.v|0;SAVE.ct=sv.ct===1?1:0;SAVE.tm=sv.tm===1||sv.tm===2?sv.tm:0;SAVE.hl=sv.hl?1:0;SAVE.hb=Math.max(0,sv.hb|0);SAVE.ht=sv.ht===undefined?600:Math.max(0,Math.min(600,+sv.ht||0));if(SAVE.hl&&!SAVE.ht)SAVE.hl=0;SAVE.hs=Math.max(0,Math.min(STAGES.length-1,sv.hs|0));SAVE.hd=Array.isArray(sv.hd)?sv.hd:[];if(sv.hq&&Array.isArray(sv.hq.v)&&sv.hq.v.length===5&&Array.isArray(sv.hq.ok))SAVE.hq={v:sv.hq.v,ok:[0,1,2,3,4].map(function(i){return sv.hq.ok[i]?1:0})}}}catch(e){}
 (function(){var OL={bulvar:4200,qiz:4800,sumqayit:5400,xirdalan:6000,masazir:6000};STAGES.forEach(function(s){var was=SAVE.L[s.id]===undefined?OL[s.id]:SAVE.L[s.id];if(was!==s.segs&&SAVE.t[s.id])delete SAVE.t[s.id];SAVE.L[s.id]=s.segs})})();
 if(SAVE.v===2&&SAVE.u===16&&SAVE.m.gence>0&&SAVE.m.gence<=3)SAVE.u=17;
 if(SAVE.u===5&&SAVE.m.masazir>0&&SAVE.m.masazir<=3)SAVE.u=6;
@@ -21832,6 +21841,7 @@ var PLZ={
   yevbaki:{bk:1,z:[[0,0.17,'66'],[0.19,0.25,'03'],[0.28,0.38,'61'],[0.42,0.54,'33'],[0.6,0.76,'24']],mix:['66','45','20','09','55','33','18']},
   nafbaki:{bk:1,z:[[0,0.15,'46'],[0.17,0.22,'22'],[0.23,0.33,'66'],[0.36,0.42,'03'],[0.45,0.52,'61'],[0.55,0.65,'33'],[0.69,0.8,'24']],mix:['46','22','20','66','45','09','55','18']},
   susa:{bs:1,z:[[0.22,0.33,'01'],[0.34,0.46,'24'],[0.5,0.6,'30'],[0.64,0.72,'11'],[0.74,0.84,'19'],[0.87,1,'58']],mix:['58','19','11','30','49','18']},
+  mingkur:{z:[[0,0.2,'45'],[0.24,0.42,'66'],[0.55,0.68,'61'],[0.78,1,'33']],mix:['45','66','03','61','33','10']},
   gence:{bk:1,z:[[0,0.16,'20'],[0.18,0.24,'22'],[0.28,0.37,'66'],[0.4,0.45,'03'],[0.48,0.54,'61'],[0.57,0.67,'33'],[0.71,0.81,'24']],mix:['20','25','22','66','45','60','55','18']}
 };
 var PLL='ABCEFHKLMNPRSTVXYZ',PLR=[],PLI=0;
@@ -21907,8 +21917,9 @@ function attach(c){var s=findSeg(c.z);s.cars.push(c);c.pct=(c.z%SEG)/SEG}
 /* ekrandakı düymələrin adı: helikopterdə İRƏLİ, EN, QALX */
 function heliBt(h){[['n','NİTRO','İRƏLİ'],['b','ƏYLƏC','EN'],['g','QAZ','QALX']].forEach(function(x){var b=WRAP.querySelector('.by-pg [data-k="'+x[0]+'"]');if(b)b.textContent=h?x[2]:x[1]})}
 function loadStage(idx){
-  heliBt(0);S.heli=0;HE['by-pos'].style.display='';HE['by-nit'].parentNode.previousElementSibling.textContent='NİTRO';HK.n='';HK.f='';$('by-fuw').hidden=true;
-  var st=STAGES[idx],R=rng(st.seed*31+5),b=build(st);
+  heliBt(0);S.heli=0;HAG=false;optTx();HE['by-pos'].style.display='';HE['by-nit'].parentNode.previousElementSibling.textContent='NİTRO';HK.n='';HK.f='';$('by-fuw').hidden=true;
+  S.hrc=idx==='r';S.hv=[];if(S.hrc)idx=0;
+  var st=S.hrc?HRC:STAGES[idx],R=rng(st.seed*31+5),b=build(st);
   S.st=st;S.idx=idx;S.segs=b.segs;S.N=b.segs.length;S.TL=S.N*SEG;S.finSeg=b.fin;S.laps=st.laps;
   S.raceLen=st.laps>1?st.laps*S.TL:b.fin*SEG-ARCH*SEG;
   S.copSeg=st.cop?Math.floor(b.fin*(st.cf||0.5)):0;mkPub();S.copAt=S.copSeg?(S.copSeg-60)*SEG:0;S.copD=0;S.jamM=0;S.jamAt=st.jam?Math.floor(S.N*st.jamA)*SEG:0;
@@ -22260,6 +22271,15 @@ function fitT(g,t,x,y,mw,s,col,wt){do{g.font=(wt||800)+' '+s+'px system-ui,Arial
 function shSign(g,w,h){var q=g.createLinearGradient(0,0,w,h);q.addColorStop(0,'rgba(255,250,235,.16)');q.addColorStop(1,'rgba(20,25,50,.14)');g.fillStyle=q;g.fillRect(0,0,w,h)}
 function sg1(bg,t,tx){return function(g,w,h){g.fillStyle=bg;g.fillRect(0,0,w,h);fitT(g,t,w/2,h*0.54,w*0.9,h*0.74,tx||'#fff');shSign(g,w,h)}}
 function sg2(bg,t1,t2,c2){return function(g,w,h){g.fillStyle=bg;g.fillRect(0,0,w,h);fitT(g,t1,w/2,h*0.38,w*0.9,h*0.4,'#fff');fitT(g,t2,w/2,h*0.75,w*0.9,h*0.2,c2||'#ffe27a',700);shSign(g,w,h)}}
+/* Şuşa qalası: divarın üstündə iri hərflərlə ŞUŞA yazısı */
+function mkSusa(){
+  if(A.susaQ)return A.susaQ;var o=D.icheri,w=o.i.width,h=o.i.height,e=Math.round(w*0.13),c=cnv(w,h+e),g=c.getContext('2d'),t=Math.round(w*0.13),x=w/2,y=e+h*0.055;
+  g.drawImage(o.i,0,e);g.font='900 '+t+'px system-ui,Arial';g.textAlign='center';g.textBaseline='alphabetic';
+  g.fillStyle='#5b4a33';[-0.17,-0.06,0.06,0.17].forEach(function(k){g.fillRect(x+k*w-w*0.003,y-t*0.1,w*0.006,h*0.22)});
+  for(var i=5;i>0;i--){g.fillStyle='#7b1420';g.fillText('ŞUŞA',x+i*w*0.0007,y+i*w*0.0007)}
+  g.fillStyle='#fff';g.fillText('ŞUŞA',x,y);
+  return A.susaQ=wr(c,o.m);
+}
 function dBill(t1,t2,k){return onSign('bill',sg2(['#0d4f8b','#8a1f3d','#13684a','#2b2f6b'][k%4],t1,t2))}
 function dArch(t1,t2,chk){return onSign('arch',function(g,w,h){g.fillStyle='#0c1c46';g.fillRect(0,0,w,h);if(chk)for(var i=0;i<40;i++)for(var j=0;j<2;j++){g.fillStyle=(i+j)%2?'#fff':'#111';g.fillRect(i*w/40,j*h*0.08,w/40+0.5,h*0.08)}fitT(g,t1,w/2,h*0.47,w*0.9,h*0.46,'#fff',900);fitT(g,t2,w/2,h*0.82,w*0.9,h*0.21,'#ffd84a',700)})}
 function dRoad(t,sub){return onSign('yolsign',function(g,w,h){g.fillStyle='#0b5fa8';g.fillRect(0,0,w,h);g.strokeStyle='#fff';g.lineWidth=h*0.03;g.strokeRect(h*0.06,h*0.06,w-h*0.12,h*0.88);fitT(g,t,w/2,sub?h*0.42:h*0.53,w*0.84,h*0.36,'#fff');if(sub)fitT(g,sub,w/2,h*0.75,w*0.84,h*0.17,'#dfefff',600)})}
@@ -22369,6 +22389,9 @@ var PLC={
 /* yolun üstündən keçən körpülər, dairələr, bölgə girişləri və çay körpüləri: [yolun payı, növ, yazı, alt yazı] */
 var LKB=[[0.835,'korpu','LÖKBATAN','Bakı → düz']],XRD=[[0.80,'demir','XIRDALAN'],[0.835,'tunel','XIRDALAN DAİRƏSİ','Bakı → düz']];
 /* polis postlarının adları: hər yol öz bölgəsinin postundan keçir */
+/* helikopter yarışının yolu: maşın mərhələlərinə daxil deyil, xalı ayrıca saxlanılır */
+var HRC={id:'mingkur',name:'Mingəçevir – Kürdəmir',sub:'Kür çayı boyunca helikopter yarışı',laps:1,segs:9000,seed:151,curve:0.9,hill:0.5,hw:1,land:'yevlax',fin:'Kürdəmir',fact:'Mingəçevir su anbarı Kür çayının üzərindədir.',goal:1,bbx:[['Mingəçevir','Kür sahili'],['Hədəf','100% DİM İnformatika']]};
+PLC.mingkur=[[0.055,1,'zavod','Mingəçevir','su elektrik stansiyası'],[0.27,1,'vagzal','Yevlax','dəmir yolu vağzalı'],[0.47,-1,'bazar','Göyçay','nar bazarı'],[0.62,1,'mosque','Ucar'],[0.88,-1,'bazar','Kürdəmir','üzüm bazarı']];
 var FUR={gence:1,nafbaki:1,susa:1};
 var POST={sumqayit:'EKOLOGİYA POSTU',xirdalan:'EKOLOGİYA POSTU',masazir:'EKOLOGİYA POSTU',gencnaf:'GƏNCƏ POSTU',gencyev:'GƏNCƏ POSTU',samaxi:'ŞAMAXI POSTU',sirvan:'ƏLƏT POSTU',samseki:'ŞAMAXI POSTU',kurdemir:'KÜRDƏMİR POSTU',qebele:'QƏBƏLƏ POSTU',lerik:'LERİK POSTU',yevbaki:'YEVLAX POSTU',nafbaki:'NAFTALAN POSTU',gence:'GƏNCƏ POSTU',susa:'ŞUŞA POSTU'};
 var SPN={
@@ -22387,15 +22410,16 @@ var SPN={
   yevbaki:[[0.03,'giris','YEVLAX'],[0.09,'cay','Kür çayı'],[0.28,'giris','UCAR'],[0.41,'giris','KÜRDƏMİR'],[0.55,'giris','HACIQABUL'],[0.65,'korpu','ƏLƏT','Bakı → düz']].concat(LKB),
   nafbaki:[[0.03,'giris','NAFTALAN'],[0.16,'giris','GORANBOY'],[0.24,'giris','YEVLAX'],[0.31,'cay','Kür çayı'],[0.44,'giris','UCAR'],[0.54,'giris','KÜRDƏMİR'],[0.63,'giris','HACIQABUL'],[0.705,'korpu','ƏLƏT','Bakı → düz']].concat(LKB),
   susa:[[0.165,'korpu','LÖKBATAN','Ələt → düz'],[0.285,'korpu','ƏLƏT','Şuşa → düz'],[0.335,'giris','HACIQABUL'],[0.485,'giris','İMİŞLİ'],[0.525,'cay','Araz çayı'],[0.735,'giris','HORADİZ'],[0.80,'giris','FÜZULİ'],[0.905,'giris','ŞUŞA']],
+  mingkur:[[0.03,'giris','MİNGƏÇEVİR'],[0.235,'giris','YEVLAX'],[0.36,'cay','Kür çayı'],[0.56,'giris','UCAR'],[0.8,'giris','KÜRDƏMİR']],
   gence:[[0.03,'giris','GƏNCƏ'],[0.17,'giris','GORANBOY'],[0.28,'giris','YEVLAX'],[0.355,'cay','Kür çayı'],[0.48,'giris','UCAR'],[0.57,'giris','KÜRDƏMİR'],[0.65,'giris','HACIQABUL'],[0.72,'korpu','ƏLƏT','Bakı → düz']].concat(LKB)
 };
 /* sağ tərəfdə su: Ələtdən Lökbatana qədər Xəzər, Hacıqabulda göl: [başlanğıc, son, növ, yazı, alt yazı] */
 /* BKS: Bakıdan başlayan yollar. Şəhər startdadır, dəniz isə sol tərəfdə qalır */
 var BKS={susa:1};
-var WTR={susa:[[0.20,0.27,'dsea','Xəzər dənizi','Lökbatan – Ələt'],[0.355,0.385,'lake','Hacıqabul gölü','']],sirvan:[[0.285,0.325,'lake','Hacıqabul gölü',''],[0.50,0.80,'dsea','Xəzər dənizi','Ələt – Lökbatan']],kurdemir:[[0.375,0.42,'lake','Hacıqabul gölü',''],[0.57,0.80,'dsea','Xəzər dənizi','Ələt – Lökbatan']],lerik:[[0.60,0.80,'dsea','Xəzər dənizi','Ələt – Lökbatan']],yevbaki:[[0.57,0.605,'lake','Hacıqabul gölü',''],[0.67,0.80,'dsea','Xəzər dənizi','Ələt – Lökbatan']],nafbaki:[[0.645,0.67,'lake','Hacıqabul gölü',''],[0.72,0.80,'dsea','Xəzər dənizi','Ələt – Lökbatan']],gence:[[0.665,0.69,'lake','Hacıqabul gölü',''],[0.735,0.80,'dsea','Xəzər dənizi','Ələt – Lökbatan']]};
+var WTR={mingkur:[[0.075,0.14,'dsea','Mingəçevir su anbarı','',-1],[0.155,0.225,'lake','Kür çayı','',1],[0.29,0.35,'lake','Kür çayı','',1],[0.375,0.45,'lake','Kür çayı','',-1]],susa:[[0.20,0.27,'dsea','Xəzər dənizi','Lökbatan – Ələt'],[0.355,0.385,'lake','Hacıqabul gölü','']],sirvan:[[0.285,0.325,'lake','Hacıqabul gölü',''],[0.50,0.80,'dsea','Xəzər dənizi','Ələt – Lökbatan']],kurdemir:[[0.375,0.42,'lake','Hacıqabul gölü',''],[0.57,0.80,'dsea','Xəzər dənizi','Ələt – Lökbatan']],lerik:[[0.60,0.80,'dsea','Xəzər dənizi','Ələt – Lökbatan']],yevbaki:[[0.57,0.605,'lake','Hacıqabul gölü',''],[0.67,0.80,'dsea','Xəzər dənizi','Ələt – Lökbatan']],nafbaki:[[0.645,0.67,'lake','Hacıqabul gölü',''],[0.72,0.80,'dsea','Xəzər dənizi','Ələt – Lökbatan']],gence:[[0.665,0.69,'lake','Hacıqabul gölü',''],[0.735,0.80,'dsea','Xəzər dənizi','Ələt – Lökbatan']]};
 var SNW={samseki:1,qebele:1};
 var MSG={apark:['mall','#7a2a4d','A PARK'],riyad:['mall','#0f5a3c','RİYAD TİCARƏT MƏRKƏZİ'],univ:['univ','#1b3f74','BAKI MÜHƏNDİSLİK UNİVERSİTETİ'],dost:['dost','#0c6f73','DOST MƏRKƏZİ']};
-var GRN={samseki:1,qebele:1,lerik:1,gencnaf:1,gencyev:1},NOBK={samseki:1,gencnaf:1,gencyev:1},VINE={kurdemir:[0.02,0.3],yevbaki:[0.4,0.54],nafbaki:[0.52,0.64],gence:[0.55,0.66],samaxi:[0.02,0.3],gencnaf:[0.2,0.6]};
+var GRN={samseki:1,qebele:1,lerik:1,gencnaf:1,gencyev:1},NOBK={samseki:1,gencnaf:1,gencyev:1,mingkur:1},VINE={mingkur:[0.7,0.93],kurdemir:[0.02,0.3],yevbaki:[0.4,0.54],nafbaki:[0.52,0.64],gence:[0.55,0.66],samaxi:[0.02,0.3],gencnaf:[0.2,0.6]};
 var DLAND={bulvar:'bulvar',qiz:'qiz',alov:'alov',heydar:'heydar',tv:'tv',naftalan:'sanator',yevlax:'vagzal',seki:'xansaray',susa:'icheri'},SPW={alov:0.22,heydar:0.2,tv:0.42,hokumet:0.24,sanator:0.3,zavod:0.24,vagzal:0.36,aypara:0.24,qobustan:0.45,xalca:0.36,karvan:0.36,gate:0.33,icheri:0.32,duz:0.4,xansaray:0.42,rasad:0.4,pump:0.75,mosque:0.5,filarm:0.5,qiz:0.55,bayraq:0.55,qagayi:0.62,nizami:0.5,bazar:0.7,kabel:0.8,vulkan:0.6,houseR:0.6,houseL:0.6,bulvar:0.5};
 function decoDay(st,segs,fin){
   var N=segs.length,i,k,R=rng(st.seed*53+17),sea=st.id==='bulvar',busy=[{}, {}],BS=BKS[st.id],WS=BS?-1:1;
@@ -22410,7 +22434,7 @@ function decoDay(st,segs,fin){
   // tribunalar, start və finiş
   [ARCH+3].concat([fin-6]).forEach(function(q){put(q,A.stand[0],-1.3,5400,1,0.5);put(q,A.stand[0],1.3,5400,1,0.5)});
   put(ARCH,A.arch.start,0,5465,0,0);put(fin,dArch('FİNİŞ',st.fin,1),0,5465,0,0);
-  var ln=DLAND[st.land],lm=ds(ln);put(fin+60,lm,0,ln==='tv'?6400:ln==='qiz'?6000:9800,0,0).ns=1;
+  var ln=DLAND[st.land],lm=st.id==='susa'?mkSusa():ds(ln);put(fin+60,lm,0,ln==='tv'?6400:ln==='qiz'?6000:9800,0,0).ns=1;
   if(st.cop){
     var cs=S.copSeg,f1;res(cs,1,60,14);res(cs,-1,30,10);put(cs,dArch(POST[st.id]||'POLİS POSTU','DİM İnformatika sualı'),0,5465,0,0);S.plc.push([cs,POST[st.id]?POST[st.id].charAt(0)+POST[st.id].slice(1).toLocaleLowerCase('az').replace(' postu',' postu'):'Polis postu']);
     for(k=0;k<9;k++)put(cs-20+k*2,ds('cone'),1.2-k*0.035,170,0,0);
@@ -22425,8 +22449,8 @@ function decoDay(st,segs,fin){
     put(q,onSign(p[1],p[1]==='giris'?function(g,w,h){g.fillStyle='#6b4a22';g.fillRect(0,0,w,h);fitT(g,p[2],w/2,h*0.55,w*0.92,h*0.8,'#fff3d6',900);shSign(g,w,h)}:p[1]==='demir'?sg1('#1b3f74',p[2]):p[3]?sg2('#0b5fa8',p[2],p[3],'#dfefff'):sg1('#0b5fa8',p[2])),0,sw,0,0).kn=p[1];
     res(q,-1,34,8);res(q,1,34,8);S.plc.push([q,p[4]||p[2]]);
   });
-  var wz=function(f){return (WTR[st.id]||[]).some(function(w){return f>w[0]-0.01&&f<w[1]+0.01})};
-  (PLC[st.id]||[]).forEach(function(p){if(p[1]*WS>0&&wz(p[0])){p=p.slice();p[1]=-WS}
+  var wz=function(f){var r=0;(WTR[st.id]||[]).forEach(function(w){if(f>w[0]-0.01&&f<w[1]+0.01)r=w[5]||WS});return r};
+  (PLC[st.id]||[]).forEach(function(p){if(p[1]*wz(p[0])>0){p=p.slice();p[1]=-p[1]}
     if(p[2]==='duz'){var dq=ARCH+Math.floor((fin-ARCH)*p[0]);for(var dt=dq;dt<dq+130;dt++)if(segs[dt])segs[dt].duz=1;for(dt=0;dt<130;dt++)res(dq+dt,1,dt?0:60,0);put(dq-24,dRoad(p[3],p[4]),1.12,1900,1,0.3);S.plc.push([dq+40,p[3]]);return}
     var q=ARCH+Math.floor((fin-ARCH)*p[0]),im=ds(MSG[p[2]]?MSG[p[2]][0]:p[2]),w=im.w*(SPW[p[2]]||0.5);if(MSG[p[2]])im=onSign(MSG[p[2]][0],sg1(MSG[p[2]][1],MSG[p[2]][2]));
     if(p[2]==='yanacaq'||p[2]==='bazar')im=A.dRoad[2];if(p[2]==='kafe')im=A.dRoad[1];
@@ -22441,7 +22465,7 @@ function decoDay(st,segs,fin){
   S.fs=[];
   if(FUR[st.id])[0.47].forEach(function(f){
     var q=ARCH+Math.floor((fin-ARCH)*f),t,s,ok=0;
-    for(t=0;t<60&&!ok;t++){s=wz((q-ARCH)/(fin-ARCH))?-WS:1;ok=free(q,s,40,4)&&Math.abs(q-S.copSeg)>150&&!(st.jam&&q>S.jamAt/SEG-40&&q<S.jamAt/SEG+260);if(!ok)q+=20}
+    for(t=0;t<60&&!ok;t++){s=-wz((q-ARCH)/(fin-ARCH))||1;ok=free(q,s,40,4)&&Math.abs(q-S.copSeg)>150&&!(st.jam&&q>S.jamAt/SEG-40&&q<S.jamAt/SEG+260);if(!ok)q+=20}
     put(q,A.dRoad[0],s*1.4,5600,1,0.4);res(q,s,48,6);put(q-130,dRoad('Yanacaq','qabaqda'),s*1.12,1900,1,0.3);put(q-46,dRoad('Yanacaq',s>0?'sağa keçin':'sola keçin'),s*1.12,1700,1,0.3);S.fs.push({q:q,s:s});
   });
   S.askAt=[];S.askK=[];S.askI=0;
@@ -22453,24 +22477,24 @@ function decoDay(st,segs,fin){
   for(i=ARCH+60;i<fin-60;i+=85){var bs=k%2?-1:1;if(free(i,bs,2,2)){put(i,k%16===7?A.adv:k%16===3?A.hsh:k%16===11?A.web:k>2&&i>fin-300?A.bbf[k%3]:own&&(BS?i>fin-700:k===1||k===2)?own:bl2[(k*3)%bl2.length],bs*1.3,2900,1,0.4);res(i,bs,14,2)}k++}
   // yanacaqdoldurma, kafe, bazar: marşrut boyu ən çox 6
   var gst=Math.max(800,Math.floor((fin-ARCH)/6));k=st.seed%4;
-  for(i=ARCH+430;i<fin-160;i+=gst){var gs=k%2?-1:1;if((sea||wz((i-ARCH)/(fin-ARCH)))&&gs*WS>0)gs=-WS;if(free(i,gs,26,4)){put(i,A.dRoad[k%4||1],gs*1.4,4300,1,0.4);res(i,gs,34,6)}k++}
-  for(i=ARCH+200;i<fin-100;i+=st.hw?900:1100){var ms=Math.floor(i/520)%2?-1:1;if((sea||wz((i-ARCH)/(fin-ARCH)))&&ms*WS>0)ms=-WS;if(free(i,ms,22,4)){put(i,ds('mosque'),ms*1.8,7600,1);res(i,ms,46,6)}}
+  for(i=ARCH+430;i<fin-160;i+=gst){var gs=k%2?-1:1;if((sea&&gs>0)||wz((i-ARCH)/(fin-ARCH))*gs>0)gs=-gs;if(free(i,gs,26,4)){put(i,A.dRoad[k%4||1],gs*1.4,4300,1,0.4);res(i,gs,34,6)}k++}
+  for(i=ARCH+200;i<fin-100;i+=st.hw?900:1100){var ms=Math.floor(i/520)%2?-1:1;if((sea&&ms>0)||wz((i-ARCH)/(fin-ARCH))*ms>0)ms=-ms;if(free(i,ms,22,4)){put(i,ds('mosque'),ms*1.8,7600,1);res(i,ms,46,6)}}
   // Şuşaya yaxınlaşanda: tək-tük əsgərlər və dayanan hərbi maşın
   if(st.id==='susa')[[0.825,1,1],[0.885,-1],[0.92,1,1],[0.935,-1],[0.962,1]].forEach(function(p,j){var q=ARCH+Math.floor((fin-ARCH)*p[0]);while(!free(q,p[1],12,3)&&q<fin)q+=14;put(q,ds(j%2?'asger':'asger2'),p[1]*1.13,j%2?300:560,1,0.1);put(q+9,ds('asger'),p[1]*1.16,300,1,0.1);if(p[2]){put(q+24,ds('hkamaz'),p[1]*1.3,870,1,0.4)}res(q+6,p[1],20,3)});
   // işıq dirəkləri
   for(i=2;i<N;i+=22){if(rur(i))continue;put(i,A.dLamp[1],0.95,960,0,0.1,1.17);put(i+11,A.dLamp[0],-0.95,960,0,0.1,-1.17)}
   // şəhər: ağac cərgəsi, arxada binalar; yol: bağlar, evlər, elektrik xətləri, qoyunlar, kollar
   var tw=['stalin','pan9','house','dukan','pan9'],bk=['stalin','khr','oilboom','glasst','tower','stalin','khr','pan9'],sub=['pan9','tower','house','dukan','stalin'];
-  (WTR[st.id]||[]).forEach(function(p){var a=ARCH+Math.floor((fin-ARCH)*p[0]),b=Math.min(c1-2,ARCH+Math.floor((fin-ARCH)*p[1])),t;for(t=a;t<b;t++)if(segs[t]&&!segs[t].riv)segs[t].wt=p[2];put(a-30,dRoad(p[3],p[4]),WS*1.12,1900,1,0.3);S.plc.push([a+20,p[3]])});
+  (WTR[st.id]||[]).forEach(function(p){var a=ARCH+Math.floor((fin-ARCH)*p[0]),b=Math.min(c1-2,ARCH+Math.floor((fin-ARCH)*p[1])),t;for(t=a;t<b;t++)if(segs[t]&&!segs[t].riv){segs[t].wt=p[2];segs[t].ws=p[5]||WS}put(a-30,dRoad(p[3],p[4]),(p[5]||WS)*1.12,1900,1,0.3);S.plc.push([a+20,p[3]])});
   var GRP=GRN[st.id]?1:({samaxi:0.3,kurdemir:0.34,yevbaki:0.5,nafbaki:0.6,gence:0.6,susa:0.55})[st.id]||0;
-  function wat(i,s){return s*WS>0&&segs[i%N]&&segs[i%N].wt}
+  function wat(i,s){var q=segs[i%N];return q&&q.wt&&s*q.ws>0}
   [-1,1].forEach(function(s){
     var u=s>0?1:0,ta=0;
     for(i=6+u*4;i<N;){
       var p=(i-ARCH)/(fin-ARCH),nx;
       if(rur(i)){
         nx=7+Math.floor(R()*7);
-        if(wat(i,s)){if(R()<0.4)put(i,ds('bush'),WS*(1.3+R()*0.6),ds('bush').w*(0.3+R()*0.4),0,0);i+=nx;continue}
+        if(wat(i,s)){if(R()<0.4)put(i,ds('bush'),s*(1.3+R()*0.6),ds('bush').w*(0.3+R()*0.4),0,0);i+=nx;continue}
         if(free(i,s,0,0)){
           var r=R(),V=VINE[st.id],inV=V&&p>V[0]&&p<V[1];
           if(inV&&r<0.55){put(i,ds('vine'),s*1.5,4200,1,0);nx=11}
@@ -22576,7 +22600,7 @@ function renderDay(){
     proj(seg.p1,cx-x,cy,cz);proj(seg.p2,cx-x-dx,cy,cz);
     x+=dx;dx+=seg.curve;
     if(seg.p1.camera.z<=CAMD||seg.p2.screen.y>=seg.p1.screen.y||seg.p2.screen.y>=maxy)continue;
-    var ru=rur&&seg.i>c0&&seg.i<c1;seg.road=ru&&!seg.riv?rr0:rc;seg.grd=seg.riv?txGet('riv'):seg.duz?txGet('duz'):seg.wt?(bks?txFl(seg.wt):txGet(seg.wt)):ru?gr0:gc;
+    var ru=rur&&seg.i>c0&&seg.i<c1;seg.road=ru&&!seg.riv?rr0:rc;seg.grd=seg.riv?txGet('riv'):seg.duz?txGet('duz'):seg.wt?(seg.ws<0?txFl(seg.wt):txGet(seg.wt)):ru?gr0:gc;
     var tp=Math.max(0,seg.p2.screen.y),bt=Math.min(maxy,seg.p1.screen.y);
     rowsD(g,seg,tp,bt);
     if(seg.fog<0.99){g.globalAlpha=1-seg.fog;g.fillStyle=HZS;g.fillRect(0,tp,W,bt-tp);g.globalAlpha=1}
@@ -22598,7 +22622,7 @@ function renderDay(){
     if(seg.p1.camera.z>CAMD&&seg.fog>0.3){g.globalAlpha=Math.min(1,seg.fog*1.3);if(seg.riv){railQ(g,seg,-1,1);railQ(g,seg,1,1)}else if(seg.rl)railQ(g,seg,seg.rl===1?-1:1,0);g.globalAlpha=1}
     if(WXD>0.15&&n<130&&seg.p1.camera.z>200&&sy3<seg.clip+40)for(i=0;i<seg.sp.length;i++){var lp=seg.sp[i];if(lp.im===A.dLamp[0]||lp.im===A.dLamp[1]){var lw=lp.w*sc3*W/2;GLW.push([sx3+sc3*lp.off*RW*W/2+(lp.im===A.dLamp[0]?0.36:-0.36)*lw,sy3-lw*lp.im.height/lp.im.width*0.95,lw*0.13+1.5,0])}}
     if(seg.p1.camera.z>60)for(i=0;i<seg.sp.length;i++){var sp=seg.sp[i];sprD(g,sp.im,sc3,sx3+sc3*sp.off*RW*W/2,sy3,sp.al===0?-0.5:(sp.off<0?-1:0),sp.w,seg.clip,hl,fa)}
-    if(fly)for(i=0;i<S.ho.length;i++){var ho=S.ho[i];if(Math.floor(ho.z/SEG)===seg.i)drawHo(g,ho,seg,fa)}
+    if(fly)for(var HA=S.hv&&S.hv.length?S.ho.concat(S.hv):S.ho,i=0;i<HA.length;i++){var ho=HA[i];if(Math.floor(ho.z/SEG)===seg.i)drawHo(g,ho,seg,fa)}
     for(i=0;i<seg.cars.length;i++){
       var c2=seg.cars[i],cs2=lerp(seg.p1.screen.scale,seg.p2.screen.scale,c2.pct),cx2=lerp(seg.p1.screen.x,seg.p2.screen.x,c2.pct)+cs2*c2.off*RW*W/2,cy2=lerp(seg.p1.screen.y,seg.p2.screen.y,c2.pct);
       if(!c2.rv&&!c2.pl)platesOn(c2);
@@ -22638,7 +22662,7 @@ function heliHome(msg){
   var h='<div class="by-menu"><h3>Helikopter</h3>';
   if(msg)h+='<p class="by-un">'+msg+'</p>';
   if(SAVE.hl){
-    h+='<p class="by-sub">Uçuş vaxtınız: <b>'+hMin()+' dəqiqə</b>. Vaxt yalnız siz uçanda gedir, helikopter dayananda dayanır. Yolu axıra qədər uçanda növbəti yol açılır. Vaxt bitəndə davam etmək üçün 5 yeni məsələ qurulur. İRƏLİ (Boşluq) uçurur, ↑ qalxır, ↓ enir, ← → döndərir.</p><div class="by-sg">';
+    h+='<p class="by-sub">Uçuş vaxtınız: <b>'+hMin()+' dəqiqə</b>. Vaxt yalnız siz uçanda gedir, helikopter dayananda dayanır. Yolu axıra qədər uçanda növbəti yol açılır. Vaxt bitəndə davam etmək üçün 5 yeni məsələ qurulur. İRƏLİ (Boşluq) uçurur, ↑ qalxır, ↓ enir, ← → döndərir.</p><button type="button" class="by-b by-bdl" data-by="hf" data-i="r">Helikopter yarışı: '+HRC.name+(SAVE.hb?' · ən yaxşı '+fmt(SAVE.hb,1):'')+'</button><div class="by-sg">';
     STAGES.forEach(function(s,i){var lk=i>SAVE.hs;h+='<button type="button" class="by-st" data-by="hf" data-i="'+i+'"'+(lk?' disabled':'')+'><span class="by-n">'+(i+1)+'</span><b>'+s.name+'</b><small>'+(lk?'Əvvəlki yolu uçun':s.sub)+'</small></button>'});
     h+='</div>';
   }else{
@@ -22690,9 +22714,9 @@ function heliBuild(){
   [].forEach.call(d.querySelectorAll('[data-sx="take"]'),function(b){b.textContent='✔ Sxemi yoxla'});
 }
 function heliFly(ix){
-  if(!SAVE.hl||ix>SAVE.hs){heliHome(SAVE.hl?'':'Uçuş vaxtı bitib. Davam etmək üçün 5 yeni məsələ qurun.');return}abandonDuel();loadStage(ix);resetRace();
+  if(!SAVE.hl||ix!=='r'&&ix>SAVE.hs){heliHome(SAVE.hl?'':'Uçuş vaxtı bitib. Davam etmək üçün 5 yeni məsələ qurun.');return}abandonDuel();loadStage(ix);resetRace();
   S.heli=1;S.cars=S.cars.filter(function(c){if(!c.rv)return true;var l=findSeg(c.z).cars,k=l.indexOf(c);if(k>=0)l.splice(k,1);return false});S.rivals=[];heliTraf();
-  S.hcr=0;S.hx=0;S.alt=1500;S.va=0;S.vx=0;S.vb=0;S.bk=0;S.cs=0;S.pi=0;S.hp=100;S.hf=0;S.hg=2;S.ho=[];S.hn=7;S.hr=0;S.ls=Math.floor(S.pos/SEG)+HZN;S.plc.sort(function(a,b){return a[0]-b[0]});S.state='race';hideOv();setHud(true);HK={t:'',p:'',s:'',l:'',n:''};HE['by-pos'].innerHTML='';initAudio();heliSnd();showMsg('UÇUŞ!',1.2);heliBt(1);chat('İRƏLİ (Boşluq) saxlayanda uçur, buraxanda dayanır. ↑ qalxır, ↓ enir, ← → döndərir. Heç nəyə dəyməyin!',8000);HE['by-pos'].style.display='none';
+  S.hcr=0;S.hx=0;S.alt=1500;S.va=0;S.vx=0;S.vb=0;S.bk=0;S.cs=0;S.pi=0;S.hp=100;S.hf=0;S.hg=2;S.ho=[];S.hn=7;S.hr=0;S.ls=Math.floor(S.pos/SEG)+HZN;S.plc.sort(function(a,b){return a[0]-b[0]});S.state='race';hideOv();setHud(true);HK={t:'',p:'',s:'',l:'',n:''};HE['by-pos'].innerHTML='';initAudio();heliSnd();heliBt(1);optTx();HE['by-pos'].style.display='none';if(S.hrc){heliRace();return}showMsg('UÇUŞ!',1.2);chat('İRƏLİ (Boşluq) saxlayanda uçur, buraxanda dayanır. ↑ qalxır, ↓ enir, ← → döndərir. İstəsəniz, avtoqazı yandırın.',8000);
 }
 /* uçuşda aşağıdakı yolda maşın daha çox olur: hər maşına iki maşın da əlavə edilir */
 function heliTraf(){
@@ -22701,6 +22725,39 @@ function heliTraf(){
 }
 /* Helikopterin yeri: kameradan HZN seqment qabaqda, gövdənin altı kameradan 1363 vahid aşağıda */
 var HZN=13,HLOW=1363,HMIN=1480,HMAX=10400;
+/* ===== HELİKOPTER YARIŞI ===== yeddi rəqib eyni istiqamətdə uçur, meydança yoldan xeyli genişdir (HWD yol eni sola və sağa) */
+var HWD=13,HRK=[['b','#2458b8'],['w','#e9ebee'],['o','#e8861a'],['g','#2f7d55'],['r','#c0202c'],['y','#e0b818'],['p','#7a35c8']];
+function heliRace(){
+  var z=S.pos+HZN*SEG,sl=[-5.2,-3.6,-2,2,3.6,5.2,7];
+  HRK.forEach(function(q){if(!A.hel[q[0]])A.hel[q[0]]={s:{heli:paintC('heli',q[1])},k:q[1]}});
+  S.hv=RIV.slice(0,7).map(function(r,i){return {rv:1,n:r.n,k:HRK[i][0],c:HRK[i][1],z:z+(i%3)*SEG,x:sl[i],h:2300+i*260,sp:0,tx:sl[i],th:3200+Math.random()*3000,t:2+Math.random()*3,v:0.97+i*0.022,p:Math.random()*6,ft:0,bk:0}});
+  S.alt=3300;S.rank=8;S.state='count';S.cd=3.2;S.cdn=4;HK.p='';HE['by-pos'].style.display='';
+  chat('Helikopter yarışı! İRƏLİ düyməsini saxlayın, saxladıqca sürət artır. Meydança genişdir, rəqiblərin üstündən, altından və yanından keçə bilərsiniz.',7000);
+}
+function heliRk(){
+  var fz=(S.finSeg-22+HZN)*SEG,l=[{n:S.myn||'Sən',me:1,d:S.pos+HZN*SEG,ft:S.pos/SEG>=S.finSeg-22?S.t:0,c:'#ffc400'}];
+  S.hv.forEach(function(h){l.push({n:h.n,d:h.z,ft:h.ft,c:h.c,est:S.t+Math.max(0,fz-h.z)/(MAXS*h.v)})});
+  return l.sort(function(a,b){if(a.ft&&b.ft)return a.ft-b.ft;return a.ft?-1:b.ft?1:b.d-a.d});
+}
+function rivHeli(dt){
+  var me=S.pos+HZN*SEG,fz=(S.finSeg-22+HZN)*SEG,hx=heliX(findSeg(S.pos)),py=findSeg(S.pos+PZ).p1.world.y;
+  S.hv.forEach(function(h,i){
+    h.p+=dt*31;h.t-=dt;
+    if(h.t<=0){h.t=2.5+Math.random()*4;h.tx=clamp(h.tx+(Math.random()-0.5)*7,-9,9);h.th=2600+Math.random()*4800}
+    // öndəki rəqib bir az gözləyir, geridə qalan bir az sürətlənir
+    var g=(h.z-me)/(SEG*100),v=MAXS*h.v*(1-clamp(g,-1,1)*0.1)*clamp(S.t/3.5,0.05,1);
+    h.sp+=clamp(v-h.sp,-MAXS*0.4*dt,MAXS*0.4*dt);h.z+=h.sp*dt;
+    S.hv.forEach(function(o,j){if(j!==i&&Math.abs(o.z-h.z)<SEG*5&&Math.abs(o.x-h.x)<1.2&&Math.abs(o.h-h.h)<900)h.tx+=(h.x>=o.x?1:-1)*dt*3});
+    var dx=clamp(h.tx-h.x,-1.3,1.3)*dt;h.x+=dx;h.bk+=(clamp(dx/dt,-1.3,1.3)*0.22-h.bk)*Math.min(1,dt*3);h.h+=clamp(h.th-h.h,-1500,1500)*dt;
+    if(!h.ft&&h.z>=fz)h.ft=S.t;
+    if(!S.hf&&S.hg<=0&&Math.abs(h.z-me)<SEG*3&&Math.abs(h.x-hx)*RW<950&&Math.abs(h.h+findSeg(h.z).p1.world.y-py-(S.alt-HLOW))<760){var q=hx>=h.x?1:-1;S.vx+=q*1.6;h.tx=h.x-q*2.5;heliDmg(20,'Rəqib helikopterə')}
+  });
+}
+function heliRes2(){
+  var L=heliRk(),me=0,ms=Math.round(S.t*1000),nb=!SAVE.hb||ms<SAVE.hb;L.forEach(function(r,i){if(r.me)me=i+1});if(nb)SAVE.hb=ms;saveP();
+  showOv('<div class="by-res"><div class="by-pl p'+Math.min(me,4)+'">'+ord(me)+' yer</div><h3>'+S.st.name+'</h3><p class="by-tm">Vaxtınız: <b>'+fmt(ms,1)+'</b>'+(nb?' <span class="by-new">yeni rekord</span>':' · ən yaxşı '+fmt(SAVE.hb,1))+'</p><ol class="by-rl">'+L.map(function(r,k){return '<li'+(r.me?' class="me"':'')+'><b>'+(k+1)+'</b><i style="background:'+r.c+'"></i><span>'+ehtml(r.n)+'</span><em>'+(r.ft?fmt(Math.round(r.ft*1000),1):'≈ '+fmt(Math.round(r.est*1000),1))+'</em></li>'}).join('')+'</ol><p class="by-fact"><b>'+S.st.fin+'.</b> '+S.st.fact+'</p>'+vidBtn()+'<div class="by-rb">'+(SAVE.hl?'<button type="button" class="by-b" data-by="restart">Yenidən</button><button type="button" class="by-b by-b2" data-by="hl">Yollar</button>':'<button type="button" class="by-b" data-by="hl">5 yeni məsələ</button>')+'<button type="button" class="by-b by-b2" data-by="menu">Mərhələlər</button></div></div>');
+  beep(me===1?990:660,0.4,0.06);
+}
 function heliX(ps){var i,x=0,d=0;for(i=0;i<HZN;i++){x+=d;d+=S.segs[(ps.i+i)%S.N].curve}return S.px-x/RW}
 function mskOf(im){
   if(im.mk!==undefined)return im.mk;
@@ -22741,7 +22798,7 @@ function stepHeli(dt){
   /* irəli yalnız İRƏLİ düyməsi aparır (saxladıqca sürət artır). Qalxma, enmə və dönmə düymələri mövcud sürəti saxlayır,
      heç nə basılmayanda helikopter yavaşlayıb havada dayanır */
   S.hfw=c.n?Math.min(4,(S.hfw||0)+dt):0;
-  var sp=fl?0:c.n?MAXS*(0.8+0.4*clamp((S.hfw-1.5)/2.5,0,1))*clamp((S.alt-1100)/1700,0.25,1)*(0.7+0.3*S.hp/100):c.g||c.b||c.l||c.r?S.sp:0;
+  var sp=fl?0:c.n||(HAG&&!ap)?MAXS*(0.8+0.4*clamp((S.hfw-1.5)/2.5,0,1))*clamp((S.alt-1100)/1700,0.25,1)*(0.7+0.3*S.hp/100):c.g||c.b||c.l||c.r?S.sp:0;
   S.sp=Math.max(0,S.sp+clamp(sp-S.sp,-(fl?ACCEL*2:MAXS*0.45)*dt,ACCEL*2*dt));
   if(fl){S.va-=6200*dt;S.vx+=Math.sin(S.ph*5)*3*dt}
   else S.va+=(((c.g?1:0)-(c.b?1:0))*3400-S.va)*Math.min(1,dt*2.6);
@@ -22754,7 +22811,7 @@ function stepHeli(dt){
   }
   /* dönüş tədricən: düymə əvvəl meyli, meyl isə sürəti dəyişir */
   S.vb+=((c.r?1:0)-(c.l?1:0)-S.vb)*Math.min(1,dt*3.4);S.vx+=(S.vb*1.75-S.vx)*Math.min(1,dt*2.6);S.px=S.px+S.vx*dt;S.bk=(S.bk||0)+(S.vb*0.62+S.vx/1.75*0.38-(S.bk||0))*Math.min(1,dt*5);
-  if(Math.abs(S.px)>5.5){S.px=clamp(S.px,-5.5,5.5)}
+  var hw=S.hrc?HWD:5.5;S.px=clamp(S.px,-hw,hw);
   S.pos=incr(S.pos,dt*S.sp,S.TL);S.z+=dt*S.sp;
   /* yol dönəndə helikopter düz uçmağa davam edir: döndərməyən yoldan çıxıb binalara tərəf gedir */
   var k=Math.min(1,S.sp/MAXS),cu=ps.curve;S.cs+=(cu-S.cs)*Math.min(1,dt*1.1);S.px-=dt*k*S.cs*0.3;wxStep(dt,1);
@@ -22776,8 +22833,9 @@ function stepHeli(dt){
       if(hb<620)for(j=0;j<hs.cars.length;j++)if(Math.abs(hs.cars[j].off-hx)*RW<520){heliDmg(40,'Maşına');S.va=1500}
     }
     S.ls=Math.max(S.ls,Math.floor(z1));
-    S.hn-=dt;if(S.hn<=0){S.hn=16+Math.random()*12;if(S.ho.length<1&&S.alt>2600)spawnHo()}
+    S.hn-=dt;if(!S.hrc&&S.hn<=0){S.hn=16+Math.random()*12;if(S.ho.length<1&&S.alt>2600)spawnHo()}
   }
+  if(S.hrc)rivHeli(dt);
   for(i=S.ho.length-1;i>=0;i--){
     var h=S.ho[i],zz=h.z;h.z+=h.v*dt;h.p+=dt*31;
     if(h.fall){h.vy-=5200*dt;h.h+=h.vy*dt;h.v*=1-dt;if(h.h<=0){S.ho.splice(i,1);continue}}
@@ -22788,7 +22846,7 @@ function stepHeli(dt){
   if((S.hp<100&&Math.random()<(100-S.hp)/160)||fl===1)heliP('k',0);if(fl===1&&Math.random()<0.6)heliP('f',0);
   if(fl===2){if(Math.random()<0.8)heliP(Math.random()<0.5?'k':'f',0);S.hft-=dt;if(S.hft<=0){heliOver();return}}
   while(S.pi<S.plc.length&&S.pos/SEG>S.plc[S.pi][0]-75){if(S.plc[S.pi][1]&&!fl)chat(S.plc[S.pi][1],3200);S.pi++}
-  if(!fl&&S.pos/SEG>=S.finSeg-22){S.state='over';if(S.idx+1>SAVE.hs&&S.idx+1<STAGES.length)SAVE.hs=S.idx+1;saveP();showOv('<div class="by-res"><h3>Uçuş bitdi</h3><p class="by-tm">'+S.st.name+', '+fmt(Math.round(S.t*1000))+', zədə '+(100-S.hp)+'%</p><p class="by-fact"><b>'+S.st.fin+'.</b> '+S.st.fact+'</p><div class="by-rb">'+(SAVE.hl&&S.idx+1<STAGES.length?'<button type="button" class="by-b" data-by="hf" data-i="'+(S.idx+1)+'">Növbəti yol</button><button type="button" class="by-b by-b2" data-by="hl">Yollar</button>':'<button type="button" class="by-b" data-by="hl">'+(SAVE.hl?'Yollar':'5 yeni məsələ')+'</button>')+'<button type="button" class="by-b by-b2" data-by="menu">Mərhələlər</button></div></div>')}
+  if(!fl&&S.pos/SEG>=S.finSeg-22){S.state='over';if(S.hrc){heliRes2();return}if(S.idx+1>SAVE.hs&&S.idx+1<STAGES.length)SAVE.hs=S.idx+1;saveP();showOv('<div class="by-res"><h3>Uçuş bitdi</h3><p class="by-tm">'+S.st.name+', '+fmt(Math.round(S.t*1000))+', zədə '+(100-S.hp)+'%</p><p class="by-fact"><b>'+S.st.fin+'.</b> '+S.st.fact+'</p>'+vidBtn()+'<div class="by-rb">'+(SAVE.hl&&S.idx+1<STAGES.length?'<button type="button" class="by-b" data-by="hf" data-i="'+(S.idx+1)+'">Növbəti yol</button><button type="button" class="by-b by-b2" data-by="hl">Yollar</button>':'<button type="button" class="by-b" data-by="hl">'+(SAVE.hl?'Yollar':'5 yeni məsələ')+'</button>')+'<button type="button" class="by-b by-b2" data-by="menu">Mərhələlər</button></div></div>')}
 }
 /* qəzalar: birincidə xəbərdarlıq, ikincidə bir blok sxem məsələsi, üçüncüdə yol əvvəldən başlayır */
 function heliOver(){
@@ -22798,7 +22856,7 @@ function heliOver(){
   else if(n===1){h='Diqqət, artıq bir qəzanız var!';w+='<p class="by-fact">İkinci qəzadan sonra davam etmək üçün blok sxem qurmalı olacaqsınız.</p>';b='<button type="button" class="by-b" data-by="hr">Davam et</button>'+m}
   else if(n===2){h='İkinci qəza: blok sxem məsələsi';w+='<p class="by-fact">Məsələni düz qursanız, uçuş qaldığı yerdən davam edir. Üçüncü qəzada yol əvvəldən başlayır.</p>';b='<button type="button" class="by-b" data-by="h2">Məsələni aç</button>'+m}
   else{h='Üçüncü qəza: yol əvvəldən başlayır';b='<button type="button" class="by-b" data-by="restart">Yenidən başla</button>'+m}
-  showOv('<div class="by-res"><div class="by-pl p4 by-pls">Qəza '+n+'/3</div><h3>'+h+'</h3>'+w+'<div class="by-rb">'+b+'</div></div>');
+  showOv('<div class="by-res"><div class="by-pl p4 by-pls">Qəza '+n+'/3</div><h3>'+h+'</h3>'+(n===2?vidBox(CRV):'')+w+'<div class="by-rb">'+b+'</div></div>');
 }
 function heliRes(){
   if(!S.heli||S.state!=='over'||S.hcr>2)return;
@@ -22834,7 +22892,8 @@ function helBody(g,im,n,s,x,y,a,tilt,sq){
 function drawHo(g,h,seg,fa){
   var t=(h.z%SEG)/SEG,a=seg.p1.screen,b=seg.p2.screen,sc=lerp(a.scale,b.scale,t),s=2.35*PXM*1.05*sc*W/2;if(s<3||seg.p1.camera.z<400)return;
   var x=lerp(a.x,b.x,t)+sc*h.x*RW*W/2,y=lerp(a.y,b.y,t)-sc*h.h*H/2,q=A.hel[h.k];
-  g.globalAlpha=Math.min(fa,seg.fog*1.4);helBody(g,q.s.heli,'heli',s,x,y,h.p,h.fall?Math.sin(h.p*0.3)*0.5:0,0.13);g.globalAlpha=1;
+  g.globalAlpha=Math.min(fa,seg.fog*1.4);helBody(g,q.s.heli,'heli',s,x,y,h.p,h.fall?Math.sin(h.p*0.3)*0.5:h.bk||0,0.13);g.globalAlpha=1;
+  if(h.rv&&s>14){g.font='700 '+Math.round(clamp(s*0.28,10,26))+'px system-ui,Arial';g.textAlign='center';g.textBaseline='alphabetic';g.lineWidth=3;g.strokeStyle='rgba(0,0,0,.55)';g.strokeText(h.n,x,y-s*1.75);g.fillStyle='#fff';g.fillText(h.n,x,y-s*1.75)}
   if(Math.floor(h.p/12)%2&&s>8){glow(g,x,y-s*0.5,s*0.35,'rgba(255,60,40,A)',0.7)}
 }
 function drawHeli(g){
@@ -22845,7 +22904,9 @@ function drawHeli(g){
   g.save();g.rotate(fl+(bk-(j-10)/10)*HBK);g.drawImage(mipD(im,dw),-dw*a[0],-dh*a[1],dw,dh);g.restore();
   g.rotate(fl+bk*HBK);rotor(g,0,-s*0.02,s*1.75,S.hf===2?0.4:S.hr,S.hf===2?0.2:0.15);g.restore();
 }
-function hudHeli(){setT(HE['by-time'],'t',fmt(Math.round(S.t*1000)));setT(HE['by-spd'],'s',String(Math.round(S.sp/MAXS*KMH)));setT(HE['by-lap'],'l','Hündürlük: '+Math.max(0,Math.round((S.alt-HMIN)/60))+' m · '+(SAVE.hl?hMin()+' dəq qalıb':'vaxt bitdi'));HE['by-nit'].style.width=S.hp+'%';HE['by-nit'].parentNode.previousElementSibling.textContent='VƏZİYYƏT '+S.hp+'%';drawMap()}
+function hudHeli(){setT(HE['by-time'],'t',fmt(Math.round(S.t*1000)));setT(HE['by-spd'],'s',String(Math.round(S.sp/MAXS*KMH)));setT(HE['by-lap'],'l',(COARSE?'':'Hündürlük: ')+Math.max(0,Math.round((S.alt-HMIN)/60))+' m · '+(SAVE.hl?hMin()+' dəq qalıb':'vaxt bitdi'));HE['by-nit'].style.width=S.hp+'%';HE['by-nit'].parentNode.previousElementSibling.textContent='VƏZİYYƏT '+S.hp+'%';
+  if(S.hrc){var L=heliRk(),k=L.map(function(r){return r.n}).join('|');if(HK.p!==k){HK.p=k;HE['by-pos'].innerHTML=L.map(function(r,i){return '<li'+(r.me?' class="me"':'')+'><b>'+(i+1)+'</b><i style="background:'+r.c+'"></i>'+ehtml(r.n)+'</li>'}).join('')}}
+  drawMap()}
 /* ---- səslər: helikopterin pər vurması və turbini, qəza ---- */
 var HG=null,HL=null,HT=null,CRT=0;
 function heliSnd(){
@@ -22883,6 +22944,8 @@ var WXR=0;
 function wxNew(){
   RAN=0;RNX=RT+25;
   var r=S.duel?rng(S.duel.sd*5+1):Math.random,a=0.04+r()*0.8,b=0.04+r()*0.8,c=0.1+r()*0.3,d=0.1+r()*0.28,rn=r()<(WXR&&!S.duel?0.18:0.4);WXR=rn?1:0;
+  // hava elanı 20-ci saniyədə oxunur, yağış və külək ondan sonra başlayır ki, elan həmişə düz çıxsın
+  var e0=Math.min(0.5,2400/S.N);a=Math.max(a,e0);b=Math.max(b,e0);if(S.st.id==='susa'){rn=1;a=0.5;c=0.385}
   S.wx={p:[0,0,0.22,0.22,0.6][Math.floor(r()*5)],rain:rn?[a,a+c]:null,wind:r()<0.4?[b,b+d]:null,g:0,gt:0,r:0,w:0,ra:0,wa:0};WXD=0;
 }
 function wxPr(){return clamp((S.pos/SEG-ARCH)/Math.max(1,S.finSeg-ARCH),0,1)}
@@ -22990,18 +23053,32 @@ function fuelCtl(c,dt){
   if(S.fu<=0){fuMv((S.px<0?-1:1)*1.05,0.6,dt);if(S.sp<MAXS*0.03){S.fe=8;showMsg('BENZİN BİTDİ',2);chat('Benzin bitdi, maşın yolun qırağında dayandı. Yardım maşını 8 saniyəyə çatır.',6000,1)}return NO}
   return c;
 }
-/* ===== RADİO ===== milli musiqi və iboArt Club elanları.
-   Siyahını kodu dəyişmədən yeniləmək olar: radio/siyahi.txt faylında hər sətir "fayl.mp3 və ya YouTube linki | ad | külək və ya yağış".
-   elan1.mp3 … elan7.mp3 elanların səs yazılarıdır; öz səsinizlə yazıb eyni adla əvəz edə bilərsiniz. */
-var RADL=[{"y":"hY8jsdsfnJ0","t":"Eyyub Yaqubov, Yağış","w":"r"},{"y":"M5d15g3EQZo","t":"Abgül Mirzəliyev, Külək","w":"w"},{"y":"xcRc1X6hkKI","t":"Alim Qasımov, Muğam","w":""},{"y":"hNRfaX5kkxk","t":"Təyyar Bayramov, Heyratı zərb muğamı","w":""},{"y":"d55Zklfhat8","t":"Rəşid Behbudov, Evləri var xana-xana","w":""},{"y":"zcN15J_aQXY","t":"Alim Qasımov, Bayatı-Şiraz","w":""},{"y":"IH1oPRSn6fI","t":"Mənsum İbrahimov, Laçın","w":""},{"y":"eF4ylUswPYQ","t":"Zeynəb Xanlarova, Azərbaycan","w":""},{"y":"8crqyLkj7Pk","t":"Məhəbbət Kazımov, İlk məhəbbətim","w":""},{"y":"T4ZlhEsomBU","t":"Rübabə Muradova, Qaragilə","w":""}];
-var RAD=false,RG=null,RP=null,RI=0,RAN=0,RSP=0,RAU=null,RAE=null,KSB={},RT=0,RNX=40,RLD=0,YF=null,YM=0,YR=0,YBAD=0,RPL={};
+/* ===== RADİO ===== milli musiqi və iboArt Club elanları. Mahnılar YouTube-un kiçik pleyerində çalınır.
+   Siyahı radio/siyahi.txt faylındadır, hər sətir: YouTube linki və ya fayl.mp3 | ad | nə vaxt
+   ("külək", "yağış", yolun adı və ya boş). Mahnı açılmasa, oyunun öz milli melodiyası səslənir.
+   elanN.mp3 fayllarında elanların səsi var; öz səsinizlə yazıb eyni adla əvəz edə bilərsiniz. */
+var RADF='https://youtu.be/hY8jsdsfnJ0 | Eyyub Yaqubov, Yağış | yağış\nhttps://youtu.be/M5d15g3EQZo | Abgül Mirzəliyev, Külək | külək\nhttps://youtu.be/pacadC0gjuo | Təyyar Bayramov, Qarabağ | Şuşa\nhttps://youtu.be/GAVvyqWa1jM | Aşıq Qəlbinur İbrahimli, Kürdəmirdədir | Kürdəmir\nhttps://youtu.be/xdInNRA_W9k | Aşıq Qəlbinur İbrahimli, Əli Səfəroğludan şeir | Naftalan\nhttps://youtu.be/8lYU3g7xlLE | Aşıq Qəlbinur İbrahimli, Desin | Şamaxı\nhttps://youtu.be/xcRc1X6hkKI | Alim Qasımov, Muğam\nhttps://youtu.be/hNRfaX5kkxk | Təyyar Bayramov, Heyratı zərb muğamı\nhttps://youtu.be/d55Zklfhat8 | Rəşid Behbudov, Evləri var xana-xana\nhttps://youtu.be/zcN15J_aQXY | Alim Qasımov, Bayatı-Şiraz\nhttps://youtu.be/IH1oPRSn6fI | Mənsum İbrahimov, Laçın\nhttps://youtu.be/eF4ylUswPYQ | Zeynəb Xanlarova, Azərbaycan\nhttps://youtu.be/8crqyLkj7Pk | Məhəbbət Kazımov, İlk məhəbbətim\nhttps://youtu.be/T4ZlhEsomBU | Rübabə Muradova, Qaragilə';
+/* yola bağlı mahnılar: siyahıdakı söz və həmin mahnının səsləndiyi yolların id-ləri. Şuşa mahnısı şəhərə girəndə başlayır */
+var RTK={'kürdəmir':{kurdemir:1,mingkur:1},'naftalan':{nafbaki:1},'şamaxı':{samaxi:1},'şuşa':{susa:1}};
+/* uçuşdan və yarışdan sonra baxmaq üçün videolar (YouTube pleyeri görünən halda açılır) */
+var RDV={kurdemir:'GAVvyqWa1jM',mingkur:'GAVvyqWa1jM',nafbaki:'xdInNRA_W9k',samaxi:'8lYU3g7xlLE'},CRV='WgeM1tLq4c8';
+function vidBox(id){return '<div class="by-vid"><iframe title="Video" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen" src="https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0"></iframe></div>'}
+function vidBtn(){var v=RDV[S.st.id];return v?'<div class="by-vb"><button type="button" class="by-b by-b2" data-by="vd" data-v="'+v+'">Bu yolun mahnısına bax</button></div>':''}
+var RAD=false,RG=null,RP=null,RI=0,RAN=0,RSP=0,RAU=null,RAE=null,KSB={},RT=0,RNX=40,RLD=0,RLT=0,RPL={},RADL=[],YF=null,YM=0,YR=0,YBAD=0,RST='';
 var MOD=[['Şur üstündə',[0,2,3,5,7,8,10],196],['Segah üstündə',[0,1.5,3.5,5,7,8.5,10.5],174.6],['Bayatı-Şiraz üstündə',[0,2,3,5,7,8,11],185],['Rast üstündə',[0,2,3.9,5,7,9,10],196]];
 function radTx(){return RAD?'Radionu söndür':'Radionu aç'}
 function radPars(t){
-  var L=[];t.split('\n').forEach(function(l){l=l.trim();if(!l||l[0]==='#')return;var p=l.split('|').map(function(x){return x.trim()}),y=/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/.exec(p[0]),w=/k[üu]l[əe]k/i.test(p[2]||'')?'w':/ya[ğg][ıi][şs]/i.test(p[2]||'')?'r':'';
-    if(y)L.push({y:y[1],t:p[1]||'YouTube',w:w});else if(/\.(mp3|m4a|ogg)$/i.test(p[0]))L.push({f:'radio/'+encodeURIComponent(p[0]),t:p[1]||p[0],w:w})});
-  // siyahıda mp3 mahnı varsa, YouTube işlədilmir: ekranda video görünmür, yalnız səs gedir
-  var F=L.filter(function(x){return x.f});return F.length?F:L;
+  var L=[];t.split('\n').forEach(function(l){l=l.trim();if(!l||l[0]==='#')return;var p=l.split('|').map(function(x){return x.trim()}),q=(p[2]||'').toLocaleLowerCase('az'),w=/k[üu]l[əe]k/.test(q)?'w':/ya[ğg][ıi][şs]/.test(q)?'r':'',k,r=null;
+    if(!w)for(k in RTK)if(q.indexOf(k)>=0){r=k;break}
+    k=/^(?:https?:\/\/)?(?:www\.|m\.|music\.)?(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/.exec(p[0]);if(k)L.push({y:k[1],t:p[1]||'YouTube',w:w,rt:r});
+    else if(/\.(mp3|m4a|ogg)$/i.test(p[0]))L.push({f:'radio/'+encodeURIComponent(p[0]),t:p[1]||p[0],w:w,rt:r})});
+  return L;
+}
+/* siyahı oxunur və hansı mp3-lərin qovluqda olduğu yoxlanılır */
+function radLoad(){
+  RADL=radPars(RADF);RLD=1;RLT=Date.now();
+  var pr=function(){var M=RADL.filter(function(x){return x.f}),n=M.length,d=function(){if(--n<=0)RLD=2};if(!n)RLD=2;M.forEach(function(x){try{fetch(x.f,{method:'HEAD'}).then(function(r){if(!r.ok||/html/.test(r.headers.get('content-type')||''))x.bad=1;d()},d)}catch(e){d()}})};
+  try{fetch('radio/siyahi.txt',{cache:'no-cache'}).then(function(r){return r.ok?r.text():''}).then(function(t){var L=radPars(t);if(L.length&&!/<html/i.test(t))RADL=L;pr()},pr)}catch(e){pr()}
 }
 function radSw(){
   RAD=!RAD;optTx();
@@ -23010,10 +23087,10 @@ function radSw(){
   // telefonda səs yalnız toxunuşla açılır, ona görə pleyerlər elə burada hazırlanır
   if(!RAU){RAU=new Audio();RAU.onended=function(){if(RP&&RP.a)RP=null};RAU.onerror=function(){if(RP&&RP.a){RP.a.bad=1;RP=null}};
     RAE=new Audio();RAE.src='radio/elan1.mp3?v=3';RAE.muted=true;var q=RAE.play();if(q&&q.then)q.then(function(){if(!RSP)RAE.pause();RAE.muted=false}).catch(function(){RAE.muted=false})}
-  if(!RLD){RLD=1;try{fetch('radio/siyahi.txt',{cache:'no-cache'}).then(function(r){return r.ok?r.text():''}).then(function(t){var L=radPars(t);if(L.length&&!/<html/i.test(t))RADL=L}).catch(function(){})}catch(e){}}
+  if(!RLD)radLoad();
   RP=null;RT=0;RNX=20;radTick();
 }
-function radOff(){if(RG)try{RG.gain.setTargetAtTime(0,AC.currentTime,0.05)}catch(e){}if(RAU)RAU.pause();if(RAE&&RSP){RAE.pause();RSP=0}if(RP&&RP.e)RP=null;if(!RAD){RP=null;YBAD=0;ytOff()}else{ytCmd('pauseVideo');if(YF)$('by-yt').style.visibility='hidden'}}
+function radOff(){if(RG)try{RG.gain.setTargetAtTime(0,AC.currentTime,0.05)}catch(e){}if(RAU)RAU.pause();if(RAE&&RSP){RAE.pause();RSP=0}if(RP&&RP.e)RP=null;if(!RAD){RP=null;YBAD=0;ytOff()}else if(YF){ytCmd('pauseVideo');if(RP&&RP.y)RP.p=1;$('by-yt').style.visibility='hidden'}}
 /* ---- YouTube: mahnı rəsmi pleyerdə, səhifədə görünən pəncərədə çalınır ---- */
 function ytCmd(f,a){if(YF&&YF.contentWindow)try{YF.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:a||[]}),'*')}catch(e){}}
 function ytOff(){var b=$('by-yt');if(b){b.innerHTML='';b.hidden=true}YF=null;YM=0;WRAP.classList.remove('yt')}
@@ -23021,7 +23098,7 @@ function ytPlay(tr){
   var b=$('by-yt'),or=/^http/.test(location.origin)?'&origin='+encodeURIComponent(location.origin):'';b.hidden=false;b.style.visibility='';
   // açıq pleyer varsa, həmin pleyerdə növbəti mahnıya keçilir: telefonda yenidən toxunmaq lazım olmur
   if(YF&&YM){YR=0;ytCmd('loadVideoById',[tr.y]);b.lastChild.textContent='Radio: '+tr.t;return}
-  WRAP.classList.add('yt');b.innerHTML='<iframe title="Radio" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media" src="https://www.youtube.com/embed/'+tr.y+'?enablejsapi=1&autoplay=1&playsinline=1&rel=0'+or+'"></iframe><small class="muted"></small>';b.lastChild.textContent='Radio: '+tr.t;
+  WRAP.classList.add('yt');if(!document.fullscreenElement&&b.getBoundingClientRect().bottom>innerHeight)b.scrollIntoView({block:'nearest'});b.innerHTML='<iframe title="Radio" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media" src="https://www.youtube.com/embed/'+tr.y+'?enablejsapi=1&autoplay=1&playsinline=1&rel=0'+or+'"></iframe><small class="muted"></small>';b.lastChild.textContent='Radio: '+tr.t;
   YF=b.firstChild;var f=YF;YR=0;f.onload=function(){var n=0,t=setInterval(function(){if(YF!==f||n++>12){clearInterval(t);return}try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:'by',channel:'widget'}),'*')}catch(e){}ytCmd('addEventListener',['onStateChange']);ytCmd('addEventListener',['onError'])},500)};
 }
 window.addEventListener('message',function(e){
@@ -23081,51 +23158,58 @@ var RADT={
   15:'Saytda Python animasiyaları var. Kodun necə işlədiyini addım-addım izləyə bilərsiniz.',
   16:'Dostunuzla yarışmaq istəyirsinizsə, saytdakı Python Battle bölməsinə daxil olun.'
 };
-var RADS={bulvar:[1,0],qiz:[9,3],sumqayit:[4,11],xirdalan:[2,0],masazir:[9,8],gencnaf:[15,3],gencyev:[16,9],samaxi:[14,0],sirvan:[1,11],samseki:[15,9],kurdemir:[8,16],qebele:[2,0],lerik:[9,3],yevbaki:[4,14],nafbaki:[1,9],gence:[2,15],susa:[8,0]},RSN=0;
+var RADS={bulvar:[0,1],qiz:[9,3],sumqayit:[4,11],xirdalan:[0,2],masazir:[9,8],gencnaf:[15,3],gencyev:[16,9],samaxi:[0,14],sirvan:[1,11],samseki:[15,9],kurdemir:[8,16],qebele:[0,2],lerik:[9,3],yevbaki:[4,14],nafbaki:[1,9],gence:[2,15],susa:[0,8],mingkur:[0,9]},RSN=0;
 function radAds(){
   var x=S.wx||{};
-  return (RADS[S.st.id]||[1,0]).slice(0,2).map(function(n){n=n||(x.rain?5:x.wind?6:7);return [n,RADT[n]]});
+  // elan deyilən anda qabaqda nə varsa, o deyilir: 5 yağış, 6 külək, 7 yağmursuz
+  var p=wxPr(),rn=x.rain&&p<x.rain[1]-0.02,wn=x.wind&&p<x.wind[1]-0.02;
+  return (RADS[S.st.id]||[0,1]).slice(0,2).map(function(n){n=n||(rn?5:wn?6:7);return [n,RADT[n]]});
 }
 function radSay(){
-  var a=radAds()[RAN++],k=++RSN;if(!a)return;var end=function(){if(RSP===k)RSP=0};RSP=k;if(RP&&RP.y){RP.p=1;ytCmd('pauseVideo')}else if(RP&&RP.a)RAU.pause();chat('Radio: '+a[1],Math.max(6000,a[1].length*75));
+  var a=radAds()[RAN++],k=++RSN;if(!a)return;var end=function(){if(RSP===k)RSP=0};RSP=k;if(RP&&RP.a)RAU.pause();if(RP&&RP.y){RP.p=1;ytCmd('pauseVideo')}chat('Radio: '+a[1],Math.max(6000,a[1].length*75));
   try{RAE.src='radio/elan'+a[0]+'.mp3?v=3';RAE.muted=false;RAE.volume=1;RAE.onended=end;RAE.onerror=end;var q=RAE.play();if(q&&q.catch)q.catch(end)}catch(e){end()}
   setTimeout(end,30000);
 }
-/* növbəti mahnı: küləkdə və yağışda əvvəlcə ona uyğun mahnı seçilir */
-function radNext(w){
-  var ok=RADL.filter(function(x){return !x.bad&&!(x.y&&YBAD>1)}),t=w?ok.filter(function(x){return x.w===w}):[],n;
-  if(w)return t[0]||null;
-  n=ok.filter(function(x){return !x.w});if(!n.length)return null;
-  var F=n.filter(function(x){return x.f}),Y=n.filter(function(x){return x.y}),u=RI%2&&Y.length||!F.length?Y:F,b=u.filter(function(x){return !RPL[x.t]});if(!b.length){u.forEach(function(x){RPL[x.t]=0});b=u}
+/* növbəti mahnı: w 'w' külək, 'r' yağış; q verilsə, həmin yola bağlı mahnı; yolun öz mahnısı birinci səslənir */
+function radNext(w,q){
+  var ok=RADL.filter(function(x){return !x.bad&&!(x.y&&YBAD>1)}),id=S.st.id,b,n;
+  if(w)return ok.filter(function(x){return x.w===w})[0]||null;
+  if(q)return ok.filter(function(x){return x.rt===q})[0]||null;
+  n=ok.filter(function(x){return x.rt&&x.rt!=='şuşa'&&RTK[x.rt][id]})[0];if(n&&!RPL['*'+id]){RPL={};RPL['*'+id]=1;return n}
+  n=ok.filter(function(x){return !x.w&&!x.rt});if(!n.length)return ok.filter(function(x){return x.rt&&x.rt!=='şuşa'&&RTK[x.rt][id]})[0]||null;
+  b=n.filter(function(x){return !RPL[x.t]});if(!b.length){n.forEach(function(x){RPL[x.t]=0});b=n}
   return b[(S.idx+RI)%b.length];
 }
-function radStart(tr){
-  RAU.pause();if(!tr.y)ytOff();RPL[tr.t]=1;chat('Radio: '+tr.t,3500);
-  if(tr.f){RP={a:tr};RAU.src=tr.f;var p=RAU.play();if(p&&p.catch)p.catch(function(){})}else{RP={y:tr,s:Date.now()};ytPlay(tr)}
-}
+function radStart(tr){RAU.pause();RPL[tr.t]=1;chat('Radio: '+tr.t,3500);if(tr.y){RP={y:tr,s:Date.now()};ytPlay(tr);return}ytOff();RP={a:tr};RAU.src=tr.f;var p=RAU.play();if(p&&p.catch)p.catch(function(){})}
+function radMel(k){RAU.pause();ytOff();RP=radComp(k);RP.t=AC.currentTime+0.3;chat('Radio: milli musiqi, '+RP.n,3000)}
 function radTick(){
   if(!RAD||!AC||!RAU)return;
-  var on=SND&&routeOn()&&S.st&&S.state!=='pause'&&S.state!=='menu'&&S.state!=='attract';
+  var on=SND&&routeOn()&&S.st&&S.state!=='pause'&&S.state!=='menu'&&S.state!=='attract'&&!OV.querySelector('.by-vid');
   if(!on){radOff();return}
   if(!RG){RG=AC.createGain();RG.gain.value=0;RG.connect(AC.destination)}
   RT+=0.3;var x=S.wx||{},vl=RSP?0.1:S.state==='talk'?0.25:0.75;
   try{RG.gain.setTargetAtTime(vl*0.5,AC.currentTime,0.2)}catch(e){}
   RAU.volume=vl;ytCmd('setVolume',[Math.round(vl*100)]);
-  if(!RSP&&RP&&RP.a&&RAU.paused&&!RAU.ended&&RAU.readyState>1){var pp=RAU.play();if(pp&&pp.catch)pp.catch(function(){})}
-  if(RP&&RP.y){$('by-yt').style.visibility='';if(RP.p&&!RSP){RP.p=0;ytCmd('playVideo')}
+  if(RP&&RP.y){$('by-yt').style.visibility='';if(RP.p){RP.s=Date.now();if(!RSP){RP.p=0;ytCmd('playVideo')}}
     var yt=Date.now()-RP.s;if(!YR&&yt>9000&&YM&&!RP.h){RP.h=1;chat('Mahnı başlamadısa, videonun üstündəki düyməyə bir dəfə toxunun.',6000)}
     if(!YR&&yt>(YM?35000:12000)){YBAD++;RP=null;ytOff()}else if(yt>600000)RP=null}
+  if(!RSP&&RP&&RP.a&&RAU.paused&&!RAU.ended&&RAU.readyState>1){var pp=RAU.play();if(pp&&pp.catch)pp.catch(function(){})}
   if(!RSP&&RAN<2&&RT>RNX){RNX=RT+60;radSay();return}
   // hava dəyişəndə uyğun mahnıya keçilir
   var w=x.wa&&x.w>0.4&&!x.ws?'w':x.ra&&x.r>0.4&&!x.rs?'r':'';
   if(w&&!RSP){x[w==='w'?'ws':'rs']=1;var tw=radNext(w);if(tw){radStart(tw);return}}
+  // Şuşaya girəndə Qarabağ mahnısı, açılmırsa segah üstündə milli melodiya
+  if(S.st.id==='susa'&&!x.qs&&!RSP&&wxPr()>0.905){x.qs=1;var tq=radNext('','şuşa');if(tq)radStart(tq);else radMel(1);return}
+  // başqa yola keçiləndə həmin yolun öz mahnısı başlayır
+  if(RST!==S.st.id&&!RSP){var pt=RP&&(RP.y||RP.a);RST=S.st.id;if(RP&&(pt&&pt.rt&&!RTK[pt.rt][RST]||RADL.some(function(z){return z.rt&&z.rt!=='şuşa'&&RTK[z.rt][RST]&&z!==pt&&!z.bad}))){RPL['*'+RST]=0;RP=null}}
   if(!RP&&!RSP){
+    if(RLD===1&&Date.now()-RLT<4000&&!RADL.some(function(x){return x.y}))return;
     var tr=radNext('');RI++;
-    if(tr)radStart(tr);else{ytOff();RP=radComp(RI+S.idx);RP.t=AC.currentTime+0.3;chat('Radio: milli musiqi, '+RP.n,3000)}
+    if(tr)radStart(tr);else radMel(RI+S.idx);
   }
   if(RP&&RP.e){var nw=AC.currentTime;while(RP.i<RP.e.length&&RP.t+RP.e[RP.i][0]<nw+1){radNote(RP.e[RP.i],Math.max(nw,RP.t+RP.e[RP.i][0]));RP.i++}if(nw>RP.t+RP.L)RP=null}
 }
-setInterval(function(){try{if(RP&&RP.y&&S.state==='pause')RP.p=1;radTick();wxSnd()}catch(e){}},300);
+setInterval(function(){try{radTick();wxSnd()}catch(e){}},300);
 function render(){
   if(!A_ok||!S.st)return;
   if(DAY){renderDay();return}
@@ -23288,10 +23372,11 @@ function pickStage(i){
 function initAudio(){if(SND)sndInit()}
 /* Səs və avtoqaz başlanğıcda açıqdır; düymələr menyuda və oyunun altında eyni vaxtda yenilənir */
 function sndTx(){return SND?'Səsi bağla':'Səsi aç'}
-function autoTx(){return AUTOGAS?'Avtoqazı söndür':'Avtoqazı yandır'}
-function optTx(){$('by-rdb').textContent=radTx();$('by-rdb').classList.toggle('on',RAD);[['by-snd','snd',sndTx()],['by-rad','rad',radTx()],['by-auto','auto',autoTx()]].forEach(function(o){$(o[0]).textContent=o[2];var m=OV.querySelector('[data-by="'+o[1]+'"]');if(m)m.textContent=o[2]})}
+function autoTx(){return (S.heli?HAG:AUTOGAS)?'Avtoqazı söndür':'Avtoqazı yandır'}
+function optTx(){var ag=$('by-agb');ag.hidden=!S.heli;ag.textContent=autoTx();ag.classList.toggle('on',HAG);$('by-rdb').textContent=radTx();$('by-rdb').classList.toggle('on',RAD);[['by-snd','snd',sndTx()],['by-rad','rad',radTx()],['by-auto','auto',autoTx()]].forEach(function(o){$(o[0]).textContent=o[2];var m=OV.querySelector('[data-by="'+o[1]+'"]');if(m)m.textContent=o[2]})}
 function sndSw(){SND=!SND;if(SND)sndInit();sndTick();optTx()}
-function autoSw(){AUTOGAS=!AUTOGAS;optTx()}
+/* helikopterdə avtoqaz ayrıdır: başlanğıcda sönülüdür, yandıranda helikopter özü irəli uçur */
+function autoSw(){if(S.heli)HAG=!HAG;else AUTOGAS=!AUTOGAS;optTx()}
 function startCount(){
   resetRace();
   S.state='count';S.cd=3.2;S.cdn=4;hideOv();setHud(true);
@@ -23311,6 +23396,7 @@ function tick(dt){
   if(S.msgT>0){S.msgT-=dt;if(S.msgT<=0)HE['by-msg'].classList.remove('on')}
   if(S.chatT>0)S.chatT-=dt;
   if(S.heli&&st==='race'){stepHeli(dt);return}
+  if(S.heli&&st==='count'){S.ph+=dt;S.hr+=dt*31;S.hv.forEach(function(h){h.p+=dt*31});return}
   var c0=ctl();S.brk=c0.b||(S.state==='race'&&!c0.g&&S.sp>1)||S.state==='done';
   S.sd=(S.sd||0)+(((c0.r?1:0)-(c0.l?1:0))-(S.sd||0))*Math.min(1,dt*9);
   step(dt);
@@ -23338,7 +23424,7 @@ function endRace(){
     var tm=r.ft?fmt(Math.round(r.ft*1000),1):r.dnf?'bitirmədi':'≈ '+fmt(Math.round(r.est*1000),1);
     h+='<li'+(r.me?' class="me"':'')+'><b>'+(k+1)+'</b><i style="background:'+r.c+'"></i><span>'+ehtml(r.n)+'</span><em>'+tm+'</em></li>';
   });
-  h+='</ol><p class="by-fact"><b>'+S.st.fin+'.</b> '+S.st.fact+'</p>';
+  h+='</ol><p class="by-fact"><b>'+S.st.fin+'.</b> '+S.st.fact+'</p>'+vidBtn();
   if(un)h+='<p class="by-un">Yeni mərhələ açıldı: '+STAGES[S.idx+1].name+'</p>';
   else if(me>3&&S.idx+1<STAGES.length&&S.idx+1>=SAVE.u)h+='<p class="by-un by-un0">Növbəti mərhələni açmaq üçün ilk üçlükdə bitirin.</p>';
   var PR=['Saytımızda ödənişli və ödənişsiz sınaqlar mövcuddur.','DİM İnformatika hazırlığı: iboartclub.az','MSİ-3 imtahanına hazırsan?','Python və blok sxem məsələlərini həll et, reytinqdə yüksəl.','Sınaqlar, DİM sualları və məsələlər bir saytda.','Hədəf: DİM İnformatikadan 100%.'],pi=Math.floor(Math.random()*PR.length);
@@ -23548,8 +23634,6 @@ document.addEventListener('keydown',function(e){
 });
 document.addEventListener('keyup',function(e){var k=KM[e.key];if(k)K[k]=0});
 window.addEventListener('blur',function(){K.l=K.r=K.g=K.b=K.n=0;
-  // radio videosuna toxunanda oyun dayanmır, klaviatura oyuna qayıdır
-  if(YF&&document.activeElement===YF){setTimeout(function(){if(YF)YF.blur();window.focus()},400);return}
   if(routeOn())pauseGame()});
 function padBind(){
   var pad=$('by-pad');if(!pad)return;
@@ -23564,14 +23648,14 @@ OV.addEventListener('click',function(e){
   var a=b.dataset.by;
   if(a==='st')pickStage(+b.dataset.i);
   else if(a==='resume')resume();
-  else if(a==='restart'){if(S.heli){heliFly(S.idx);return}abandonDuel();startCount()}
+  else if(a==='restart'){if(S.heli){heliFly(S.hrc?'r':S.idx);return}abandonDuel();startCount()}
   else if(a==='dl')duelHome();
   else if(a==='hl'){if(S.heli)toMenu();heliHome()}
   else if(a==='hq')heliTask(+b.dataset.i);
   else if(a==='hs')heliBuild();
   else if(a==='hr')heliRes();
   else if(a==='h2')heliAsk();
-  else if(a==='hf')heliFly(+b.dataset.i);
+  else if(a==='hf')heliFly(b.dataset.i==='r'?'r':+b.dataset.i);
   else if(a==='dsend')dlSend();
   else if(a==='dgo')dlGo(b.dataset.id);
   else if(a==='ddel')dlDel(b.dataset.id);
@@ -23582,12 +23666,14 @@ OV.addEventListener('click',function(e){
   else if(a==='rad')radSw();
   else if(a==='auto')autoSw();
   else if(a==='ct')carSw();
+  else if(a==='vd')b.parentNode.innerHTML=vidBox(b.dataset.v);
   else if(a==='tm')tmSet(+b.dataset.i);
 });
 $('by-pause').addEventListener('click',function(){if(S.state==='pause')resume();else pauseGame()});
 $('by-snd').addEventListener('click',function(){sndSw();this.blur()});
 $('by-rad').addEventListener('click',function(){radSw();this.blur()});
-['pointerdown','touchstart','mousedown'].forEach(function(n){$('by-rdb').addEventListener(n,function(e){e.stopPropagation()})});
+['pointerdown','touchstart','mousedown'].forEach(function(n){['by-rdb','by-agb'].forEach(function(q){$(q).addEventListener(n,function(e){e.stopPropagation()})})});
+$('by-agb').addEventListener('click',function(e){e.stopPropagation();autoSw();this.blur()});
 $('by-rdb').addEventListener('click',function(e){e.stopPropagation();radSw();this.blur()});
 $('by-auto').addEventListener('click',function(){autoSw();this.blur()});
 var bfs=$('by-fs');
