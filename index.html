@@ -305,6 +305,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .by-qb:hover,.by-qb:focus-visible{background:rgba(20,50,130,.95);border-color:#ffd400;outline:none}
 .by-qb b{flex:none;width:1.5em;height:1.5em;border-radius:50%;background:#ffd400;color:#0b1f44;display:flex;align-items:center;justify-content:center;font-size:.85em}
 @container (max-width:560px){.by-cpq{grid-template-columns:1fr}}
+@media (orientation:landscape) and (max-height:480px){
+.by-cpq{grid-template-columns:repeat(3,1fr);gap:4px}
+.by-cpd:has(.by-cpq){padding:8px 10px;width:min(96%,760px);max-width:none}
+.by-cpd:has(.by-cpq) .by-cph,.by-cpd:has(.by-cpq) .by-cpi,.by-cpd:has(.by-code) .by-cpj{display:none}
+.by-cpd:has(.by-cpq) .by-cpt{font-size:12px;margin:0 0 4px}
+.by-cpd .by-code{font-size:11px;line-height:1.25;padding:4px 8px;margin:0 0 5px}
+.by-cpq .by-qb{padding:4px 7px;font-size:11.5px}
+}
 .by-tw{border-color:#ff5a5a}
 .by-promo{width:100%;max-width:420px;padding:8px 12px;border:1.5px solid rgba(255,212,0,.5);border-radius:12px;background:rgba(8,20,70,.7);display:flex;flex-direction:column;gap:6px;align-items:center}
 .by-promo p{margin:0;color:#ffe28a;font-size:13px;font-size:clamp(11px,1.9cqw,15px);font-weight:700}
@@ -341,6 +349,7 @@ a.by-b{text-decoration:none;display:inline-block}
 .by-rk:empty{display:none}
 
 .by-bdl{margin:8px auto 4px;display:block}
+.by-hs{text-align:left;font-size:15px;line-height:1.5}.by-hs p{margin:0 0 8px}.by-hs code,.by-un code,.by-hst code{background:rgba(127,150,200,.22);border-radius:5px;padding:1px 6px;white-space:normal}.by-hst p{margin:0 0 6px}.by-bhl{background:linear-gradient(#1fb264,#0c6b3a)}
 .by-dl h4{margin:10px 0 4px;color:#ffd400;font-size:15px}
 .by-dr{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
 .by-dr input,.by-dr select{padding:8px 10px;border-radius:10px;border:1.5px solid rgba(0,229,255,.6);background:rgba(8,20,70,.9);color:#fff;font:600 14px system-ui,Arial,sans-serif;min-width:0;max-width:100%}
@@ -2846,10 +2855,10 @@ label.st-btn{display:inline-block;cursor:pointer}
   <!-- ===== IBOARTCLUB GRAND PRIX ===== menyu: İmtahan və yarış → iboartclub Grand Prix · bölmə #grand-prix · sürmə oyunu (canvas), nəticələr yalnız cihazın yaddaşında (localStorage: iboBY) · mərhələlər skriptdə STAGES siyahısındadır -->
   <section id="grand-prix" class="page">
     <h2>iboartclub Grand Prix</h2>
-    <p class="muted">Gecə Bakısında rəqiblərlə yarışın: işıqlı küçələr, mağazalar, tıxaclar və məşhur yerlər sizi gözləyir.</p>
+    <p class="muted">Bakının və bölgələrin yollarında rəqiblərlə yarışın: Qız qalası, Azadlıq meydanı, Masazır və Xırdalan dairələri, Şəki, Gəncə və başqa yerlər yolunuzun üstündədir.</p>
     <div class="by-wrap" id="by-wrap">
       <div class="by-stage" id="by-stage">
-        <canvas id="by-cv" role="img" aria-label="Gecə Bakısında yarış oyununun ekranı"></canvas>
+        <canvas id="by-cv" role="img" aria-label="Bakıda yarış oyununun ekranı"></canvas>
         <div class="by-hud" id="by-hud" hidden>
           <span class="by-lap" id="by-lap"></span>
           <div class="by-time" id="by-time">0:00.0</div>
@@ -21493,8 +21502,8 @@ var RN=['Kəmalə','Elçin','Murad','Aysel','Rauf','Nigar','Tural','Leyla','Orxa
 var RPAL=[{c:'#ff7a1a',hi:'#ffa24a',lo:'#d9560a'},{c:'#e0243a',hi:'#ff5468',lo:'#a8122a'},{c:'#2d6bff',hi:'#6a98ff',lo:'#1a3fb0'},{c:'#ff4fa3',hi:'#ff86c1',lo:'#c4256f'},{c:'#16c7d9',hi:'#5ce6f2',lo:'#0c8996'},{c:'#9be31a',hi:'#c4f45a',lo:'#6aa00c'},{c:'#e8eef8',hi:'#ffffff',lo:'#b9c4d8'},{c:'#1fb58f',hi:'#4fdcb8',lo:'#117a60'}];
 var CNM={};
 function cnKey(k,n){return k+'|'+n}
-function carRiv(pi,n){var key=cnKey('r'+pi,n);if(!CNM[key]){var p=RPAL[pi];CNM[key]=mkF1(p.c,{hi:p.hi,lo:p.lo,gl:hexA(p.c),nm:n,ty:'#f2f5ff'})}return CNM[key]}
-function carMe(n){var key=cnKey('p',n);if(!CNM[key]){CNM[key]=mkF1('#ffc400',{taxi:true,hi:'#ffe98a',lo:'#d98a00',gl:'rgba(255,196,0,A)',nm:n,ty:'#ff3b3b'})}return CNM[key]}
+function carRiv(pi,n){var key=cnKey('r'+pi,n);if(!CNM[key]){var p=RPAL[pi];CNM[key]=DAY?dF1(p,n):mkF1(p.c,{hi:p.hi,lo:p.lo,gl:hexA(p.c),nm:n,ty:'#f2f5ff'})}return CNM[key]}
+function carMe(n){var key=cnKey('p',n);if(!CNM[key]){CNM[key]=DAY?dF1({c:'#ffc61a'},n):mkF1('#ffc400',{taxi:true,hi:'#ffe98a',lo:'#d98a00',gl:'rgba(255,196,0,A)',nm:n,ty:'#ff3b3b'})}return CNM[key]}
 function myName(){if(S.duel&&S.duel.me)return S.duel.me;var P=window.iboPub&&window.iboPub.duel,m=null;try{m=P&&P.me&&P.me()}catch(e){}return m&&m.un?String(m.un):'Sən'}
 function thinkSec(q){var t=String(q[0]),n=(t.match(/\n/g)||[]).length;return clamp(3.5+t.length*0.03+n*2.2,5,38)}
 function shuf(a,rn){rn=rn||Math.random;for(var i=a.length-1;i>0;i--){var j=Math.floor(rn()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
@@ -21513,7 +21522,7 @@ var CHAT_N=['Salam, mən öndəyəm!','Gəl tutmağa çalış!','Sağ ol, yol a�
 var SHOPN=['MARKET','ÇÖRƏK','KİTAB','ÇAP','GÜL','APTEK','KAFE','ÇAP MƏRKƏZİ'];
 var SHOPC=['#ff5a5a','#ffb21f','#36d1ff','#7cff6b','#ff7ad9','#a78bfa'];
 var BBS=[['iboartclub.az','DİM İnformatika hazırlığı'],['MSİ-3','imtahanına hazırsan?'],['Python','öyrən, yarış, qazan'],['Sınaqlar','ödənişli və ödənişsiz'],['iboArt Club','İnformatika'],['DİM','abituriyent hazırlığı'],['Hədəf','100% DİM İnformatika']];
-var QB=[["Aşağıdakı proqramlardan hansı faylları və disklərin sistem sahələrinin ilkin vəziyyətini yadda saxlayıb sonra cari vəziyyətlə müqayisə edir?",["Detektorlar","Vaksinlər","Monitorlar (filtrlər)","Revizorlar","Skanerlər"],3],["Yazılı materiallar kompüterin sərt diskində yerləşir. Bu, informasiyanın hansı prosesinə aiddir?",["Toplanması","Ötürülməsi","Saxlanması","Emalı","Məhv edilməsi"],2],["Biometrik müdafiə üsuluna aid olanı seçin.",["Barmaq izi ilə kilidin açılması","Parolun kağızda saxlanması","Faylın arxivləşdirilməsi","Diskin defraqmentasiyası","Ekran qoruyucusunun yandırılması"],0],["Ramin 3 hərfli söz seçdi: hər hərfi k = 2 ilə şifrələdi, sonra alınan simvolların ardıcıllığını tərsinə çevirdi. Nəticə \"amu\" oldu. Ramin hansı sözü seçmişdi? (Əlifba: abcdefghijklmnopqrstuvwxyz)",["sky","yks","woc","cow","rjx"],0],["Yalnız kiçik latın hərflərindən (26 hərf) ibarət 3 simvollu parolların sayı neçədir?",["78","676","2028","15600","17576"],4],["Hazırlanmış hesabatın elektron poçtla başqa şəhərə göndərilməsi informasiyanın hansı prosesinə aiddir?",["Toplanması","Saxlanması","Emalı","Axtarışı","Ötürülməsi"],4],["Futbol oyununun hesabı (məsələn, 3:1) informasiyanın hansı növünə aiddir (təqdim formasına görə)?",["Mətn informasiyası","Qrafik informasiya","Ədədi informasiya","Səs informasiyası","Video informasiya"],2],["Yol hərəkəti nişanı informasiyanın hansı növünə aiddir (təqdim formasına görə)?",["Qrafik informasiya","Mətn informasiyası","Ədədi informasiya","Səs informasiyası","Video informasiya"],0],["İnformasiyanı təsadüfi itkidən (məsələn, diskin sıradan çıxmasından) qorumaq üçün hansı üsul ən effektivdir?",["Faylların adını dəyişmək","Disklərin təmizlənməsi","Ehtiyat nüsxənin (backup) yaradılması","Ekranın parlaqlığını azaltmaq","Faylları masaüstünə köçürmək"],2],["Aşağıdakılardan hansı biometrik müdafiə üsuluna aid deyil?",["Barmaq izinə görə tanıma","Gözün qüzehli qişasına görə tanıma","Səsin tembrinə görə tanıma","Parolla daxil olma","Üzün təsvirinə görə tanıma"],3],["Alınan informasiyanın daha aydın, başa düşülən formada olması onun hansı xassəsidir?",["Etibarlılıq","Anlaşıqlılıq","Aktuallıq","Tamlıq","Obyektivlik"],1],["Yalnız rəqəmlərdən ibarət 4 simvollu PİN-kodun mümkün variantlarının sayı neçədir?",["40","1000","4000","9999","10000"],4],["Dilək sözü Unicode ilə kodlaşdırılıb (hər simvol 16 bit). Sözün informasiya həcmi neçə baytdır?",["5 bayt","10 bayt","20 bayt","40 bayt","80 bayt"],1],["Kod uzunluğu 4 elementdən ibarətdir. Elementlərin hər biri 3 müxtəlif qiymət ala bilərsə, mümkün kodların maksimal sayı neçədir?",["7","12","27","64","81"],4],["Ölçüsü 1024×512 piksel olan təsvir 16 rəngli palitrada hazırlanıb. Təsvirin həcmini (Kbaytla) tapın.",["128","256","512","1024","2048"],1],["Yalnız qara və ağ rəngdən ibarət 1024×512 ölçülü təsvirin həcmi neçə Kbaytdır?",["32 Kbayt","64 Kbayt","128 Kbayt","512 Kbayt","1024 Kbayt"],1],["Kitabda 50 səhifə var. Hər səhifədə 40 sətir, hər sətirdə 64 simvol yerləşir, 1 simvol 1 bayt tutur. Kitabın həcmi neçə Kbaytdır?",["128 Kbayt","125 Kbayt","125 Mbayt","100 Kbayt","1000 Kbayt"],1],["\"iboArt Club\" ifadəsi (boşluq da simvoldur) hər simvolu 8 bit olan kodla yazılıb. İfadənin həcmi neçə bitdir?",["11 bit","44 bit","80 bit","88 bit","176 bit"],3],["Çiçək adlı kitabın mətni 16 simvollu əlifba ilə yazılıb və 1024 simvoldan ibarətdir. Mətnin həcmi neçə baytdır?",["128 bayt","256 bayt","512 bayt","1024 bayt","4096 bayt"],2],["Mətn faylının hər səhifəsində 32 sətir, hər sətirdə 64 simvol var. 40 səhifədən ibarət bu fayl Unicode (hər simvol 2 bayt) kodlaşdırmasında yazılıbsa, onun həcmi neçə Kbaytdır?",["20","40","80","160","320"],3],["Mətnin həcmi 2 Kbaytdır. Hər simvol 16 bitlə kodlaşdırılıbsa, mətndə neçə simvol var?",["256","512","1024","2048","4096"],2],["Rəng çalarlarının sayı 65536-dan 256-ya endirilərsə, qrafik təsvirin həcmi necə dəyişər?",["2 dəfə artar","2 dəfə azalar","4 dəfə azalar","8 dəfə azalar","256 dəfə azalar"],1],["2¹³ bit neçə Kbaytdır?",["1 Kbayt","2 Kbayt","8 Kbayt","13 Kbayt","1024 Kbayt"],0],["Aşağıdakı proqramlardan hansı vektor qrafikası redaktorudur?",["Adobe Photoshop","TuxPaint","Adobe Illustrator","Paint.NET","Corel PHOTO-PAINT"],2],["2F₁₆ + 1A₁₆ əməlinin nəticəsini on altılıq say sistemində yazın.",["45₁₆","4A₁₆","39₁₆","59₁₆","49₁₆"],4],["110010₂ − 1011₂ əməlinin nəticəsini ikilik say sistemində yazın.",["100011₂","100101₂","100110₂","100111₂","101111₂"],3],["127₁₀ ədədinin ikilik yazılışında neçə vahid (1) rəqəmi var?",["5","6","7","8","127"],2],["Aşağıdakı yazılışlardan hansı yanlışdır?",["758₈","101₂","9F₁₆","2103₄","1A₁₁"],0],["Neçə müxtəlif 4 rəqəmli ikilik kod (baş sıfırlar da daxil olmaqla) mövcuddur?",["4","8","15","16","32"],3],["2F₁₆ ədədinin onluq say sistemindəki qiymətini müəyyən edin.",["37","45","47","57","215"],2],["345₈ ədədinin onluq say sistemindəki qiymətini müəyyən edin.",["45","197","229","233","543"],2],["2201₃ ədədinin onluq say sistemindəki qiymətini tapın.",["68","70","73","75","81"],2],["255₁₀ ədədi ikilik say sistemində neçə rəqəmlə yazılır?",["7","8","9","10","255"],1],["A3₁₆ ədədinin onluq say sistemindəki qiymətini müəyyən edin.",["103","153","163","173","193"],2],["3A₁₆ ədədinin ikilik say sistemindəki yazılışını müəyyən edin.",["011010","101010","110110","111001","111010"],4],["45₁₀ ədədinin ikilik say sistemindəki yazılışını müəyyən edin.",["101011","110101","100101","101101","101111"],3],["Anar, Tural, Elçin, Kamil və Nigar qaçış yarışında ilk beş yeri tutdular. Nigar Kamildən yüksək yer tutub. Elçin Anardan dərhal əvvəl finişə çatıb. Tural ikinci olub. Anar sonuncu deyil. Kamil neçənci yeri tutub?",["1","2","3","4","5"],4],["Şəhərlər arasındakı yolların uzunluğu (km): A–B 3, A–C 7, B–C 2, B–D 6, C–D 3, C–E 8, D–E 2. A şəhərindən E şəhərinə ən qısa yolun uzunluğunu tapın.",["8","9","10","11","12"],2],["Yolların uzunluğu (km): A–B 5, A–C 2, B–C 2, B–D 4, C–D 9, C–E 8, D–E 1. A-dan E-yə ən qısa yolun uzunluğu nə qədərdir?",["7","8","9","10","11"],2],["Qrafın 12 təpəsi və 30 tili var (ilgək yoxdur). Qonşuluq matrisində neçə vahid var?",["30","60","72","90","120"],1],["Ağac modelində 20 təpə varsa, tillərin sayı neçədir?",["10","18","19","20","21"],2],["Qrafın təpələri A, B, C, D, E, tilləri isə A–B, A–C, B–D, C–D və D–E-dir. Qrafın qonşuluq matrisində neçə sıfır var?",["10","12","13","15","20"],3],["Ağac modelində A kök təpəsidir. A-nın övladları B, C, D; B-nin övladları E, F; D-nin övladı G; F-in övladları H, I-dir. Ağacın yarpaqlarının (övladı olmayan təpələrin) sayı neçədir?",["4","5","6","7","9"],1],["Yönlü qrafda yollar yalnız ox istiqamətindədir: A→B, A→C, A→D, B→E, C→E, D→E, B→F, E→F, D→F. A təpəsindən F təpəsinə neçə müxtəlif yol var?",["4","5","6","7","8"],1],["Qrafın qonşuluq matrisində (A, B, C, D, E təpələri) sətirlər aşağıdakı kimidir: A: 0 1 1 0 0; B: 1 0 0 1 0; C: 1 0 0 1 1; D: 0 1 1 0 0; E: 0 0 1 0 0. Qrafın neçə tili var?",["4","5","6","7","8"],1],["Həmin ağacda B təpəsinin bütün nəsillərinin (övladları, nəvələri və s.) sayı neçədir?",["3","4","5","6","8"],1],["Yönlü qrafın tilləri: 1→2, 1→3, 2→4, 3→4, 4→5, 2→5, 3→5. 1 təpəsindən 5 təpəsinə neçə müxtəlif yol var?",["3","4","5","6","7"],1],["A, B, C, D şəhərləri arasındakı yolların uzunluğu: A–B 4 km, A–C 2 km, B–C 1 km, B–D 5 km, C–D 8 km. A şəhərindən D şəhərinə ən qısa yolun uzunluğu neçə km-dir?",["6","8","9","10","12"],1],["Böyük ölçülü çertyoj və xəritələrin çapı üçün hansı qurğudan istifadə olunur?",["Skaner","Modem","Mikrofon","Plotter","Klaviatura"],3],["Prosessorun takt tezliyinin ölçü vahidi hansıdır?",["Bayt","Piksel","Hers (Hz)","Vatt","Dyum"],2],["Elektrik enerjisi kəsildikdə məlumatları saxlayan yaddaş qurğusu hansıdır?",["Operativ yaddaş","Flaş-yaddaş","Keş-yaddaş","Registr","Videoyaddaş"],1],["Monitorun keyfiyyətinə təsir edən əsas amil hansıdır?",["Klaviaturanın ölçüsü","Siçanın düymələrinin sayı","Ekranın qətnaməsi (piksellərin sayı)","Diskin tutumu","Printerin sürəti"],2],["Kompüter söndürüldükdə məlumatları silinən yaddaş hansıdır?",["Sərt disk (HDD)","Operativ yaddaş (RAM)","SSD","Fləş kart","Kompakt disk (CD)"],1],["Kompüter aşağıdakı qurğulardan hansısız işləyə bilməz?",["Prosessorsuz","Printersiz","Skanersiz","Veb-kamerasız","Kolonkasız"],0],["Aşağıdakılardan hansı monitor növü deyil?",["Maye-kristal (LCD)","Matrisli (nöqtəli) monitor","Elektron-şüa borulu (CRT)","Plazma","OLED"],1],["Aşağıdakılardan hansı yalnız çıxış qurğusudur?",["Skaner","Mikrofon","Klaviatura","Plotter","Veb-kamera"],3],["Aşağıdakılardan hansı sistem lövhəsi (ana plata) üzərində yerləşir?",["Printer","Skaner","Klaviatura","Mikroprosessor","Monitor"],3],["Aşağıdakı düymələrdən hansı klaviaturanın funksional düymələrinə aiddir?",["Ctrl","Alt","F5","Shift","Delete"],2],["Klaviaturanın kursoru idarə edən düymələrinə aid olanı seçin.",["Esc","F3","Tab","Home","Ctrl"],3],["Hansı qurğu rəqəmsal siqnalları telefon xətti ilə ötürülə bilən analoq siqnallara və əksinə çevirir?",["Skaner","Modem","Plotter","Videoadapter","Mikrofon"],1],["Faylın tam adını düzgün ardıcıllıqla göstərin: 1) report  2) C:\\  3) .docx  4) Sənədlər\\  5) 2026\\",["2, 5, 4, 1, 3","2, 4, 5, 1, 3","1, 3, 2, 4, 5","4, 5, 2, 1, 3","2, 4, 1, 5, 3"],1],["Aşağıdakılardan hansı xidməti (utilit) proqramdır?",["MS Word","Python","Photoshop","PowerPoint","Disk Cleanup"],4],["Faylları sıxmaq (arxivləşdirmək) üçün hansı proqram növündən istifadə olunur?",["Arxivator (məs., WinRAR)","Antivirus","Kompilyator","Brauzer","Mətn redaktoru"],0],["Diskdə klasterin ölçüsü 6 Kbaytdır. Həcmləri 6, 10 və 15 Kbayt olan üç fayl diskdə cəmi neçə Kbayt yer tutur?",["30","31","36","39","42"],2],["Sənəd üzərində işləyərkən hələ diskə yazılmamış məlumat kompüter söndürüləndə hansı yaddaşda itir?",["Operativ yaddaşda","Sərt diskdə","Flaş-yaddaşda","DVD-də","SSD-də"],0],["D:\\Informatika\\Testlər qovluğunda yerləşən \"cavab.txt\" faylı \"Arxiv\" adlı alt qovluğa köçürülərsə (Arxiv qovluğu Testlər qovluğunun içindədir), faylın yeni tam adı nə olar?",["D:\\Informatika\\Arxiv\\cavab.txt","D:\\Arxiv\\Testlər\\cavab.txt","D:\\Informatika\\Testlər\\cavab.txt\\Arxiv","C:\\Informatika\\Testlər\\Arxiv\\cavab.txt","D:\\Informatika\\Testlər\\Arxiv\\cavab.txt"],4],["Aşağıdakı fayl adlarından neçəsi Windows-da düzgün yazılıb? foto_1.jpg, plan*2.txt, ders?.docx, hesab-2026.xlsx, kod|v2.py, cavab_3.txt",["1","2","3","4","5"],2],["Aşağıdakılardan hansı antivirus proqramıdır?",["WinRAR","Photoshop","Kaspersky","Excel","Linux"],2],["Diskdə klasterin ölçüsü 4 Kbaytdır. Həcmləri 2, 9 və 14 Kbayt olan üç fayl diskdə cəmi neçə Kbayt yer tutur?",["25","28","32","34","36"],2],["Proqram mətnini maşın koduna çevirən proqram necə adlanır?",["Kompilyator","Brauzer","Arxivator","Antivirus","Redaktor"],0],["Klasterin ölçüsü 4 Kbayt olarsa, həcmi 21 Kbayt olan fayl neçə klasterdə yerləşər?",["4","5","6","7","8"],2],["Tətbiqi proqram təminatına aid olanı seçin.",["Linux","Python","Disk Defragmenter","Drayver","Microsoft PowerPoint"],4],["Mətn redaktorunda \"Informatika\" sözü yazılıb və kursor sözün sonundadır. Aşağıdakı əməliyyatlar ardıcıl yerinə yetirilir: 3 dəfə Backspace, sonra 3 dəfə ←, sonra 1 dəfə Delete. Nəticədə hansı mətn alınar?",["Informat","Infoat","Inforat","Informti","Infort"],2],["Hazır sənədi başqa adla saxlamaq üçün File menyusunda hansı əmrdən istifadə olunur?",["Save","Open","Save As","Print","New"],2],["Mətnin altından xətt çəkmək üçün hansı düymədən istifadə olunur?",["B (Bold)","I (Italic)","Ctrl + A","Ctrl + S","U (Underline)"],4],["Hazır sənədi başqa adla və ya başqa qovluqda saxlamaq üçün File menyusunda hansı əmrdən istifadə olunur?",["Open","New","Print","Close","Save As"],4],["Mətn redaktorunda \"Kompüter\" sözü yazılıb və kursor sözün sonundadır. Aşağıdakı əməliyyatlar ardıcıl yerinə yetirilir: 1 dəfə Home, sonra 3 dəfə Delete. Nəticədə hansı mətn alınar?",["mpüter","Kompüter","üter","ompüter","püter"],4],["Mətni kursiv (maili) şriftlə yazmaq üçün hansı düymə kombinasiyasından istifadə olunur?",["Ctrl+B","Ctrl+U","Ctrl+E","Ctrl+R","Ctrl+I"],4],["Mətn redaktorunda \"123\" yazılıb, kursor sonundadır. Sonra <Ctrl+A>, <Ctrl+C>, <→>, <Ctrl+V> basılır (→ seçimi ləğv edib kursoru sona aparır). Nəticə hansıdır?",["123","1231","312","123123","123 123"],3],["Mətn redaktorunda \"Temperament\" sözü yazılıb və kursor sözün sonundadır. Aşağıdakı əməliyyatlar ardıcıl yerinə yetirilir: 3 dəfə Backspace, sonra 2 dəfə ←, sonra 1 dəfə Delete. Nəticədə hansı mətn alınar?",["Temperam","Tempem","Temperae","Temperm","Temper"],3],["Mətn redaktorunda yazılmış mətndə səhvlərin düzəldilməsi, simvolların əlavə edilməsi və silinməsi hansı əməliyyata aiddir?",["Redaktə","Formatlaşdırma","Çap","Arxivləşdirmə","Skanerləmə"],0],["Mətn redaktorunda \"Salam\" sözü yazılıb və kursor sözün sonundadır. Backspace düyməsi 2 dəfə basılır, sonra \"ar\" yazılır. Nəticədə hansı söz alınar?",["Salar","Salamar","Saar","Alar","Salarm"],0],["Mətni səhifənin ortasına düzləndirmək üçün hansı düzləndirmə növü seçilir?",["Sola görə","Mərkəzə görə","Sağa görə","Enə görə (tam)","Abzasa görə"],1],["Mətnin başlanğıcına (sənədin əvvəlinə) keçmək üçün hansı klaviş kombinasiyasından istifadə olunur?",["Ctrl+End","Ctrl+Home","Ctrl+PgDn","Alt+Home","Shift+Home"],1],["B5 xanasında =SUM(A1:A3) düsturu yazılıb. Bu düstur D5 xanasına kopyalanarsa, orada hansı düstur olacaq?",["=SUM(C1:C3)","=SUM(A1:A3)","=SUM(A3:A5)","=SUM($A$1:A3)","=SUM(C2:C4)"],0],["PI() funksiyası nəyi qaytarır?",["Cari tarixi","Təsadüfi ədədi","Sinus qiymətini","π ədədinin qiymətini","Orta qiyməti"],3],["Aşağıdakı funksiyalardan hansı cari tarixi qaytarır?",["COS()","TODAY()","RAND()","PI()","SUM()"],1],["A1 xanasında 3, B1 xanasında 9 yazılıb. =IF(A1>B1;A1;B1) düsturu hansı qiyməti qaytarır?",["0","3","6","9","12"],3],["D5 xanasında =B$2+$C5 düsturu yazılıb. Bu düstur F7 xanasına köçürülsə hansı düstur alınar?",["=B$2+$C5","=D$7+$C7","=D$2+$E7","=B$4+$C7","=D$2+$C7"],4],["C1 xanasında =A1*B1 düsturu yazılıb. Bu düstur C4 xanasına kopyalanarsa, orada hansı düstur olacaq?",["=A1*B1","=D1*E1","=$A$1*B1","=A5*B5","=A4*B4"],4],["D1 xanasında =$A1*B$2 düsturu yazılıb. Bu düstur F3 xanasına kopyalanarsa, orada hansı düstur olacaq?",["=$A3*B$2","=$A1*D$2","=$A1*B$2","=A3*D2","=$A3*D$2"],4],["B2 xanasında =A1+$C$1 düsturu yazılıb. Bu düstur C3 xanasına köçürülsə hansı düstur alınar?",["=A1+$C$1","=B2+$C$1","=B2+C2","=B2+$D$2","=A1+C1"],1],["A1 xanasında 6, B1 xanasında 4 yazılıb. C1 xanasında =IF(A1>B1;A1-B1;B1-A1) düsturu var. C1-in qiyməti nə olar?",["0","2","4","6","10"],1],["A1 = 4 olduqda =IF(A1>5;\"Keçdi\";\"Qaldı\") düsturu hansı nəticəni qaytarır?",["Keçdi","4","Qaldı","5","Yalan"],2],["C1 xanasında =SUM(A1:B1) düsturu yazılıb. Bu düstur C6 xanasına kopyalanarsa, orada hansı düstur olacaq?",["=SUM(A1:B1)","=SUM(F1:G1)","=SUM(A6:B6)","=SUM($A$1:B1)","=SUM(A7:B7)"],2],["A1, A2, A3 xanalarında uyğun olaraq 4, 6, 8 ədədləri yazılıb. =SUM(A1:A3)*2-MAX(A1:A3) düsturunun nəticəsi neçədir?",["10","18","26","28","36"],3],["Şagirdin \"Qəbul olunub?\" (hə/yox) məlumatını saxlamaq üçün hansı sahə tipi uyğundur?",["Tarix","Ədəd","Foto","Məntiqi (Yes/No)","Valyuta"],3],["Mətn sahəsində \"Ad\" sahəsinə görə əlifba qaydası ilə sıralama zamanı hansı ad birinci olacaq: Samir, Aygün, Nigar, Əli, Leyla?",["Əli","Leyla","Nigar","Aygün","Samir"],3],["Verilənlər bazasında şagirdin doğum tarixini saxlamaq üçün hansı sahə tipi seçilməlidir?",["Tarix/Vaxt","Məntiqi","Mətn","Ədəd","Obyekt"],0],["Şagirdin imtahanda iştirak edib-etməməsini (bəli/xeyr) saxlamaq üçün hansı sahə tipi seçilməlidir?",["Text","Number","Yes/No (məntiqi)","Date/Time","Currency"],2],["Verilənlər bazasında yazıların unikal identifikatoru kimi istifadə olunan sahəyə nə ad verilir?",["Xarici açar","Alternativ açar","Sort açarı","Mətn sahəsi","Əsas açar"],4],["Verilənlər bazasında verilənləri daha rahat daxil etmək və redaktə etmək üçün hansı obyekt istifadə olunur?",["Hesabat","Forma","Sorğu","Açar","Əlaqə"],1],["Aşağıdakılardan hansı verilənlər bazasını idarəetmə sistemidir (VBİS)?",["Microsoft Word","Microsoft Paint","Microsoft PowerPoint","Notepad","Microsoft Access"],4],["Alqoritmin sonlu sayda addımdan sonra nəticə verməsi hansı xassəyə aiddir?",["Kütləvilik","Nəticəlilik","Müəyyənlik","Diskretlik","Tamlıq"],1],["a = 10 və b = 4 olduqda addımlar ardıcıl yerinə yetirilir: 1) a = a + b; 2) b = a − b; 3) c = (a + b) / 4. c dəyişəninin qiyməti neçə olar?",["4","5","6","7","8"],2],["n = 2345 və s = 0 qiymətləri ilə başlayan alqoritmdə n > 0 şərti ödənildikcə s = s + n mod 10 və n = n div 10 əmrləri yerinə yetirilir. Sonda s neçə olar?",["11","12","13","14","15"],3],["a = 5, b = 3 olduqda: əgər a > b isə a = a − b, əks halda b = b − a; bu əmr 3 dəfə təkrar olunur. Sonda a + b neçə olar?",["1","2","3","4","5"],1],["Alqoritmin sonlu sayda addımdan sonra dayanmaması hansı xassənin pozulmasıdır?",["Anlaşıqlılıq","Kütləvilik","Sonluluq","Diskretlik","Dəqiqlik"],2],["a = 1, b = 1 qiymətləri ilə başlayan alqoritmdə aşağıdakı əmrlər 5 dəfə təkrarlanır: c = a + b; a = b; b = c. Sonda b neçə olar?",["8","10","13","21","34"],2],["Alqoritmin hər bir addımının dəqiq və birmənalı olması hansı xassəyə aiddir?",["Müəyyənlik","Diskretlik","Kütləvilik","Nəticəlilik","Tamlıq"],0],["x = 7 və y = 3 olduqda ardıcıl yerinə yetirilir: 1) x = x + y; 2) y = x − y; 3) x = x − y; 4) z = x · y. z neçə olar?",["17","18","19","20","21"],4],["i = 3 qiyməti ilə başlayan alqoritmdə i < 40 şərti ödənildikcə i = i · 2 əmri yerinə yetirilir. Dövrün gövdəsi neçə dəfə təkrarlanır?",["3","4","5","6","7"],1],["s = 0, k = 1 qiymətləri ilə başlayan alqoritmdə k ≤ 6 şərti ödənildikcə s = s + k·k və k = k + 1 əmrləri yerinə yetirilir. Sonda s-in qiyməti neçə olar?",["21","55","81","91","105"],3],["a = 84, b = 36 qiymətləri ilə başlayan alqoritmdə a ≠ b şərti ödənildikcə aşağıdakılar yerinə yetirilir: əgər a > b isə a = a − b, əks halda b = b − a. Sonda a-nın qiyməti neçə olar?",["6","12","24","36","48"],1],["x = 3 qiyməti ilə başlayan alqoritmdə x < 100 şərti ödənildikcə x = x · 3 əmri yerinə yetirilir. Sonda x neçə olar?",["216","234","240","242","243"],4],["Python dilində yazılmış proqramın nəticəsini müəyyən edin.",["3.4 2","3 2","3 5","0 2","3 3"],1],["Python-da aşağıdakı ifadələrdən hansı tam ədəd (int) tipli nəticə verir?",["7 / 2","7 // 2","7 * 1.0","\"7\" * 2","float(7)"],1],["Proqram ekrana nə çap edəcək?",["55","27","37","25","127"],2],["Aşağıdakılardan hansı Python-da düzgün dəyişən adıdır?",["2ad","ilk ad","ilk_ad","class","a-b"],2],["Klaviaturadan 4729 daxil edilərsə Python proqramı ekrana nə çap edər?",["22","4729","9","20","24"],0],["\"https://iboartclub.az/python/dim.html\" ünvanında fayl adı hansıdır?",["python","iboartclub.az","dim.html","https","python/dim"],2],["Həcmi 4 Mbayt olan fayl 2^19 bit/san sürətli kanalla ötürülür. Ötürülmə neçə saniyə çəkər?",["63","64","65","66","68"],1],["Axtarış sistemində \"Dəniz\" sorğusu üzrə 3600, \"Göl\" üzrə 2400, \"Dəniz OR Göl\" üzrə 5200 səhifə tapılıb. \"Dəniz AND Göl\" sorğusu üzrə neçə səhifə tapılar?",["400","600","800","1000","1200"],2],["Kanalın sürəti 1024 bit/san-dir. 16 Kbayt informasiya neçə saniyəyə ötürülər?",["16 saniyə","64 saniyə","128 saniyə","256 saniyə","1024 saniyə"],2],["Modem 2¹² bit/san sürətlə məlumat ötürür. Mətn 16 simvollu əlifba ilə yazılıb. 40 saniyədə neçə simvol ötürülər?",["5120","10240","40960","81920","163840"],2],["Veb-səhifələrin brauzerə ötürülməsi üçün hansı protokoldan istifadə olunur?",["FTP","SMTP","POP3","HTTP","DNS"],3],["Aşağıdakılardan hansı düzgün IPv4 ünvanı deyil?",["10.0.0.1","172.16.254.3","192.168.300.1","8.8.8.8","127.0.0.1"],2],["\"https://iboartclub.az/python/dim.html\" ünvanında domen adı hansıdır?",["https","python","dim.html","az","iboartclub.az"],4],["Kanalın sürəti 2048 bit/san-dir. 32 Kbayt informasiya neçə saniyəyə ötürülər?",["127","128","129","130","136"],1],["Şəbəkədə məlumatların kompüterlər arasında düzgün ötürülməsi qaydalarının məcmusu necə adlanır?",["Domen","Brauzer","Protokol","Server","Modem"],2],["Şəbəkə topologiyalarından hansında bütün kompüterlər bir mərkəzi qurğuya qoşulur?",["Ulduz","Şin","Halqa","Ağac","Xətti"],0],["IP-ünvanın üçüncü ədədi 10-dir. Bu ədədin 8 rəqəmli ikilik yazılışı hansıdır?",["00001011","00001000","00001110","00011010","00001010"],4],["Ən kiçik başlıq hansı HTML teqi ilə yaradılır?",["<h1>","<h3>","<head>","<small>","<h6>"],4],["Səhifənin brauzerdə göstərilən əsas məzmunu hansı teqin içində yazılır?",["<head>","<title>","<body>","<html>","<meta>"],2],["Ən böyük başlığı yaratmaq üçün hansı HTML teqindən istifadə olunur?",["<h6>","<h1>","<head>","<title>","<p>"],1],["HTML-kod: <ol><li>Alma</li><li>Armud</li><li>Gilas</li></ol> Siyahıda ikinci bəndin qarşısında hansı işarə görünəcək?",["2.","•","b)","II","Armud"],0],["HTML nədir?",["Proqramlaşdırma dili","Əməliyyat sistemi","Verilənlər bazası","Veb-səhifələrin yaradılması üçün işarələmə dili","Antivirus proqramı"],3],["Səhifədə üfüqi xətt çəkmək üçün hansı HTML teqindən istifadə olunur?",["<br>","<p>","<tr>","<u>","<hr>"],4],["Başqa səhifəyə keçid yaratmaq üçün hansı teq istifadə olunur?",["<img src=\"...\">","<link>","<li>","<a href=\"...\">","<p>"],3],["Abzas yaratmaq üçün hansı HTML teqindən istifadə olunur?",["<br>","<a>","<p>","<li>","<td>"],2],["HTML-kod: <ul><li>Qırmızı</li><li>Mavi</li><li>Yaşıl</li><li>Sarı</li></ul> Brauzerdə neçə bənd göstəriləcək və onların qarşısında nə olacaq?",["3 bənd, nömrələrlə","4 bənd, 1-dən 4-ə qədər nömrələrlə","4 bənd, nömrələrlə","4 bənd, hər birinin qarşısında dairəvi marker","3 bənd, dairəvi markerlə"],3],["<h1>Salam</h1><p>Dünya</p> kodunda hansı mətn daha böyük şriftlə göstəriləcək?",["Dünya","Salam","Hər ikisi eyni","Heç biri","Yalnız birinci hərf"],1],["HTML-kod: <ol><li>Alma</li><li>Armud</li></ol><ul><li>Gilas</li><li>Heyva</li><li>Nar</li></ul>. Brauzerdə nömrələnmiş siyahı neçə sətirdən ibarət olacaq?",["1","2","3","4","5"],1],["<img> teqinin hansı atributu şəklin faylının adını göstərir?",["alt","href","width","title","src"],4],["print(bool(\"0\")) nəyi çap edəcək?",["True","\"0\"","0","False"],0],["print(8/2/2) nəyi çap edəcək?",["2.0","1.0","8.0","2"],0],["Kodun nəticəsi nədir?\nc=0\nfor i in range(2):\n    for j in range(5):\n        c+=1\nprint(c)",["12","11","9","10"],3],["print(-5.2//2) nəyi çap edəcək?",["-2.6","-3","-3.0","-2.0"],2],["print(type(float(3))) nəyi çap edəcək?",["<class 'bool'>","<class 'str'>","<class 'float'>","<class 'int'>"],2],["Kodun nəticəsi nədir?\ns=0\nfor i in range(1,6):\n    s+=i\nprint(s)",["16","17","15","14"],2],["print(type(7==7.0)) nəyi çap edəcək?",["<class 'bool'>","<class 'int'>","<class 'float'>","<class 'str'>"],0],["Kodun nəticəsi nədir?\nk=0\nfor i in range(1,10):\n    if i%2==0:\n        k+=1\nprint(k)",["5","3","6","4"],3],["Kodun nəticəsi nədir?\nn=1234\ns=0\nwhile n>0:\n    s+=n%10\n    n//=10\nprint(s)",["11","9","12","10"],3],["print(type(divmod(7,2))) nəyi çap edəcək?",["<class 'str'>","<class 'int'>","<class 'tuple'>","<class 'float'>"],2],["print(type(max(2,5.5))) nəyi çap edəcək?",["<class 'int'>","<class 'float'>","<class 'bool'>","<class 'str'>"],1],["Kodun nəticəsi nədir?\na=[10, 3, 8, 1]\nprint(max(a)-min(a))",["9","10","8","11"],0],["print(type(round(3.6))) nəyi çap edəcək?",["<class 'float'>","<class 'int'>","<class 'bool'>","<class 'str'>"],1],["print(10//3*3) nəyi çap edəcək?",["10","10.0","9","9.0"],2],["print(5.2//2) nəyi çap edəcək?",["2.0","2.6","2","3.0"],0],["print(type(\"5\"+\"2\")) nəyi çap edəcək?",["<class 'bool'>","<class 'float'>","<class 'str'>","<class 'int'>"],2],["print(type(1e3)) nəyi çap edəcək?",["<class 'bool'>","<class 'str'>","<class 'int'>","<class 'float'>"],3],["Kodun nəticəsi nədir?\nx=3\nif x>10:\n    print('A')\nelif x>5:\n    print('B')\nelse:\n    print('C')",["B","C","A","Heç nə çap olunmaz"],1],["print(type(10/2)) nəyi çap edəcək?",["<class 'float'>","<class 'int'>","<class 'bool'>","<class 'str'>"],0],["print(bool(0)) nəyi çap edəcək?",["False","True","0","None"],0],["Kodun nəticəsi nədir?\nc=0\nfor i in range(5):\n    for j in range(5):\n        c+=1\nprint(c)",["25","24","27","26"],0],["Kodun nəticəsi nədir?\ns=0\nfor i in range(0,7):\n    s+=i\nprint(s)",["21","22","23","20"],0],["print(5//2) nəyi çap edəcək?",["2.5","3","2.0","2"],3],["print(10%3**2) nəyi çap edəcək?",["100","2","0","1"],3],["print(type(3>2)) nəyi çap edəcək?",["<class 'str'>","<class 'bool'>","<class 'int'>","<class 'float'>"],1],["print(-7//2) nəyi çap edəcək?",["-3.5","-4","-3","-4.0"],1],["print(type(10//3.0)) nəyi çap edəcək?",["<class 'float'>","<class 'str'>","<class 'int'>","<class 'bool'>"],0],["print(type(round(3.6,1))) nəyi çap edəcək?",["<class 'float'>","<class 'int'>","<class 'str'>","<class 'bool'>"],0],["Kodun nəticəsi nədir?\nk=0\nfor i in range(2,13):\n    if i%2==0:\n        k+=1\nprint(k)",["7","5","8","6"],3],["print(10-4/2) nəyi çap edəcək?",["3.0","8","3","8.0"],3],["print(len(\"salam\")) nəyi çap edəcək?",["6","4","\"salam\"","5"],3],["print(\"ab\"*3) nəyi çap edəcək?",["ababab ab","ababab","aaabbb","ab3"],1],["print(type(2**3)) nəyi çap edəcək?",["<class 'float'>","<class 'int'>","<class 'str'>","<class 'bool'>"],1],["print(type(\"5\"*2)) nəyi çap edəcək?",["<class 'int'>","<class 'bool'>","<class 'str'>","<class 'float'>"],2],["print(type(2**-1)) nəyi çap edəcək?",["<class 'float'>","<class 'int'>","<class 'str'>","<class 'bool'>"],0],["print(type(7.0%2)) nəyi çap edəcək?",["<class 'float'>","<class 'int'>","<class 'str'>","<class 'bool'>"],0],["print(type(5.2//2)) nəyi çap edəcək?",["<class 'bool'>","<class 'int'>","<class 'float'>","<class 'str'>"],2],["print(2**3) nəyi çap edəcək?",["6","9","8","5"],2],["Kodun nəticəsi nədir?\nk=0\nfor i in range(5,16):\n    if i%2==0:\n        k+=1\nprint(k)",["5","7","4","6"],0],["print(min(4,2.5)) nəyi çap edəcək?",["2","4.0","2.5","4"],2],["print(max(3,7.0)) nəyi çap edəcək?",["3","7.0","7","3.0"],1],["print(int(7.9)) nəyi çap edəcək?",["7","7.0","8","7.9"],0],["print(round(7.5)) nəyi çap edəcək?",["7.5","7","7.0","8"],3],["print(type(5//2)) nəyi çap edəcək?",["<class 'bool'>","<class 'int'>","<class 'str'>","<class 'float'>"],1],["print(divmod(7,2)) nəyi çap edəcək?",["(3, 1)","(2, 3)","(3, 2)","3.5"],0],["Kodun nəticəsi nədir?\nx=7\nif x>10:\n    print('A')\nelif x>5:\n    print('B')\nelse:\n    print('C')",["A","C","B","Heç nə çap olunmaz"],2],["print(3*2**2) nəyi çap edəcək?",["18","12","36","12.0"],1],["print(type(len(\"abc\"))) nəyi çap edəcək?",["<class 'int'>","<class 'str'>","<class 'float'>","<class 'bool'>"],0],["print(type(\"a\"*3)) nəyi çap edəcək?",["<class 'bool'>","<class 'int'>","<class 'str'>","<class 'float'>"],2],["Kodun nəticəsi nədir?\ns=0\nfor i in range(1,11):\n    s+=i\nprint(s)",["57","56","55","54"],2],["print(9//2.0) nəyi çap edəcək?",["4","4.0","5.0","4.5"],1],["print(type(True+1)) nəyi çap edəcək?",["<class 'bool'>","<class 'int'>","<class 'float'>","<class 'str'>"],1],["Kodun nəticəsi nədir?\na=[4, 9, 2, 7]\nprint(max(a)-min(a))",["8","6","7","9"],2],["Kodun nəticəsi nədir?\nn=9999\ns=0\nwhile n>0:\n    s+=n%10\n    n//=10\nprint(s)",["38","37","35","36"],3],["print(abs(-3.5)) nəyi çap edəcək?",["3","3.5","-3.5","4.5"],1],["print(-7%3) nəyi çap edəcək?",["1","-1","2.0","2"],3],["Kodun nəticəsi nədir?\nn=2024\ns=0\nwhile n>0:\n    s+=n%10\n    n//=10\nprint(s)",["7","10","9","8"],3],["Kodun nəticəsi nədir?\nk=0\nfor i in range(0,9):\n    if i%2==0:\n        k+=1\nprint(k)",["6","7","5","4"],2],["print(7%3) nəyi çap edəcək?",["0","2","2.33","1"],3],["Kodun nəticəsi nədir?\ns=0\nfor i in range(3,8):\n    s+=i\nprint(s)",["27","24","26","25"],3],["Kodun nəticəsi nədir?\nn=64\nc=0\nwhile n>0:\n    n//=2\n    c+=1\nprint(c)",["9","7","6","8"],1],["Kodun nəticəsi nədir?\ns='program'\nprint(s[1]+s[-1])",["rr","mm","mr","rm"],3],["Kodun nəticəsi nədir?\nx=10\nif x>10:\n    print('A')\nelif x>5:\n    print('B')\nelse:\n    print('C')",["Heç nə çap olunmaz","C","B","A"],2],["print(type(str(12))) nəyi çap edəcək?",["<class 'bool'>","<class 'str'>","<class 'float'>","<class 'int'>"],1],["print(3>2 and 2>5) nəyi çap edəcək?",["None","1","False","True"],2],["print(7//2) nəyi çap edəcək?",["3.5","4","3","3.0"],2],["Kodun nəticəsi nədir?\nx=12\nif x>10:\n    print('A')\nelif x>5:\n    print('B')\nelse:\n    print('C')",["Heç nə çap olunmaz","B","C","A"],3],["print(round(2.5)) nəyi çap edəcək?",["2.5","2","2.0","3"],1],["Kodun nəticəsi nədir?\nc=0\nfor i in range(4):\n    for j in range(3):\n        c+=1\nprint(c)",["12","13","11","14"],0],["print(\"5\"+\"3\") nəyi çap edəcək?",["8","5 3","\"8\"","53"],3],["print((3+2)*2) nəyi çap edəcək?",["12","7","10.0","10"],3],["Kodun nəticəsi nədir?\nn=507\ns=0\nwhile n>0:\n    s+=n%10\n    n//=10\nprint(s)",["11","12","13","14"],1],["print(type(int(3.9))) nəyi çap edəcək?",["<class 'bool'>","<class 'float'>","<class 'str'>","<class 'int'>"],3],["print(1+True) nəyi çap edəcək?",["2","1","True","1.0"],0],["print(7.5%2) nəyi çap edəcək?",["1","3.75","1.0","1.5"],3],["print(str(5)+\"3\") nəyi çap edəcək?",["\"53\"","8","5 3","53"],3],["print(type(-5.2/2.15)) nəyi çap edəcək?",["<class 'bool'>","<class 'float'>","<class 'int'>","<class 'str'>"],1],["print(2+3*4) nəyi çap edəcək?",["14","9","24","20"],0],["print(type(5*2.0)) nəyi çap edəcək?",["<class 'float'>","<class 'int'>","<class 'bool'>","<class 'str'>"],0],["print(not 3>2) nəyi çap edəcək?",["False","True","0","1"],0],["Kodun nəticəsi nədir?\ns='algoritm'\nprint(s[3]+s[-1])",["mm","mo","om","oo"],2],["Kodun nəticəsi nədir?\ns='python'\nprint(s[2]+s[-1])",["tt","nn","tn","nt"],2],["Kodun nəticəsi nədir?\nn=9\nc=0\nwhile n>0:\n    n//=2\n    c+=1\nprint(c)",["6","4","5","3"],1],["Kodun nəticəsi nədir?\nn=20\nc=0\nwhile n>0:\n    n//=2\n    c+=1\nprint(c)",["4","5","6","7"],1],["print(2**5) nəyi çap edəcək?",["7","25","32","10"],2],["Kodun nəticəsi nədir?\nn=100\nc=0\nwhile n>0:\n    n//=2\n    c+=1\nprint(c)",["6","9","8","7"],3],["print(int(\"5\")+3) nəyi çap edəcək?",["8","8.0","\"8\"","53"],0],["Kodun nəticəsi nədir?\na=[5, 5, 6, 2]\nprint(max(a)-min(a))",["6","5","3","4"],3],["Kodun nəticəsi nədir?\nc=0\nfor i in range(3):\n    for j in range(4):\n        c+=1\nprint(c)",["11","12","13","14"],1],["print(type(int(\"5\")+1)) nəyi çap edəcək?",["<class 'bool'>","<class 'float'>","<class 'int'>","<class 'str'>"],2],["Kodun nəticəsi nədir?\ns=0\nfor i in range(2,9):\n    s+=i\nprint(s)",["37","35","34","36"],1]];
+var QB=[["Aşağıdakı proqramlardan hansı faylları və disklərin sistem sahələrinin ilkin vəziyyətini yadda saxlayıb sonra cari vəziyyətlə müqayisə edir?",["Detektorlar","Vaksinlər","Monitorlar (filtrlər)","Revizorlar","Skanerlər"],3],["Yazılı materiallar kompüterin sərt diskində yerləşir. Bu, informasiyanın hansı prosesinə aiddir?",["Toplanması","Ötürülməsi","Saxlanması","Emalı","Məhv edilməsi"],2],["Biometrik müdafiə üsuluna aid olanı seçin.",["Barmaq izi ilə kilidin açılması","Parolun kağızda saxlanması","Faylın arxivləşdirilməsi","Diskin defraqmentasiyası","Ekran qoruyucusunun yandırılması"],0],["Ramin 3 hərfli söz seçdi: hər hərfi k = 2 ilə şifrələdi, sonra alınan simvolların ardıcıllığını tərsinə çevirdi. Nəticə \"amu\" oldu. Ramin hansı sözü seçmişdi? (Əlifba: abcdefghijklmnopqrstuvwxyz)",["sky","yks","woc","cow","rjx"],0],["Yalnız kiçik latın hərflərindən (26 hərf) ibarət 3 simvollu parolların sayı neçədir?",["78","676","2028","15600","17576"],4],["Hazırlanmış hesabatın elektron poçtla başqa şəhərə göndərilməsi informasiyanın hansı prosesinə aiddir?",["Toplanması","Saxlanması","Emalı","Axtarışı","Ötürülməsi"],4],["Futbol oyununun hesabı (məsələn, 3:1) informasiyanın hansı növünə aiddir (təqdim formasına görə)?",["Mətn informasiyası","Qrafik informasiya","Ədədi informasiya","Səs informasiyası","Video informasiya"],2],["Yol hərəkəti nişanı informasiyanın hansı növünə aiddir (təqdim formasına görə)?",["Qrafik informasiya","Mətn informasiyası","Ədədi informasiya","Səs informasiyası","Video informasiya"],0],["İnformasiyanı təsadüfi itkidən (məsələn, diskin sıradan çıxmasından) qorumaq üçün hansı üsul ən effektivdir?",["Faylların adını dəyişmək","Disklərin təmizlənməsi","Ehtiyat nüsxənin (backup) yaradılması","Ekranın parlaqlığını azaltmaq","Faylları masaüstünə köçürmək"],2],["Aşağıdakılardan hansı biometrik müdafiə üsuluna aid deyil?",["Barmaq izinə görə tanıma","Gözün qüzehli qişasına görə tanıma","Səsin tembrinə görə tanıma","Parolla daxil olma","Üzün təsvirinə görə tanıma"],3],["Alınan informasiyanın daha aydın, başa düşülən formada olması onun hansı xassəsidir?",["Etibarlılıq","Anlaşıqlılıq","Aktuallıq","Tamlıq","Obyektivlik"],1],["Yalnız rəqəmlərdən ibarət 4 simvollu PİN-kodun mümkün variantlarının sayı neçədir?",["40","1000","4000","9999","10000"],4],["Dilək sözü Unicode ilə kodlaşdırılıb (hər simvol 16 bit). Sözün informasiya həcmi neçə baytdır?",["5 bayt","10 bayt","20 bayt","40 bayt","80 bayt"],1],["Kod uzunluğu 4 elementdən ibarətdir. Elementlərin hər biri 3 müxtəlif qiymət ala bilərsə, mümkün kodların maksimal sayı neçədir?",["7","12","27","64","81"],4],["Ölçüsü 1024×512 piksel olan təsvir 16 rəngli palitrada hazırlanıb. Təsvirin həcmini (Kbaytla) tapın.",["128","256","512","1024","2048"],1],["Yalnız qara və ağ rəngdən ibarət 1024×512 ölçülü təsvirin həcmi neçə Kbaytdır?",["32 Kbayt","64 Kbayt","128 Kbayt","512 Kbayt","1024 Kbayt"],1],["Kitabda 50 səhifə var. Hər səhifədə 40 sətir, hər sətirdə 64 simvol yerləşir, 1 simvol 1 bayt tutur. Kitabın həcmi neçə Kbaytdır?",["128 Kbayt","125 Kbayt","125 Mbayt","100 Kbayt","1000 Kbayt"],1],["\"iboArt Club\" ifadəsi (boşluq da simvoldur) hər simvolu 8 bit olan kodla yazılıb. İfadənin həcmi neçə bitdir?",["11 bit","44 bit","80 bit","88 bit","176 bit"],3],["Çiçək adlı kitabın mətni 16 simvollu əlifba ilə yazılıb və 1024 simvoldan ibarətdir. Mətnin həcmi neçə baytdır?",["128 bayt","256 bayt","512 bayt","1024 bayt","4096 bayt"],2],["Mətn faylının hər səhifəsində 32 sətir, hər sətirdə 64 simvol var. 40 səhifədən ibarət bu fayl Unicode (hər simvol 2 bayt) kodlaşdırmasında yazılıbsa, onun həcmi neçə Kbaytdır?",["20","40","80","160","320"],3],["Mətnin həcmi 2 Kbaytdır. Hər simvol 16 bitlə kodlaşdırılıbsa, mətndə neçə simvol var?",["256","512","1024","2048","4096"],2],["Rəng çalarlarının sayı 65536-dan 256-ya endirilərsə, qrafik təsvirin həcmi necə dəyişər?",["2 dəfə artar","2 dəfə azalar","4 dəfə azalar","8 dəfə azalar","256 dəfə azalar"],1],["2¹³ bit neçə Kbaytdır?",["1 Kbayt","2 Kbayt","8 Kbayt","13 Kbayt","1024 Kbayt"],0],["Aşağıdakı proqramlardan hansı vektor qrafikası redaktorudur?",["Adobe Photoshop","TuxPaint","Adobe Illustrator","Paint.NET","Corel PHOTO-PAINT"],2],["2F₁₆ + 1A₁₆ əməlinin nəticəsini on altılıq say sistemində yazın.",["45₁₆","4A₁₆","39₁₆","59₁₆","49₁₆"],4],["110010₂ − 1011₂ əməlinin nəticəsini ikilik say sistemində yazın.",["100011₂","100101₂","100110₂","100111₂","101111₂"],3],["127₁₀ ədədinin ikilik yazılışında neçə vahid (1) rəqəmi var?",["5","6","7","8","127"],2],["Aşağıdakı yazılışlardan hansı yanlışdır?",["758₈","101₂","9F₁₆","2103₄","1A₁₁"],0],["Neçə müxtəlif 4 rəqəmli ikilik kod (baş sıfırlar da daxil olmaqla) mövcuddur?",["4","8","15","16","32"],3],["2F₁₆ ədədinin onluq say sistemindəki qiymətini müəyyən edin.",["37","45","47","57","215"],2],["345₈ ədədinin onluq say sistemindəki qiymətini müəyyən edin.",["45","197","229","233","543"],2],["2201₃ ədədinin onluq say sistemindəki qiymətini tapın.",["68","70","73","75","81"],2],["255₁₀ ədədi ikilik say sistemində neçə rəqəmlə yazılır?",["7","8","9","10","255"],1],["A3₁₆ ədədinin onluq say sistemindəki qiymətini müəyyən edin.",["103","153","163","173","193"],2],["3A₁₆ ədədinin ikilik say sistemindəki yazılışını müəyyən edin.",["011010","101010","110110","111001","111010"],4],["45₁₀ ədədinin ikilik say sistemindəki yazılışını müəyyən edin.",["101011","110101","100101","101101","101111"],3],["Anar, Tural, Elçin, Kamil və Nigar qaçış yarışında ilk beş yeri tutdular. Nigar Kamildən yüksək yer tutub. Elçin Anardan dərhal əvvəl finişə çatıb. Tural ikinci olub. Anar sonuncu deyil. Kamil neçənci yeri tutub?",["1","2","3","4","5"],4],["Şəhərlər arasındakı yolların uzunluğu (km): A–B 3, A–C 7, B–C 2, B–D 6, C–D 3, C–E 8, D–E 2. A şəhərindən E şəhərinə ən qısa yolun uzunluğunu tapın.",["8","9","10","11","12"],2],["Yolların uzunluğu (km): A–B 5, A–C 2, B–C 2, B–D 4, C–D 9, C–E 8, D–E 1. A-dan E-yə ən qısa yolun uzunluğu nə qədərdir?",["7","8","9","10","11"],2],["Qrafın 12 təpəsi və 30 tili var (ilgək yoxdur). Qonşuluq matrisində neçə vahid var?",["30","60","72","90","120"],1],["Ağac modelində 20 təpə varsa, tillərin sayı neçədir?",["10","18","19","20","21"],2],["Qrafın təpələri A, B, C, D, E, tilləri isə A–B, A–C, B–D, C–D və D–E-dir. Qrafın qonşuluq matrisində neçə sıfır var?",["10","12","13","15","20"],3],["Ağac modelində A kök təpəsidir. A-nın övladları B, C, D; B-nin övladları E, F; D-nin övladı G; F-in övladları H, I-dir. Ağacın yarpaqlarının (övladı olmayan təpələrin) sayı neçədir?",["4","5","6","7","9"],1],["Yönlü qrafda yollar yalnız ox istiqamətindədir: A→B, A→C, A→D, B→E, C→E, D→E, B→F, E→F, D→F. A təpəsindən F təpəsinə neçə müxtəlif yol var?",["4","5","6","7","8"],1],["Qrafın qonşuluq matrisində (A, B, C, D, E təpələri) sətirlər aşağıdakı kimidir: A: 0 1 1 0 0; B: 1 0 0 1 0; C: 1 0 0 1 1; D: 0 1 1 0 0; E: 0 0 1 0 0. Qrafın neçə tili var?",["4","5","6","7","8"],1],["Ağacda A kök təpəsidir. A-nın övladları B, C, D; B-nin övladları E, F; D-nin övladı G; F-in övladları H, I-dir. B təpəsinin bütün nəsillərinin (övladları, nəvələri və s.) sayı neçədir?",["3","4","5","6","8"],1],["Yönlü qrafın tilləri: 1→2, 1→3, 2→4, 3→4, 4→5, 2→5, 3→5. 1 təpəsindən 5 təpəsinə neçə müxtəlif yol var?",["3","4","5","6","7"],1],["A, B, C, D şəhərləri arasındakı yolların uzunluğu: A–B 4 km, A–C 2 km, B–C 1 km, B–D 5 km, C–D 8 km. A şəhərindən D şəhərinə ən qısa yolun uzunluğu neçə km-dir?",["6","8","9","10","12"],1],["Böyük ölçülü çertyoj və xəritələrin çapı üçün hansı qurğudan istifadə olunur?",["Skaner","Modem","Mikrofon","Plotter","Klaviatura"],3],["Prosessorun takt tezliyinin ölçü vahidi hansıdır?",["Bayt","Piksel","Hers (Hz)","Vatt","Dyum"],2],["Elektrik enerjisi kəsildikdə məlumatları saxlayan yaddaş qurğusu hansıdır?",["Operativ yaddaş","Flaş-yaddaş","Keş-yaddaş","Registr","Videoyaddaş"],1],["Monitorun keyfiyyətinə təsir edən əsas amil hansıdır?",["Klaviaturanın ölçüsü","Siçanın düymələrinin sayı","Ekranın qətnaməsi (piksellərin sayı)","Diskin tutumu","Printerin sürəti"],2],["Kompüter söndürüldükdə məlumatları silinən yaddaş hansıdır?",["Sərt disk (HDD)","Operativ yaddaş (RAM)","SSD","Fləş kart","Kompakt disk (CD)"],1],["Kompüter aşağıdakı qurğulardan hansısız işləyə bilməz?",["Prosessorsuz","Printersiz","Skanersiz","Veb-kamerasız","Kolonkasız"],0],["Aşağıdakılardan hansı monitor növü deyil?",["Maye-kristal (LCD)","Matrisli (nöqtəli) monitor","Elektron-şüa borulu (CRT)","Plazma","OLED"],1],["Aşağıdakılardan hansı yalnız çıxış qurğusudur?",["Skaner","Mikrofon","Klaviatura","Plotter","Veb-kamera"],3],["Aşağıdakılardan hansı sistem lövhəsi (ana plata) üzərində yerləşir?",["Printer","Skaner","Klaviatura","Mikroprosessor","Monitor"],3],["Aşağıdakı düymələrdən hansı klaviaturanın funksional düymələrinə aiddir?",["Ctrl","Alt","F5","Shift","Delete"],2],["Klaviaturanın kursoru idarə edən düymələrinə aid olanı seçin.",["Esc","F3","Tab","Home","Ctrl"],3],["Hansı qurğu rəqəmsal siqnalları telefon xətti ilə ötürülə bilən analoq siqnallara və əksinə çevirir?",["Skaner","Modem","Plotter","Videoadapter","Mikrofon"],1],["Faylın tam adını düzgün ardıcıllıqla göstərin: 1) report  2) C:\\  3) .docx  4) Sənədlər\\  5) 2026\\",["2, 5, 4, 1, 3","2, 4, 5, 1, 3","1, 3, 2, 4, 5","4, 5, 2, 1, 3","2, 4, 1, 5, 3"],1],["Aşağıdakılardan hansı xidməti (utilit) proqramdır?",["MS Word","Python","Photoshop","PowerPoint","Disk Cleanup"],4],["Faylları sıxmaq (arxivləşdirmək) üçün hansı proqram növündən istifadə olunur?",["Arxivator (məs., WinRAR)","Antivirus","Kompilyator","Brauzer","Mətn redaktoru"],0],["Diskdə klasterin ölçüsü 6 Kbaytdır. Həcmləri 6, 10 və 15 Kbayt olan üç fayl diskdə cəmi neçə Kbayt yer tutur?",["30","31","36","39","42"],2],["Sənəd üzərində işləyərkən hələ diskə yazılmamış məlumat kompüter söndürüləndə hansı yaddaşda itir?",["Operativ yaddaşda","Sərt diskdə","Flaş-yaddaşda","DVD-də","SSD-də"],0],["D:\\Informatika\\Testlər qovluğunda yerləşən \"cavab.txt\" faylı \"Arxiv\" adlı alt qovluğa köçürülərsə (Arxiv qovluğu Testlər qovluğunun içindədir), faylın yeni tam adı nə olar?",["D:\\Informatika\\Arxiv\\cavab.txt","D:\\Arxiv\\Testlər\\cavab.txt","D:\\Informatika\\Testlər\\cavab.txt\\Arxiv","C:\\Informatika\\Testlər\\Arxiv\\cavab.txt","D:\\Informatika\\Testlər\\Arxiv\\cavab.txt"],4],["Aşağıdakı fayl adlarından neçəsi Windows-da düzgün yazılıb? foto_1.jpg, plan*2.txt, ders?.docx, hesab-2026.xlsx, kod|v2.py, cavab_3.txt",["1","2","3","4","5"],2],["Aşağıdakılardan hansı antivirus proqramıdır?",["WinRAR","Photoshop","Kaspersky","Excel","Linux"],2],["Diskdə klasterin ölçüsü 4 Kbaytdır. Həcmləri 2, 9 və 14 Kbayt olan üç fayl diskdə cəmi neçə Kbayt yer tutur?",["25","28","32","34","36"],2],["Proqram mətnini maşın koduna çevirən proqram necə adlanır?",["Kompilyator","Brauzer","Arxivator","Antivirus","Redaktor"],0],["Klasterin ölçüsü 4 Kbayt olarsa, həcmi 21 Kbayt olan fayl neçə klasterdə yerləşər?",["4","5","6","7","8"],2],["Tətbiqi proqram təminatına aid olanı seçin.",["Linux","Python","Disk Defragmenter","Drayver","Microsoft PowerPoint"],4],["Mətn redaktorunda \"Informatika\" sözü yazılıb və kursor sözün sonundadır. Aşağıdakı əməliyyatlar ardıcıl yerinə yetirilir: 3 dəfə Backspace, sonra 3 dəfə ←, sonra 1 dəfə Delete. Nəticədə hansı mətn alınar?",["Informat","Infoat","Inforat","Informti","Infort"],2],["Hazır sənədi başqa adla saxlamaq üçün File menyusunda hansı əmrdən istifadə olunur?",["Save","Open","Save As","Print","New"],2],["Mətnin altından xətt çəkmək üçün hansı düymədən istifadə olunur?",["B (Bold)","I (Italic)","Ctrl + A","Ctrl + S","U (Underline)"],4],["Hazır sənədi başqa adla və ya başqa qovluqda saxlamaq üçün File menyusunda hansı əmrdən istifadə olunur?",["Open","New","Print","Close","Save As"],4],["Mətn redaktorunda \"Kompüter\" sözü yazılıb və kursor sözün sonundadır. Aşağıdakı əməliyyatlar ardıcıl yerinə yetirilir: 1 dəfə Home, sonra 3 dəfə Delete. Nəticədə hansı mətn alınar?",["mpüter","Kompüter","üter","ompüter","püter"],4],["Mətni kursiv (maili) şriftlə yazmaq üçün hansı düymə kombinasiyasından istifadə olunur?",["Ctrl+B","Ctrl+U","Ctrl+E","Ctrl+R","Ctrl+I"],4],["Mətn redaktorunda \"123\" yazılıb, kursor sonundadır. Sonra <Ctrl+A>, <Ctrl+C>, <→>, <Ctrl+V> basılır (→ seçimi ləğv edib kursoru sona aparır). Nəticə hansıdır?",["123","1231","312","123123","123 123"],3],["Mətn redaktorunda \"Temperament\" sözü yazılıb və kursor sözün sonundadır. Aşağıdakı əməliyyatlar ardıcıl yerinə yetirilir: 3 dəfə Backspace, sonra 2 dəfə ←, sonra 1 dəfə Delete. Nəticədə hansı mətn alınar?",["Temperam","Tempem","Temperae","Temperm","Temper"],3],["Mətn redaktorunda yazılmış mətndə səhvlərin düzəldilməsi, simvolların əlavə edilməsi və silinməsi hansı əməliyyata aiddir?",["Redaktə","Formatlaşdırma","Çap","Arxivləşdirmə","Skanerləmə"],0],["Mətn redaktorunda \"Salam\" sözü yazılıb və kursor sözün sonundadır. Backspace düyməsi 2 dəfə basılır, sonra \"ar\" yazılır. Nəticədə hansı söz alınar?",["Salar","Salamar","Saar","Alar","Salarm"],0],["Mətni səhifənin ortasına düzləndirmək üçün hansı düzləndirmə növü seçilir?",["Sola görə","Mərkəzə görə","Sağa görə","Enə görə (tam)","Abzasa görə"],1],["Mətnin başlanğıcına (sənədin əvvəlinə) keçmək üçün hansı klaviş kombinasiyasından istifadə olunur?",["Ctrl+End","Ctrl+Home","Ctrl+PgDn","Alt+Home","Shift+Home"],1],["B5 xanasında =SUM(A1:A3) düsturu yazılıb. Bu düstur D5 xanasına kopyalanarsa, orada hansı düstur olacaq?",["=SUM(C1:C3)","=SUM(A1:A3)","=SUM(A3:A5)","=SUM($A$1:A3)","=SUM(C2:C4)"],0],["PI() funksiyası nəyi qaytarır?",["Cari tarixi","Təsadüfi ədədi","Sinus qiymətini","π ədədinin qiymətini","Orta qiyməti"],3],["Aşağıdakı funksiyalardan hansı cari tarixi qaytarır?",["COS()","TODAY()","RAND()","PI()","SUM()"],1],["A1 xanasında 3, B1 xanasında 9 yazılıb. =IF(A1>B1;A1;B1) düsturu hansı qiyməti qaytarır?",["0","3","6","9","12"],3],["D5 xanasında =B$2+$C5 düsturu yazılıb. Bu düstur F7 xanasına köçürülsə hansı düstur alınar?",["=B$2+$C5","=D$7+$C7","=D$2+$E7","=B$4+$C7","=D$2+$C7"],4],["C1 xanasında =A1*B1 düsturu yazılıb. Bu düstur C4 xanasına kopyalanarsa, orada hansı düstur olacaq?",["=A1*B1","=D1*E1","=$A$1*B1","=A5*B5","=A4*B4"],4],["D1 xanasında =$A1*B$2 düsturu yazılıb. Bu düstur F3 xanasına kopyalanarsa, orada hansı düstur olacaq?",["=$A3*B$2","=$A1*D$2","=$A1*B$2","=A3*D2","=$A3*D$2"],4],["B2 xanasında =A1+$C$1 düsturu yazılıb. Bu düstur C3 xanasına köçürülsə hansı düstur alınar?",["=A1+$C$1","=B2+$C$1","=B2+C2","=B2+$D$2","=A1+C1"],1],["A1 xanasında 6, B1 xanasında 4 yazılıb. C1 xanasında =IF(A1>B1;A1-B1;B1-A1) düsturu var. C1-in qiyməti nə olar?",["0","2","4","6","10"],1],["A1 = 4 olduqda =IF(A1>5;\"Keçdi\";\"Qaldı\") düsturu hansı nəticəni qaytarır?",["Keçdi","4","Qaldı","5","Yalan"],2],["C1 xanasında =SUM(A1:B1) düsturu yazılıb. Bu düstur C6 xanasına kopyalanarsa, orada hansı düstur olacaq?",["=SUM(A1:B1)","=SUM(F1:G1)","=SUM(A6:B6)","=SUM($A$1:B1)","=SUM(A7:B7)"],2],["A1, A2, A3 xanalarında uyğun olaraq 4, 6, 8 ədədləri yazılıb. =SUM(A1:A3)*2-MAX(A1:A3) düsturunun nəticəsi neçədir?",["10","18","26","28","36"],3],["Şagirdin \"Qəbul olunub?\" (hə/yox) məlumatını saxlamaq üçün hansı sahə tipi uyğundur?",["Tarix","Ədəd","Foto","Məntiqi (Yes/No)","Valyuta"],3],["Mətn sahəsində \"Ad\" sahəsinə görə əlifba qaydası ilə sıralama zamanı hansı ad birinci olacaq: Samir, Aygün, Nigar, Əli, Leyla?",["Əli","Leyla","Nigar","Aygün","Samir"],3],["Verilənlər bazasında şagirdin doğum tarixini saxlamaq üçün hansı sahə tipi seçilməlidir?",["Tarix/Vaxt","Məntiqi","Mətn","Ədəd","Obyekt"],0],["Şagirdin imtahanda iştirak edib-etməməsini (bəli/xeyr) saxlamaq üçün hansı sahə tipi seçilməlidir?",["Text","Number","Yes/No (məntiqi)","Date/Time","Currency"],2],["Verilənlər bazasında yazıların unikal identifikatoru kimi istifadə olunan sahəyə nə ad verilir?",["Xarici açar","Alternativ açar","Sort açarı","Mətn sahəsi","Əsas açar"],4],["Verilənlər bazasında verilənləri daha rahat daxil etmək və redaktə etmək üçün hansı obyekt istifadə olunur?",["Hesabat","Forma","Sorğu","Açar","Əlaqə"],1],["Aşağıdakılardan hansı verilənlər bazasını idarəetmə sistemidir (VBİS)?",["Microsoft Word","Microsoft Paint","Microsoft PowerPoint","Notepad","Microsoft Access"],4],["Alqoritmin sonlu sayda addımdan sonra nəticə verməsi hansı xassəyə aiddir?",["Kütləvilik","Nəticəlilik","Müəyyənlik","Diskretlik","Tamlıq"],1],["a = 10 və b = 4 olduqda addımlar ardıcıl yerinə yetirilir: 1) a = a + b; 2) b = a − b; 3) c = (a + b) / 4. c dəyişəninin qiyməti neçə olar?",["4","5","6","7","8"],2],["n = 2345 və s = 0 qiymətləri ilə başlayan alqoritmdə n > 0 şərti ödənildikcə s = s + n mod 10 və n = n div 10 əmrləri yerinə yetirilir. Sonda s neçə olar?",["11","12","13","14","15"],3],["a = 5, b = 3 olduqda: əgər a > b isə a = a − b, əks halda b = b − a; bu əmr 3 dəfə təkrar olunur. Sonda a + b neçə olar?",["1","2","3","4","5"],1],["Alqoritmin sonlu sayda addımdan sonra dayanmaması hansı xassənin pozulmasıdır?",["Anlaşıqlılıq","Kütləvilik","Sonluluq","Diskretlik","Dəqiqlik"],2],["a = 1, b = 1 qiymətləri ilə başlayan alqoritmdə aşağıdakı əmrlər 5 dəfə təkrarlanır: c = a + b; a = b; b = c. Sonda b neçə olar?",["8","10","13","21","34"],2],["Alqoritmin hər bir addımının dəqiq və birmənalı olması hansı xassəyə aiddir?",["Müəyyənlik","Diskretlik","Kütləvilik","Nəticəlilik","Tamlıq"],0],["x = 7 və y = 3 olduqda ardıcıl yerinə yetirilir: 1) x = x + y; 2) y = x − y; 3) x = x − y; 4) z = x · y. z neçə olar?",["17","18","19","20","21"],4],["i = 3 qiyməti ilə başlayan alqoritmdə i < 40 şərti ödənildikcə i = i · 2 əmri yerinə yetirilir. Dövrün gövdəsi neçə dəfə təkrarlanır?",["3","4","5","6","7"],1],["s = 0, k = 1 qiymətləri ilə başlayan alqoritmdə k ≤ 6 şərti ödənildikcə s = s + k·k və k = k + 1 əmrləri yerinə yetirilir. Sonda s-in qiyməti neçə olar?",["21","55","81","91","105"],3],["a = 84, b = 36 qiymətləri ilə başlayan alqoritmdə a ≠ b şərti ödənildikcə aşağıdakılar yerinə yetirilir: əgər a > b isə a = a − b, əks halda b = b − a. Sonda a-nın qiyməti neçə olar?",["6","12","24","36","48"],1],["x = 3 qiyməti ilə başlayan alqoritmdə x < 100 şərti ödənildikcə x = x · 3 əmri yerinə yetirilir. Sonda x neçə olar?",["216","234","240","242","243"],4],["Python dilində yazılmış proqramın nəticəsini müəyyən edin.\na = 17\nb = 5\nprint(a // b, a % b)",["3.4 2","3 2","3 5","0 2","3 3"],1],["Python-da aşağıdakı ifadələrdən hansı tam ədəd (int) tipli nəticə verir?",["7 / 2","7 // 2","7 * 1.0","\"7\" * 2","float(7)"],1],["Proqram ekrana nə çap edəcək?\ns = 0\nfor i in range(1, 20):\n    if i % 3 == 0:\n        continue\n    if i > 10:\n        break\n    s += i\nprint(s)",["55","27","37","25","127"],2],["Aşağıdakılardan hansı Python-da düzgün dəyişən adıdır?",["2ad","ilk ad","ilk_ad","class","a-b"],2],["Klaviaturadan 4729 daxil edilərsə Python proqramı ekrana nə çap edər?\nn = int(input())\ns = 0\nwhile n > 0:\n    s = s + n % 10\n    n = n // 10\nprint(s)",["22","4729","9","20","24"],0],["\"https://iboartclub.az/python/dim.html\" ünvanında fayl adı hansıdır?",["python","iboartclub.az","dim.html","https","python/dim"],2],["Həcmi 4 Mbayt olan fayl 2^19 bit/san sürətli kanalla ötürülür. Ötürülmə neçə saniyə çəkər?",["63","64","65","66","68"],1],["Axtarış sistemində \"Dəniz\" sorğusu üzrə 3600, \"Göl\" üzrə 2400, \"Dəniz OR Göl\" üzrə 5200 səhifə tapılıb. \"Dəniz AND Göl\" sorğusu üzrə neçə səhifə tapılar?",["400","600","800","1000","1200"],2],["Kanalın sürəti 1024 bit/san-dir. 16 Kbayt informasiya neçə saniyəyə ötürülər?",["16 saniyə","64 saniyə","128 saniyə","256 saniyə","1024 saniyə"],2],["Modem 2¹² bit/san sürətlə məlumat ötürür. Mətn 16 simvollu əlifba ilə yazılıb. 40 saniyədə neçə simvol ötürülər?",["5120","10240","40960","81920","163840"],2],["Veb-səhifələrin brauzerə ötürülməsi üçün hansı protokoldan istifadə olunur?",["FTP","SMTP","POP3","HTTP","DNS"],3],["Aşağıdakılardan hansı düzgün IPv4 ünvanı deyil?",["10.0.0.1","172.16.254.3","192.168.300.1","8.8.8.8","127.0.0.1"],2],["\"https://iboartclub.az/python/dim.html\" ünvanında domen adı hansıdır?",["https","python","dim.html","az","iboartclub.az"],4],["Kanalın sürəti 2048 bit/san-dir. 32 Kbayt informasiya neçə saniyəyə ötürülər?",["127","128","129","130","136"],1],["Şəbəkədə məlumatların kompüterlər arasında düzgün ötürülməsi qaydalarının məcmusu necə adlanır?",["Domen","Brauzer","Protokol","Server","Modem"],2],["Şəbəkə topologiyalarından hansında bütün kompüterlər bir mərkəzi qurğuya qoşulur?",["Ulduz","Şin","Halqa","Ağac","Xətti"],0],["IP-ünvanın üçüncü ədədi 10-dir. Bu ədədin 8 rəqəmli ikilik yazılışı hansıdır?",["00001011","00001000","00001110","00011010","00001010"],4],["Ən kiçik başlıq hansı HTML teqi ilə yaradılır?",["<h1>","<h3>","<head>","<small>","<h6>"],4],["Səhifənin brauzerdə göstərilən əsas məzmunu hansı teqin içində yazılır?",["<head>","<title>","<body>","<html>","<meta>"],2],["Ən böyük başlığı yaratmaq üçün hansı HTML teqindən istifadə olunur?",["<h6>","<h1>","<head>","<title>","<p>"],1],["HTML-kod: <ol><li>Alma</li><li>Armud</li><li>Gilas</li></ol> Siyahıda ikinci bəndin qarşısında hansı işarə görünəcək?",["2.","•","b)","II","Armud"],0],["HTML nədir?",["Proqramlaşdırma dili","Əməliyyat sistemi","Verilənlər bazası","Veb-səhifələrin yaradılması üçün işarələmə dili","Antivirus proqramı"],3],["Səhifədə üfüqi xətt çəkmək üçün hansı HTML teqindən istifadə olunur?",["<br>","<p>","<tr>","<u>","<hr>"],4],["Başqa səhifəyə keçid yaratmaq üçün hansı teq istifadə olunur?",["<img src=\"...\">","<link>","<li>","<a href=\"...\">","<p>"],3],["Abzas yaratmaq üçün hansı HTML teqindən istifadə olunur?",["<br>","<a>","<p>","<li>","<td>"],2],["HTML-kod: <ul><li>Qırmızı</li><li>Mavi</li><li>Yaşıl</li><li>Sarı</li></ul> Brauzerdə neçə bənd göstəriləcək və onların qarşısında nə olacaq?",["3 bənd, nömrələrlə","4 bənd, 1-dən 4-ə qədər nömrələrlə","4 bənd, nömrələrlə","4 bənd, hər birinin qarşısında dairəvi marker","3 bənd, dairəvi markerlə"],3],["<h1>Salam</h1><p>Dünya</p> kodunda hansı mətn daha böyük şriftlə göstəriləcək?",["Dünya","Salam","Hər ikisi eyni","Heç biri","Yalnız birinci hərf"],1],["HTML-kod: <ol><li>Alma</li><li>Armud</li></ol><ul><li>Gilas</li><li>Heyva</li><li>Nar</li></ul>. Brauzerdə nömrələnmiş siyahı neçə sətirdən ibarət olacaq?",["1","2","3","4","5"],1],["<img> teqinin hansı atributu şəklin faylının adını göstərir?",["alt","href","width","title","src"],4],["print(bool(\"0\")) nəyi çap edəcək?",["True","\"0\"","0","False"],0],["print(8/2/2) nəyi çap edəcək?",["2.0","1.0","8.0","2"],0],["Kodun nəticəsi nədir?\nc=0\nfor i in range(2):\n    for j in range(5):\n        c+=1\nprint(c)",["12","11","9","10"],3],["print(-5.2//2) nəyi çap edəcək?",["-2.6","-3","-3.0","-2.0"],2],["print(type(float(3))) nəyi çap edəcək?",["<class 'bool'>","<class 'str'>","<class 'float'>","<class 'int'>"],2],["Kodun nəticəsi nədir?\ns=0\nfor i in range(1,6):\n    s+=i\nprint(s)",["16","17","15","14"],2],["print(type(7==7.0)) nəyi çap edəcək?",["<class 'bool'>","<class 'int'>","<class 'float'>","<class 'str'>"],0],["Kodun nəticəsi nədir?\nk=0\nfor i in range(1,10):\n    if i%2==0:\n        k+=1\nprint(k)",["5","3","6","4"],3],["Kodun nəticəsi nədir?\nn=1234\ns=0\nwhile n>0:\n    s+=n%10\n    n//=10\nprint(s)",["11","9","12","10"],3],["print(type(divmod(7,2))) nəyi çap edəcək?",["<class 'str'>","<class 'int'>","<class 'tuple'>","<class 'float'>"],2],["print(type(max(2,5.5))) nəyi çap edəcək?",["<class 'int'>","<class 'float'>","<class 'bool'>","<class 'str'>"],1],["Kodun nəticəsi nədir?\na=[10, 3, 8, 1]\nprint(max(a)-min(a))",["9","10","8","11"],0],["print(type(round(3.6))) nəyi çap edəcək?",["<class 'float'>","<class 'int'>","<class 'bool'>","<class 'str'>"],1],["print(10//3*3) nəyi çap edəcək?",["10","10.0","9","9.0"],2],["print(5.2//2) nəyi çap edəcək?",["2.0","2.6","2","3.0"],0],["print(type(\"5\"+\"2\")) nəyi çap edəcək?",["<class 'bool'>","<class 'float'>","<class 'str'>","<class 'int'>"],2],["print(type(1e3)) nəyi çap edəcək?",["<class 'bool'>","<class 'str'>","<class 'int'>","<class 'float'>"],3],["Kodun nəticəsi nədir?\nx=3\nif x>10:\n    print('A')\nelif x>5:\n    print('B')\nelse:\n    print('C')",["B","C","A","Heç nə çap olunmaz"],1],["print(type(10/2)) nəyi çap edəcək?",["<class 'float'>","<class 'int'>","<class 'bool'>","<class 'str'>"],0],["print(bool(0)) nəyi çap edəcək?",["False","True","0","None"],0],["Kodun nəticəsi nədir?\nc=0\nfor i in range(5):\n    for j in range(5):\n        c+=1\nprint(c)",["25","24","27","26"],0],["Kodun nəticəsi nədir?\ns=0\nfor i in range(0,7):\n    s+=i\nprint(s)",["21","22","23","20"],0],["print(5//2) nəyi çap edəcək?",["2.5","3","2.0","2"],3],["print(10%3**2) nəyi çap edəcək?",["100","2","0","1"],3],["print(type(3>2)) nəyi çap edəcək?",["<class 'str'>","<class 'bool'>","<class 'int'>","<class 'float'>"],1],["print(-7//2) nəyi çap edəcək?",["-3.5","-4","-3","-4.0"],1],["print(type(10//3.0)) nəyi çap edəcək?",["<class 'float'>","<class 'str'>","<class 'int'>","<class 'bool'>"],0],["print(type(round(3.6,1))) nəyi çap edəcək?",["<class 'float'>","<class 'int'>","<class 'str'>","<class 'bool'>"],0],["Kodun nəticəsi nədir?\nk=0\nfor i in range(2,13):\n    if i%2==0:\n        k+=1\nprint(k)",["7","5","8","6"],3],["print(10-4/2) nəyi çap edəcək?",["3.0","8","3","8.0"],3],["print(len(\"salam\")) nəyi çap edəcək?",["6","4","\"salam\"","5"],3],["print(\"ab\"*3) nəyi çap edəcək?",["ababab ab","ababab","aaabbb","ab3"],1],["print(type(2**3)) nəyi çap edəcək?",["<class 'float'>","<class 'int'>","<class 'str'>","<class 'bool'>"],1],["print(type(\"5\"*2)) nəyi çap edəcək?",["<class 'int'>","<class 'bool'>","<class 'str'>","<class 'float'>"],2],["print(type(2**-1)) nəyi çap edəcək?",["<class 'float'>","<class 'int'>","<class 'str'>","<class 'bool'>"],0],["print(type(7.0%2)) nəyi çap edəcək?",["<class 'float'>","<class 'int'>","<class 'str'>","<class 'bool'>"],0],["print(type(5.2//2)) nəyi çap edəcək?",["<class 'bool'>","<class 'int'>","<class 'float'>","<class 'str'>"],2],["print(2**3) nəyi çap edəcək?",["6","9","8","5"],2],["Kodun nəticəsi nədir?\nk=0\nfor i in range(5,16):\n    if i%2==0:\n        k+=1\nprint(k)",["5","7","4","6"],0],["print(min(4,2.5)) nəyi çap edəcək?",["2","4.0","2.5","4"],2],["print(max(3,7.0)) nəyi çap edəcək?",["3","7.0","7","3.0"],1],["print(int(7.9)) nəyi çap edəcək?",["7","7.0","8","7.9"],0],["print(round(7.5)) nəyi çap edəcək?",["7.5","7","7.0","8"],3],["print(type(5//2)) nəyi çap edəcək?",["<class 'bool'>","<class 'int'>","<class 'str'>","<class 'float'>"],1],["print(divmod(7,2)) nəyi çap edəcək?",["(3, 1)","(2, 3)","(3, 2)","3.5"],0],["Kodun nəticəsi nədir?\nx=7\nif x>10:\n    print('A')\nelif x>5:\n    print('B')\nelse:\n    print('C')",["A","C","B","Heç nə çap olunmaz"],2],["print(3*2**2) nəyi çap edəcək?",["18","12","36","12.0"],1],["print(type(len(\"abc\"))) nəyi çap edəcək?",["<class 'int'>","<class 'str'>","<class 'float'>","<class 'bool'>"],0],["print(type(\"a\"*3)) nəyi çap edəcək?",["<class 'bool'>","<class 'int'>","<class 'str'>","<class 'float'>"],2],["Kodun nəticəsi nədir?\ns=0\nfor i in range(1,11):\n    s+=i\nprint(s)",["57","56","55","54"],2],["print(9//2.0) nəyi çap edəcək?",["4","4.0","5.0","4.5"],1],["print(type(True+1)) nəyi çap edəcək?",["<class 'bool'>","<class 'int'>","<class 'float'>","<class 'str'>"],1],["Kodun nəticəsi nədir?\na=[4, 9, 2, 7]\nprint(max(a)-min(a))",["8","6","7","9"],2],["Kodun nəticəsi nədir?\nn=9999\ns=0\nwhile n>0:\n    s+=n%10\n    n//=10\nprint(s)",["38","37","35","36"],3],["print(abs(-3.5)) nəyi çap edəcək?",["3","3.5","-3.5","4.5"],1],["print(-7%3) nəyi çap edəcək?",["1","-1","2.0","2"],3],["Kodun nəticəsi nədir?\nn=2024\ns=0\nwhile n>0:\n    s+=n%10\n    n//=10\nprint(s)",["7","10","9","8"],3],["Kodun nəticəsi nədir?\nk=0\nfor i in range(0,9):\n    if i%2==0:\n        k+=1\nprint(k)",["6","7","5","4"],2],["print(7%3) nəyi çap edəcək?",["0","2","2.33","1"],3],["Kodun nəticəsi nədir?\ns=0\nfor i in range(3,8):\n    s+=i\nprint(s)",["27","24","26","25"],3],["Kodun nəticəsi nədir?\nn=64\nc=0\nwhile n>0:\n    n//=2\n    c+=1\nprint(c)",["9","7","6","8"],1],["Kodun nəticəsi nədir?\ns='program'\nprint(s[1]+s[-1])",["rr","mm","mr","rm"],3],["Kodun nəticəsi nədir?\nx=10\nif x>10:\n    print('A')\nelif x>5:\n    print('B')\nelse:\n    print('C')",["Heç nə çap olunmaz","C","B","A"],2],["print(type(str(12))) nəyi çap edəcək?",["<class 'bool'>","<class 'str'>","<class 'float'>","<class 'int'>"],1],["print(3>2 and 2>5) nəyi çap edəcək?",["None","1","False","True"],2],["print(7//2) nəyi çap edəcək?",["3.5","4","3","3.0"],2],["Kodun nəticəsi nədir?\nx=12\nif x>10:\n    print('A')\nelif x>5:\n    print('B')\nelse:\n    print('C')",["Heç nə çap olunmaz","B","C","A"],3],["print(round(2.5)) nəyi çap edəcək?",["2.5","2","2.0","3"],1],["Kodun nəticəsi nədir?\nc=0\nfor i in range(4):\n    for j in range(3):\n        c+=1\nprint(c)",["12","13","11","14"],0],["print(\"5\"+\"3\") nəyi çap edəcək?",["8","5 3","\"8\"","53"],3],["print((3+2)*2) nəyi çap edəcək?",["12","7","10.0","10"],3],["Kodun nəticəsi nədir?\nn=507\ns=0\nwhile n>0:\n    s+=n%10\n    n//=10\nprint(s)",["11","12","13","14"],1],["print(type(int(3.9))) nəyi çap edəcək?",["<class 'bool'>","<class 'float'>","<class 'str'>","<class 'int'>"],3],["print(1+True) nəyi çap edəcək?",["2","1","True","1.0"],0],["print(7.5%2) nəyi çap edəcək?",["1","3.75","1.0","1.5"],3],["print(str(5)+\"3\") nəyi çap edəcək?",["\"53\"","8","5 3","53"],3],["print(type(-5.2/2.15)) nəyi çap edəcək?",["<class 'bool'>","<class 'float'>","<class 'int'>","<class 'str'>"],1],["print(2+3*4) nəyi çap edəcək?",["14","9","24","20"],0],["print(type(5*2.0)) nəyi çap edəcək?",["<class 'float'>","<class 'int'>","<class 'bool'>","<class 'str'>"],0],["print(not 3>2) nəyi çap edəcək?",["False","True","0","1"],0],["Kodun nəticəsi nədir?\ns='algoritm'\nprint(s[3]+s[-1])",["mm","mo","om","oo"],2],["Kodun nəticəsi nədir?\ns='python'\nprint(s[2]+s[-1])",["tt","nn","tn","nt"],2],["Kodun nəticəsi nədir?\nn=9\nc=0\nwhile n>0:\n    n//=2\n    c+=1\nprint(c)",["6","4","5","3"],1],["Kodun nəticəsi nədir?\nn=20\nc=0\nwhile n>0:\n    n//=2\n    c+=1\nprint(c)",["4","5","6","7"],1],["print(2**5) nəyi çap edəcək?",["7","25","32","10"],2],["Kodun nəticəsi nədir?\nn=100\nc=0\nwhile n>0:\n    n//=2\n    c+=1\nprint(c)",["6","9","8","7"],3],["print(int(\"5\")+3) nəyi çap edəcək?",["8","8.0","\"8\"","53"],0],["Kodun nəticəsi nədir?\na=[5, 5, 6, 2]\nprint(max(a)-min(a))",["6","5","3","4"],3],["Kodun nəticəsi nədir?\nc=0\nfor i in range(3):\n    for j in range(4):\n        c+=1\nprint(c)",["11","12","13","14"],1],["print(type(int(\"5\")+1)) nəyi çap edəcək?",["<class 'bool'>","<class 'float'>","<class 'int'>","<class 'str'>"],2],["Kodun nəticəsi nədir?\ns=0\nfor i in range(2,9):\n    s+=i\nprint(s)",["37","35","34","36"],1]];
 var LIFE=['Bu gün hansı yaxşılığı etmisən?','Su içməyi unutma! Susuz qalmaq diqqəti zəiflədir.','Valideynlərinə «sağ ol» dedin?','Sürücü kəmərini bağladın?','Kiməsə kömək etdin? Yaxşılıq geri qayıdır.','Zəka müəllim sizə güvənir!','Sabah üçün hansı hədəfin var?','Dostuna xoş söz yazdın?'],FACT=['Alqoritm sözü böyük alim əl-Xarəzminin adından yaranıb.','İlk proqramçı Ada Lovelace hesab olunur.','Python dili «Monty Python» komediya şousunun adı ilə adlandırılıb.','1 bayt 8 bitdən ibarətdir.','Kompüter bütün məlumatı 0 və 1 ilə saxlayır.','İlk kompüter siçanını Duqlas Engelbart icad edib.','Proqram səhvinə «bag» (bug) deyilir. Bu söz 1947-ci ildə kompüter relesində tapılan güvə ilə məşhurlaşıb.','Python-da 5 // 2 nəticəsi 2, 5 / 2 isə 2.5-dir.','Python-da input() həmişə str tipli qiymət qaytarır.','ASCII cədvəlində «A» hərfinin kodu 65-dir.','Blok sxemdə qərar romb, əməliyyat düzbucaqlı ilə göstərilir.','Python-da siyahının və sətrin indeksi 0-dan başlayır.','Dünyanın ilk veb saytı 1991-ci ildə CERN-də yayımlanıb.','Bir kilobayt ənənəvi olaraq 1024 baytdır.','İkilik 1010 ədədi onluqda 10-a bərabərdir.'],LASTM={l:-1,f:-1,g:-1};
 function pickM(k,pool){var n,t=0;do{n=Math.floor(Math.random()*pool.length)}while(n===LASTM[k]&&pool.length>1&&++t<20);LASTM[k]=n;return pool[n]}
 var GOALS=['Hədəf: DİM İnformatikadan 100%!','100% üçün hər gün bir məsələ həll et!','DİM İnformatika hədəfin 100% olsun, yoldan çıxma!','Hədəf 100%: sınaqlar, məsələlər, təkrar!'];
@@ -21536,7 +21545,7 @@ var S={state:'menu',st:null,segs:[],N:0,TL:0,cars:[],rivals:[],pos:0,z:0,px:0,sp
 var K={l:0,r:0,g:0,b:0,n:0},T={l:0,r:0,g:0,b:0,n:0},AUTOGAS=true,SND=true,PEND=false;
 var SAVE={u:1,t:{},m:{}};
 SAVE.L={};
-try{var sv=JSON.parse(localStorage.getItem('iboBY')||'null');if(sv&&typeof sv==='object'){SAVE.u=Math.max(1,Math.min(STAGES.length,sv.u|0));SAVE.t=sv.t||{};SAVE.m=sv.m||{};SAVE.L=sv.L||{};SAVE.v=sv.v|0}}catch(e){}
+try{var sv=JSON.parse(localStorage.getItem('iboBY')||'null');if(sv&&typeof sv==='object'){SAVE.u=Math.max(1,Math.min(STAGES.length,sv.u|0));SAVE.t=sv.t||{};SAVE.m=sv.m||{};SAVE.L=sv.L||{};SAVE.v=sv.v|0;SAVE.hl=sv.hl?1:0;if(sv.hq&&Array.isArray(sv.hq.v)&&sv.hq.v.length===5&&Array.isArray(sv.hq.ok))SAVE.hq={v:sv.hq.v,ok:[0,1,2,3,4].map(function(i){return sv.hq.ok[i]?1:0})}}}catch(e){}
 (function(){var OL={bulvar:4200,qiz:4800,sumqayit:5400,xirdalan:6000,masazir:6000};STAGES.forEach(function(s){var was=SAVE.L[s.id]===undefined?OL[s.id]:SAVE.L[s.id];if(was!==s.segs&&SAVE.t[s.id])delete SAVE.t[s.id];SAVE.L[s.id]=s.segs})})();
 if(SAVE.u===5&&SAVE.m.masazir>0&&SAVE.m.masazir<=3)SAVE.u=6;
 /* Siyahının ortasına yeni marşrut əlavə olunub: əvvəl açılmış mərhələlər açıq qalsın deyə köhnə sıra nömrəsi yenisinə çevrilir */
@@ -21642,6 +21651,7 @@ function build(st){
 function findSeg(z){return S.segs[Math.floor(z/SEG)%S.N]}
 
 function deco(st,segs,fin,R){
+  if(DAY){decoDay(st,segs,fin);return}
   var N=segs.length,i,side,k;
   var c0=Math.floor(N*0.07),c1=Math.floor(N*0.85);function rur(i){return !!st.hw&&i>c0&&i<c1}
   function put(i,im,off,w,al,cw){var s=segs[i%N];if(!s)return null;var wr=w/RW,cx=al===0?off:off+(off>0?1:-1)*wr/2,o={im:im,off:off,w:w,al:al,cx:cx,cw:cw===undefined?wr:cw};s.sp.push(o);return o}
@@ -21758,8 +21768,10 @@ function plCode(st,p){
 function platesOn(c){
   var o=PLR[PLI];if(!o){o=PLR[PLI]={im:cnv(240,170),own:null}}
   PLI=(PLI+1)%64;if(o.own&&o.own!==c)o.own.pl=null;o.own=c;
+  if(DAY&&!c.bs)c.bs=!c.jm&&Math.random()<0.8||c.im!==A.car.taxi?pick1(A.car.civ):c.im;
   if(!c.bs)c.bs=S.st.hw&&!c.jm&&Math.random()<0.7?pick1(A.car.civ):c.im;
   c.pl=plCode(S.st,(c.z/SEG-ARCH)/(S.finSeg-ARCH))+'-'+pick1(PLL)+pick1(PLL)+'-'+('00'+(1+Math.floor(Math.random()*999))).slice(-3);
+  if(DAY){var b=c.bs,m=o.im;if(m.width!==b.width||m.height!==b.height){m.width=b.width;m.height=b.height}var q=m.getContext('2d');q.clearRect(0,0,m.width,m.height);q.drawImage(b,0,0);m.ww=b.ww;m.r=b.r;m.sh=b.sh||(b.sh=shad(b));dPlate(m,c.pl);c.im=m;return}
   var g=o.im.getContext('2d');g.clearRect(0,0,240,170);g.drawImage(c.bs,0,0);drawPlate(g,240,c.pl);c.im=o.im;
 }
 function mkCars(st,segs,R){
@@ -21810,11 +21822,12 @@ function jamStep(dt){
 function attach(c){var s=findSeg(c.z);s.cars.push(c);c.pct=(c.z%SEG)/SEG}
 
 function loadStage(idx){
+  S.heli=0;HE['by-pos'].style.display='';
   var st=STAGES[idx],R=rng(st.seed*31+5),b=build(st);
   S.st=st;S.idx=idx;S.segs=b.segs;S.N=b.segs.length;S.TL=S.N*SEG;S.finSeg=b.fin;S.laps=st.laps;
   S.raceLen=st.laps>1?st.laps*S.TL:b.fin*SEG-ARCH*SEG;
   S.copSeg=st.cop?Math.floor(b.fin*(st.cf||0.5)):0;mkPub();S.copAt=S.copSeg?(S.copSeg-46)*SEG:0;S.copD=0;S.jamM=0;S.jamAt=st.jam?Math.floor(S.N*st.jamA)*SEG:0;
-  if(st.bbx&&!A.bbx[st.id])A.bbx[st.id]=st.bbx.map(function(x,k){return mkBillboard(x[0],x[1],['#00e5ff','#ff2bd6','#ffd400','#7cff6b'][k%4])});
+  if(st.bbx&&!A.bbx[st.id])A.bbx[st.id]=st.bbx.map(function(x,k){return DAY?dBill(x[0],x[1],k):mkBillboard(x[0],x[1],['#00e5ff','#ff2bd6','#ffd400','#7cff6b'][k%4])});
   deco(st,S.segs,b.fin,R);
   S.cars=mkCars(st,S.segs,R);
   rollRiv();
@@ -22116,8 +22129,449 @@ function drawSpr(g,im,sc,sx,sy,al,wd,clip){
   var ch=clip?Math.max(0,dy+dh-clip):0;if(ch>=dh)return;
   if(ch>0)g.drawImage(im,0,0,im.width,im.height-im.height*ch/dh,dx,dy,dw,dh-ch);else g.drawImage(im,dx,dy,dw,dh);
 }
+/* ===== GÜNDÜZ GÖRÜNÜŞÜ ===== şəkillər ayrıca grandprix.js faylındadır; fayl tapılmasa, oyun köhnə gecə görünüşü ilə işləyir */
+var HQ=[],DAY=0,DAYL=0,D={},HZC=[226,214,196],HZS='rgb(226,214,196)',PXM=333;
+function dayLoad(cb){
+  if(DAYL)return;DAYL=1;
+  var done=0,end=function(){if(done)return;done=1;DAYL=2;cb()},tm=setTimeout(end,20000);
+  function dec(){
+    var P=window.IBOGP;if(!P){clearTimeout(tm);end();return}
+    var ks=Object.keys(P),n=0,bad=0;
+    function one(){if(--n===0){clearTimeout(tm);if(!bad&&!done){try{DAY=1;dayArt()}catch(e){DAY=0;CNM={};A=null;A_ok=false;if(window.console)console.warn('grandprix.js',e)}window.IBOGP=null;HQ=window.IBOHQ||[]}end()}}
+    ks.forEach(function(k){var e=P[k],o=D[k]={m:e.m||1,r:e.r||null};
+      [['i','d'],['k','k']].forEach(function(q){if(!e[q[1]])return;n++;var im=new Image();im.onload=one;im.onerror=function(){bad=1;one()};im.src='data:image/webp;base64,'+e[q[1]];o[q[0]]=im})});
+  }
+  if(window.IBOGP){dec();return}
+  var s=document.createElement('script');s.src='grandprix.js?v=1';s.onload=dec;s.onerror=function(){clearTimeout(tm);end()};document.head.appendChild(s);
+}
+function wr(c,m){return {d:1,c:c,width:c.width,height:c.height,w:m*PXM,lv:[],sh:null}}
+function ds(n){var o=D[n];return o.w||(o.w=wr(o.i,o.m))}
+function lvl(s,k){
+  if(!k)return s.c;if(s.lv[k])return s.lv[k];
+  var f=[1,0.55,0.36,0.26,0.2,0.17][k],w=Math.max(2,Math.round(s.width*f)),h=Math.max(2,Math.round(s.height*f)),c=cnv(w,h),g=c.getContext('2d');
+  g.imageSmoothingQuality='high';g.drawImage(s.c,0,0,w,h);g.globalCompositeOperation='source-atop';g.globalAlpha=k*0.145;g.fillStyle=HZS;g.fillRect(0,0,w,h);
+  return s.lv[k]=c;
+}
+function shad(s){
+  if(s.sh)return s.sh;
+  var im=s.c||s,w=72,h=Math.max(8,Math.min(160,Math.round(64*s.height/s.width))),c=cnv(w,h+4),g=c.getContext('2d');
+  g.imageSmoothingQuality='high';try{g.filter='blur(1.2px)'}catch(e){}g.drawImage(im,4,3,w-8,h);g.filter='none';g.globalCompositeOperation='source-in';g.fillStyle='#1d2233';g.fillRect(0,0,w,h+4);
+  return s.sh=c;
+}
+/* boş lövhəli şəklin üstünə yazı: r = lövhənin yeri (pay ilə) */
+function onSign(n,fn,ix){
+  var o=D[n],c=cnv(o.i.width,o.i.height),g=c.getContext('2d'),r=(o.r||[])[ix||0];
+  g.drawImage(o.i,0,0);if(r){g.save();g.translate(r[0]*c.width,r[1]*c.height);fn(g,r[2]*c.width,r[3]*c.height);g.restore()}
+  return wr(c,o.m);
+}
+function fitT(g,t,x,y,mw,s,col,wt){do{g.font=(wt||800)+' '+s+'px system-ui,Arial';if(g.measureText(t).width<=mw)break;s-=0.5}while(s>4);g.fillStyle=col;g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y)}
+function shSign(g,w,h){var q=g.createLinearGradient(0,0,w,h);q.addColorStop(0,'rgba(255,250,235,.16)');q.addColorStop(1,'rgba(20,25,50,.14)');g.fillStyle=q;g.fillRect(0,0,w,h)}
+function sg1(bg,t,tx){return function(g,w,h){g.fillStyle=bg;g.fillRect(0,0,w,h);fitT(g,t,w/2,h*0.54,w*0.9,h*0.74,tx||'#fff');shSign(g,w,h)}}
+function sg2(bg,t1,t2,c2){return function(g,w,h){g.fillStyle=bg;g.fillRect(0,0,w,h);fitT(g,t1,w/2,h*0.38,w*0.9,h*0.4,'#fff');fitT(g,t2,w/2,h*0.75,w*0.9,h*0.2,c2||'#ffe27a',700);shSign(g,w,h)}}
+function dBill(t1,t2,k){return onSign('bill',sg2(['#0d4f8b','#8a1f3d','#13684a','#2b2f6b'][k%4],t1,t2))}
+function dArch(t1,t2,chk){return onSign('arch',function(g,w,h){g.fillStyle='#0c1c46';g.fillRect(0,0,w,h);if(chk)for(var i=0;i<40;i++)for(var j=0;j<2;j++){g.fillStyle=(i+j)%2?'#fff':'#111';g.fillRect(i*w/40,j*h*0.08,w/40+0.5,h*0.08)}fitT(g,t1,w/2,h*0.47,w*0.9,h*0.46,'#fff',900);fitT(g,t2,w/2,h*0.82,w*0.9,h*0.21,'#ffd84a',700)})}
+function dRoad(t,sub){return onSign('yolsign',function(g,w,h){g.fillStyle='#0b5fa8';g.fillRect(0,0,w,h);g.strokeStyle='#fff';g.lineWidth=h*0.03;g.strokeRect(h*0.06,h*0.06,w-h*0.12,h*0.88);fitT(g,t,w/2,sub?h*0.42:h*0.53,w*0.84,h*0.36,'#fff');if(sub)fitT(g,sub,w/2,h*0.75,w*0.84,h*0.17,'#dfefff',600)})}
+/* maşın: ağ-boz şəkil boya maskası ilə istədiyimiz rəngə çevrilir */
+function paintC(n,col,W0){
+  var o=D[n],w=W0||o.i.width,h=Math.round(w*o.i.height/o.i.width),c=cnv(w,h),g=c.getContext('2d');
+  g.imageSmoothingQuality='high';g.drawImage(o.i,0,0,w,h);
+  if(col&&o.k){var t=cnv(w,h),q=t.getContext('2d');q.drawImage(o.k,0,0,w,h);q.globalCompositeOperation='source-in';q.fillStyle=col;q.fillRect(0,0,w,h);g.globalCompositeOperation='multiply';g.drawImage(t,0,0);g.globalCompositeOperation='screen';g.globalAlpha=0.07;g.drawImage(t,0,0);g.globalAlpha=1;g.globalCompositeOperation='destination-in';g.drawImage(o.i,0,0,w,h);g.globalCompositeOperation='source-over'}
+  c.ww=o.m*PXM;c.r=o.r&&o.r[0];return c;
+}
+function dF1(p,nm){
+  var c=paintC('f1',p.c),g=c.getContext('2d'),r=D.f1.r[0],x=r[0]*c.width,y=r[1]*c.height,w=r[2]*c.width,h=r[3]*c.height,t=String(nm||'');
+  if(t.length>16)t=t.slice(0,15)+'…';
+  g.fillStyle=p.tx?'#15161c':'#10131f';g.fillRect(x,y,w,h);fitT(g,t,x+w/2,y+h*0.55,w*0.94,h*0.86,'#fff');
+  c.ww=CARW*1.08;c.f1=1;return c;
+}
+function dPlate(c,t){
+  var r=c.r;if(!r)return;var g=c.getContext('2d'),w=c.width*0.27,h=w*0.225,x=(r[0]+r[2]/2)*c.width-w/2,y=(r[1]+r[3]/2)*c.height-h/2,u=w/128;
+  g.save();g.translate(x,y);g.scale(u,u);
+  g.fillStyle='#10131f';rr(g,-2,-2,132,33,5);g.fill();g.fillStyle='#f4f6fb';rr(g,0,0,128,29,3);g.fill();
+  g.fillStyle='#1f8fd0';g.fillRect(3,4,11,5);g.fillStyle='#e0344a';g.fillRect(3,9,11,5);g.fillStyle='#2f9e4a';g.fillRect(3,14,11,5);
+  g.fillStyle='#10131f';g.textAlign='center';g.textBaseline='middle';g.font='800 7px system-ui,Arial';g.fillText('AZ',8.5,23.5);g.font='800 21px system-ui,Arial';g.fillText(t,71,15.6,108);g.restore();
+}
+function dPol(f){var o=D.police,c=cnv(o.i.width,o.i.height),g=c.getContext('2d'),w=c.width;g.drawImage(o.i,0,0);var im=wr(c,o.m);c.r=o.r[0];dPlate(c,'10-PP-102');g.globalCompositeOperation='lighter';glow(g,w*(f?0.62:0.38),12,w*0.3,f?'rgba(40,110,255,A)':'rgba(255,40,30,A)',0.95);g.globalCompositeOperation='source-over';return im}
+/* ---- yol və torpaq toxumaları: uzaqlıq üçün kiçildilmiş nüsxələri ilə ---- */
+var TX={},TXN=9,TLEN=1600;
+function mips(c){var a=[c],i;for(i=1;i<TXN;i++){var q=cnv(c.width,Math.max(1,c.height>>i)),g=q.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(a[i-1],0,0,c.width,q.height);a.push(q)}return a}
+function noiseTx(c,R,n,cols,w0,h0,al){var g=c.getContext('2d'),i,W0=c.width,H0=c.height;for(i=0;i<n;i++){g.globalAlpha=al*(0.4+R()*0.6);g.fillStyle=cols[Math.floor(R()*cols.length)];var x=R()*W0,y=R()*H0,w=w0*(0.4+R()),h=h0*(0.4+R());g.fillRect(x,y,w,h);if(y+h>H0)g.fillRect(x,y-H0,w,h)}g.globalAlpha=1}
+function noiseTxR(g,R,p,cols){g.save();g.beginPath();g.rect(p[0],0,p[1]-p[0],512);g.clip();for(var i=0;i<260;i++){g.globalAlpha=0.5;g.fillStyle=cols[Math.floor(R()*4)];g.fillRect(p[0]+R()*(p[1]-p[0]),R()*512,20+R()*40,14+R()*40)}g.restore();g.globalAlpha=1}
+function mkRoadTx(city){
+  var c=cnv(1024,512),g=c.getContext('2d'),R=rng(city?5:9),u=1024/2.5,X0=function(v){return 512+v*u},i;
+  g.fillStyle=city?'#a89f92':'#a8957a';g.fillRect(0,0,1024,512);
+  noiseTx(c,R,5000,city?['#b7ae9f','#958c80','#c2b8a8']:['#bca98b','#8f7c61','#cbb999','#7d6c52'],5,3,0.5);
+  g.fillStyle='#6d6a68';g.fillRect(X0(-1.06),0,u*2.12,512);
+  g.save();g.beginPath();g.rect(X0(-1.06),0,u*2.12,512);g.clip();
+  noiseTx(c,R,16000,['#7f7b77','#5a5857','#8b8680','#4e4d4e','#77736f'],3,3,0.42);noiseTx(c,R,40,['#4b4a4b'],60,60,0.10);
+  for(i=0;i<3;i++)[-0.17,0.17].forEach(function(o){var x=X0(-0.667+i*0.667+o),q=g.createLinearGradient(x-34,0,x+34,0);q.addColorStop(0,'rgba(38,37,40,0)');q.addColorStop(0.5,'rgba(38,37,40,.26)');q.addColorStop(1,'rgba(38,37,40,0)');g.fillStyle=q;g.fillRect(x-34,0,68,512)});
+  g.strokeStyle='rgba(40,38,40,.5)';g.lineWidth=1.6;for(i=0;i<5;i++){var x=X0(-0.9+R()*1.8),y=R()*400;g.beginPath();g.moveTo(x,y);for(var k=0;k<7;k++){x+=(R()-0.5)*22;y+=16;g.lineTo(x,y)}g.stroke()}
+  g.restore();
+  g.fillStyle='rgba(243,239,228,.93)';g.fillRect(X0(-0.975),0,9,512);g.fillRect(X0(0.975)-9,0,9,512);
+  [-1/3,1/3].forEach(function(v){g.fillRect(X0(v)-4.5,0,9,256)});
+  if(city){[[-1.13,-1.06],[1.06,1.13]].forEach(function(p){for(i=0;i<8;i++){g.fillStyle=i%2?'#cfc8bb':'#bdb5a7';g.fillRect(X0(p[0]),i*64,(p[1]-p[0])*u,64);g.fillStyle='rgba(60,55,50,.5)';g.fillRect(X0(p[0]),i*64,(p[1]-p[0])*u,2)}});g.fillStyle='rgba(50,46,44,.6)';g.fillRect(X0(-1.065),0,4,512);g.fillRect(X0(1.06),0,4,512)}
+  return mips(c);
+}
+function mkGrTx(k){
+  var c=cnv(1024,512),g=c.getContext('2d'),R=rng(31),u=128,X0=function(v){return 512+v*u},i,j;
+  if(k==='riv'){g.fillStyle='#5d7f7c';g.fillRect(0,0,1024,512);noiseTx(c,R,1100,['#7f9f98','#4b6d70','#a9bdb0','#668884'],30,3,0.5);}
+  else if(k==='city'||k==='sea'||k==='duz'){
+    g.fillStyle='#b1a695';g.fillRect(0,0,1024,512);
+    for(i=0;i<64;i++)for(j=0;j<16;j++){g.fillStyle=['#b9ae9d','#aa9f8e','#b4a998','#bfb4a2'][Math.floor(R()*4)];g.fillRect(i*16,j*32,15,31)}
+    if(k==='duz'){g.fillStyle='#efe6de';g.fillRect(X0(1.9),0,1024,512);g.fillStyle='#d9a7a5';g.fillRect(X0(2.25),0,1024,512);g.save();g.beginPath();g.rect(X0(2.25),0,400,512);g.clip();noiseTx(c,R,800,['#e3bab4','#c99395','#efd3cb','#cfa0a8'],34,3,0.55);g.restore();g.save();g.beginPath();g.rect(X0(1.9),0,60,512);g.clip();noiseTx(c,R,900,['#fffaf4','#d8cabb','#e9dcd0'],8,6,0.6);g.restore()}
+    [[0,154],[870,k==='duz'?870:1024]].forEach(function(p){g.fillStyle='#8c8a70';g.fillRect(p[0],0,p[1]-p[0],512);noiseTxR(g,R,p,['#6f7a45','#9a917c','#7d8a50','#a39a86'])});
+    [[-1.75,-1.42],[1.42,1.75]].forEach(function(p){g.fillStyle='#66733a';g.fillRect(X0(p[0]),0,(p[1]-p[0])*u,470)});
+    if(k==='sea'){g.fillStyle='#d8d0c0';g.fillRect(X0(2.55),0,14,512);g.fillStyle='#3f7f96';g.fillRect(X0(2.65),0,1024,512);g.save();g.beginPath();g.rect(X0(2.65),0,400,512);g.clip();noiseTx(c,R,900,['#6fa9b8','#2f6d86','#a9cfd2','#4f8fa3'],26,3,0.55);g.restore()}
+  }else{
+    g.fillStyle=k==='g'?'#75803f':'#b19a6b';g.fillRect(0,0,1024,512);
+    noiseTx(c,R,500,k==='g'?['#5f7032','#8f9150','#a09a5a']:['#a48c5c','#c4b083','#8f8a50'],60,40,0.28);
+    noiseTx(c,R,9000,k==='g'?['#556a2a','#8d9a4c','#6b7d36','#b0a562','#4a5a26']:['#c8b487','#8f7a4e','#7f8046','#d3c193','#a08a58'],7,5,0.55);
+    [-1,1].forEach(function(s){var a=X0(s*1.05),b=X0(s*1.5),q=g.createLinearGradient(a,0,b,0);q.addColorStop(0,'rgba(172,152,124,1)');q.addColorStop(1,'rgba(172,152,124,0)');g.fillStyle=q;g.fillRect(Math.min(a,b),0,Math.abs(b-a),512)});
+  }
+  return mips(c);
+}
+function txGet(k){return TX[k]||(TX[k]=k==='rc'?mkRoadTx(1):k==='rr'?mkRoadTx(0):mkGrTx(k))}
+var CIVD=[['sedan','#f4f4f2'],['sedan','#8f949c'],['sedan','#26282d'],['sedan','#2c4a80'],['sedan','#8c1f22'],['suv','#f0efec'],['suv','#1f2226'],['suv','#5d6a5a'],['jiguli','#e8e0cc'],['jiguli','#7d1d1a'],['jiguli','#3c6a94'],['bus','#f2f2ee'],['bus','#5a9ad0'],['kamaz','#d8622a'],['kamaz','#4d7d9a'],['taxi','#efeeea'],['sedan','#c9c2b0']];
+function dayArt(){
+  var i;initArt();
+  var S2={};['stalin','khr','pan9','tower','glasst','oilboom','house','dukan'].forEach(function(n){S2[n]=[ds(n+'L'),ds(n+'R')]});
+  var fl=function(n){var im=D[n].i,c=cnv(im.width,im.height),g=c.getContext('2d');g.translate(c.width,0);g.scale(-1,1);g.drawImage(im,0,0);return wr(c,D[n].m)};
+  A.dB=S2;A.dLamp=[fl('lamp'),ds('lamp')];
+  A.dShop=[];for(i=0;i<SHOPN.length;i++){var bg=['#1d6b45','#9a3b1c','#234f8f','#5b2f7a','#a13562','#0f7a52','#7a4a1e','#2a4d9c'][i%8];A.dShop.push([onSign('dukanL',sg1(bg,SHOPN[i])),onSign('dukanR',sg1(bg,SHOPN[i]))])}
+  A.bb=BBS.map(function(b,k){return dBill(b[0],b[1],k)});
+  A.bbf=[dBill('Sınaq əldə et','ödənişli və ödənişsiz sınaqlar',0),dBill('iboartclub.az','Python · DİM · MSİ',1),dBill('MSİ-3','imtahanına hazırsan?',2)];
+  A.bbx={};A.pub=[];PUB.key='';
+  A.stand=[onSign('stand',sg1('#0c1c46','iboartclub Grand Prix'))];
+  A.dRoad=[[onSign('yanacaq',sg1('#0a8a50','YANACAQ'))],[onSign('kafe',sg1('#8d2f22','KAFE · çay · kabab'))],[onSign('bazar',sg1('#b3571a','MEYVƏ BAZARI'))],[onSign('kafe',sg1('#1f6d49','ÇAYXANA'))]].map(function(x){return x[0]});
+  A.pol=[dPol(0),dPol(1)];A.arch={cop:dArch('POLİS POSTU','DİM İnformatika sualı'),start:dArch('START','iboartclub Grand Prix'),lap:dArch('START / FİNİŞ','iboartclub Grand Prix',1)};
+  A.car.civ=CIVD.map(function(q){return paintC(q[0],q[1])});A.car.taxi=paintC('taxi','#7a35c8');A.car.heli=paintC('heli','#f3c21a');
+  CNM={};PLR=[];PLI=0;A.car.player=carMe('Sən');SKYC=null;VIG=null;
+}
+/* ---- yolların üstündəki real yerlər: [yolun payı, tərəf, şəkil, lövhədəki ad, alt yazı, ölçü] ---- */
+var BK1=[[0.875,-1,'zavod','Lökbatan','neft və qaz'],[0.93,1,'filarm','Filarmoniya','Bakı'],[0.965,-1,'hokumet','Azadlıq meydanı','Hökumət evi']],
+ BK2=[[0.90,1,'heydar','Heydər Əliyev Mərkəzi','Bakı'],[0.955,-1,'filarm','Filarmoniya','Bakı']];
+var PLC={
+  bulvar:[[0.14,-1,'filarm','Filarmoniya'],[0.27,-1,'qiz','Qız qalası'],[0.40,1,'aypara','Hilal'],[0.62,-1,'hokumet','Azadlıq meydanı','Hökumət evi'],[0.74,1,'bayraq','Dövlət bayrağı'],[0.86,-1,'xalca','Xalça Muzeyi']],
+  qiz:[[0.13,1,'xalca','Xalça Muzeyi'],[0.26,-1,'hokumet','Azadlıq meydanı','Hökumət evi'],[0.38,1,'bayraq','Dövlət bayrağı'],[0.64,-1,'filarm','Filarmoniya'],[0.76,1,'alov','Alov qüllələri'],[0.88,-1,'icheri','İçərişəhər','Qoşa qala qapısı']],
+  sumqayit:[[0.06,1,'qagayi','Sumqayıt','Qağayı abidəsi'],[0.15,-1,'zavod','Sumqayıt','sənaye zonası'],[0.42,1,'pump','Abşeron','neft buruqları'],[0.62,1,'heydar','Heydər Əliyev Mərkəzi'],[0.76,-1,'hokumet','Azadlıq meydanı','Hökumət evi'],[0.9,1,'filarm','Filarmoniya']],
+  xirdalan:[[0.16,1,'mosque','Xırdalan'],[0.40,-1,'pump','Abşeron','neft buruqları'],[0.74,1,'heydar','Heydər Əliyev Mərkəzi'],[0.88,-1,'alov','Alov qüllələri']],
+  masazir:[[0.10,1,'duz','Masazır gölü','duz gölü'],[0.38,-1,'pump','Abşeron','neft buruqları'],[0.70,1,'hokumet','Azadlıq meydanı','Hökumət evi'],[0.85,-1,'filarm','Filarmoniya']],
+  gencnaf:[[0.05,1,'gate','Gəncə','Gəncə qapıları'],[0.11,-1,'nizami','Nizami məqbərəsi','Gəncə'],[0.35,1,'bazar','Goranboy','kənd məhsulları'],[0.55,-1,'pump','Naftalan nefti'],[0.8,1,'pump','Naftalan']],
+  gencyev:[[0.05,1,'gate','Gəncə','Gəncə qapıları'],[0.11,-1,'nizami','Nizami məqbərəsi','Gəncə'],[0.4,1,'bazar','Goranboy','kənd məhsulları'],[0.68,-1,'zavod','Yevlax','elevator və zavodlar']],
+  samaxi:[[0.05,1,'mosque','Şamaxı','Cümə məscidi'],[0.14,-1,'rasad','Pirqulu','Şamaxı rəsədxanası'],[0.36,1,'vulkan','Qobustan rayonu','palçıq vulkanı'],[0.6,-1,'pump','Abşeron','neft buruqları']].concat(BK2.slice(1),[[0.90,1,'hokumet','Azadlıq meydanı','Hökumət evi']]),
+  sirvan:[[0.05,-1,'zavod','Şirvan','elektrik stansiyası'],[0.17,1,'pump','Şirvan','neft yatağı'],[0.34,-1,'vulkan','Ələt','palçıq vulkanları'],[0.55,1,'qobustan','Qobustan','qayaüstü rəsmlər'],[0.74,-1,'pump','Lökbatan','neft buruqları']].concat(BK1.slice(1)),
+  samseki:[[0.05,1,'mosque','Şamaxı','Cümə məscidi'],[0.13,-1,'rasad','Pirqulu','Şamaxı rəsədxanası'],[0.42,1,'houseR','İsmayıllı'],[0.62,-1,'kabel','Qəbələ','kanat yolu'],[0.9,1,'karvan','Şəki','Karvansara']],
+  kurdemir:[[0.05,1,'vagzal','Kürdəmir','dəmir yolu vağzalı'],[0.13,-1,'bazar','Kürdəmir','üzüm bazarı'],[0.35,1,'vagzal','Hacıqabul','vağzal'],[0.5,-1,'vulkan','Ələt','palçıq vulkanları'],[0.62,1,'qobustan','Qobustan','qayaüstü rəsmlər'],[0.77,-1,'pump','Lökbatan','neft buruqları']].concat(BK1.slice(1)),
+  qebele:[[0.06,1,'kabel','Qəbələ','kanat yolu'],[0.27,-1,'houseL','İsmayıllı'],[0.54,1,'rasad','Pirqulu','Şamaxı rəsədxanası'],[0.60,-1,'mosque','Şamaxı','Cümə məscidi'],[0.71,1,'vulkan','Qobustan rayonu','palçıq vulkanı']].concat(BK2),
+  lerik:[[0.06,1,'houseR','Lerik','Talış dağları'],[0.23,-1,'bazar','Lənkəran','sitrus və çay'],[0.31,1,'mosque','Masallı'],[0.52,-1,'zavod','Salyan'],[0.63,1,'vulkan','Ələt','palçıq vulkanları'],[0.7,-1,'qobustan','Qobustan','qayaüstü rəsmlər'],[0.8,1,'pump','Lökbatan','neft buruqları']].concat(BK1.slice(1)),
+  yevbaki:[[0.05,1,'vagzal','Yevlax','dəmir yolu vağzalı'],[0.22,-1,'bazar','Göyçay','nar bazarı'],[0.44,1,'vagzal','Kürdəmir','vağzal'],[0.6,-1,'vulkan','Ələt','palçıq vulkanları'],[0.7,1,'qobustan','Qobustan','qayaüstü rəsmlər'],[0.8,-1,'pump','Lökbatan','neft buruqları'],[0.92,1,'filarm','Filarmoniya','Bakı'],[0.96,-1,'hokumet','Azadlıq meydanı','Hökumət evi']],
+  nafbaki:[[0.05,1,'sanator','Naftalan','müalicəvi neft'],[0.27,-1,'vagzal','Yevlax','dəmir yolu vağzalı'],[0.39,1,'bazar','Göyçay','nar bazarı'],[0.58,-1,'vagzal','Kürdəmir','vağzal'],[0.67,1,'vulkan','Ələt','palçıq vulkanları'],[0.74,-1,'qobustan','Qobustan','qayaüstü rəsmlər'],[0.81,1,'pump','Lökbatan','neft buruqları'],[0.92,-1,'filarm','Filarmoniya','Bakı'],[0.96,1,'hokumet','Azadlıq meydanı','Hökumət evi']],
+  gence:[[0.04,1,'gate','Gəncə','Gəncə qapıları'],[0.09,-1,'nizami','Nizami məqbərəsi','Gəncə'],[0.32,1,'vagzal','Yevlax','dəmir yolu vağzalı'],[0.43,-1,'bazar','Göyçay','nar bazarı'],[0.61,1,'vagzal','Kürdəmir','vağzal'],[0.69,-1,'vulkan','Ələt','palçıq vulkanları'],[0.75,1,'qobustan','Qobustan','qayaüstü rəsmlər'],[0.82,-1,'pump','Lökbatan','neft buruqları'],[0.92,1,'filarm','Filarmoniya','Bakı'],[0.96,-1,'hokumet','Azadlıq meydanı','Hökumət evi']]
+};
+/* yolun üstündən keçən körpülər, dairələr, bölgə girişləri və çay körpüləri: [yolun payı, növ, yazı, alt yazı] */
+var LKB=[[0.835,'korpu','LÖKBATAN','Bakı → düz']],XRD=[[0.80,'demir','XIRDALAN'],[0.835,'tunel','XIRDALAN DAİRƏSİ','Bakı → düz']];
+var SPN={
+  bulvar:[[0.5,'piyada','DƏNİZKƏNARI BULVAR']],qiz:[[0.5,'piyada','İÇƏRİŞƏHƏR']],
+  sumqayit:[[0.10,'piyada','SUMQAYIT – BAKI'],[0.25,'korpu','MASAZIR DAİRƏSİ','Bakı → düz'],[0.345,'demir','XIRDALAN'],[0.385,'tunel','XIRDALAN DAİRƏSİ','Bakı → düz'],[0.55,'piyada','BAKIYA XOŞ GƏLMİSİNİZ'],[0.69,'korpu','BAKI','Mərkəz → düz']],
+  xirdalan:[[0.07,'tunel','XIRDALAN DAİRƏSİ','Bakı → düz'],[0.115,'demir','XIRDALAN'],[0.48,'piyada','BAKIYA XOŞ GƏLMİSİNİZ'],[0.64,'korpu','BAKI','Mərkəz → düz']],
+  masazir:[[0.05,'korpu','MASAZIR DAİRƏSİ','Bakı → düz'],[0.245,'demir','XIRDALAN'],[0.29,'tunel','XIRDALAN DAİRƏSİ','Bakı → düz'],[0.6,'piyada','BAKIYA XOŞ GƏLMİSİNİZ']],
+  gencnaf:[[0.03,'giris','GƏNCƏ'],[0.3,'giris','GORANBOY'],[0.93,'giris','NAFTALAN']],
+  gencyev:[[0.03,'giris','GƏNCƏ'],[0.36,'giris','GORANBOY'],[0.84,'cay','Kür çayı'],[0.92,'giris','YEVLAX']],
+  samaxi:[[0.03,'giris','ŞAMAXI'],[0.31,'giris','QOBUSTAN'],[0.45,'cay','Pirsaat çayı']].concat(XRD),
+  sirvan:[[0.03,'giris','ŞİRVAN'],[0.10,'cay','Kür çayı'],[0.27,'giris','HACIQABUL'],[0.47,'korpu','ƏLƏT','Bakı → düz']].concat(LKB),
+  samseki:[[0.03,'giris','ŞAMAXI'],[0.36,'giris','İSMAYILLI'],[0.53,'cay','Türyançay'],[0.58,'giris','QƏBƏLƏ'],[0.77,'giris','OĞUZ'],[0.93,'giris','ŞƏKİ']],
+  kurdemir:[[0.03,'giris','KÜRDƏMİR'],[0.3,'giris','HACIQABUL'],[0.55,'korpu','ƏLƏT','Bakı → düz']].concat(LKB),
+  qebele:[[0.03,'giris','QƏBƏLƏ'],[0.22,'giris','İSMAYILLI'],[0.5,'giris','ŞAMAXI'],[0.66,'cay','Pirsaat çayı']].concat(XRD),
+  lerik:[[0.03,'giris','LERİK'],[0.19,'giris','LƏNKƏRAN'],[0.27,'giris','MASALLI'],[0.38,'giris','CƏLİLABAD'],[0.47,'cay','Kür çayı'],[0.575,'korpu','ƏLƏT','Bakı → düz']].concat(LKB),
+  yevbaki:[[0.03,'giris','YEVLAX'],[0.09,'cay','Kür çayı'],[0.28,'giris','UCAR'],[0.41,'giris','KÜRDƏMİR'],[0.55,'giris','HACIQABUL'],[0.65,'korpu','ƏLƏT','Bakı → düz']].concat(LKB),
+  nafbaki:[[0.03,'giris','NAFTALAN'],[0.16,'giris','GORANBOY'],[0.24,'giris','YEVLAX'],[0.31,'cay','Kür çayı'],[0.44,'giris','UCAR'],[0.54,'giris','KÜRDƏMİR'],[0.63,'giris','HACIQABUL'],[0.705,'korpu','ƏLƏT','Bakı → düz']].concat(LKB),
+  gence:[[0.03,'giris','GƏNCƏ'],[0.17,'giris','GORANBOY'],[0.28,'giris','YEVLAX'],[0.355,'cay','Kür çayı'],[0.48,'giris','UCAR'],[0.57,'giris','KÜRDƏMİR'],[0.65,'giris','HACIQABUL'],[0.72,'korpu','ƏLƏT','Bakı → düz']].concat(LKB)
+};
+var GRN={samseki:1,qebele:1,lerik:1,gencnaf:1,gencyev:1},NOBK={samseki:1,gencnaf:1,gencyev:1},VINE={kurdemir:[0.02,0.3],yevbaki:[0.4,0.54],nafbaki:[0.52,0.64],gence:[0.55,0.66],samaxi:[0.02,0.3],gencnaf:[0.2,0.6]};
+var DLAND={bulvar:'bulvar',qiz:'qiz',alov:'alov',heydar:'heydar',tv:'tv',naftalan:'sanator',yevlax:'vagzal',seki:'xansaray'},SPW={alov:0.22,heydar:0.2,tv:0.42,hokumet:0.24,sanator:0.3,zavod:0.24,vagzal:0.36,aypara:0.24,qobustan:0.45,xalca:0.36,karvan:0.36,gate:0.33,icheri:0.32,duz:0.4,xansaray:0.42,rasad:0.4,pump:0.75,mosque:0.5,filarm:0.5,qiz:0.55,bayraq:0.55,qagayi:0.62,nizami:0.5,bazar:0.7,kabel:0.8,vulkan:0.6,houseR:0.6,houseL:0.6,bulvar:0.5};
+function decoDay(st,segs,fin){
+  var N=segs.length,i,k,R=rng(st.seed*53+17),sea=st.id==='bulvar',busy=[{}, {}];
+  var c0=Math.floor(N*0.07),c1=Math.floor(N*0.85);function rur(i){return !!st.hw&&i>c0&&i<c1}
+  var bakAt=st.hw?(NOBK[st.id]?2:0.85):st.id==='sumqayit'?0.45:st.id==='xirdalan'||st.id==='masazir'?0.4:-1;
+  function put(i,im,off,w,al,cw,cx){var s=segs[((i%N)+N)%N];w=w||im.w||900;var q=w/RW,o={im:im,off:off,w:w,al:al,cx:cx!==undefined?cx:al===0?off:off+(off>0?1:-1)*q/2,cw:cw===undefined?q:cw};s.sp.push(o);return o}
+  function sd(s){return s>0?1:0}
+  function free(i,s,a,b){for(var q=i-a;q<=i+b;q++)if(busy[sd(s)][q])return false;return true}
+  function res(i,s,a,b){for(var q=i-a;q<=i+b;q++)busy[sd(s)][q]=1}
+  S.plc=[];
+  res(ARCH,-1,60,24);res(ARCH,1,60,24);res(fin+10,-1,70,200);res(fin+10,1,70,200);
+  // tribunalar, start və finiş
+  [ARCH+3].concat([fin-6]).forEach(function(q){put(q,A.stand[0],-1.3,5400,1,0.5);put(q,A.stand[0],1.3,5400,1,0.5)});
+  put(ARCH,A.arch.start,0,5465,0,0);put(fin,dArch('FİNİŞ',st.fin,1),0,5465,0,0);
+  var ln=DLAND[st.land],lm=ds(ln);put(fin+60,lm,0,ln==='tv'?6400:ln==='qiz'?6000:9800,0,0).ns=1;
+  if(st.cop){
+    var cs=S.copSeg,f1;res(cs,1,60,14);res(cs,-1,30,10);put(cs,A.arch.cop,0,5465,0,0);
+    for(k=0;k<9;k++)put(cs-20+k*2,ds('cone'),1.2-k*0.035,170,0,0);
+    COPFL=[];f1=put(cs+4,A.pol[0],1.18,640,1,0.5);COPFL.push({sp:f1,a:A.pol[0],b:A.pol[1]});
+    put(cs+3,ds('cop'),0.93,300,0,0);
+  }else COPFL=[];
+  (SPN[st.id]||[]).forEach(function(p){
+    var q=ARCH+Math.floor((fin-ARCH)*p[0]),t;
+    if(p[1]==='cay'){for(t=q;t<q+34;t++)if(segs[t])segs[t].riv=1;res(q+6,-1,8,30);res(q+6,1,8,30);put(q-60,dRoad(p[2],'körpü'),1.12,1900,1,0.3);S.plc.push([q,p[2]]);return}
+    for(t=0;t<9&&S.copSeg&&Math.abs(q-S.copSeg)<75;t++)q+=26;
+    var sw=ds(p[1]).w*(p[1]==='giris'?0.95:1.02);
+    put(q,onSign(p[1],p[1]==='giris'?function(g,w,h){g.fillStyle='#6b4a22';g.fillRect(0,0,w,h);fitT(g,p[2],w/2,h*0.55,w*0.92,h*0.8,'#fff3d6',900);shSign(g,w,h)}:p[1]==='demir'?sg1('#1b3f74',p[2]):p[3]?sg2('#0b5fa8',p[2],p[3],'#dfefff'):sg1('#0b5fa8',p[2])),0,sw,0,0).kn=p[1];
+    res(q,-1,34,8);res(q,1,34,8);S.plc.push([q,p[4]||p[2]]);
+  });
+  (PLC[st.id]||[]).forEach(function(p){
+    if(p[2]==='duz'){var dq=ARCH+Math.floor((fin-ARCH)*p[0]);for(var dt=dq;dt<dq+130;dt++)if(segs[dt])segs[dt].duz=1;for(dt=0;dt<130;dt++)res(dq+dt,1,dt?0:60,0);put(dq-24,dRoad(p[3],p[4]),1.12,1900,1,0.3);S.plc.push([dq+40,p[3]]);return}
+    var q=ARCH+Math.floor((fin-ARCH)*p[0]),im=ds(p[2]),w=im.w*(SPW[p[2]]||0.5);
+    if(p[2]==='yanacaq'||p[2]==='bazar')im=A.dRoad[2];if(p[2]==='kafe')im=A.dRoad[1];
+    if(p[2]==='vagzal')im=onSign('vagzal',sg1('#1b3f74',String(p[3]).toUpperCase()));if(p[2]==='sanator')im=onSign('sanator',sg1('#1f5f86','NAFTALAN'));
+    for(var t=0;t<9&&!free(q,p[1],30,2);t++)q+=24;
+    if(q>fin-90)q=fin-90;
+    put(q,im,p[1]*1.75,w,1,0.4).kn=p[2];res(q,p[1],p[2]==='bayraq'||p[2]==='tv'?40:62,10);
+    if(p[3]){var b=dRoad(p[3],p[4]);put(q-70,b,p[1]*1.12,1900,1,0.3)}
+    S.plc.push([q,p[3]||'']);
+  });
+  S.askAt=[];S.askK=[];S.askI=0;
+  var rq=rng(st.seed*7+3),as,kk=rq()<0.5?['l','f']:['f','l'];if(st.goal)kk[1]='g';
+  for(k=0;k<2;k++){as=ARCH+Math.floor((fin-ARCH)*(0.2+k*0.35+rq()*0.07));if(S.copSeg&&Math.abs(as-S.copSeg)<80)as+=90;S.askK[k]=kk[k];put(as,kk[k]==='g'?A.goal:kk[k]==='f'?A.inf:A.ask,1.22,420,1,0);S.askAt.push(as*SEG)}
+  // reytinq lövhələri və reklamlar
+  if(A.pub&&A.pub.length){k=0;for(i=ARCH+110;i<fin-120;i+=230){var ps=k%2?1:-1;if(free(i,ps,2,2)){put(i,A.pub[k%A.pub.length],ps*1.3,3600,1,0.4);res(i,ps,16,4)}k++}}
+  var bl=(A.bbx[st.id]||[]).concat(A.bb);k=0;
+  for(i=ARCH+60;i<fin-60;i+=85){var bs=k%2?-1:1;if(free(i,bs,2,2)){put(i,k>2&&i>fin-300?A.bbf[k%3]:bl[(k*3)%bl.length],bs*1.3,2900,1,0.4);res(i,bs,14,2)}k++}
+  // yanacaqdoldurma, kafe, bazar: marşrut boyu ən çox 6
+  var gst=Math.max(800,Math.floor((fin-ARCH)/6));k=st.seed%4;
+  for(i=ARCH+430;i<fin-160;i+=gst){var gs=k%2?-1:1;if(sea&&gs>0)gs=-1;if(free(i,gs,26,4)){put(i,A.dRoad[k%4],gs*1.4,k%4===0?5600:4300,1,0.4);res(i,gs,34,6)}k++}
+  for(i=ARCH+200;i<fin-100;i+=st.hw?900:1100){var ms=Math.floor(i/520)%2?-1:1;if(sea&&ms>0)ms=-1;if(free(i,ms,22,4)){put(i,ds('mosque'),ms*1.8,7600,1,0.3);res(i,ms,46,6)}}
+  // işıq dirəkləri
+  for(i=2;i<N;i+=22){if(rur(i))continue;put(i,A.dLamp[1],0.95,960,0,0.1,1.17);put(i+11,A.dLamp[0],-0.95,960,0,0.1,-1.17)}
+  // şəhər: ağac cərgəsi, arxada binalar; yol: bağlar, evlər, elektrik xətləri, qoyunlar, kollar
+  var tw=['stalin','pan9','house','dukan','pan9'],bk=['stalin','khr','oilboom','glasst','tower','stalin','khr','pan9'],sub=['pan9','tower','house','dukan','stalin'];
+  [-1,1].forEach(function(s){
+    var u=s>0?1:0,ta=0;
+    for(i=6+u*4;i<N;){
+      var p=(i-ARCH)/(fin-ARCH),nx;
+      if(rur(i)){
+        nx=7+Math.floor(R()*7);
+        if(free(i,s,0,0)){
+          var r=R(),V=VINE[st.id],inV=V&&p>V[0]&&p<V[1];
+          if(inV&&r<0.55){put(i,ds('vine'),s*1.5,4200,1,0);nx=11}
+          else if(GRN[st.id]?r<0.72:r<0.3){var tn=GRN[st.id]?['plane','plane2','pine','plane','cypress'][Math.floor(R()*5)]:['plane2','cypress','pine'][Math.floor(R()*3)],q=ds(tn);put(i,q,s*(1.55+R()*1.8),q.w*(0.75+R()*0.45),0,0)}
+          else if(r<0.79){put(i,ds('bush'),s*(1.35+R()*1.9),ds('bush').w*(0.4+R()*0.5),0,0)}
+          else if(r<0.84){put(i,ds(s>0?'houseR':'houseL'),s*(1.9+R()*0.7),5200,1,0);nx=26}
+          else if(r<0.87){put(i,ds('qoyun'),s*(1.6+R()*0.6),3000,1,0);nx=20}
+          else put(i,ds('bush'),s*(1.6+R()*2.6),ds('bush').w*(0.5+R()*0.5),0,0);
+        }
+        i+=nx;continue;
+      }
+      if(sea&&s>0){if(ta++%2)put(i,ds('palm'),1.55,1700,0,0.1);else put(i,ds('bush'),1.6,800,0,0);i+=13;continue}
+      if(free(i,s,0,0)){
+        var set=p>bakAt?(st.hw||bakAt<0||p>0.6?bk:sub):tw,n=set[Math.floor(R()*set.length)],im=A.dB[n][u],sc=n==='house'?0.62:n==='dukan'?0.5:n==='tower'||n==='glasst'?0.62:0.55;
+        if(n==='dukan'){var pk=Math.floor(R()*SHOPN.length);im=A.dShop[pk][u]}
+        put(i,im,s*(n==='tower'||n==='glasst'?2.1:1.78+R()*0.2),im.w*sc,1,0);
+      }
+      i+=19+Math.floor(R()*8);
+    }
+    for(i=12+u*7;i<N;i+=14){if(rur(i)||(sea&&s>0)||!free(i,s,0,0))continue;var t2=ds(['plane','plane2','cypress','plane','palm'][Math.floor(i/60)%5]);put(i,t2,s*1.56,t2.w*(0.62+R()*0.2),0,0)}
+  });
+  if(st.hw)for(i=c0+20;i<c1;i+=75)put(i,ds('pylon'),(Math.floor(i/900)%2?-1:1)*3.4,3600,0,0);
+  for(i=ARCH+20;i<fin-20;i++){var sg=segs[i];if(sg.riv)continue;if(rur(i)&&Math.abs(sg.curve)>=1.7){sg.rl=sg.curve>0?1:2;if(i%5===0)sg.sp.push({im:NOIM,off:0,w:0,al:0,cx:sg.curve>0?-1.2:1.2,cw:0.1})}}
+}
+var NOIM={d:1,no:1,width:1,height:1,lv:[]};
+function railQ(g,s,sd,st){
+  var a=s.p1.screen,b=s.p2.screen,x1=a.x+sd*1.13*a.w,x2=b.x+sd*1.13*b.w,u1=a.scale*H/2,u2=b.scale*H/2;if(u1*300<1.2)return;
+  function q(h0,h1,c){g.fillStyle=c;g.beginPath();g.moveTo(x1,a.y-h0*u1);g.lineTo(x2,b.y-h0*u2);g.lineTo(x2,b.y-h1*u2);g.lineTo(x1,a.y-h1*u1);g.fill()}
+  if(st){q(0,360,'rgba(120,108,92,.55)');q(0,90,'#bdb09a');q(290,370,'#d9cdb6');if(s.i%2===0){var w=70*u1;g.fillStyle='#cbbfa8';g.fillRect(x1-w/2,a.y-330*u1,w,300*u1)}}
+  else{if(s.i%4===0){var v=26*u1;g.fillStyle='#8f9296';g.fillRect(x1-v/2,a.y-250*u1,v,250*u1)}q(140,190,'#8f9499');q(190,215,'#6f7479');q(215,262,sd<0?'#b9bdc0':'#a4a9ad')}
+}
+/* ---- səma ---- */
+function mkSkyD(){
+  SKYC=cnv(W,H);var g=SKYC.getContext('2d'),hz=Math.round(H*0.5);
+  g.fillStyle=HZS;g.fillRect(0,0,W,H);
+  SKYW=W;SKYH=H;
+}
+function pan(g,n,h,hz,sk,al){var im=D[n].i,dw=h*im.width/im.height,x0=-((((sk*W)%dw)+dw)%dw);g.globalAlpha=al;for(;x0<W;x0+=dw)g.drawImage(im,x0,hz-h+1,dw+1,h);g.globalAlpha=1}
+function mkVigD(){
+  VIG=cnv(W,H);var g=VIG.getContext('2d'),q=g.createRadialGradient(W/2,H*0.5,H*0.5,W/2,H*0.5,H*1.1);
+  q.addColorStop(0,'rgba(30,18,10,0)');q.addColorStop(1,'rgba(30,18,10,.36)');g.fillStyle=q;g.fillRect(0,0,W,H);
+  q=g.createRadialGradient(0,H*0.2,0,0,H*0.2,H*1.0);q.addColorStop(0,'rgba(255,226,165,.24)');q.addColorStop(1,'rgba(255,215,150,0)');g.fillStyle=q;g.fillRect(0,0,W,H);
+}
+function rowsD(g,s,top,bot){
+  var p1=s.p1.screen,p2=s.p2.screen,y1=p1.y,y2=p2.y,dh=y1-y2,s1=p1.scale,s2=p2.scale,z0=s.p1.world.z-s.p1.camera.z,R0=s.road,G0=s.grd,K=RW*W/2,y,t,sc,z,v,w,x,l,dz=Math.abs(CAMD/s1-CAMD/s2)/dh,Hh;
+  l=Math.max(0,Math.min(TXN-1,Math.round(Math.log(dz/3.125+0.001)/Math.LN2)));Hh=512>>l;var rt=R0[l],gt=G0[l];
+  for(y=top;y<bot;y++){
+    t=(y1-y-0.5)/dh;sc=s1+(s2-s1)*t;z=CAMD/sc+z0;x=p1.x+(p2.x-p1.x)*t;w=sc*K;
+    v=Math.floor((((z%TLEN)+TLEN)%TLEN)/TLEN*Hh);if(v>=Hh)v=Hh-1;v=Hh-1-v;
+    if(4*w<Math.max(x,W-x)){var e=8*w;for(var q=1;q<=3&&(8*q-4)*w<Math.max(x,W-x);q++){g.drawImage(gt,896,v,128,1,x+(8*q-4)*w,y,e+1,1);g.drawImage(gt,0,v,128,1,x-(8*q-4)*w-e,y,e+1,1)}}
+    g.drawImage(gt,0,v,1024,1,x-4*w,y,8*w,1);
+    g.drawImage(rt,0,v,1024,1,x-1.25*w,y,2.5*w,1);
+  }
+}
+function shadow(g,im,sc,x0,sy,w,cam,cap,al){
+  var dw=w*sc*W/2;if(dw<5)return;
+  var s=shad(im),hw=w*im.height/im.width,hc=Math.min(hw,cap),z=CAMD/sc,sc2=CAMD/(z+hc*0.42),bx=x0+dw/2,
+    ux=W/2+(bx-W/2)*sc2/sc+hc*1.55*sc2*W/2-bx,uy=-(cam*(sc-sc2))*H/2;
+  if(uy>-0.6)return;
+  g.save();g.globalAlpha=al;g.transform(dw/s.width,0,-ux/s.height,-uy/s.height,x0+ux,sy+uy);g.drawImage(s,0,0);g.restore();
+}
+function sprD(g,im,sc,sx,sy,al,wd,clip,h,a){if(im.no)return;
+  var dw=wd*sc*W/2;if(dw<2)return;
+  var dh=dw*im.height/im.width,dx=sx+dw*al,dy=sy-dh;if(dx>W||dx+dw<0||dy>H)return;
+  var ch=clip?Math.max(0,dy+dh-clip):0;if(ch>=dh)return;
+  var c=im.d?lvl(im,h):im,q;if(a<1)g.globalAlpha=a;
+  if(ch>0){q=1-ch/dh;g.drawImage(c,0,0,c.width,Math.max(1,c.height*q),dx,dy,dw,dh-ch)}else g.drawImage(c,dx,dy,dw,dh);
+  if(a<1)g.globalAlpha=1;
+}
+function renderDay(){
+  var g=X,hz=H*0.5,fly=!!S.heli,bs=findSeg(S.pos),bp=(S.pos%SEG)/SEG,ps=findSeg(S.pos+PZ),pp=((S.pos+PZ)%SEG)/SEG,py=lerp(ps.p1.world.y,ps.p2.world.y,pp),spct=S.sp/MAXS,n,seg,i,st=S.st,alt=fly?S.alt:CAMH;
+  g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=true;
+  if(S.shake>0&&!RM){var sh=H*0.012*Math.min(1,S.shake*3);g.translate((Math.random()-0.5)*2*sh,(Math.random()-0.5)*2*sh)}
+  if(!SKYC||SKYW!==W||SKYH!==H)mkSkyD();if(!VIG||VIG.width!==W)mkVigD();
+  g.drawImage(SKYC,0,0);
+  var si=D.sky.i,sw=hz*1.02*si.width/si.height*1.15,sx0=-((((S.sk[0]*W*0.16+S.ph*1.2)%sw)+sw)%sw);for(;sx0<W;sx0+=sw)g.drawImage(si,sx0,0,sw+1,hz+3);
+  var fr=S.pos/S.TL,grn=GRN[st.id],nb=NOBK[st.id],a0=nb?0:st.hw?clamp((fr-0.78)/0.08,0,1):st.id==='bulvar'||st.id==='qiz'?1:clamp((fr-0.12)/0.2,0,1);
+  pan(g,grn?'pan_g':'pan_d',H*(grn?0.17:0.095),hz,S.sk[0]*0.35,a0>0.9?0.55:1);
+  if(a0>0)pan(g,'pan_city',H*0.27,hz,S.sk[1]*0.6,a0);
+  if(a0<1)pan(g,'pan_kend',H*0.075,hz,S.sk[2]*0.8,1-a0);
+  var DF=Math.round(S.dist*(fly?2.3:1.8)),DN=Math.max(30,Math.min(S.N-1-bs.i,DF)),x=0,dx=-(bs.curve*bp),maxy=H,cx=S.px*RW,cy=py+alt,rur=st.hw,c0=S.N*0.07,c1=S.N*0.85,sea=st.id==='bulvar';
+  var rc=txGet('rc'),rr0=rur?txGet('rr'):null,gc=txGet(sea?'sea':'city'),gr0=rur?txGet(grn?'g':'d'):null,lastF=-1;
+  for(n=0;n<DN;n++){
+    seg=S.segs[(bs.i+n)%S.N];seg.looped=seg.i<bs.i;
+    var d=n/DF;seg.fog=Math.exp(-d*d*2.7);seg.clip=maxy;
+    var cz=S.pos-(seg.looped?S.TL:0);
+    proj(seg.p1,cx-x,cy,cz);proj(seg.p2,cx-x-dx,cy,cz);
+    x+=dx;dx+=seg.curve;
+    if(seg.p1.camera.z<=CAMD||seg.p2.screen.y>=seg.p1.screen.y||seg.p2.screen.y>=maxy)continue;
+    var ru=rur&&seg.i>c0&&seg.i<c1;seg.road=ru&&!seg.riv?rr0:rc;seg.grd=seg.riv?txGet('riv'):seg.duz?txGet('duz'):ru?gr0:gc;
+    var tp=Math.max(0,seg.p2.screen.y),bt=Math.min(maxy,seg.p1.screen.y);
+    rowsD(g,seg,tp,bt);
+    if(seg.fog<0.99){g.globalAlpha=1-seg.fog;g.fillStyle=HZS;g.fillRect(0,tp,W,bt-tp);g.globalAlpha=1}
+    maxy=tp;lastF=seg.fog;
+  }
+  if(maxy>hz+1){var lf=lastF<0?0:lastF,gb=rur&&seg?(grn?[117,128,63]:[177,154,107]):[166,158,138],mx=function(k){return 'rgb('+gb.map(function(v,j){return Math.round(HZC[j]+(v-HZC[j])*k)}).join(',')+')'},gq=g.createLinearGradient(0,hz,0,maxy);gq.addColorStop(0,mx(0.12));gq.addColorStop(1,mx(0.12+0.5*lf));g.fillStyle=gq;g.fillRect(-20,hz,W+40,maxy-hz+0.5)}
+  var ns=Math.min(DN-1,130);
+  for(n=ns;n>0;n--){
+    seg=S.segs[(bs.i+n)%S.N];var sc=seg.p1.screen.scale,sxx=seg.p1.screen.x,syy=seg.p1.screen.y;
+    if(syy>seg.clip+2||sc<=0||seg.p1.camera.z<120)continue;
+    var sa=0.44*Math.min(1,seg.fog*1.05-0.05)*Math.min(1,(ns-n)/24),cam=-seg.p1.camera.y;
+    for(i=0;i<seg.sp.length;i++){var o=seg.sp[i];if(!o.im.d||o.ns||o.im.no)continue;var w0=o.w*sc*W/2;shadow(g,o.im,sc,sxx+sc*o.off*RW*W/2+w0*(o.al===0?-0.5:o.off<0?-1:0),syy,o.w,cam,o.off<0&&o.al===1?2300:o.al===0?3600:4200,sa)}
+    for(i=0;i<seg.cars.length;i++){var c=seg.cars[i];if(!c.rv&&!c.pl)platesOn(c);var cs=lerp(seg.p1.screen.scale,seg.p2.screen.scale,c.pct),cw=c.im.ww||648,cxx=lerp(seg.p1.screen.x,seg.p2.screen.x,c.pct)+cs*c.off*RW*W/2,cyy=lerp(seg.p1.screen.y,seg.p2.screen.y,c.pct),dw=cw*cs*W/2;
+      shadow(g,c.im,cs,cxx-dw/2,cyy,cw,cam,2200,sa*1.2);under(g,cxx,cyy,dw,0.5*seg.fog)}
+  }
+  for(n=DN-1;n>0;n--){
+    seg=S.segs[(bs.i+n)%S.N];
+    var sc3=seg.p1.screen.scale,sx3=seg.p1.screen.x,sy3=seg.p1.screen.y,hl=Math.max(0,Math.min(5,Math.round((1-seg.fog)*5.6))),fa=Math.min(1,(DF-n)/(DF*0.14));
+    if(seg.p1.camera.z>CAMD&&seg.fog>0.3){g.globalAlpha=Math.min(1,seg.fog*1.3);if(seg.riv){railQ(g,seg,-1,1);railQ(g,seg,1,1)}else if(seg.rl)railQ(g,seg,seg.rl===1?-1:1,0);g.globalAlpha=1}
+    if(seg.p1.camera.z>60)for(i=0;i<seg.sp.length;i++){var sp=seg.sp[i];sprD(g,sp.im,sc3,sx3+sc3*sp.off*RW*W/2,sy3,sp.al===0?-0.5:(sp.off<0?-1:0),sp.w,seg.clip,hl,fa)}
+    for(i=0;i<seg.cars.length;i++){
+      var c2=seg.cars[i],cs2=lerp(seg.p1.screen.scale,seg.p2.screen.scale,c2.pct),cx2=lerp(seg.p1.screen.x,seg.p2.screen.x,c2.pct)+cs2*c2.off*RW*W/2,cy2=lerp(seg.p1.screen.y,seg.p2.screen.y,c2.pct);
+      if(!c2.rv&&!c2.pl)platesOn(c2);
+      sprD(g,c2.im,cs2,cx2,cy2,-0.5,c2.im.ww||648,seg.clip,0,Math.min(fa,seg.fog*1.35));
+    }
+  }
+  if(!fly&&!RM&&(spct>0.86||S.nitOn)){
+    g.strokeStyle='rgba(255,250,235,'+(S.nitOn?0.42:0.16)+')';g.lineWidth=Math.max(1,W/800);g.beginPath();
+    for(i=0;i<14;i++){var a=Math.random()*6.283,r1=H*(0.34+Math.random()*0.22),r2=r1+H*(0.1+Math.random()*0.22)*(S.nitOn?1.5:1);g.moveTo(W/2+Math.cos(a)*r1*1.5,hz+Math.sin(a)*r1*0.9);g.lineTo(W/2+Math.cos(a)*r2*1.5,hz+Math.sin(a)*r2*0.9)}
+    g.stroke();
+  }
+  for(i=0;i<S.parts.length;i++){
+    var q=S.parts[i],al=q.l/q.m;
+    g.fillStyle=q.k==='f'?'rgba(255,'+Math.floor(120+al*120)+',40,'+(al*0.9)+')':q.k==='d'?'rgba(190,168,130,'+(al*0.5)+')':'rgba(235,232,225,'+(al*0.45)+')';
+    g.beginPath();g.arc(q.x,q.y,q.r*(q.k==='f'?al:(2-al)),0,7);g.fill();
+  }
+  if(fly)drawHeli(g,ps,pp);else drawPlayer(g,ps,pp,spct);
+  g.setTransform(1,0,0,1,0,0);g.drawImage(VIG,0,0);
+}
+function under(g,x,y,dw,a){if(dw<8)return;g.globalAlpha=a;g.fillStyle='#14161f';g.beginPath();g.ellipse(x,y-dw*0.012,dw*0.49,Math.max(1,dw*0.045),0,0,7);g.fill();g.globalAlpha=1}
+
+/* ===== HELİKOPTER ===== təsadüfi 5 alqoritm məsələsinin blok sxemini düz quran şagird üçün açılır */
+function heliNew(){
+  var a=HQ.map(function(q,i){return i}),e=shuf(a.filter(function(i){return !HQ[i][7]})),l=shuf(a.filter(function(i){return HQ[i][7]})),r=e.slice(0,2).concat(l.slice(0,3));
+  SAVE.hq={v:r.map(function(i){return HQ[i][0]}),ok:[0,0,0,0,0]};saveP();
+}
+function heliQ(id){for(var i=0;i<HQ.length;i++)if(HQ[i][0]===id)return HQ[i];return null}
+function heliBtn(){if(!DAY||!HQ.length)return '';var n=SAVE.hq?SAVE.hq.ok.reduce(function(a,b){return a+b},0):0;return '<button type="button" class="by-b by-bdl by-bhl" data-by="hl">Helikopter'+(SAVE.hl?'':' · '+n+'/5')+'</button>'}
+function heliHome(msg){
+  if(!SAVE.hl&&(!SAVE.hq||!SAVE.hq.v.every(heliQ)))heliNew();
+  var h='<div class="by-menu"><h3>Helikopter</h3>';
+  if(msg)h+='<p class="by-un">'+msg+'</p>';
+  if(SAVE.hl){
+    h+='<p class="by-sub">Uçmaq istədiyiniz yolu seçin. ↑ qalxır, ↓ enir, ← → yana gedir, nitro sürəti artırır.</p><div class="by-sg">';
+    STAGES.forEach(function(s,i){h+='<button type="button" class="by-st" data-by="hf" data-i="'+i+'"><span class="by-n">'+(i+1)+'</span><b>'+s.name+'</b><small>'+s.sub+'</small></button>'});
+    h+='</div>';
+  }else{
+    h+='<p class="by-sub">Helikopteri sürmək üçün təsadüfi seçilmiş 5 alqoritm məsələsinin blok sxemini özünüz qurun. Beşi də düz olanda helikopter açılır.</p><div class="by-sg">';
+    SAVE.hq.v.forEach(function(id,i){var q=heliQ(id),ok=SAVE.hq.ok[i];h+='<button type="button" class="by-st" data-by="hq" data-i="'+i+'"><span class="by-n">'+(i+1)+'</span><b>'+ehtml(q[1])+'</b><small>'+(ok?'Düzdür ✓':'Blok sxemi qurun')+'</small></button>'});
+    h+='</div>';
+  }
+  showOv(h+'<div class="by-rb"><button type="button" class="by-b by-b2" data-by="menu">Geri</button></div></div>');
+}
+function heliStm(q){
+  var ex=q[5][0];
+  return '<p><b>'+ehtml(q[1])+'.</b> '+ehtml(q[2])+'</p><p><b>Giriş:</b> '+ehtml(q[3])+'<br><b>Çıxış:</b> '+ehtml(q[4])+'</p><p><b>Nümunə.</b> Giriş: <code>'+ehtml(ex[0].replace(/\s*\n\s*/g,', '))+'</code> Çıxış: <code>'+ehtml(ex[1].replace(/\s*\n\s*/g,', '))+'</code></p>';
+}
+function heliTask(i,res){
+  var q=heliQ(SAVE.hq.v[i]);S.hi=i;
+  showOv('<div class="by-menu by-hq"><h3>Məsələ '+(i+1)+' / 5</h3><div class="by-hs">'+heliStm(q)+'</div>'+(res||'')+'<div class="by-rb"><button type="button" class="by-b" data-by="hs">'+(SAVE.hq.ok[i]?'Sxemə bax':'Blok sxemi qur')+'</button><button type="button" class="by-b by-b2" data-by="hl">Məsələlər</button></div></div>');
+}
+function heliNorm(t){return String(t==null?'':t).replace(/\r/g,'').split('\n').map(function(l){return l.trim().replace(/\s+/g,' ')}).join('\n').trim()}
+/* sxemin Python kodu bütün testlərdə işlədilir; səhv olanda hansı girişdə alınmadığı göstərilir */
+function heliGrade(q,code){
+  for(var k=0;k<q[5].length;k++){
+    var t=q[5][k],l=t[0].split('\n'),r;
+    try{r=PY.run(code,{inputs:l,maxSteps:2000000,echo:false})}catch(e){r={err:{name:'Error'},out:''}}
+    if(!r.err&&r.need==null&&heliNorm(r.out)===heliNorm(t[1]))continue;
+    return {ok:0,i:t[0],o:t[1],g:r.err?(r.err.name==='TimeoutError'?'dövr bitmir':'xəta alındı'):r.need!=null?'sxem daha çox giriş gözləyir':heliNorm(r.out)||'(heç nə çap olunmur)'};
+  }
+  return {ok:1};
+}
+function heliBuild(){
+  if(!window.iboSx||!window.fcDebug)return;
+  var i=S.hi,q=heliQ(SAVE.hq.v[i]),d=document,pv=null,k='iboHq_'+q[0],sv=null,done=0;
+  try{if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d)}catch(x){}
+  try{pv=fcDebug.model()}catch(x){}
+  try{sv=JSON.parse(localStorage.getItem(k)||'null')}catch(x){}
+  var md=function(){try{localStorage.setItem(k,JSON.stringify(fcDebug.model()))}catch(x){}};
+  try{fcDebug.load(sv&&sv.length?sv:[],true)}catch(x){}
+  function back(){if(done)return;done=1;clearInterval(tm);md();try{fcDebug.load(pv&&pv.length?pv:[],true)}catch(x){}}
+  iboSx.open({alive:function(){return routeOn()},left:function(){return 'Məsələ '+(i+1)+' / 5'},take:function(c){
+    back();var g=heliGrade(q,c);
+    if(g.ok){
+      SAVE.hq.ok[i]=1;var all=SAVE.hq.ok.every(function(x){return x});if(all)SAVE.hl=1;saveP();
+      if(all)heliHome('Beş blok sxemin beşi də düzdür. Helikopter açıldı!');else heliHome('Düzdür! '+SAVE.hq.ok.reduce(function(a,b){return a+b},0)+'/5 hazırdır.');
+    }else heliTask(i,'<p class="by-un by-un0">Hələ düz deyil. Giriş: <code>'+ehtml(g.i.replace(/\n/g,', '))+'</code>, gözlənilən: <code>'+ehtml(g.o.replace(/\n/g,', '))+'</code>, sizin sxem: <code>'+ehtml(String(g.g).slice(0,120).replace(/\n/g,', '))+'</code></p>');
+  }});
+  var tm=setInterval(function(){if(!d.getElementById('sx-ov'))back()},300),ov=d.getElementById('sx-ov');
+  if(!ov){back();return}
+  var hh=ov.querySelector('.sx-ovh');if(hh)hh.outerHTML='<div class="sx-ovh by-hst">'+heliStm(q)+'<p>Sxem hazır olanda <b>«Sxemi yoxla»</b> düyməsinə basın. «Daxil et» blokuna izahat mətni yazmayın.</p></div>';
+  [].forEach.call(d.querySelectorAll('[data-sx="take"]'),function(b){b.textContent='✔ Sxemi yoxla'});
+}
+function heliFly(ix){
+  if(!SAVE.hl)return;abandonDuel();loadStage(ix);resetRace();
+  S.heli=1;S.cars=S.cars.filter(function(c){if(!c.rv)return true;var l=findSeg(c.z).cars,k=l.indexOf(c);if(k>=0)l.splice(k,1);return false});S.rivals=[];
+  S.alt=1500;S.va=0;S.vx=0;S.pi=0;S.plc.sort(function(a,b){return a[0]-b[0]});S.state='race';hideOv();setHud(true);HK={t:'',p:'',s:'',l:'',n:''};HE['by-pos'].innerHTML='';initAudio();showMsg('UÇUŞ!',1.2);chat('QAZ (↑) qalxır, ƏYLƏC (↓) enir, ← → yana',5000);HE['by-pos'].style.display='none';
+}
+function stepHeli(dt){
+  var c=S.ap?{l:0,r:0,g:S.alt<5200,b:0,n:0}:{l:K.l||T.l,r:K.r||T.r,g:K.g||T.g,b:K.b||T.b,n:K.n||T.n},sp=MAXS*(c.n?1.05:0.62)*clamp((S.alt-900)/1500,0.25,1);
+  S.ph+=dt;S.t+=dt;S.sp+=clamp(sp-S.sp,-ACCEL*2*dt,ACCEL*2*dt);S.nit=clamp((S.alt-1100)/8900,0,1);
+  S.va+=(((c.g?1:0)-(c.b?1:0))*3400-S.va)*Math.min(1,dt*2.6);S.alt=clamp(S.alt+S.va*dt,1150,10000);
+  S.vx+=(((c.r?1:0)-(c.l?1:0))*1.9-S.vx)*Math.min(1,dt*2.8);S.px=clamp(S.px+S.vx*dt,-5.5,5.5);
+  S.pos=incr(S.pos,dt*S.sp,S.TL);S.z+=dt*S.sp;
+  var ps=findSeg(S.pos+PZ),k=S.sp/MAXS,cu=ps.curve;S.px-=dt*k*k*cu*0.25;
+  S.sk[0]+=cu*k*0.00014+S.vx*0.00004;S.sk[1]+=cu*k*0.00032+S.vx*0.00008;S.sk[2]+=cu*k*0.0006+S.vx*0.00014;
+  updCars(dt,ps);
+  if(COPFL.length){var fl=Math.floor(S.ph*4)%2;COPFL.forEach(function(f){f.sp.im=fl?f.b:f.a})}
+  while(S.pi<S.plc.length&&S.pos/SEG>S.plc[S.pi][0]-75){if(S.plc[S.pi][1])chat(S.plc[S.pi][1],3200);S.pi++}
+  if(S.pos/SEG>=S.finSeg-20){S.state='over';showOv('<div class="by-res"><h3>Uçuş bitdi</h3><p class="by-tm">'+S.st.name+', '+fmt(Math.round(S.t*1000))+'</p><p class="by-fact"><b>'+S.st.fin+'.</b> '+S.st.fact+'</p><div class="by-rb"><button type="button" class="by-b" data-by="hl">Başqa yol</button><button type="button" class="by-b by-b2" data-by="menu">Mərhələlər</button></div></div>')}
+}
+function drawHeli(g,ps,pp){
+  var im=A.car.heli,dw=Math.min(W*0.135,H*0.26),dh=dw*im.height/im.width,x=W/2+S.vx*W*0.02,y=H*0.72-S.va*H*0.000012+Math.sin(S.ph*2.1)*H*0.004,z=2600,sy=H/2+CAMD/z*S.alt*H/2;
+  if(sy<H*1.1){g.globalAlpha=0.35;g.fillStyle='#14161f';g.beginPath();g.ellipse(x+dw*0.25,sy,dw*0.5,dw*0.07,0,0,7);g.fill();g.globalAlpha=1}
+  g.save();g.translate(x,y);g.rotate(S.vx*0.11);g.drawImage(im,-dw/2,-dh,dw,dh);
+  var ry=-dh*0.86,rw=dw*1.5;g.fillStyle='rgba(40,42,48,.16)';g.beginPath();g.ellipse(0,ry,rw,rw*0.075,0,0,7);g.fill();
+  g.strokeStyle='rgba(25,26,30,.55)';g.lineWidth=Math.max(1,dw*0.014);for(var i=0;i<2;i++){var a=S.ph*31+i*1.57;g.beginPath();g.moveTo(-Math.cos(a)*rw,ry-Math.sin(a)*rw*0.075);g.lineTo(Math.cos(a)*rw,ry+Math.sin(a)*rw*0.075);g.stroke()}
+  g.fillStyle='#2a2c31';g.fillRect(-dw*0.02,ry-dh*0.01,dw*0.04,dh*0.08);g.restore();
+}
+function hudHeli(){setT(HE['by-time'],'t',fmt(Math.round(S.t*1000)));setT(HE['by-spd'],'s',String(Math.round(S.sp/MAXS*195)));setT(HE['by-lap'],'l','Hündürlük: '+Math.round((S.alt-1100)/60)+' m');HE['by-nit'].style.width=Math.round(S.nit*100)+'%';drawMap()}
 function render(){
   if(!A_ok||!S.st)return;
+  if(DAY){renderDay();return}
   var g=X,hz=H*0.5,bs=findSeg(S.pos),bp=(S.pos%SEG)/SEG,ps=findSeg(S.pos+PZ),pp=((S.pos+PZ)%SEG)/SEG,py=lerp(ps.p1.world.y,ps.p2.world.y,pp),spct=S.sp/MAXS,n,seg,i;
   g.setTransform(1,0,0,1,0,0);
   g.fillStyle='#02030c';g.fillRect(0,0,W,H);
@@ -22184,7 +22638,8 @@ function drawTow(g,by,dw,dh){
   else if(p<0.42)ly=ez((p-0.28)/0.14)*lift;
   else{ly=lift;u=ez((p-0.42)/0.58);gy=by+(H*0.5-by)*u;sx=1-0.9*u;al=1-0.5*u}
   g.save();g.globalAlpha=al;g.translate(W/2,gy);g.scale(sx,sx);
-  g.drawImage(A.truck[Math.floor(S.ph*6)%2],-tw/2,-th+oy,tw,th);
+  if(DAY){var ti=D.tow.i,tq=tw*1.05,tz=tq*ti.height/ti.width;g.drawImage(ti,-tq/2,-tz+oy,tq,tz);if(Math.floor(S.ph*6)%2){g.globalCompositeOperation='lighter';glow(g,0,-tz*0.97+oy,tq*0.3,'rgba(255,170,20,A)',0.8);g.globalCompositeOperation='source-over'}lift=tz*0.3;if(ly)ly=ly/(th*0.2)*lift}
+  else g.drawImage(A.truck[Math.floor(S.ph*6)%2],-tw/2,-th+oy,tw,th);
   g.drawImage(S.pcar||A.car.player,-dw/2,-dh-ly,dw,dh);
   g.restore();
 }
@@ -22193,6 +22648,7 @@ function drawPlayer(g,ps,pp,spct){
   if(!RM&&spct>0)by+=Math.random()*1.5*spct*H/480*(Math.random()<0.5?-1:1);
   by-=H*0.02;
   if(S.towed){if(S.state==='tow')drawTow(g,by,dw,dh);return}
+  if(DAY){shadow(g,im,sc,W/2-dw/2,by,CARW*1.08,CAMH,1200,0.5);under(g,W/2,by,dw,0.55)}
   g.save();g.translate(W/2,by);g.rotate((S.sd||0)*0.045*Math.min(1,spct*1.4));
   var k=dw/240,bk=S.brk;
   if(S.nitOn){
@@ -22200,7 +22656,8 @@ function drawPlayer(g,ps,pp,spct){
     [-0.2,0.2].forEach(function(o){fx=o*dw;gr=g.createLinearGradient(0,-dh*0.06,0,fl);gr.addColorStop(0,'rgba(255,240,170,.95)');gr.addColorStop(0.4,'rgba(255,120,30,.8)');gr.addColorStop(1,'rgba(40,120,255,0)');g.fillStyle=gr;g.beginPath();g.moveTo(fx-dw*0.05,-dh*0.1);g.lineTo(fx+dw*0.05,-dh*0.1);g.lineTo(fx,fl);g.closePath();g.fill()});
   }
   g.drawImage(im,-dw/2,-dh,dw,dh);
-  if(bk){
+  if(bk&&DAY){var q0=g.createRadialGradient(0,-dh*0.3,0,0,-dh*0.3,dw*0.16);q0.addColorStop(0,'rgba(255,70,50,.95)');q0.addColorStop(1,'rgba(255,0,0,0)');g.fillStyle=q0;g.fillRect(-dw*0.2,-dh*0.6,dw*0.4,dh*0.6)}
+  else if(bk){
     [48,192].forEach(function(lx){var gx=(lx-120)*k,gy=(100-170)*k,q=g.createRadialGradient(gx,gy,0,gx,gy,52*k);q.addColorStop(0,'rgba(255,60,60,.95)');q.addColorStop(1,'rgba(255,0,0,0)');g.fillStyle=q;g.fillRect(gx-52*k,gy-52*k,104*k,104*k)});
   }
   g.restore();
@@ -22214,6 +22671,7 @@ function setT(el,key,v){if(HK[key]!==v){HK[key]=v;el.textContent=v}}
 function hud(){
   var st=S.state;
   if(st==='attract')return;
+  if(S.heli){hudHeli();return}
   var ms=(st==='count')?0:Math.round((S.fin||S.t)*1000);
   setT(HE['by-time'],'t',fmt(ms));
   setT(HE['by-spd'],'s',String(Math.round(S.sp/MAXS*195)));
@@ -22244,12 +22702,12 @@ function hideOv(){OV.hidden=true;OV.innerHTML='';OV.className='by-ov'}
 function setHud(on){HUD.hidden=!on}
 function medal(m){return m?'<span class="by-md m'+m+'" title="'+ord(m)+' yer"></span>':''}
 function menuHtml(){
-  var h='<div class="by-menu"><h3>iboartclub Grand Prix</h3><p class="by-sub">Gecə Bakısında və bölgələrin yollarında rəqiblərlə yarışın. Mərhələni seçin; növbəti mərhələni açmaq üçün əvvəlkini ilk üçlükdə bitirin.</p><div class="by-sg">';
+  var h='<div class="by-menu"><h3>iboartclub Grand Prix</h3><p class="by-sub">Bakının və bölgələrin yollarında rəqiblərlə yarışın. Mərhələni seçin; növbəti mərhələni açmaq üçün əvvəlkini ilk üçlükdə bitirin.</p><div class="by-sg">';
   STAGES.forEach(function(s,i){
     var op=i<SAVE.u,bt=SAVE.t[s.id];
     h+='<button type="button" class="by-st" data-by="st" data-i="'+i+'"'+(op?'':' disabled')+'><span class="by-n">'+(i+1)+'</span><b>'+s.name+'</b><small>'+s.sub+'</small><em>'+(op?(bt?'Ən yaxşı: '+fmt(bt,1)+' '+medal(SAVE.m[s.id]):'Hələ keçilməyib'):'Bağlıdır: əvvəlki mərhələni ilk üçlükdə bitirin')+'</em></button>';
   });
-  h+='</div><button type="button" class="by-b by-bdl" data-by="dl">Dostla duel</button><div class="by-opt"><button type="button" class="by-o" data-by="snd">'+sndTx()+'</button><button type="button" class="by-o" data-by="auto">'+autoTx()+'</button></div><p class="by-note">Klaviatura: ← → və ya A D sür · ↑ və ya W qaz · ↓ və ya S əyləc · <b>Boşluq və ya Shift: nitro</b> · P fasilə. Telefonda ekran düymələri var.</p><p class="by-note">Ən yaxşı vaxtlar yalnız bu cihazda saxlanılır.</p></div>';
+  h+='</div><button type="button" class="by-b by-bdl" data-by="dl">Dostla duel</button>'+heliBtn()+'<div class="by-opt"><button type="button" class="by-o" data-by="snd">'+sndTx()+'</button><button type="button" class="by-o" data-by="auto">'+autoTx()+'</button></div><p class="by-note">Klaviatura: ← → və ya A D sür · ↑ və ya W qaz · ↓ və ya S əyləc · <b>Boşluq və ya Shift: nitro</b> · P fasilə. Telefonda ekran düymələri var.</p><p class="by-note">Ən yaxşı vaxtlar yalnız bu cihazda saxlanılır.</p></div>';
   return h;
 }
 function toMenu(){
@@ -22291,6 +22749,7 @@ function tick(dt){
   }
   if(S.msgT>0){S.msgT-=dt;if(S.msgT<=0)HE['by-msg'].classList.remove('on')}
   if(S.chatT>0)S.chatT-=dt;
+  if(S.heli&&st==='race'){stepHeli(dt);return}
   var c0=ctl();S.brk=c0.b||(S.state==='race'&&!c0.g&&S.sp>1)||S.state==='done';
   S.sd=(S.sd||0)+(((c0.r?1:0)-(c0.l?1:0))-(S.sd||0))*Math.min(1,dt*9);
   step(dt);
@@ -22541,8 +23000,12 @@ OV.addEventListener('click',function(e){
   var a=b.dataset.by;
   if(a==='st')pickStage(+b.dataset.i);
   else if(a==='resume')resume();
-  else if(a==='restart'){abandonDuel();startCount()}
+  else if(a==='restart'){if(S.heli){heliFly(S.idx);return}abandonDuel();startCount()}
   else if(a==='dl')duelHome();
+  else if(a==='hl'){if(S.heli)toMenu();heliHome()}
+  else if(a==='hq')heliTask(+b.dataset.i);
+  else if(a==='hs')heliBuild();
+  else if(a==='hf')heliFly(+b.dataset.i);
   else if(a==='dsend')dlSend();
   else if(a==='dgo')dlGo(b.dataset.id);
   else if(a==='ddel')dlDel(b.dataset.id);
@@ -22566,7 +23029,7 @@ function fit(){
   var r=STG.getBoundingClientRect(),cw=r.width||800,ch=r.height||450,dpr=Math.min(window.devicePixelRatio||1,1.5);
   var nw=Math.round(Math.min(cw*dpr,1000)),nh=Math.round(nw*ch/cw);
   if(nw===W&&nh===H&&CV.width===W)return;
-  W=nw;H=nh;CV.width=W;CV.height=H;SKYC=null;mkVig();
+  W=nw;H=nh;CV.width=W;CV.height=H;SKYC=null;if(DAY)mkVigD();else mkVig();
 }
 window.addEventListener('resize',function(){if(routeOn()&&A_ok){fit();render()}});
 document.addEventListener('fullscreenchange',function(){if(routeOn()&&A_ok){fit();render()}});
@@ -22586,6 +23049,7 @@ function loop(ts){
 function startLoop(){if(running)return;running=true;last=performance.now();acc=0;raf=requestAnimationFrame(loop)}
 function stopLoop(){running=false;cancelAnimationFrame(raf);sndTick()}
 function enter(){
+  if(DAYL<2){if(!DAYL){showOv('<div class="by-menu"><h3>iboartclub Grand Prix</h3><p class="by-sub">Yarış yolu hazırlanır…</p></div>');dayLoad(function(){if(routeOn()&&!document.hidden)enter()})}return}
   pubLoad();
   initArt();fit();if(!VIG)mkVig();
   if(!S.st){loadStage(0);toMenu()}
@@ -22604,7 +23068,7 @@ function onRoute(){if(!routeOn())abandonDuel();if(routeOn()&&!document.hidden)en
 window.addEventListener('hashchange',onRoute);
 document.addEventListener('visibilitychange',function(){if(document.hidden){if(routeOn())leave()}else if(routeOn())enter()});
 onRoute();
-window.iboBY={duel:{home:duelHome,go:dlGo,send:dlSend,abandon:abandonDuel,info:dlInfo,line:dlLine,invite:duelInvite},ordN:ordN,run:function(){return running},qb:QB,qpick:qpick,A:function(){return A},S:S,STAGES:STAGES,tick:tick,step:step,render:render,hud:hud,pick:pickStage,menu:toMenu,fit:fit,stop:stopLoop,go:startLoop,pause:pauseGame,resume:resume,racers:racers,save:SAVE,pe:function(){return SAVE}};
+window.iboBY={day:function(){return DAY},plcAt:function(n){for(var i=0;i<S.N;i++)for(var j=0;j<S.segs[i].sp.length;j++){var o=S.segs[i].sp[j];if(o.kn===n)return i}return null},heli:function(){return heliFly},heliGrade:heliGrade,HQ:function(){return HQ},duel:{home:duelHome,go:dlGo,send:dlSend,abandon:abandonDuel,info:dlInfo,line:dlLine,invite:duelInvite},ordN:ordN,run:function(){return running},qb:QB,qpick:qpick,A:function(){return A},S:S,STAGES:STAGES,tick:tick,step:step,render:render,hud:hud,pick:pickStage,menu:toMenu,fit:fit,stop:stopLoop,go:startLoop,pause:pauseGame,resume:resume,racers:racers,save:SAVE,pe:function(){return SAVE}};
 })();
 
 </script>
