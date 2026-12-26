@@ -219,6 +219,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .by-spd{position:absolute;right:2.2cqw;bottom:6.2cqw;text-align:right;line-height:1}
 .by-spd b{display:block;font-weight:900;font-style:italic;font-size:42px;font-size:clamp(32px,9.5cqw,92px);color:#fff;text-shadow:0 0 14px #00e5ff,0 3px 0 rgba(0,0,0,.4);font-variant-numeric:tabular-nums}
 .by-spd small{display:block;font-size:11px;font-size:clamp(9px,1.7cqw,16px);letter-spacing:.14em;color:#9fe9ff;text-transform:uppercase}
+.by-fuw{position:absolute;right:20.4cqw;bottom:1.4cqw;width:13cqw;font-size:9px;font-size:clamp(8px,1.4cqw,13px);letter-spacing:.14em;color:#9fe3b4;font-weight:800;text-align:right}.by-fuw .by-nb i{display:block;height:100%;border-radius:99px;background:#37c46b}.by-fuw.low{color:#ff8d7a}.by-fuw.low .by-nb i{background:#ff4b36}
 .by-nitw{position:absolute;right:2.2cqw;bottom:1.4cqw;width:16cqw;font-size:9px;font-size:clamp(8px,1.4cqw,13px);letter-spacing:.14em;color:#ffb36b;font-weight:800;text-align:right}
 .by-nb{height:1.2cqw;min-height:5px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:.3cqw}
 .by-nb i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff7a1a,#ffd400);border-radius:99px}
@@ -2865,6 +2866,7 @@ label.st-btn{display:inline-block;cursor:pointer}
           <ol class="by-pos" id="by-pos"></ol>
           <canvas class="by-map" id="by-map" width="300" height="200"></canvas>
           <div class="by-spd"><b id="by-spd">0</b><small>km/saat</small></div>
+          <div class="by-fuw" id="by-fuw" hidden><span>BENZİN</span><div class="by-nb"><i id="by-fu"></i></div></div>
           <div class="by-nitw"><span>NİTRO</span><div class="by-nb"><i id="by-nit"></i></div></div>
           <div class="by-chat" id="by-chat" role="status"></div>
           <div class="by-msg" id="by-msg" aria-live="assertive"></div>
@@ -2874,6 +2876,7 @@ label.st-btn{display:inline-block;cursor:pointer}
       <div class="by-bar">
         <button type="button" class="by-bb" id="by-pause">Fasilə</button>
         <button type="button" class="by-bb" id="by-snd">Səsi bağla</button>
+        <button type="button" class="by-bb" id="by-rad">Radionu aç</button>
         <button type="button" class="by-bb" id="by-auto">Avtoqazı söndür</button>
         <button type="button" class="by-bb" id="by-fs">Tam ekran</button>
       </div>
@@ -15192,6 +15195,7 @@ if(!FB.apiKey){
     const seen={},l=r.concat(HT_NV).filter(v=>!seen[v[0]]&&(seen[v[0]]=1));
     return l[Math.floor(Math.random()*l.length)];
   }
+  window.iboVid=htVid;
   const HT_TIPS=[
     {k:'sq',t:'Sınaqlar',x:()=>MZ.u?'Pulsuz və ödənişli onlayn sınaqlar Sınaqlar bölməsindədir.':'Pulsuz və ödənişli onlayn sınaqlar var. Əldə etmək üçün Kabinetə daxil olun.',h:()=>MZ.u?'#sinaq':'#kabinet',b:()=>MZ.u?'Sınaqlara bax':'Daxil ol'},
     {k:'cl',t:'Alətlər',x:()=>'Bal hesablama, say sistemləri, Python redaktoru və blok sxem Alətlər bölməsindədir.',h:()=>'#calc',b:()=>'Alətlərə bax'},
@@ -21473,25 +21477,25 @@ function mkTruck(on){
   return c;
 }
 var SEG=200,RW=2000,CAMH=1000,CAMD=1/Math.tan(50*Math.PI/180),RUMBLE=4,LANES=3,FOGD=4.2;
-var MAXS=SEG*60,ACCEL=MAXS/5,BRAKEA=-MAXS,DECEL=-MAXS/5,OFFDEC=-MAXS/2,OFFLIM=MAXS/4,CENT=0.3;
+var MAXS=SEG*72,ACCEL=MAXS/5,BRAKEA=-MAXS,DECEL=-MAXS/5,OFFDEC=-MAXS/2,OFFLIM=MAXS/4,CENT=0.3;
 var PZ=CAMH*CAMD,PW=0.3,CARW=600,ARCH=24,ENDLEN=170,GRID=9;
 var STAGES=[
 {id:'bulvar',name:'Elmlər – Bulvar',sub:'Xəzərin sahili boyunca',laps:1,segs:4200,seed:23,curve:0.95,hill:0.8,land:'bulvar',fin:'Dənizkənarı Bulvar',fact:'Bakı Bulvarı Xəzər dənizinin sahili boyunca uzanır.',cop:1,cf:0.5,bbx:[['Elmlər','metro stansiyası'],['iboArt Club','tıxacda da test həll et']]},
 {id:'qiz',name:'Elmlər – Qız qalası',sub:'İçərişəhərə doğru',laps:1,segs:4800,seed:37,curve:1.05,hill:1,land:'qiz',fin:'Qız qalası',fact:'Qız qalası İçərişəhərdədir; İçərişəhər UNESCO-nun Dünya İrsi siyahısına daxildir.',goal:1,cop:1,cf:0.55,bbx:[['İçərişəhər','UNESCO irsi'],['DİM','İnformatika sualları']]},
-{id:'sumqayit',name:'Sumqayıt – Bakı',sub:'Uzun yol, səhər tıxacı',laps:1,segs:9000,seed:41,curve:1.12,hill:1.1,land:'alov',fin:'Alov qüllələri',fact:'Sumqayıt Abşeron yarımadasının şimalında, Xəzər sahilində yerləşən böyük sənaye şəhəridir.',jam:1,jamA:0.2,goal:1,cop:1,cf:0.8,bbx:[['Tıxac','Sumqayıt yolunda səbr et'],['iboArt Club','tıxacda test həll et']],msg:'Sumqayıt yolunda tıxac var!'},
-{id:'xirdalan',name:'Xırdalan – Bakı',sub:'Orta məsafə, sıx tıxac',laps:1,segs:7500,seed:53,curve:1.2,hill:1.2,land:'tv',fin:'Bakı TV qülləsi',fact:'Xırdalan Abşeron rayonunun mərkəzidir və paytaxta ən yaxın böyük yaşayış məntəqələrindən biridir.',jam:2,jamA:0.2,cop:1,cf:0.66,bbx:[['Xırdalan','Tıxac tezliklə açılır'],['DİM','tıxacda da hazırlaş']],msg:'Xırdalan çıxışında tıxac!'},
-{id:'masazir',name:'Masazır – Bakı',sub:'Tıxac və polis postu',laps:1,segs:6000,seed:67,curve:1.3,hill:1.3,land:'heydar',fin:'Heydər Əliyev Mərkəzi',fact:'Masazır Abşeron rayonunda yaşayış məntəqəsidir və Masazır gölü ilə tanınır.',goal:1,jam:1,jamA:0.16,cop:1,cf:0.5,bbx:[['Polis postu','Hazırlığa yazılmısınız?'],['iboArt Club','yazıl, sonra sür']],msg:'Masazır yolunda tıxac var, qabaqda polis postu!'},
-{id:'gencnaf',name:'Gəncə – Naftalan',sub:'Təxminən 50 km, qısa şəhərlərarası yol',laps:1,segs:6600,seed:71,curve:1.1,hill:1.2,hw:1,land:'naftalan',fin:'Naftalan',fact:'Naftalan müalicəvi nefti ilə tanınan kurort şəhəridir.',cop:1,cf:0.55,bbx:[['Naftalan','müalicəvi neft şəhəri'],['iboArt Club','yolda da məşq et']]},
-{id:'gencyev',name:'Gəncə – Yevlax',sub:'Təxminən 90 km, Kür çayına doğru',laps:1,segs:7200,seed:107,curve:1,hill:0.8,hw:1,land:'yevlax',fin:'Yevlax',fact:'Yevlax Kür çayının sahilində yerləşir və mühüm dəmir yolu qovşağıdır.',goal:1,cop:1,cf:0.55,bbx:[['Yevlax','Kür sahili'],['Python','öyrən, yarış, qazan']]},
-{id:'samaxi',name:'Şamaxı – Bakı',sub:'Təxminən 125 km, dağ yolu',laps:1,segs:9900,seed:79,curve:1.35,hill:1.6,hw:1,land:'heydar',fin:'Heydər Əliyev Mərkəzi',fact:'Şamaxı Şirvanşahlar dövlətinin paytaxtı olub, yaxınlığında Şamaxı Astrofizika Rəsədxanası yerləşir.',goal:1,jam:2,jamA:0.85,msg:'Xırdalan girişində tıxac var!',cop:1,cf:0.6,bbx:[['Şamaxı','rəsədxana şəhəri'],['DİM','İnformatika sualları']]},
-{id:'sirvan',name:'Şirvan – Bakı',sub:'Təxminən 135 km, düz magistral',laps:1,segs:10200,seed:109,curve:0.9,hill:0.7,hw:1,land:'alov',fin:'Alov qüllələri',fact:'Şirvan şəhəri 2008-ci ilə qədər Əli Bayramlı adlanırdı.',cop:1,cf:0.55,bbx:[['Şirvan','magistrala çıxış'],['Sınaqlar','ödənişli və ödənişsiz']]},
-{id:'samseki',name:'Şamaxı – Şəki',sub:'Təxminən 180 km, meşəli dağ yolu',laps:1,segs:10800,seed:83,curve:1.45,hill:1.7,hw:1,land:'seki',fin:'Şəki Xan sarayı',fact:'Şəkinin tarixi mərkəzi Xan sarayı ilə birlikdə UNESCO-nun Dünya İrsi siyahısındadır.',cop:1,cf:0.5,bbx:[['Şəki','Xan sarayı'],['Python','öyrən, yarış, qazan']]},
-{id:'kurdemir',name:'Kürdəmir – Bakı',sub:'Təxminən 180 km, üzüm bağlarının arasından',laps:1,segs:11100,seed:113,curve:1,hill:0.8,hw:1,land:'tv',fin:'Bakı TV qülləsi',fact:'Kürdəmir üzümçülüyü və «Şirvanşahı» üzüm sortu ilə tanınır.',goal:1,jam:1,jamA:0.86,msg:'Lökbatan girişində tıxac var!',cop:1,cf:0.6,bbx:[['Kürdəmir','üzüm bağları'],['MSİ-3','imtahanına hazırsan?']]},
-{id:'qebele',name:'Qəbələ – Bakı',sub:'Təxminən 220 km, dağdan dənizə',laps:1,segs:11700,seed:89,curve:1.3,hill:1.5,hw:1,land:'tv',fin:'Bakı TV qülləsi',fact:'Qəbələ Qafqaz Albaniyasının qədim paytaxtı olub.',goal:1,jam:2,jamA:0.86,msg:'Xırdalan girişində tıxac var!',cop:1,cf:0.62,bbx:[['Qəbələ','dağlar və şəlalələr'],['MSİ-3','imtahanına hazırsan?']]},
-{id:'lerik',name:'Lerik – Bakı',sub:'Təxminən 265 km, Talış dağlarından',laps:1,segs:12600,seed:127,curve:1.35,hill:1.6,hw:1,land:'qiz',fin:'Qız qalası',fact:'Lerik Talış dağlarında yerləşir və uzunömürlü sakinləri ilə tanınır.',cop:1,cf:0.58,jam:2,jamA:0.86,msg:'Lökbatan girişində tıxac var!',bbx:[['Lerik','uzunömürlülər diyarı'],['iboartclub.az','DİM İnformatika hazırlığı']]},
-{id:'yevbaki',name:'Yevlax – Bakı',sub:'Təxminən 265 km, uzun magistral',laps:1,segs:12900,seed:131,curve:0.95,hill:0.8,hw:1,land:'heydar',fin:'Heydər Əliyev Mərkəzi',fact:'Yevlax Bakı ilə Gəncə arasındakı magistralın üzərində yerləşir.',goal:1,cop:1,cf:0.6,jam:1,jamA:0.86,msg:'Bakının girişində tıxac var!',bbx:[['Yevlax','yolunuz uğurlu olsun'],['Hədəf','100% DİM İnformatika']]},
-{id:'nafbaki',name:'Naftalan – Bakı',sub:'Təxminən 330 km, uzun magistral',laps:1,segs:13800,seed:97,curve:0.95,hill:0.9,hw:1,land:'alov',fin:'Alov qüllələri',fact:'Naftalan Goranboy rayonu ilə əhatə olunan, respublika tabeliyində olan şəhərdir.',cop:1,cf:0.58,jam:2,jamA:0.86,bbx:[['Bakı','hələ çox var, səbr et'],['iboartclub.az','DİM İnformatika hazırlığı']],msg:'Bakının girişində tıxac var!'},
-{id:'gence',name:'Gəncə – Bakı',sub:'Təxminən 360 km, ən uzun yarış',laps:1,segs:15000,seed:103,curve:1.05,hill:1,hw:1,land:'bulvar',fin:'Dənizkənarı Bulvar',fact:'Gəncə Azərbaycanın ən böyük şəhərlərindən biri və Nizami Gəncəvinin vətənidir.',goal:1,cop:1,cf:0.6,jam:2,jamA:0.87,bbx:[['Gəncə','Nizaminin vətəni'],['Hədəf','100% DİM İnformatika']],msg:'Bakının girişində tıxac var!'}
+{id:'sumqayit',name:'Sumqayıt – Bakı',sub:'Uzun yol, səhər tıxacı',laps:1,segs:9000,seed:41,curve:1.12,hill:1.1,land:'alov',fin:'Alov qüllələri',fact:'Sumqayıt Abşeron yarımadasının şimalında, Xəzər sahilində yerləşən böyük sənaye şəhəridir.',jam:1,jamA:0.2,goal:1,cop:1,cf:0.47,bbx:[['Tıxac','Sumqayıt yolunda səbr et'],['iboArt Club','tıxacda test həll et']],msg:'Sumqayıt yolunda tıxac var!'},
+{id:'xirdalan',name:'Xırdalan – Bakı',sub:'Orta məsafə, sıx tıxac',laps:1,segs:7500,seed:53,curve:1.2,hill:1.2,land:'tv',fin:'Bakı TV qülləsi',fact:'Xırdalan Abşeron rayonunun mərkəzidir və paytaxta ən yaxın böyük yaşayış məntəqələrindən biridir.',jam:2,jamA:0.2,cop:1,cf:0.46,bbx:[['Xırdalan','Tıxac tezliklə açılır'],['DİM','tıxacda da hazırlaş']],msg:'Xırdalan çıxışında tıxac!'},
+{id:'masazir',name:'Masazır – Bakı',sub:'Tıxac və polis postu',laps:1,segs:6000,seed:67,curve:1.3,hill:1.3,land:'heydar',fin:'Heydər Əliyev Mərkəzi',fact:'Masazır Abşeron rayonunda yaşayış məntəqəsidir və Masazır gölü ilə tanınır.',goal:1,jam:1,jamA:0.16,cop:1,cf:0.38,bbx:[['Polis postu','Hazırlığa yazılmısınız?'],['iboArt Club','yazıl, sonra sür']],msg:'Masazır yolunda tıxac var, qabaqda polis postu!'},
+{id:'gencnaf',name:'Gəncə – Naftalan',sub:'Təxminən 50 km, qısa şəhərlərarası yol',laps:1,segs:6600,seed:71,curve:1.1,hill:1.2,hw:1,land:'naftalan',fin:'Naftalan',fact:'Naftalan müalicəvi nefti ilə tanınan kurort şəhəridir.',cop:1,cf:0.2,bbx:[['Naftalan','müalicəvi neft şəhəri'],['iboArt Club','yolda da məşq et']]},
+{id:'gencyev',name:'Gəncə – Yevlax',sub:'Təxminən 90 km, Kür çayına doğru',laps:1,segs:7200,seed:107,curve:1,hill:0.8,hw:1,land:'yevlax',fin:'Yevlax',fact:'Yevlax Kür çayının sahilində yerləşir və mühüm dəmir yolu qovşağıdır.',goal:1,cop:1,cf:0.2,bbx:[['Yevlax','Kür sahili'],['Python','öyrən, yarış, qazan']]},
+{id:'samaxi',name:'Şamaxı – Bakı',sub:'Təxminən 125 km, dağ yolu',laps:1,segs:9900,seed:79,curve:1.35,hill:1.6,hw:1,land:'heydar',fin:'Heydər Əliyev Mərkəzi',fact:'Şamaxı Şirvanşahlar dövlətinin paytaxtı olub, yaxınlığında Şamaxı Astrofizika Rəsədxanası yerləşir.',goal:1,jam:2,jamA:0.85,msg:'Xırdalan girişində tıxac var!',cop:1,cf:0.21,bbx:[['Şamaxı','rəsədxana şəhəri'],['DİM','İnformatika sualları']]},
+{id:'sirvan',name:'Şirvan – Bakı',sub:'Təxminən 135 km, düz magistral',laps:1,segs:10200,seed:109,curve:0.9,hill:0.7,hw:1,land:'alov',fin:'Alov qüllələri',fact:'Şirvan şəhəri 2008-ci ilə qədər Əli Bayramlı adlanırdı.',cop:1,cf:0.54,bbx:[['Şirvan','magistrala çıxış'],['Sınaqlar','ödənişli və ödənişsiz']]},
+{id:'samseki',name:'Şamaxı – Şəki',sub:'Təxminən 180 km, meşəli dağ yolu',laps:1,segs:10800,seed:83,curve:1.45,hill:1.7,hw:1,land:'seki',fin:'Şəki Xan sarayı',fact:'Şəkinin tarixi mərkəzi Xan sarayı ilə birlikdə UNESCO-nun Dünya İrsi siyahısındadır.',cop:1,cf:0.21,bbx:[['Şəki','Xan sarayı'],['Python','öyrən, yarış, qazan']]},
+{id:'kurdemir',name:'Kürdəmir – Bakı',sub:'Təxminən 180 km, üzüm bağlarının arasından',laps:1,segs:11100,seed:113,curve:1,hill:0.8,hw:1,land:'tv',fin:'Bakı TV qülləsi',fact:'Kürdəmir üzümçülüyü və «Şirvanşahı» üzüm sortu ilə tanınır.',goal:1,jam:1,jamA:0.86,msg:'Lökbatan girişində tıxac var!',cop:1,cf:0.2,bbx:[['Kürdəmir','üzüm bağları'],['MSİ-3','imtahanına hazırsan?']]},
+{id:'qebele',name:'Qəbələ – Bakı',sub:'Təxminən 220 km, dağdan dənizə',laps:1,segs:11700,seed:89,curve:1.3,hill:1.5,hw:1,land:'tv',fin:'Bakı TV qülləsi',fact:'Qəbələ Qafqaz Albaniyasının qədim paytaxtı olub.',goal:1,jam:2,jamA:0.86,msg:'Xırdalan girişində tıxac var!',cop:1,cf:0.14,bbx:[['Qəbələ','dağlar və şəlalələr'],['MSİ-3','imtahanına hazırsan?']]},
+{id:'lerik',name:'Lerik – Bakı',sub:'Təxminən 265 km, Talış dağlarından',laps:1,segs:12600,seed:127,curve:1.35,hill:1.6,hw:1,land:'qiz',fin:'Qız qalası',fact:'Lerik Talış dağlarında yerləşir və uzunömürlü sakinləri ilə tanınır.',cop:1,cf:0.13,jam:2,jamA:0.86,msg:'Lökbatan girişində tıxac var!',bbx:[['Lerik','uzunömürlülər diyarı'],['iboartclub.az','DİM İnformatika hazırlığı']]},
+{id:'yevbaki',name:'Yevlax – Bakı',sub:'Təxminən 265 km, uzun magistral',laps:1,segs:12900,seed:131,curve:0.95,hill:0.8,hw:1,land:'heydar',fin:'Heydər Əliyev Mərkəzi',fact:'Yevlax Bakı ilə Gəncə arasındakı magistralın üzərində yerləşir.',goal:1,cop:1,cf:0.17,jam:1,jamA:0.86,msg:'Bakının girişində tıxac var!',bbx:[['Yevlax','yolunuz uğurlu olsun'],['Hədəf','100% DİM İnformatika']]},
+{id:'nafbaki',name:'Naftalan – Bakı',sub:'Təxminən 330 km, uzun magistral',laps:1,segs:13800,seed:97,curve:0.95,hill:0.9,hw:1,land:'alov',fin:'Alov qüllələri',fact:'Naftalan Goranboy rayonu ilə əhatə olunan, respublika tabeliyində olan şəhərdir.',cop:1,cf:0.1,jam:2,jamA:0.86,bbx:[['Bakı','hələ çox var, səbr et'],['iboartclub.az','DİM İnformatika hazırlığı']],msg:'Bakının girişində tıxac var!'},
+{id:'gence',name:'Gəncə – Bakı',sub:'Təxminən 360 km, ən uzun yarış',laps:1,segs:15000,seed:103,curve:1.05,hill:1,hw:1,land:'bulvar',fin:'Dənizkənarı Bulvar',fact:'Gəncə Azərbaycanın ən böyük şəhərlərindən biri və Nizami Gəncəvinin vətənidir.',goal:1,cop:1,cf:0.12,jam:2,jamA:0.87,bbx:[['Gəncə','Nizaminin vətəni'],['Hədəf','100% DİM İnformatika']],msg:'Bakının girişində tıxac var!'}
 ];
 var RIV=[
 {n:'Kəmalə',c:'#ff7a1a',hi:'#ffa24a',lo:'#d9560a',cr:0.77,sl:0.5,gz:1,pl:'101',pf:0.25},
@@ -21543,9 +21547,9 @@ var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches
 var COARSE=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
 var S={state:'menu',st:null,segs:[],N:0,TL:0,cars:[],rivals:[],pos:0,z:0,px:0,sp:0,t:0,fin:null,finT:0,shake:0,nit:1,nitOn:false,lastRank:8,chatT:0,laps:1,raceLen:0,finSeg:0,sk:[0,0,0],rank:8,ap:false,msgT:0,parts:[],dist:170,ph:0,rn:Math.random,duel:null};
 var K={l:0,r:0,g:0,b:0,n:0},T={l:0,r:0,g:0,b:0,n:0},AUTOGAS=true,SND=true,PEND=false;
-var SAVE={u:1,t:{},m:{}};
+var SAVE={u:1,t:{},m:{},hl:0,ht:0,hs:0,hd:[]};
 SAVE.L={};
-try{var sv=JSON.parse(localStorage.getItem('iboBY')||'null');if(sv&&typeof sv==='object'){SAVE.u=Math.max(1,Math.min(STAGES.length,sv.u|0));SAVE.t=sv.t||{};SAVE.m=sv.m||{};SAVE.L=sv.L||{};SAVE.v=sv.v|0;SAVE.hl=sv.hl?1:0;if(sv.hq&&Array.isArray(sv.hq.v)&&sv.hq.v.length===5&&Array.isArray(sv.hq.ok))SAVE.hq={v:sv.hq.v,ok:[0,1,2,3,4].map(function(i){return sv.hq.ok[i]?1:0})}}}catch(e){}
+try{var sv=JSON.parse(localStorage.getItem('iboBY')||'null');if(sv&&typeof sv==='object'){SAVE.u=Math.max(1,Math.min(STAGES.length,sv.u|0));SAVE.t=sv.t||{};SAVE.m=sv.m||{};SAVE.L=sv.L||{};SAVE.v=sv.v|0;SAVE.hl=sv.hl?1:0;SAVE.ht=sv.ht===undefined?1800:Math.max(0,Math.min(1800,+sv.ht||0));if(SAVE.hl&&!SAVE.ht)SAVE.hl=0;SAVE.hs=Math.max(0,Math.min(STAGES.length-1,sv.hs|0));SAVE.hd=Array.isArray(sv.hd)?sv.hd:[];if(sv.hq&&Array.isArray(sv.hq.v)&&sv.hq.v.length===5&&Array.isArray(sv.hq.ok))SAVE.hq={v:sv.hq.v,ok:[0,1,2,3,4].map(function(i){return sv.hq.ok[i]?1:0})}}}catch(e){}
 (function(){var OL={bulvar:4200,qiz:4800,sumqayit:5400,xirdalan:6000,masazir:6000};STAGES.forEach(function(s){var was=SAVE.L[s.id]===undefined?OL[s.id]:SAVE.L[s.id];if(was!==s.segs&&SAVE.t[s.id])delete SAVE.t[s.id];SAVE.L[s.id]=s.segs})})();
 if(SAVE.u===5&&SAVE.m.masazir>0&&SAVE.m.masazir<=3)SAVE.u=6;
 /* Siyahının ortasına yeni marşrut əlavə olunub: əvvəl açılmış mərhələlər açıq qalsın deyə köhnə sıra nömrəsi yenisinə çevrilir */
@@ -21822,13 +21826,13 @@ function jamStep(dt){
 function attach(c){var s=findSeg(c.z);s.cars.push(c);c.pct=(c.z%SEG)/SEG}
 
 function loadStage(idx){
-  S.heli=0;HE['by-pos'].style.display='';
+  S.heli=0;HE['by-pos'].style.display='';HE['by-nit'].parentNode.previousElementSibling.textContent='NİTRO';HK.n='';HK.f='';$('by-fuw').hidden=true;
   var st=STAGES[idx],R=rng(st.seed*31+5),b=build(st);
   S.st=st;S.idx=idx;S.segs=b.segs;S.N=b.segs.length;S.TL=S.N*SEG;S.finSeg=b.fin;S.laps=st.laps;
   S.raceLen=st.laps>1?st.laps*S.TL:b.fin*SEG-ARCH*SEG;
-  S.copSeg=st.cop?Math.floor(b.fin*(st.cf||0.5)):0;mkPub();S.copAt=S.copSeg?(S.copSeg-46)*SEG:0;S.copD=0;S.jamM=0;S.jamAt=st.jam?Math.floor(S.N*st.jamA)*SEG:0;
+  S.copSeg=st.cop?Math.floor(b.fin*(st.cf||0.5)):0;mkPub();S.copAt=S.copSeg?(S.copSeg-60)*SEG:0;S.copD=0;S.jamM=0;S.jamAt=st.jam?Math.floor(S.N*st.jamA)*SEG:0;
   if(st.bbx&&!A.bbx[st.id])A.bbx[st.id]=st.bbx.map(function(x,k){return DAY?dBill(x[0],x[1],k):mkBillboard(x[0],x[1],['#00e5ff','#ff2bd6','#ffd400','#7cff6b'][k%4])});
-  deco(st,S.segs,b.fin,R);
+  S.fs=[];deco(st,S.segs,b.fin,R);
   S.cars=mkCars(st,S.segs,R);
   rollRiv();
   S.rivals=RIV.map(function(r){return {n:r.n,im:carRiv(r.pi,r.n),w:CARW,off:r.sl,sp:0,z:0,d:0,pct:0,rv:r,ft:0,cn:0,jit:0,tw:0,cp:0}});
@@ -21847,9 +21851,9 @@ function resetRace(){
   var arz=ARCH*SEG;
   S.cars=S.cars.filter(function(c){return !c.rv&&!c.jm});S.jamC=[];
   S.cars.forEach(function(c){c.z=c.z0;c.off=c.o0});
-  S.rivals.forEach(function(c,i){var z0=arz-GRID*SEG+RIV[i].gz*SEG;c.rv=RIV[i];c.n=RIV[i].n;c.im=carRiv(RIV[i].pi,RIV[i].n);c.z=z0;c.d=z0-arz;c.sp=0;c.ft=0;c.jt=0;c.off=RIV[i].sl;c.cn=0;c.tw=0;c.cp=0;c.jit=0;c.dnf=0;c.stopV=undefined;c.hw=0;S.cars.push(c)});
+  S.rivals.forEach(function(c,i){var z0=arz-GRID*SEG+RIV[i].gz*SEG;c.rv=RIV[i];c.n=RIV[i].n;c.im=carRiv(RIV[i].pi,RIV[i].n);c.z=z0;c.d=z0-arz;c.sp=0;c.ft=0;c.jt=0;c.off=RIV[i].sl;c.cn=0;c.tw=0;c.cp=0;c.jit=0;c.dnf=0;c.fw=0;c.stopV=undefined;c.hw=0;S.cars.push(c)});
   S.cars.forEach(attach);
-  S.z=arz-GRID*SEG-PZ;S.pos=S.z;S.px=0;S.sp=0;S.t=0;S.fin=null;S.finT=0;S.nit=1;S.nitOn=false;S.shake=0;S.parts=[];S.sk=[0,0,0];S.rank=8;S.lastRank=8;S.chatT=0;S.ph=0;S.copD=0;S.jamM=0;S.askI=0;S.towed=0;S.cw=0;
+  S.z=arz-GRID*SEG-PZ;S.pos=S.z;S.px=0;S.sp=0;S.t=0;S.fin=null;S.finT=0;S.nit=1;S.nitOn=false;S.shake=0;S.parts=[];S.sk=[0,0,0];S.rank=8;S.lastRank=8;S.chatT=0;S.ph=0;S.copD=0;S.jamM=0;S.askI=0;S.towed=0;S.cw=0;S.fu=0.75;S.rf=0;S.fe=0;S.fw1=0;S.li=0;wxNew();
 }
 
 /* ===== KİÇİK XƏRİTƏ ===== yolun əyriliyindən sxematik xəritə çəkilir */
@@ -21913,6 +21917,7 @@ function apCtl(){
       if(Math.abs(q.off-S.px)<0.45&&q.sp<S.sp){tx=q.off>S.px?-0.6:0.6;if(i<3){c.g=0;c.n=0}}
     }
   }
+  var fa=fuelAim();if(fa){tx=fa;c.n=0}
   var a=S.px-tx;
   if(a>0.07)c.l=1;else if(a<-0.07)c.r=1;
   return c;
@@ -21946,13 +21951,14 @@ function step(dt){
   else if(fn){c={l:0,r:0,g:0,b:1,n:0};if(!cp){if(S.px>0.05)c.l=1;else if(S.px<-0.05)c.r=1}}
   else if(st==='count')c={l:0,r:0,g:0,b:0,n:0};
   else c=ctl();
+  if(st==='race')c=fuelCtl(c,dt);
   S.pos=incr(S.pos,dt*S.sp,S.TL);S.z+=dt*S.sp;
   if(att){
     S.sp+=clamp(MAXS*0.42-S.sp,-ACCEL*dt,ACCEL*dt);
     S.px=Math.sin(S.ph*0.5)*0.35;
   }else{
     if(c.l)S.px-=dx;else if(c.r)S.px+=dx;
-    S.px-=dx*spct*ps.curve*CENT;
+    S.px-=dx*spct*ps.curve*CENT*(1+(S.wx?S.wx.r*0.22:0));if(st==='race')wxStep(dt,0);
     var nit=!!(c.n&&S.nit>0&&c.g&&st==='race');
     S.nitOn=nit;
     if(nit)S.nit=Math.max(0,S.nit-dt*0.22);else if(st==='race')S.nit=Math.min(1,S.nit+dt*0.03);
@@ -21965,8 +21971,10 @@ function step(dt){
       for(i=0;i<ps.sp.length;i++){var q=ps.sp[i];if(q.cw>0&&ovl(S.px,PW,q.cx,q.cw,0.8)){S.sp=Math.min(S.sp,MAXS*0.16);S.px=S.px>0?S.px-0.35:S.px+0.35;S.shake=0.4;hit(0);break}}
     }
     if(!fn){
-      for(j=0;j<ps.cars.length;j++){
-        var cr=ps.cars[j];
+      // yüksək sürətdə bir addımda ötülən seqmentin maşınları da yoxlanılır
+      var pcs=ps.i-S.li===2?S.segs[ps.i-1].cars.concat(ps.cars):ps.cars;S.li=ps.i;
+      for(j=0;j<pcs.length;j++){
+        var cr=pcs[j];
         if(cr.cp!==1&&S.sp>cr.sp&&ovl(S.px,PW,cr.off,cr.w/RW,0.8)){
           S.sp=cr.sp*(cr.rv?0.96:0.85);
           var np=incr(cr.z,-PZ,S.TL),dl=np-S.pos;if(dl>S.TL/2)dl-=S.TL;else if(dl<-S.TL/2)dl+=S.TL;S.z+=dl;S.pos=np;
@@ -22047,6 +22055,7 @@ function updCars(dt,ps){
         tg+=c.jit||0;
         tg=clamp(tg,0.5,0.985);
         if(S.st.jam){var bl=blockSp(c,os);if(bl>=0)tg=Math.min(tg,bl);if(c.d>=S.jamAt+(150-ARCH)*SEG&&(c.jt||0)<15.5+c.rv.ix){c.jt=(c.jt||0)+dt;tg=Math.min(tg,0.4)}}
+        if(S.fs&&S.fs.length&&!c.rv.ghost&&c.d>=(S.fs[0].q-ARCH-16)*SEG&&(c.fw||0)<3.4){c.fw=(c.fw||0)+dt;tg=0.08;c.off+=clamp(S.fs[0].s*0.88-c.off,-0.8*dt,0.8*dt)}
         if(c.d>=S.raceLen)tg=0.2;
         var ts=tg*MAXS,da=ACCEL*0.95*dt;
         if(!c.cp&&c.stopV!==undefined&&S.copSeg)ts=Math.min(ts,c.stopV);
@@ -22082,12 +22091,14 @@ function beep(f,d,v){
   try{var o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=f;g.gain.value=v||0.05;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+d);o.stop(AC.currentTime+d+0.03)}catch(e){}
 }
 function hit(k){
+  if(!k){crashSnd(0.5);return}
   if(!SND||!AC)return;
   try{var n=Math.floor(AC.sampleRate*0.18),b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0),i;for(i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);var s=AC.createBufferSource(),g=AC.createGain();g.gain.value=k?0.08:0.16;s.buffer=b;s.connect(g);g.connect(AC.destination);s.start()}catch(e){}
 }
 function sndTick(){
   if(!AC||!EG)return;
-  var on=SND&&(S.state==='race'||S.state==='count'||S.state==='done');
+  heliSndTick();
+  var on=SND&&!S.heli&&(S.state==='race'||S.state==='count'||S.state==='done');
   try{EG.gain.value=on?0.035+0.02*(S.sp/MAXS):0;EN.frequency.value=48+(S.sp/MAXS)*150+(S.nitOn?30:0)}catch(e){}
 }
 /* ===== ÇƏKİLİŞ ===== yol seqmentləri uzaqdan yaxına çəkilir, sonra əşyalar və maşınlar */
@@ -22142,7 +22153,7 @@ function dayLoad(cb){
       [['i','d'],['k','k']].forEach(function(q){if(!e[q[1]])return;n++;var im=new Image();im.onload=one;im.onerror=function(){bad=1;one()};im.src='data:image/webp;base64,'+e[q[1]];o[q[0]]=im})});
   }
   if(window.IBOGP){dec();return}
-  var s=document.createElement('script');s.src='grandprix.js?v=1';s.onload=dec;s.onerror=function(){clearTimeout(tm);end()};document.head.appendChild(s);
+  var s=document.createElement('script');s.src='grandprix.js?v=2';s.onload=dec;s.onerror=function(){clearTimeout(tm);end()};document.head.appendChild(s);
 }
 function wr(c,m){return {d:1,c:c,width:c.width,height:c.height,w:m*PXM,lv:[],sh:null}}
 function ds(n){var o=D[n];return o.w||(o.w=wr(o.i,o.m))}
@@ -22226,6 +22237,7 @@ function mkGrTx(k){
     g.fillStyle=k==='g'?'#75803f':'#b19a6b';g.fillRect(0,0,1024,512);
     noiseTx(c,R,500,k==='g'?['#5f7032','#8f9150','#a09a5a']:['#a48c5c','#c4b083','#8f8a50'],60,40,0.28);
     noiseTx(c,R,9000,k==='g'?['#556a2a','#8d9a4c','#6b7d36','#b0a562','#4a5a26']:['#c8b487','#8f7a4e','#7f8046','#d3c193','#a08a58'],7,5,0.55);
+    if(k==='dsea'||k==='lake'){var w0=k==='dsea'?2.7:2.2;g.fillStyle='#d9c8a0';g.fillRect(X0(w0)-22,0,1024,512);g.fillStyle='#3f8197';g.fillRect(X0(w0),0,1024,512);g.save();g.beginPath();g.rect(X0(w0),0,500,512);g.clip();noiseTx(c,R,900,['#6fa9b8','#2f6d86','#a9cfd2','#4f8fa3'],26,3,0.55);g.restore()}
     [-1,1].forEach(function(s){var a=X0(s*1.05),b=X0(s*1.5),q=g.createLinearGradient(a,0,b,0);q.addColorStop(0,'rgba(172,152,124,1)');q.addColorStop(1,'rgba(172,152,124,0)');g.fillStyle=q;g.fillRect(Math.min(a,b),0,Math.abs(b-a),512)});
   }
   return mips(c);
@@ -22244,7 +22256,7 @@ function dayArt(){
   A.stand=[onSign('stand',sg1('#0c1c46','iboartclub Grand Prix'))];
   A.dRoad=[[onSign('yanacaq',sg1('#0a8a50','YANACAQ'))],[onSign('kafe',sg1('#8d2f22','KAFE · çay · kabab'))],[onSign('bazar',sg1('#b3571a','MEYVƏ BAZARI'))],[onSign('kafe',sg1('#1f6d49','ÇAYXANA'))]].map(function(x){return x[0]});
   A.pol=[dPol(0),dPol(1)];A.arch={cop:dArch('POLİS POSTU','DİM İnformatika sualı'),start:dArch('START','iboartclub Grand Prix'),lap:dArch('START / FİNİŞ','iboartclub Grand Prix',1)};
-  A.car.civ=CIVD.map(function(q){return paintC(q[0],q[1])});A.car.taxi=paintC('taxi','#7a35c8');A.car.heli=paintC('heli','#f3c21a');
+  A.car.civ=CIVD.map(function(q){return paintC(q[0],q[1])});A.car.taxi=paintC('taxi','#7a35c8');A.hel={};[['me','#d9202c'],['b','#2458b8'],['w','#e9ebee'],['o','#e8861a'],['g','#2f7d55']].forEach(function(q){A.hel[q[0]]={s:{},f:paintC('helif',q[1]),k:q[1]};(q[0]==='me'?['heliL','heli1','heli','heli2','heliR']:['heli']).forEach(function(n){A.hel[q[0]].s[n]=paintC(n,q[1])})});
   CNM={};PLR=[];PLI=0;A.car.player=carMe('Sən');SKYC=null;VIG=null;
 }
 /* ---- yolların üstündəki real yerlər: [yolun payı, tərəf, şəkil, lövhədəki ad, alt yazı, ölçü] ---- */
@@ -22254,7 +22266,7 @@ var PLC={
   bulvar:[[0.14,-1,'filarm','Filarmoniya'],[0.27,-1,'qiz','Qız qalası'],[0.40,1,'aypara','Hilal'],[0.62,-1,'hokumet','Azadlıq meydanı','Hökumət evi'],[0.74,1,'bayraq','Dövlət bayrağı'],[0.86,-1,'xalca','Xalça Muzeyi']],
   qiz:[[0.13,1,'xalca','Xalça Muzeyi'],[0.26,-1,'hokumet','Azadlıq meydanı','Hökumət evi'],[0.38,1,'bayraq','Dövlət bayrağı'],[0.64,-1,'filarm','Filarmoniya'],[0.76,1,'alov','Alov qüllələri'],[0.88,-1,'icheri','İçərişəhər','Qoşa qala qapısı']],
   sumqayit:[[0.06,1,'qagayi','Sumqayıt','Qağayı abidəsi'],[0.15,-1,'zavod','Sumqayıt','sənaye zonası'],[0.42,1,'pump','Abşeron','neft buruqları'],[0.62,1,'heydar','Heydər Əliyev Mərkəzi'],[0.76,-1,'hokumet','Azadlıq meydanı','Hökumət evi'],[0.9,1,'filarm','Filarmoniya']],
-  xirdalan:[[0.16,1,'mosque','Xırdalan'],[0.40,-1,'pump','Abşeron','neft buruqları'],[0.74,1,'heydar','Heydər Əliyev Mərkəzi'],[0.88,-1,'alov','Alov qüllələri']],
+  xirdalan:[[0.05,1,'apark','A Park','Xırdalan'],[0.10,-1,'univ','Bakı Mühəndislik','Universiteti'],[0.16,1,'dost','Abşeron DOST','Mərkəzi'],[0.22,-1,'riyad','Riyad','Ticarət Mərkəzi'],[0.57,-1,'pump','Abşeron','neft buruqları'],[0.74,1,'heydar','Heydər Əliyev Mərkəzi'],[0.88,-1,'alov','Alov qüllələri']],
   masazir:[[0.10,1,'duz','Masazır gölü','duz gölü'],[0.38,-1,'pump','Abşeron','neft buruqları'],[0.70,1,'hokumet','Azadlıq meydanı','Hökumət evi'],[0.85,-1,'filarm','Filarmoniya']],
   gencnaf:[[0.05,1,'gate','Gəncə','Gəncə qapıları'],[0.11,-1,'nizami','Nizami məqbərəsi','Gəncə'],[0.35,1,'bazar','Goranboy','kənd məhsulları'],[0.55,-1,'pump','Naftalan nefti'],[0.8,1,'pump','Naftalan']],
   gencyev:[[0.05,1,'gate','Gəncə','Gəncə qapıları'],[0.11,-1,'nizami','Nizami məqbərəsi','Gəncə'],[0.4,1,'bazar','Goranboy','kənd məhsulları'],[0.68,-1,'zavod','Yevlax','elevator və zavodlar']],
@@ -22270,10 +22282,12 @@ var PLC={
 };
 /* yolun üstündən keçən körpülər, dairələr, bölgə girişləri və çay körpüləri: [yolun payı, növ, yazı, alt yazı] */
 var LKB=[[0.835,'korpu','LÖKBATAN','Bakı → düz']],XRD=[[0.80,'demir','XIRDALAN'],[0.835,'tunel','XIRDALAN DAİRƏSİ','Bakı → düz']];
+/* polis postlarının adları: hər yol öz bölgəsinin postundan keçir */
+var POST={sumqayit:'EKOLOGİYA POSTU',xirdalan:'EKOLOGİYA POSTU',masazir:'EKOLOGİYA POSTU',gencnaf:'GƏNCƏ POSTU',gencyev:'GƏNCƏ POSTU',samaxi:'ŞAMAXI POSTU',sirvan:'ƏLƏT POSTU',samseki:'ŞAMAXI POSTU',kurdemir:'KÜRDƏMİR POSTU',qebele:'QƏBƏLƏ POSTU',lerik:'LERİK POSTU',yevbaki:'YEVLAX POSTU',nafbaki:'NAFTALAN POSTU',gence:'GƏNCƏ POSTU'};
 var SPN={
   bulvar:[[0.5,'piyada','DƏNİZKƏNARI BULVAR']],qiz:[[0.5,'piyada','İÇƏRİŞƏHƏR']],
   sumqayit:[[0.10,'piyada','SUMQAYIT – BAKI'],[0.25,'korpu','MASAZIR DAİRƏSİ','Bakı → düz'],[0.345,'demir','XIRDALAN'],[0.385,'tunel','XIRDALAN DAİRƏSİ','Bakı → düz'],[0.55,'piyada','BAKIYA XOŞ GƏLMİSİNİZ'],[0.69,'korpu','BAKI','Mərkəz → düz']],
-  xirdalan:[[0.07,'tunel','XIRDALAN DAİRƏSİ','Bakı → düz'],[0.115,'demir','XIRDALAN'],[0.48,'piyada','BAKIYA XOŞ GƏLMİSİNİZ'],[0.64,'korpu','BAKI','Mərkəz → düz']],
+  xirdalan:[[0.29,'korpu','MASAZIR DAİRƏSİ','Bakı → düz'],[0.335,'demir','XIRDALAN'],[0.375,'tunel','XIRDALAN DAİRƏSİ','Bakı → düz'],[0.53,'piyada','BAKIYA XOŞ GƏLMİSİNİZ'],[0.64,'korpu','BAKI','Mərkəz → düz']],
   masazir:[[0.05,'korpu','MASAZIR DAİRƏSİ','Bakı → düz'],[0.245,'demir','XIRDALAN'],[0.29,'tunel','XIRDALAN DAİRƏSİ','Bakı → düz'],[0.6,'piyada','BAKIYA XOŞ GƏLMİSİNİZ']],
   gencnaf:[[0.03,'giris','GƏNCƏ'],[0.3,'giris','GORANBOY'],[0.93,'giris','NAFTALAN']],
   gencyev:[[0.03,'giris','GƏNCƏ'],[0.36,'giris','GORANBOY'],[0.84,'cay','Kür çayı'],[0.92,'giris','YEVLAX']],
@@ -22287,6 +22301,10 @@ var SPN={
   nafbaki:[[0.03,'giris','NAFTALAN'],[0.16,'giris','GORANBOY'],[0.24,'giris','YEVLAX'],[0.31,'cay','Kür çayı'],[0.44,'giris','UCAR'],[0.54,'giris','KÜRDƏMİR'],[0.63,'giris','HACIQABUL'],[0.705,'korpu','ƏLƏT','Bakı → düz']].concat(LKB),
   gence:[[0.03,'giris','GƏNCƏ'],[0.17,'giris','GORANBOY'],[0.28,'giris','YEVLAX'],[0.355,'cay','Kür çayı'],[0.48,'giris','UCAR'],[0.57,'giris','KÜRDƏMİR'],[0.65,'giris','HACIQABUL'],[0.72,'korpu','ƏLƏT','Bakı → düz']].concat(LKB)
 };
+/* sağ tərəfdə su: Ələtdən Lökbatana qədər Xəzər, Hacıqabulda göl: [başlanğıc, son, növ, yazı, alt yazı] */
+var WTR={sirvan:[[0.285,0.325,'lake','Hacıqabul gölü',''],[0.50,0.80,'dsea','Xəzər dənizi','Ələt – Lökbatan']],kurdemir:[[0.375,0.42,'lake','Hacıqabul gölü',''],[0.57,0.80,'dsea','Xəzər dənizi','Ələt – Lökbatan']],lerik:[[0.60,0.80,'dsea','Xəzər dənizi','Ələt – Lökbatan']],yevbaki:[[0.57,0.605,'lake','Hacıqabul gölü',''],[0.67,0.80,'dsea','Xəzər dənizi','Ələt – Lökbatan']],nafbaki:[[0.645,0.67,'lake','Hacıqabul gölü',''],[0.72,0.80,'dsea','Xəzər dənizi','Ələt – Lökbatan']],gence:[[0.665,0.69,'lake','Hacıqabul gölü',''],[0.735,0.80,'dsea','Xəzər dənizi','Ələt – Lökbatan']]};
+var SNW={samseki:1,qebele:1};
+var MSG={apark:['mall','#7a2a4d','A PARK'],riyad:['mall','#0f5a3c','RİYAD TİCARƏT MƏRKƏZİ'],univ:['univ','#1b3f74','BAKI MÜHƏNDİSLİK UNİVERSİTETİ'],dost:['dost','#0c6f73','DOST MƏRKƏZİ']};
 var GRN={samseki:1,qebele:1,lerik:1,gencnaf:1,gencyev:1},NOBK={samseki:1,gencnaf:1,gencyev:1},VINE={kurdemir:[0.02,0.3],yevbaki:[0.4,0.54],nafbaki:[0.52,0.64],gence:[0.55,0.66],samaxi:[0.02,0.3],gencnaf:[0.2,0.6]};
 var DLAND={bulvar:'bulvar',qiz:'qiz',alov:'alov',heydar:'heydar',tv:'tv',naftalan:'sanator',yevlax:'vagzal',seki:'xansaray'},SPW={alov:0.22,heydar:0.2,tv:0.42,hokumet:0.24,sanator:0.3,zavod:0.24,vagzal:0.36,aypara:0.24,qobustan:0.45,xalca:0.36,karvan:0.36,gate:0.33,icheri:0.32,duz:0.4,xansaray:0.42,rasad:0.4,pump:0.75,mosque:0.5,filarm:0.5,qiz:0.55,bayraq:0.55,qagayi:0.62,nizami:0.5,bazar:0.7,kabel:0.8,vulkan:0.6,houseR:0.6,houseL:0.6,bulvar:0.5};
 function decoDay(st,segs,fin){
@@ -22304,7 +22322,7 @@ function decoDay(st,segs,fin){
   put(ARCH,A.arch.start,0,5465,0,0);put(fin,dArch('FİNİŞ',st.fin,1),0,5465,0,0);
   var ln=DLAND[st.land],lm=ds(ln);put(fin+60,lm,0,ln==='tv'?6400:ln==='qiz'?6000:9800,0,0).ns=1;
   if(st.cop){
-    var cs=S.copSeg,f1;res(cs,1,60,14);res(cs,-1,30,10);put(cs,A.arch.cop,0,5465,0,0);
+    var cs=S.copSeg,f1;res(cs,1,60,14);res(cs,-1,30,10);put(cs,dArch(POST[st.id]||'POLİS POSTU','DİM İnformatika sualı'),0,5465,0,0);S.plc.push([cs,POST[st.id]?POST[st.id].charAt(0)+POST[st.id].slice(1).toLocaleLowerCase('az').replace(' postu',' postu'):'Polis postu']);
     for(k=0;k<9;k++)put(cs-20+k*2,ds('cone'),1.2-k*0.035,170,0,0);
     COPFL=[];f1=put(cs+4,A.pol[0],1.18,640,1,0.5);COPFL.push({sp:f1,a:A.pol[0],b:A.pol[1]});
     put(cs+3,ds('cop'),0.93,300,0,0);
@@ -22317,9 +22335,10 @@ function decoDay(st,segs,fin){
     put(q,onSign(p[1],p[1]==='giris'?function(g,w,h){g.fillStyle='#6b4a22';g.fillRect(0,0,w,h);fitT(g,p[2],w/2,h*0.55,w*0.92,h*0.8,'#fff3d6',900);shSign(g,w,h)}:p[1]==='demir'?sg1('#1b3f74',p[2]):p[3]?sg2('#0b5fa8',p[2],p[3],'#dfefff'):sg1('#0b5fa8',p[2])),0,sw,0,0).kn=p[1];
     res(q,-1,34,8);res(q,1,34,8);S.plc.push([q,p[4]||p[2]]);
   });
-  (PLC[st.id]||[]).forEach(function(p){
+  var wz=function(f){return (WTR[st.id]||[]).some(function(w){return f>w[0]-0.01&&f<w[1]+0.01})};
+  (PLC[st.id]||[]).forEach(function(p){if(p[1]>0&&wz(p[0])){p=p.slice();p[1]=-1}
     if(p[2]==='duz'){var dq=ARCH+Math.floor((fin-ARCH)*p[0]);for(var dt=dq;dt<dq+130;dt++)if(segs[dt])segs[dt].duz=1;for(dt=0;dt<130;dt++)res(dq+dt,1,dt?0:60,0);put(dq-24,dRoad(p[3],p[4]),1.12,1900,1,0.3);S.plc.push([dq+40,p[3]]);return}
-    var q=ARCH+Math.floor((fin-ARCH)*p[0]),im=ds(p[2]),w=im.w*(SPW[p[2]]||0.5);
+    var q=ARCH+Math.floor((fin-ARCH)*p[0]),im=ds(MSG[p[2]]?MSG[p[2]][0]:p[2]),w=im.w*(SPW[p[2]]||0.5);if(MSG[p[2]])im=onSign(MSG[p[2]][0],sg1(MSG[p[2]][1],MSG[p[2]][2]));
     if(p[2]==='yanacaq'||p[2]==='bazar')im=A.dRoad[2];if(p[2]==='kafe')im=A.dRoad[1];
     if(p[2]==='vagzal')im=onSign('vagzal',sg1('#1b3f74',String(p[3]).toUpperCase()));if(p[2]==='sanator')im=onSign('sanator',sg1('#1f5f86','NAFTALAN'));
     for(var t=0;t<9&&!free(q,p[1],30,2);t++)q+=24;
@@ -22327,6 +22346,13 @@ function decoDay(st,segs,fin){
     put(q,im,p[1]*1.75,w,1,0.4).kn=p[2];res(q,p[1],p[2]==='bayraq'||p[2]==='tv'?40:62,10);
     if(p[3]){var b=dRoad(p[3],p[4]);put(q-70,b,p[1]*1.12,1900,1,0.3)}
     S.plc.push([q,p[3]||'']);
+  });
+  // yanacaqdoldurma: iki məntəqə, sağda (dəniz tərəfdə solda)
+  S.fs=[];
+  if(st.id!=='bulvar'&&st.id!=='qiz')[0.31,0.52].forEach(function(f){
+    var q=ARCH+Math.floor((fin-ARCH)*f),t,s,ok=0;
+    for(t=0;t<60&&!ok;t++){s=wz((q-ARCH)/(fin-ARCH))?-1:1;ok=free(q,s,40,4)&&Math.abs(q-S.copSeg)>150&&!(st.jam&&q>S.jamAt/SEG-40&&q<S.jamAt/SEG+260);if(!ok)q+=20}
+    put(q,A.dRoad[0],s*1.4,5600,1,0.4);res(q,s,48,6);put(q-130,dRoad('Yanacaq','300 m'),s*1.12,1900,1,0.3);put(q-46,dRoad('Yanacaq',s>0?'sağa keçin':'sola keçin'),s*1.12,1700,1,0.3);S.fs.push({q:q,s:s});
   });
   S.askAt=[];S.askK=[];S.askI=0;
   var rq=rng(st.seed*7+3),as,kk=rq()<0.5?['l','f']:['f','l'];if(st.goal)kk[1]='g';
@@ -22337,27 +22363,33 @@ function decoDay(st,segs,fin){
   for(i=ARCH+60;i<fin-60;i+=85){var bs=k%2?-1:1;if(free(i,bs,2,2)){put(i,k>2&&i>fin-300?A.bbf[k%3]:bl[(k*3)%bl.length],bs*1.3,2900,1,0.4);res(i,bs,14,2)}k++}
   // yanacaqdoldurma, kafe, bazar: marşrut boyu ən çox 6
   var gst=Math.max(800,Math.floor((fin-ARCH)/6));k=st.seed%4;
-  for(i=ARCH+430;i<fin-160;i+=gst){var gs=k%2?-1:1;if(sea&&gs>0)gs=-1;if(free(i,gs,26,4)){put(i,A.dRoad[k%4],gs*1.4,k%4===0?5600:4300,1,0.4);res(i,gs,34,6)}k++}
-  for(i=ARCH+200;i<fin-100;i+=st.hw?900:1100){var ms=Math.floor(i/520)%2?-1:1;if(sea&&ms>0)ms=-1;if(free(i,ms,22,4)){put(i,ds('mosque'),ms*1.8,7600,1,0.3);res(i,ms,46,6)}}
+  for(i=ARCH+430;i<fin-160;i+=gst){var gs=k%2?-1:1;if((sea||wz((i-ARCH)/(fin-ARCH)))&&gs>0)gs=-1;if(free(i,gs,26,4)){put(i,A.dRoad[k%4||1],gs*1.4,4300,1,0.4);res(i,gs,34,6)}k++}
+  for(i=ARCH+200;i<fin-100;i+=st.hw?900:1100){var ms=Math.floor(i/520)%2?-1:1;if((sea||wz((i-ARCH)/(fin-ARCH)))&&ms>0)ms=-1;if(free(i,ms,22,4)){put(i,ds('mosque'),ms*1.8,7600,1,0.3);res(i,ms,46,6)}}
   // işıq dirəkləri
   for(i=2;i<N;i+=22){if(rur(i))continue;put(i,A.dLamp[1],0.95,960,0,0.1,1.17);put(i+11,A.dLamp[0],-0.95,960,0,0.1,-1.17)}
   // şəhər: ağac cərgəsi, arxada binalar; yol: bağlar, evlər, elektrik xətləri, qoyunlar, kollar
   var tw=['stalin','pan9','house','dukan','pan9'],bk=['stalin','khr','oilboom','glasst','tower','stalin','khr','pan9'],sub=['pan9','tower','house','dukan','stalin'];
+  (WTR[st.id]||[]).forEach(function(p){var a=ARCH+Math.floor((fin-ARCH)*p[0]),b=Math.min(c1-2,ARCH+Math.floor((fin-ARCH)*p[1])),t;for(t=a;t<b;t++)if(segs[t]&&!segs[t].riv)segs[t].wt=p[2];put(a-30,dRoad(p[3],p[4]),1.12,1900,1,0.3);S.plc.push([a+20,p[3]])});
+  var GRP=GRN[st.id]?1:({samaxi:0.3,kurdemir:0.34,yevbaki:0.5,nafbaki:0.6,gence:0.6})[st.id]||0;
+  function wat(i,s){return s>0&&segs[i%N]&&segs[i%N].wt}
   [-1,1].forEach(function(s){
     var u=s>0?1:0,ta=0;
     for(i=6+u*4;i<N;){
       var p=(i-ARCH)/(fin-ARCH),nx;
       if(rur(i)){
         nx=7+Math.floor(R()*7);
+        if(wat(i,s)){if(R()<0.4)put(i,ds('bush'),1.3+R()*0.6,ds('bush').w*(0.3+R()*0.4),0,0);i+=nx;continue}
         if(free(i,s,0,0)){
           var r=R(),V=VINE[st.id],inV=V&&p>V[0]&&p<V[1];
           if(inV&&r<0.55){put(i,ds('vine'),s*1.5,4200,1,0);nx=11}
-          else if(GRN[st.id]?r<0.72:r<0.3){var tn=GRN[st.id]?['plane','plane2','pine','plane','cypress'][Math.floor(R()*5)]:['plane2','cypress','pine'][Math.floor(R()*3)],q=ds(tn);put(i,q,s*(1.55+R()*1.8),q.w*(0.75+R()*0.45),0,0)}
+          else if(GRN[st.id]?r<0.74:r<(p<GRP?0.5:0.3)){var tn=GRN[st.id]?['plane','plane2','pine','plane','cypress'][Math.floor(R()*5)]:['plane2','cypress','pine'][Math.floor(R()*3)],q=ds(tn);put(i,q,s*(1.55+R()*1.8),q.w*(0.75+R()*0.45),0,0)}
           else if(r<0.79){put(i,ds('bush'),s*(1.35+R()*1.9),ds('bush').w*(0.4+R()*0.5),0,0)}
           else if(r<0.84){put(i,ds(s>0?'houseR':'houseL'),s*(1.9+R()*0.7),5200,1,0);nx=26}
           else if(r<0.87){put(i,ds('qoyun'),s*(1.6+R()*0.6),3000,1,0);nx=20}
           else put(i,ds('bush'),s*(1.6+R()*2.6),ds('bush').w*(0.5+R()*0.5),0,0);
         }
+        // arxa sıra: seyrək təbii meşə və bağ ağacları
+        if(p<GRP&&!segs[i%N].riv&&!wat(i,s)&&R()<(GRN[st.id]?0.85:0.5)){var t3=ds(['plane','plane2','plane','pine','plane2','cypress'][Math.floor(R()*(GRN[st.id]?6:3))]);put(i+3,t3,s*(3.1+R()*2.6),t3.w*(0.7+R()*0.5),0,0)}
         i+=nx;continue;
       }
       if(sea&&s>0){if(ta++%2)put(i,ds('palm'),1.55,1700,0,0.1);else put(i,ds('bush'),1.6,800,0,0);i+=13;continue}
@@ -22426,7 +22458,8 @@ function renderDay(){
   g.drawImage(SKYC,0,0);
   var si=D.sky.i,sw=hz*1.02*si.width/si.height*1.15,sx0=-((((S.sk[0]*W*0.16+S.ph*1.2)%sw)+sw)%sw);for(;sx0<W;sx0+=sw)g.drawImage(si,sx0,0,sw+1,hz+3);
   var fr=S.pos/S.TL,grn=GRN[st.id],nb=NOBK[st.id],a0=nb?0:st.hw?clamp((fr-0.78)/0.08,0,1):st.id==='bulvar'||st.id==='qiz'?1:clamp((fr-0.12)/0.2,0,1);
-  pan(g,grn?'pan_g':'pan_d',H*(grn?0.17:0.095),hz,S.sk[0]*0.35,a0>0.9?0.55:1);
+  wxSky(g,hz);
+  pan(g,SNW[st.id]?'pan_q':grn?'pan_g':'pan_d',H*(SNW[st.id]?0.24:grn?0.17:0.095),hz,S.sk[0]*0.35,a0>0.9?0.55:1);
   if(a0>0)pan(g,'pan_city',H*0.27,hz,S.sk[1]*0.6,a0);
   if(a0<1)pan(g,'pan_kend',H*0.075,hz,S.sk[2]*0.8,1-a0);
   var DF=Math.round(S.dist*(fly?2.3:1.8)),DN=Math.max(30,Math.min(S.N-1-bs.i,DF)),x=0,dx=-(bs.curve*bp),maxy=H,cx=S.px*RW,cy=py+alt,rur=st.hw,c0=S.N*0.07,c1=S.N*0.85,sea=st.id==='bulvar';
@@ -22438,7 +22471,7 @@ function renderDay(){
     proj(seg.p1,cx-x,cy,cz);proj(seg.p2,cx-x-dx,cy,cz);
     x+=dx;dx+=seg.curve;
     if(seg.p1.camera.z<=CAMD||seg.p2.screen.y>=seg.p1.screen.y||seg.p2.screen.y>=maxy)continue;
-    var ru=rur&&seg.i>c0&&seg.i<c1;seg.road=ru&&!seg.riv?rr0:rc;seg.grd=seg.riv?txGet('riv'):seg.duz?txGet('duz'):ru?gr0:gc;
+    var ru=rur&&seg.i>c0&&seg.i<c1;seg.road=ru&&!seg.riv?rr0:rc;seg.grd=seg.riv?txGet('riv'):seg.duz?txGet('duz'):seg.wt?txGet(seg.wt):ru?gr0:gc;
     var tp=Math.max(0,seg.p2.screen.y),bt=Math.min(maxy,seg.p1.screen.y);
     rowsD(g,seg,tp,bt);
     if(seg.fog<0.99){g.globalAlpha=1-seg.fog;g.fillStyle=HZS;g.fillRect(0,tp,W,bt-tp);g.globalAlpha=1}
@@ -22458,11 +22491,14 @@ function renderDay(){
     seg=S.segs[(bs.i+n)%S.N];
     var sc3=seg.p1.screen.scale,sx3=seg.p1.screen.x,sy3=seg.p1.screen.y,hl=Math.max(0,Math.min(5,Math.round((1-seg.fog)*5.6))),fa=Math.min(1,(DF-n)/(DF*0.14));
     if(seg.p1.camera.z>CAMD&&seg.fog>0.3){g.globalAlpha=Math.min(1,seg.fog*1.3);if(seg.riv){railQ(g,seg,-1,1);railQ(g,seg,1,1)}else if(seg.rl)railQ(g,seg,seg.rl===1?-1:1,0);g.globalAlpha=1}
+    if(WXD>0.15&&n<130&&seg.p1.camera.z>200&&sy3<seg.clip+40)for(i=0;i<seg.sp.length;i++){var lp=seg.sp[i];if(lp.im===A.dLamp[0]||lp.im===A.dLamp[1]){var lw=lp.w*sc3*W/2;GLW.push([sx3+sc3*lp.off*RW*W/2+(lp.im===A.dLamp[0]?0.36:-0.36)*lw,sy3-lw*lp.im.height/lp.im.width*0.95,lw*0.13+1.5,0])}}
     if(seg.p1.camera.z>60)for(i=0;i<seg.sp.length;i++){var sp=seg.sp[i];sprD(g,sp.im,sc3,sx3+sc3*sp.off*RW*W/2,sy3,sp.al===0?-0.5:(sp.off<0?-1:0),sp.w,seg.clip,hl,fa)}
+    if(fly)for(i=0;i<S.ho.length;i++){var ho=S.ho[i];if(Math.floor(ho.z/SEG)===seg.i)drawHo(g,ho,seg,fa)}
     for(i=0;i<seg.cars.length;i++){
       var c2=seg.cars[i],cs2=lerp(seg.p1.screen.scale,seg.p2.screen.scale,c2.pct),cx2=lerp(seg.p1.screen.x,seg.p2.screen.x,c2.pct)+cs2*c2.off*RW*W/2,cy2=lerp(seg.p1.screen.y,seg.p2.screen.y,c2.pct);
       if(!c2.rv&&!c2.pl)platesOn(c2);
       sprD(g,c2.im,cs2,cx2,cy2,-0.5,c2.im.ww||648,seg.clip,0,Math.min(fa,seg.fog*1.35));
+      if(WXD>0.15&&n<110&&cy2<seg.clip+4){var tw2=(c2.im.ww||648)*cs2*W/2;GLW.push([cx2-tw2*0.36,cy2-tw2*0.32,tw2*0.2+1,1],[cx2+tw2*0.36,cy2-tw2*0.32,tw2*0.2+1,1])}
     }
   }
   if(!fly&&!RM&&(spct>0.86||S.nitOn)){
@@ -22472,31 +22508,35 @@ function renderDay(){
   }
   for(i=0;i<S.parts.length;i++){
     var q=S.parts[i],al=q.l/q.m;
+    if(q.k==='k'){glow(g,q.x,q.y,q.r*(2.6-al),'rgba(38,36,36,A)',al*0.6);continue}
     g.fillStyle=q.k==='f'?'rgba(255,'+Math.floor(120+al*120)+',40,'+(al*0.9)+')':q.k==='d'?'rgba(190,168,130,'+(al*0.5)+')':'rgba(235,232,225,'+(al*0.45)+')';
     g.beginPath();g.arc(q.x,q.y,q.r*(q.k==='f'?al:(2-al)),0,7);g.fill();
   }
   if(fly)drawHeli(g,ps,pp);else drawPlayer(g,ps,pp,spct);
+  wxDraw(g,hz,fly);
   g.setTransform(1,0,0,1,0,0);g.drawImage(VIG,0,0);
 }
 function under(g,x,y,dw,a){if(dw<8)return;g.globalAlpha=a;g.fillStyle='#14161f';g.beginPath();g.ellipse(x,y-dw*0.012,dw*0.49,Math.max(1,dw*0.045),0,0,7);g.fill();g.globalAlpha=1}
 
+var HTM=1800;
 /* ===== HELİKOPTER ===== təsadüfi 5 alqoritm məsələsinin blok sxemini düz quran şagird üçün açılır */
 function heliNew(){
-  var a=HQ.map(function(q,i){return i}),e=shuf(a.filter(function(i){return !HQ[i][7]})),l=shuf(a.filter(function(i){return HQ[i][7]})),r=e.slice(0,2).concat(l.slice(0,3));
+  var a=HQ.map(function(q,i){return i}).filter(function(i){return !SAVE.hd||SAVE.hd.indexOf(HQ[i][0])<0}),e=shuf(a.filter(function(i){return !HQ[i][7]})),l=shuf(a.filter(function(i){return HQ[i][7]})),r=e.slice(0,2).concat(l.slice(0,3));
   SAVE.hq={v:r.map(function(i){return HQ[i][0]}),ok:[0,0,0,0,0]};saveP();
 }
 function heliQ(id){for(var i=0;i<HQ.length;i++)if(HQ[i][0]===id)return HQ[i];return null}
-function heliBtn(){if(!DAY||!HQ.length)return '';var n=SAVE.hq?SAVE.hq.ok.reduce(function(a,b){return a+b},0):0;return '<button type="button" class="by-b by-bdl by-bhl" data-by="hl">Helikopter'+(SAVE.hl?'':' · '+n+'/5')+'</button>'}
+function hMin(){return Math.max(1,Math.ceil(SAVE.ht/60))}
+function heliBtn(){if(!DAY||!HQ.length)return '';var n=SAVE.hq?SAVE.hq.ok.reduce(function(a,b){return a+b},0):0;return '<button type="button" class="by-b by-bdl by-bhl" data-by="hl">Helikopter'+(SAVE.hl?' · '+hMin()+' dəq':' · '+n+'/5')+'</button>'}
 function heliHome(msg){
   if(!SAVE.hl&&(!SAVE.hq||!SAVE.hq.v.every(heliQ)))heliNew();
   var h='<div class="by-menu"><h3>Helikopter</h3>';
   if(msg)h+='<p class="by-un">'+msg+'</p>';
   if(SAVE.hl){
-    h+='<p class="by-sub">Uçmaq istədiyiniz yolu seçin. ↑ qalxır, ↓ enir, ← → yana gedir, nitro sürəti artırır.</p><div class="by-sg">';
-    STAGES.forEach(function(s,i){h+='<button type="button" class="by-st" data-by="hf" data-i="'+i+'"><span class="by-n">'+(i+1)+'</span><b>'+s.name+'</b><small>'+s.sub+'</small></button>'});
+    h+='<p class="by-sub">Uçuş vaxtınız: <b>'+hMin()+' dəqiqə</b>. Yolu axıra qədər uçanda növbəti yol açılır. Vaxt bitəndə davam etmək üçün 5 yeni məsələ qurulur. ↑ qalxır, ↓ enir, ← → döndərir.</p><div class="by-sg">';
+    STAGES.forEach(function(s,i){var lk=i>SAVE.hs;h+='<button type="button" class="by-st" data-by="hf" data-i="'+i+'"'+(lk?' disabled':'')+'><span class="by-n">'+(i+1)+'</span><b>'+s.name+'</b><small>'+(lk?'Əvvəlki yolu uçun':s.sub)+'</small></button>'});
     h+='</div>';
   }else{
-    h+='<p class="by-sub">Helikopteri sürmək üçün təsadüfi seçilmiş 5 alqoritm məsələsinin blok sxemini özünüz qurun. Beşi də düz olanda helikopter açılır.</p><div class="by-sg">';
+    h+='<p class="by-sub">Helikopteri sürmək üçün təsadüfi seçilmiş 5 alqoritm məsələsinin blok sxemini özünüz qurun. Beşi də düz olanda helikopter 30 dəqiqəlik açılır'+(SAVE.hs?' və '+(SAVE.hs+1)+'-ci yoldan davam edirsiniz':'')+'.</p><div class="by-sg">';
     SAVE.hq.v.forEach(function(id,i){var q=heliQ(id),ok=SAVE.hq.ok[i];h+='<button type="button" class="by-st" data-by="hq" data-i="'+i+'"><span class="by-n">'+(i+1)+'</span><b>'+ehtml(q[1])+'</b><small>'+(ok?'Düzdür ✓':'Blok sxemi qurun')+'</small></button>'});
     h+='</div>';
   }
@@ -22507,8 +22547,8 @@ function heliStm(q){
   return '<p><b>'+ehtml(q[1])+'.</b> '+ehtml(q[2])+'</p><p><b>Giriş:</b> '+ehtml(q[3])+'<br><b>Çıxış:</b> '+ehtml(q[4])+'</p><p><b>Nümunə.</b> Giriş: <code>'+ehtml(ex[0].replace(/\s*\n\s*/g,', '))+'</code> Çıxış: <code>'+ehtml(ex[1].replace(/\s*\n\s*/g,', '))+'</code></p>';
 }
 function heliTask(i,res){
-  var q=heliQ(SAVE.hq.v[i]);S.hi=i;
-  showOv('<div class="by-menu by-hq"><h3>Məsələ '+(i+1)+' / 5</h3><div class="by-hs">'+heliStm(q)+'</div>'+(res||'')+'<div class="by-rb"><button type="button" class="by-b" data-by="hs">'+(SAVE.hq.ok[i]?'Sxemə bax':'Blok sxemi qur')+'</button><button type="button" class="by-b by-b2" data-by="hl">Məsələlər</button></div></div>');
+  var q=hCur(i);S.hi=i;
+  showOv('<div class="by-menu by-hq"><h3>'+hName(i)+'</h3><div class="by-hs">'+heliStm(q)+'</div>'+(res||'')+'<div class="by-rb"><button type="button" class="by-b" data-by="hs">'+(i>=0&&SAVE.hq.ok[i]?'Sxemə bax':'Blok sxemi qur')+'</button><button type="button" class="by-b by-b2" data-by="'+(i<0?'menu">Mərhələlər':'hl">Məsələlər')+'</button></div></div>');
 }
 function heliNorm(t){return String(t==null?'':t).replace(/\r/g,'').split('\n').map(function(l){return l.trim().replace(/\s+/g,' ')}).join('\n').trim()}
 /* sxemin Python kodu bütün testlərdə işlədilir; səhv olanda hansı girişdə alınmadığı göstərilir */
@@ -22523,18 +22563,19 @@ function heliGrade(q,code){
 }
 function heliBuild(){
   if(!window.iboSx||!window.fcDebug)return;
-  var i=S.hi,q=heliQ(SAVE.hq.v[i]),d=document,pv=null,k='iboHq_'+q[0],sv=null,done=0;
+  var i=S.hi,q=hCur(i),d=document,pv=null,k='iboHq_'+q[0],sv=null,done=0;
   try{if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d)}catch(x){}
   try{pv=fcDebug.model()}catch(x){}
   try{sv=JSON.parse(localStorage.getItem(k)||'null')}catch(x){}
   var md=function(){try{localStorage.setItem(k,JSON.stringify(fcDebug.model()))}catch(x){}};
   try{fcDebug.load(sv&&sv.length?sv:[],true)}catch(x){}
   function back(){if(done)return;done=1;clearInterval(tm);md();try{fcDebug.load(pv&&pv.length?pv:[],true)}catch(x){}}
-  iboSx.open({alive:function(){return routeOn()},left:function(){return 'Məsələ '+(i+1)+' / 5'},take:function(c){
+  iboSx.open({alive:function(){return routeOn()},left:function(){return hName(i)},take:function(c){
     back();var g=heliGrade(q,c);
-    if(g.ok){
-      SAVE.hq.ok[i]=1;var all=SAVE.hq.ok.every(function(x){return x});if(all)SAVE.hl=1;saveP();
-      if(all)heliHome('Beş blok sxemin beşi də düzdür. Helikopter açıldı!');else heliHome('Düzdür! '+SAVE.hq.ok.reduce(function(a,b){return a+b},0)+'/5 hazırdır.');
+    if(g.ok&&i<0){SAVE.hd=(SAVE.hd||[]).concat(S.hx).slice(-60);S.hx=0;saveP();heliRes()}
+    else if(g.ok){
+      SAVE.hq.ok[i]=1;var all=SAVE.hq.ok.every(function(x){return x});if(all){SAVE.hl=1;SAVE.ht=HTM;SAVE.hd=(SAVE.hd||[]).concat(SAVE.hq.v).slice(-60)}saveP();
+      if(all)heliHome('Beş blok sxemin beşi də düzdür. Helikopter 30 dəqiqəlik açıldı!');else heliHome('Düzdür! '+SAVE.hq.ok.reduce(function(a,b){return a+b},0)+'/5 hazırdır.');
     }else heliTask(i,'<p class="by-un by-un0">Hələ düz deyil. Giriş: <code>'+ehtml(g.i.replace(/\n/g,', '))+'</code>, gözlənilən: <code>'+ehtml(g.o.replace(/\n/g,', '))+'</code>, sizin sxem: <code>'+ehtml(String(g.g).slice(0,120).replace(/\n/g,', '))+'</code></p>');
   }});
   var tm=setInterval(function(){if(!d.getElementById('sx-ov'))back()},300),ov=d.getElementById('sx-ov');
@@ -22543,32 +22584,354 @@ function heliBuild(){
   [].forEach.call(d.querySelectorAll('[data-sx="take"]'),function(b){b.textContent='✔ Sxemi yoxla'});
 }
 function heliFly(ix){
-  if(!SAVE.hl)return;abandonDuel();loadStage(ix);resetRace();
-  S.heli=1;S.cars=S.cars.filter(function(c){if(!c.rv)return true;var l=findSeg(c.z).cars,k=l.indexOf(c);if(k>=0)l.splice(k,1);return false});S.rivals=[];
-  S.alt=1500;S.va=0;S.vx=0;S.pi=0;S.plc.sort(function(a,b){return a[0]-b[0]});S.state='race';hideOv();setHud(true);HK={t:'',p:'',s:'',l:'',n:''};HE['by-pos'].innerHTML='';initAudio();showMsg('UÇUŞ!',1.2);chat('QAZ (↑) qalxır, ƏYLƏC (↓) enir, ← → yana',5000);HE['by-pos'].style.display='none';
+  if(!SAVE.hl||ix>SAVE.hs){heliHome(SAVE.hl?'':'Uçuş vaxtı bitib. Davam etmək üçün 5 yeni məsələ qurun.');return}abandonDuel();loadStage(ix);resetRace();
+  S.heli=1;S.cars=S.cars.filter(function(c){if(!c.rv)return true;var l=findSeg(c.z).cars,k=l.indexOf(c);if(k>=0)l.splice(k,1);return false});S.rivals=[];heliTraf();
+  S.hcr=0;S.hx=0;S.alt=1500;S.va=0;S.vx=0;S.pi=0;S.hp=100;S.hf=0;S.hg=2;S.ho=[];S.hn=7;S.hr=0;S.ls=Math.floor(S.pos/SEG)+HZN;S.plc.sort(function(a,b){return a[0]-b[0]});S.state='race';hideOv();setHud(true);HK={t:'',p:'',s:'',l:'',n:''};HE['by-pos'].innerHTML='';initAudio();heliSnd();showMsg('UÇUŞ!',1.2);chat('QAZ (↑) qalxır, ƏYLƏC (↓) enir. Döngələrdə ← → ilə özünüz döndərin, heç nəyə dəyməyin!',6000);HE['by-pos'].style.display='none';
+}
+/* uçuşda aşağıdakı yolda maşın daha çox olur: hər maşına iki maşın da əlavə edilir */
+function heliTraf(){
+  var a=S.cars.slice(),n=S.cars.length,i,k,z0=(ARCH+60)*SEG,z1=(S.finSeg-40)*SEG,ln=[-0.66,0,0.66];
+  for(k=0;k<2;k++)for(i=0;i<n;i++){var b=a[Math.floor(Math.random()*n)],z=z0+Math.random()*(z1-z0),o=ln[Math.floor(Math.random()*3)]+(Math.random()-0.5)*0.1,c={z:z,z0:z,off:o,o0:o,sp:(0.2+Math.random()*0.22)*MAXS,im:Math.random()<0.15?A.car.taxi:A.car.civ[Math.floor(Math.random()*A.car.civ.length)],w:b.w,pct:0,rv:null,d:0};S.cars.push(c);attach(c)}
+}
+/* Helikopterin yeri: kameradan HZN seqment qabaqda, gövdənin altı kameradan 1363 vahid aşağıda */
+var HZN=13,HLOW=1363,HMIN=1480,HMAX=10400;
+function heliX(ps){var i,x=0,d=0;for(i=0;i<HZN;i++){x+=d;d+=S.segs[(ps.i+i)%S.N].curve}return S.px-x/RW}
+function mskOf(im){
+  if(im.mk!==undefined)return im.mk;
+  try{var s=shad(im);im.mk={w:s.width,h:s.height,d:s.getContext('2d').getImageData(0,0,s.width,s.height).data}}catch(e){im.mk=null}
+  return im.mk;
+}
+/* şəklin özünün konturuna görə yoxlanılır: körpünün altından, dirəklərin arasından keçmək olur */
+function sprHit(o,hx,hb){
+  if(!o.im.d||o.im.no)return 0;
+  var ht=o.w*o.im.height/o.im.width;if(hb>ht+100)return 0;
+  var x0=o.al===0?o.off*RW-o.w/2:o.off<0?o.off*RW-o.w:o.off*RW;if(hx*RW+520<x0||hx*RW-520>x0+o.w)return 0;
+  var m=mskOf(o.im);if(!m)return 0;
+  var P=[[0,150],[-190,250],[190,250],[-190,600],[190,600],[0,760],[-430,820],[430,820]],i,u,v,n=0;
+  for(i=0;i<P.length;i++){
+    u=(hx*RW+P[i][0]-x0)/o.w;v=1-(hb+P[i][1])/ht;if(u<0||u>1||v<0||v>1)continue;
+    if(m.d[(Math.min(m.h-1,Math.floor(3+v*(m.h-7)))*m.w+Math.min(m.w-1,Math.floor(4+u*(m.w-8))))*4+3]>110)n++;
+  }
+  return n;
+}
+function heliDmg(d,why){
+  if(S.hf||S.hg>0)return;
+  S.hp=Math.max(0,S.hp-d);S.shake=0.5;S.hg=1.1;
+  if(S.hp<=0){S.hf=1;S.hw=why;S.sp*=0.25;S.va=Math.min(S.va,-300);crashSnd(1);showMsg('QƏZA!',2);chat(why+' dəydiniz. Helikopter düşür!',4000)}
+  else{crashSnd(0.45);showMsg('ZƏDƏ!',1);chat(why+' dəydiniz. Diqqətli olun!',2600)}
+}
+var HNM={korpu:'Körpüyə',demir:'Qatar körpüsünə',tunel:'Dairənin körpüsünə',piyada:'Piyada körpüsünə',giris:'Giriş tağına',bayraq:'Bayraq dirəyinə',mosque:'Məscidə',pump:'Neft buruğuna',kabel:'Kanat dirəyinə'};
+function spawnHo(){
+  var on=Math.random()<0.62,ks=['b','w','o','g'],z=S.pos+(on?330:260)*SEG;if(z>(S.finSeg-60)*SEG)return;
+  S.ho.push({z:z,z0:z,x:clamp(S.px+(Math.random()-0.5)*(Math.random()<0.5?0.5:2.4),-3,3),h:clamp(S.alt-HLOW+(Math.random()-0.5)*(Math.random()<0.5?500:3000),1900,8600),on:on,v:on?-MAXS*0.32:MAXS*0.26,k:ks[Math.floor(Math.random()*4)],p:Math.random()*6,hit:0});
+  chat(on?'Qarşıdan helikopter gəlir!':'Qabaqda başqa helikopter uçur.',2600);
 }
 function stepHeli(dt){
-  var c=S.ap?{l:0,r:0,g:S.alt<5200,b:0,n:0}:{l:K.l||T.l,r:K.r||T.r,g:K.g||T.g,b:K.b||T.b,n:K.n||T.n},sp=MAXS*(c.n?1.05:0.62)*clamp((S.alt-900)/1500,0.25,1);
-  S.ph+=dt;S.t+=dt;S.sp+=clamp(sp-S.sp,-ACCEL*2*dt,ACCEL*2*dt);S.nit=clamp((S.alt-1100)/8900,0,1);
-  S.va+=(((c.g?1:0)-(c.b?1:0))*3400-S.va)*Math.min(1,dt*2.6);S.alt=clamp(S.alt+S.va*dt,1150,10000);
-  S.vx+=(((c.r?1:0)-(c.l?1:0))*1.9-S.vx)*Math.min(1,dt*2.8);S.px=clamp(S.px+S.vx*dt,-5.5,5.5);
+  var ap=S.ap,c=ap?{l:S.px>0.75,r:S.px<0.65,g:S.alt<10200,b:0,n:0}:{l:K.l||T.l,r:K.r||T.r,g:K.g||T.g,b:K.b||T.b,n:K.n||T.n},ps=findSeg(S.pos+PZ),i,j,fl=S.hf;
+  if(fl)c={l:0,r:0,g:0,b:0,n:0};
+  if(SAVE.hl&&!ap){var h0=SAVE.ht;SAVE.ht-=dt;if(Math.floor(h0/5)!==Math.floor(SAVE.ht/5))saveP();if(SAVE.ht<=0){SAVE.hl=0;SAVE.ht=0;SAVE.hq=null;saveP();chat('30 dəqiqə bitdi. Bu uçuşu tamamlaya bilərsiniz, sonra 5 yeni məsələ qurulur.',6000)}}
+  S.ph+=dt;S.hr+=dt*(fl?14:31);S.t+=dt;S.shake=Math.max(0,S.shake-dt);S.hg=Math.max(0,S.hg-dt);
+  var sp=fl?0:MAXS*(c.n?1.2:0.8)*clamp((S.alt-1100)/1700,0.25,1)*(0.7+0.3*S.hp/100);
+  S.sp+=clamp(sp-S.sp,-ACCEL*2*dt,ACCEL*2*dt);
+  if(fl){S.va-=6200*dt;S.vx+=Math.sin(S.ph*5)*3*dt}
+  else S.va+=(((c.g?1:0)-(c.b?1:0))*3400-S.va)*Math.min(1,dt*2.6);
+  S.alt+=S.va*dt;
+  if(S.alt>HMAX){S.alt=HMAX;S.va=0}
+  if(S.alt<=HMIN){
+    S.alt=HMIN;
+    if(fl===1){S.hf=2;S.hft=2.4;S.va=0;S.sp=0;S.vx=0;S.shake=0.8;crashSnd(1.3);for(i=0;i<26;i++)heliP(i%2?'f':'k',1)}
+    else if(!fl){if(S.va<-2600&&S.hg<=0)heliDmg(20,'Yerə bərk');S.va=Math.max(0,S.va)}
+  }
+  S.vx+=(((c.r?1:0)-(c.l?1:0))*1.9-S.vx)*Math.min(1,dt*2.8);S.px=S.px+S.vx*dt;
+  if(Math.abs(S.px)>5.5){S.px=clamp(S.px,-5.5,5.5)}
   S.pos=incr(S.pos,dt*S.sp,S.TL);S.z+=dt*S.sp;
-  var ps=findSeg(S.pos+PZ),k=S.sp/MAXS,cu=ps.curve;S.px-=dt*k*k*cu*0.25;
+  /* yol dönəndə helikopter düz uçmağa davam edir: döndərməyən yoldan çıxıb binalara tərəf gedir */
+  var k=Math.min(1,S.sp/MAXS),cu=ps.curve;S.px-=dt*k*cu*0.5;wxStep(dt,1);
   S.sk[0]+=cu*k*0.00014+S.vx*0.00004;S.sk[1]+=cu*k*0.00032+S.vx*0.00008;S.sk[2]+=cu*k*0.0006+S.vx*0.00014;
-  updCars(dt,ps);
-  if(COPFL.length){var fl=Math.floor(S.ph*4)%2;COPFL.forEach(function(f){f.sp.im=fl?f.b:f.a})}
-  while(S.pi<S.plc.length&&S.pos/SEG>S.plc[S.pi][0]-75){if(S.plc[S.pi][1])chat(S.plc[S.pi][1],3200);S.pi++}
-  if(S.pos/SEG>=S.finSeg-20){S.state='over';showOv('<div class="by-res"><h3>Uçuş bitdi</h3><p class="by-tm">'+S.st.name+', '+fmt(Math.round(S.t*1000))+'</p><p class="by-fact"><b>'+S.st.fin+'.</b> '+S.st.fact+'</p><div class="by-rb"><button type="button" class="by-b" data-by="hl">Başqa yol</button><button type="button" class="by-b by-b2" data-by="menu">Mərhələlər</button></div></div>')}
+  updCars(dt,ps);updP(dt);
+  if(COPFL.length){var fp=Math.floor(S.ph*4)%2;COPFL.forEach(function(f){f.sp.im=fp?f.b:f.a})}
+  var z1=S.pos/SEG+HZN,py=ps.p1.world.y,hx=heliX(findSeg(S.pos)),hs,hb;
+  if(!fl){
+    for(i=S.ls+1;i<=z1;i++){
+      hs=S.segs[i%S.N];hb=py+S.alt-HLOW-hs.p1.world.y;
+      for(j=0;j<hs.sp.length;j++){
+        var o=hs.sp[j],n=sprHit(o,hx,hb);if(!n)continue;
+        var lt=o.w<2300&&!o.kn;
+        if(lt){if(n>1||o.im===A.dLamp[0]||o.im===A.dLamp[1])heliDmg(40,o.im===A.dLamp[0]||o.im===A.dLamp[1]?'İşıq dirəyinə':o.w<1000?'Kola':'Ağaca və ya lövhəyə')}
+        else if(n>1||HNM[o.kn])heliDmg(100,HNM[o.kn]||(o.w>=2800&&o.w<=3000?'Reklam lövhəsinə':'Binaya'));
+        if(S.hf)break;
+      }
+      if(S.hf){S.pos=Math.max(0,S.pos-3*SEG);break}
+      if(hb<620)for(j=0;j<hs.cars.length;j++)if(Math.abs(hs.cars[j].off-hx)*RW<520){heliDmg(40,'Maşına');S.va=1500}
+    }
+    S.ls=Math.max(S.ls,Math.floor(z1));
+    S.hn-=dt;if(S.hn<=0){S.hn=7+Math.random()*6;if(S.ho.length<3&&S.alt>2600)spawnHo()}
+  }
+  for(i=S.ho.length-1;i>=0;i--){
+    var h=S.ho[i],zz=h.z;h.z+=h.v*dt;h.p+=dt*31;
+    if(h.fall){h.vy-=5200*dt;h.h+=h.vy*dt;h.v*=1-dt;if(h.h<=0){S.ho.splice(i,1);continue}}
+    var dz=h.z/SEG-z1,ry=S.segs[Math.floor(h.z/SEG)%S.N].p1.world.y-py;
+    if(!h.hit&&!fl&&Math.abs(dz)<3.2&&Math.abs(h.x-hx)*RW<950&&Math.abs(h.h+ry-(S.alt-HLOW))<760){h.hit=1;h.fall=1;h.vy=0;S.hg=0;heliDmg(100,'Başqa helikopterə')}
+    if(h.z<S.pos-2*SEG||h.z>S.pos+420*SEG)S.ho.splice(i,1);
+  }
+  if((S.hp<100&&Math.random()<(100-S.hp)/160)||fl===1)heliP('k',0);if(fl===1&&Math.random()<0.6)heliP('f',0);
+  if(fl===2){if(Math.random()<0.8)heliP(Math.random()<0.5?'k':'f',0);S.hft-=dt;if(S.hft<=0){heliOver();return}}
+  while(S.pi<S.plc.length&&S.pos/SEG>S.plc[S.pi][0]-75){if(S.plc[S.pi][1]&&!fl)chat(S.plc[S.pi][1],3200);S.pi++}
+  if(!fl&&S.pos/SEG>=S.finSeg-22){S.state='over';if(S.idx+1>SAVE.hs&&S.idx+1<STAGES.length)SAVE.hs=S.idx+1;saveP();showOv('<div class="by-res"><h3>Uçuş bitdi</h3><p class="by-tm">'+S.st.name+', '+fmt(Math.round(S.t*1000))+', zədə '+(100-S.hp)+'%</p><p class="by-fact"><b>'+S.st.fin+'.</b> '+S.st.fact+'</p><div class="by-rb">'+(SAVE.hl&&S.idx+1<STAGES.length?'<button type="button" class="by-b" data-by="hf" data-i="'+(S.idx+1)+'">Növbəti yol</button><button type="button" class="by-b by-b2" data-by="hl">Yollar</button>':'<button type="button" class="by-b" data-by="hl">'+(SAVE.hl?'Yollar':'5 yeni məsələ')+'</button>')+'<button type="button" class="by-b by-b2" data-by="menu">Mərhələlər</button></div></div>')}
 }
-function drawHeli(g,ps,pp){
-  var im=A.car.heli,dw=Math.min(W*0.135,H*0.26),dh=dw*im.height/im.width,x=W/2+S.vx*W*0.02,y=H*0.72-S.va*H*0.000012+Math.sin(S.ph*2.1)*H*0.004,z=2600,sy=H/2+CAMD/z*S.alt*H/2;
-  if(sy<H*1.1){g.globalAlpha=0.35;g.fillStyle='#14161f';g.beginPath();g.ellipse(x+dw*0.25,sy,dw*0.5,dw*0.07,0,0,7);g.fill();g.globalAlpha=1}
-  g.save();g.translate(x,y);g.rotate(S.vx*0.11);g.drawImage(im,-dw/2,-dh,dw,dh);
-  var ry=-dh*0.86,rw=dw*1.5;g.fillStyle='rgba(40,42,48,.16)';g.beginPath();g.ellipse(0,ry,rw,rw*0.075,0,0,7);g.fill();
-  g.strokeStyle='rgba(25,26,30,.55)';g.lineWidth=Math.max(1,dw*0.014);for(var i=0;i<2;i++){var a=S.ph*31+i*1.57;g.beginPath();g.moveTo(-Math.cos(a)*rw,ry-Math.sin(a)*rw*0.075);g.lineTo(Math.cos(a)*rw,ry+Math.sin(a)*rw*0.075);g.stroke()}
-  g.fillStyle='#2a2c31';g.fillRect(-dw*0.02,ry-dh*0.01,dw*0.04,dh*0.08);g.restore();
+/* qəzalar: birincidə xəbərdarlıq, ikincidə bir blok sxem məsələsi, üçüncüdə yol əvvəldən başlayır */
+function heliOver(){
+  S.state='over';S.hcr=(S.hcr||0)+1;
+  var n=S.hcr,w='<p class="by-fact">'+S.hw+' dəydiniz. '+S.st.name+' yolunun '+Math.round(wxPr()*100)+'%-ni uçmuşdunuz.</p>',h,b,m='<button type="button" class="by-b by-b2" data-by="menu">Mərhələlər</button>';
+  if(!SAVE.hl){h='Uçuş vaxtı bitib';b='<button type="button" class="by-b" data-by="hl">5 yeni məsələ</button>'+m}
+  else if(n===1){h='Diqqət, artıq bir qəzanız var!';w+='<p class="by-fact">İkinci qəzadan sonra davam etmək üçün blok sxem qurmalı olacaqsınız.</p>';b='<button type="button" class="by-b" data-by="hr">Davam et</button>'+m}
+  else if(n===2){h='İkinci qəza: blok sxem məsələsi';w+='<p class="by-fact">Məsələni düz qursanız, uçuş qaldığı yerdən davam edir. Üçüncü qəzada yol əvvəldən başlayır.</p>';b='<button type="button" class="by-b" data-by="h2">Məsələni aç</button>'+m}
+  else{h='Üçüncü qəza: yol əvvəldən başlayır';b='<button type="button" class="by-b" data-by="restart">Yenidən başla</button>'+m}
+  showOv('<div class="by-res"><div class="by-pl p4 by-pls">Qəza '+n+'/3</div><h3>'+h+'</h3>'+w+'<div class="by-rb">'+b+'</div></div>');
 }
-function hudHeli(){setT(HE['by-time'],'t',fmt(Math.round(S.t*1000)));setT(HE['by-spd'],'s',String(Math.round(S.sp/MAXS*195)));setT(HE['by-lap'],'l','Hündürlük: '+Math.round((S.alt-1100)/60)+' m');HE['by-nit'].style.width=Math.round(S.nit*100)+'%';drawMap()}
+function heliRes(){
+  if(!S.heli||S.state!=='over'||!SAVE.hl||S.hcr>2)return;
+  S.hp=100;S.hf=0;S.alt=2600;S.va=0;S.vx=0;S.sp=0;S.px=0;S.hg=3;S.ho=[];S.hn=8;S.parts=[];S.shake=0;S.ls=Math.floor(S.pos/SEG)+HZN;S.state='race';hideOv();setHud(true);showMsg('UÇUŞ!',1.2);chat('Helikopter təmir olundu. Qəza sayı: '+S.hcr+'/3.',3500);
+}
+function heliAsk(){
+  if(!S.heli||S.state!=='over'||S.hcr!==2)return;
+  if(!S.hx){var a=HQ.filter(function(q){return !SAVE.hd||SAVE.hd.indexOf(q[0])<0});S.hx=(a.length?a:HQ)[Math.floor(Math.random()*(a.length||HQ.length))][0]}
+  heliTask(-1);
+}
+function hCur(i){return heliQ(i<0?S.hx:SAVE.hq.v[i])}
+function hName(i){return i<0?'Qəzadan sonrakı məsələ':'Məsələ '+(i+1)+' / 5'}
+function hSize(){return Math.min(W*0.15,H*0.28)}
+function hPos(){return [W/2+S.vx*W*0.02,H*0.72-(S.hf===2?0:S.va*H*0.000012)+(S.hf===2?H*0.03:Math.sin(S.ph*2.1)*H*0.004)]}
+function heliP(k,b){
+  if(S.parts.length>110)return;var p=hPos(),s=hSize(),l=k==='k'?1.1+Math.random()*0.6:0.4+Math.random()*0.3,v=b?1:0.35;
+  S.parts.push({k:k,x:p[0]+(Math.random()-0.5)*s*0.5,y:p[1]-s*0.45,vx:(Math.random()-0.5)*W*0.35*v,vy:-H*(0.08+Math.random()*0.35*v),l:l,m:l,r:s*(k==='k'?0.13:0.11)*(b?1.5:1)});
+}
+/* dönən pərlər: bulanıq disk və dörd pər */
+function rotor(g,x,y,rw,a,sq){
+  var q=g.createRadialGradient(0,0,rw*0.1,0,0,rw),i,j;q.addColorStop(0,'rgba(30,32,38,.05)');q.addColorStop(0.8,'rgba(30,32,38,.20)');q.addColorStop(0.93,'rgba(240,200,60,.22)');q.addColorStop(1,'rgba(30,32,38,.04)');
+  g.save();g.translate(x,y);g.scale(1,sq);g.fillStyle=q;g.beginPath();g.arc(0,0,rw,0,7);g.fill();
+  for(i=0;i<4;i++)for(j=0;j<3;j++){var b=a+i*Math.PI/2-j*0.07;g.fillStyle='rgba(20,22,27,'+[0.75,0.3,0.14][j]+')';g.beginPath();g.moveTo(Math.cos(b-0.25)*rw*0.05,Math.sin(b-0.25)*rw*0.05);g.lineTo(Math.cos(b)*rw,Math.sin(b)*rw);g.lineTo(Math.cos(b+0.05)*rw,Math.sin(b+0.05)*rw);g.lineTo(Math.cos(b+0.6)*rw*0.05,Math.sin(b+0.6)*rw*0.05);g.fill()}
+  g.restore();
+}
+var HAN={heli:[0.5,0.02],heli1:[0.375,0.02],heliL:[0.315,0.02],heli2:[0.625,0.02],heliR:[0.685,0.02],helif:[0.5,0.2]};
+/* x,y: gövdənin ortası və altı; s: arxadan görünən en */
+function helBody(g,im,n,s,x,y,a,tilt,sq){
+  var u=s/(2.35*PXM),dw=im.ww*u,dh=dw*im.height/im.width,A0=HAN[n];
+  g.save();g.translate(x,y);g.rotate(tilt);g.drawImage(im,-dw*A0[0],-dh,dw,dh);rotor(g,0,-dh*(1-A0[1]),s*1.75,a,sq);g.restore();
+}
+function drawHo(g,h,seg,fa){
+  var t=(h.z%SEG)/SEG,a=seg.p1.screen,b=seg.p2.screen,sc=lerp(a.scale,b.scale,t),s=2.35*PXM*1.05*sc*W/2;if(s<3||seg.p1.camera.z<400)return;
+  var x=lerp(a.x,b.x,t)+sc*h.x*RW*W/2,y=lerp(a.y,b.y,t)-sc*h.h*H/2,q=A.hel[h.k];
+  g.globalAlpha=Math.min(fa,seg.fog*1.4);helBody(g,h.on?q.f:q.s.heli,h.on?'helif':'heli',s,x,y,h.p,h.fall?Math.sin(h.p*0.3)*0.5:0,0.13);g.globalAlpha=1;
+  if(Math.floor(h.p/12)%2&&s>8){glow(g,x,y-s*0.5,s*0.35,'rgba(255,60,40,A)',0.7)}
+}
+function drawHeli(g){
+  var s=hSize(),p=hPos(),v=S.vx,n=S.hf?'heli':v<-1.15?'heliL':v<-0.45?'heli1':v>1.15?'heliR':v>0.45?'heli2':'heli',sy=H/2+CAMD/(HZN*SEG)*S.alt*H/2;
+  if(sy<H*1.1){g.globalAlpha=0.34;g.fillStyle='#14161f';g.beginPath();g.ellipse(p[0]+s*0.25,sy,s*0.6,s*0.09,0,0,7);g.fill();g.globalAlpha=1}
+  if(S.hg>0&&!S.hf&&S.hp<100&&Math.floor(S.ph*14)%2)g.globalAlpha=0.55;
+  helBody(g,A.hel.me.s[n],n,s,p[0],p[1],S.hf===2?0.4:S.hr,S.hf===1?Math.sin(S.ph*7)*0.35:S.hf===2?0.22:v*0.09,S.hf===2?0.2:0.15);g.globalAlpha=1;
+}
+function hudHeli(){setT(HE['by-time'],'t',fmt(Math.round(S.t*1000)));setT(HE['by-spd'],'s',String(Math.round(S.sp/MAXS*KMH)));setT(HE['by-lap'],'l','Hündürlük: '+Math.max(0,Math.round((S.alt-HMIN)/60))+' m · '+(SAVE.hl?hMin()+' dəq qalıb':'vaxt bitdi'));HE['by-nit'].style.width=S.hp+'%';HE['by-nit'].parentNode.previousElementSibling.textContent='VƏZİYYƏT '+S.hp+'%';drawMap()}
+/* ---- səslər: helikopterin pər vurması və turbini, qəza ---- */
+var HG=null,HL=null,HT=null,CRT=0;
+function heliSnd(){
+  if(!AC||HG)return;
+  try{
+    var n=AC.sampleRate*2,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0),i,lo=0;for(i=0;i<n;i++){lo+=0.06*((Math.random()*2-1)-lo);d[i]=lo*3.2}
+    var s=AC.createBufferSource(),f=AC.createBiquadFilter(),am=AC.createGain(),da=AC.createGain();s.buffer=b;s.loop=true;f.type='lowpass';f.frequency.value=420;
+    HL=AC.createOscillator();HL.type='sawtooth';HL.frequency.value=11;da.gain.value=-0.85;am.gain.value=0.75;HL.connect(da);da.connect(am.gain);
+    HG=AC.createGain();HG.gain.value=0;s.connect(f);f.connect(am);am.connect(HG);
+    var th=AC.createOscillator(),tg=AC.createGain();th.type='sine';th.frequency.value=62;tg.gain.value=0.5;th.connect(tg);tg.connect(am);
+    HT=AC.createOscillator();var g2=AC.createGain();HT.type='triangle';HT.frequency.value=760;g2.gain.value=0.028;HT.connect(g2);g2.connect(HG);
+    HG.connect(AC.destination);s.start();HL.start();th.start();HT.start();
+  }catch(e){HG=null}
+}
+function heliSndTick(){
+  if(!HG)return;
+  var on=SND&&S.heli&&S.state==='race'&&S.hf!==2,k=S.sp/MAXS,t=AC.currentTime;
+  try{HG.gain.setTargetAtTime(on?0.42+0.12*k:0,t,0.06);HL.frequency.setTargetAtTime(S.hf?6.5:10.5+k*2.5+(S.va>300?1.2:0),t,0.15);HT.frequency.setTargetAtTime(S.hf?300:720+k*160+(S.va>300?90:0),t,0.25)}catch(e){}
+}
+/* qəza səsi: boğuq zərbə, qırılma küyü və metal cingiltisi; p gücüdür */
+function crashSnd(p){
+  if(!SND||!AC||AC.currentTime-CRT<0.35)return;CRT=AC.currentTime;
+  try{
+    var t=CRT,L=0.5+p*1.1,n=Math.floor(AC.sampleRate*L),b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0),i;
+    for(i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.6)*(Math.random()<0.12*p*(1-i/n)?1.8:1);
+    var s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;f.type='lowpass';f.frequency.setValueAtTime(5200,t);f.frequency.exponentialRampToValueAtTime(240,t+L);g.gain.value=0.16+0.2*Math.min(1.2,p);s.connect(f);f.connect(g);g.connect(AC.destination);s.start(t);
+    var o=AC.createOscillator(),q=AC.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(32,t+0.45);q.gain.setValueAtTime(0.42*Math.min(1,p+0.2),t);q.gain.exponentialRampToValueAtTime(0.001,t+0.55);o.connect(q);q.connect(AC.destination);o.start(t);o.stop(t+0.6);
+    [811,1373,2140,2953].forEach(function(z,j){var a=AC.createOscillator(),h=AC.createGain(),w=t+0.03+j*0.07*Math.random();a.type='square';a.frequency.value=z*(0.9+Math.random()*0.2);h.gain.setValueAtTime(0.0001,t);h.gain.setValueAtTime(0.028*Math.min(1,p+0.3),w);h.gain.exponentialRampToValueAtTime(0.0001,w+0.25+Math.random()*0.3);a.connect(h);h.connect(AC.destination);a.start(t);a.stop(w+0.6)});
+  }catch(e){}
+}
+/* ===== HAVA VƏ GÜNÜN VAXTI ===== səhnəyə gecə-gündüz keçidi, yağış və Bakı küləyi əlavə edir */
+var WXD=0,GLW=[],WXC=null,WXK='',KMH=235,STR=null;
+function wxNew(){
+  var r=S.duel?rng(S.duel.sd*5+1):Math.random,a=r()*0.5+0.08,b=r()*0.5+0.08;
+  S.wx={p:[0,0,0.22,0.22,0.6][Math.floor(r()*5)],rain:r()<0.4?[a,a+0.34]:null,wind:r()<0.45?[b,b+0.32]:null,g:0,gt:0,r:0,w:0,ra:0,wa:0};WXD=0;
+}
+function wxPr(){return clamp((S.pos/SEG-ARCH)/Math.max(1,S.finSeg-ARCH),0,1)}
+/* qaranlıq 0..1: axşam 0.34-dən başlayır, səhər 0.98-dən */
+function wxDark(){var f=S.wx.p+wxPr()*0.55;return f<0.34?0:f<0.56?(f-0.34)/0.22:f<0.98?1:Math.max(0,1-(f-0.98)/0.16)}
+function wxStep(dt,fly){
+  var x=S.wx;if(!x||!DAY)return;var p=wxPr(),rn=x.rain&&p>x.rain[0]&&p<x.rain[1],wn=x.wind&&p>x.wind[0]&&p<x.wind[1];
+  x.r=clamp(x.r+(rn?dt:-dt)*0.35,0,1);x.w=clamp(x.w+(wn?dt:-dt)*0.35,0,1);
+  if(rn&&!x.ra){x.ra=1;chat(fly?'Yağış başladı.':'Yağış başladı, yol sürüşkəndir. Döngələrdə ehtiyatlı olun.',4500)}
+  if(wn&&!x.wa){x.wa=1;chat('Bakı küləyi əsir! Sükanı möhkəm tutun.',4500)}
+  x.gt-=dt;if(x.gt<=0){x.gt=1.2+S.rn()*1.8;x.g=(S.rn()<0.7?1:-0.6)*(0.15+S.rn()*0.35)}
+  x.gs=(x.gs||0)+(x.g-(x.gs||0))*Math.min(1,dt*2);
+  if(x.w>0)S.px+=x.gs*x.w*dt*(fly?0.9:0.55*Math.min(1,S.sp/MAXS*1.5));
+}
+function wxSky(g,hz){
+  GLW.length=0;WXD=S.wx?wxDark():0;if(!S.wx)return;
+  if(S.wx.r>0){g.globalAlpha=S.wx.r*0.72;g.fillStyle='#8b97a3';g.fillRect(-20,-20,W+40,hz+24);g.globalAlpha=1}
+  if(WXD<=0)return;
+  var q=g.createLinearGradient(0,0,0,hz),w=Math.max(0,1-Math.abs(WXD-0.5)*2);
+  q.addColorStop(0,'rgba(12,18,48,'+WXD*0.95+')');q.addColorStop(0.6,'rgba('+Math.round(30+90*w)+','+Math.round(38+30*w)+',84,'+WXD*0.9+')');q.addColorStop(1,'rgba('+Math.round(70+185*w)+','+Math.round(80+60*w)+','+Math.round(125-45*w)+','+Math.min(0.9,WXD*1.3)+')');
+  g.fillStyle=q;g.fillRect(-20,-20,W+40,hz+24);
+  if(WXD>0.5&&S.wx.r<0.5){
+    if(!STR){var R=rng(77);STR=[];for(var i=0;i<130;i++)STR.push([R(),R()*0.8,0.4+R()*0.9])}
+    g.fillStyle='#fff';STR.forEach(function(p){g.globalAlpha=(WXD-0.5)*2*p[2]*0.75*(1-p[1]*0.8);g.fillRect(p[0]*W,p[1]*hz,p[2]*1.6,p[2]*1.6)});
+    g.globalAlpha=(WXD-0.5)*2;glow(g,W*0.8,hz*0.22,H*0.1,'rgba(210,220,255,A)',0.35);g.fillStyle='#fdfaf0';g.beginPath();g.arc(W*0.8,hz*0.22,H*0.026,0,7);g.fill();g.globalAlpha=1;
+  }
+}
+/* gecə örtüyü dörddəbir ölçüdə bir dəfə çəkilir; qarşıda faraların işığı saxlanır */
+function wxLay(fly){
+  var k=Math.round(WXD*24)+'|'+Math.round(S.wx.r*8)+'|'+(fly?1:0)+W+'x'+H;if(WXK===k)return WXC;WXK=k;
+  var w=Math.ceil(W/4),h=Math.ceil(H/4),c=WXC&&WXC.width===w&&WXC.height===h?WXC:cnv(w,h),g=c.getContext('2d'),d=WXD,b=Math.max(0,1-Math.abs(d-0.45)*2.2),rn=S.wx.r,m=function(n,wm){return Math.round((255+(n-255)*d)*(1-b*0.5)+wm*b*0.5)};
+  var f=1-rn*0.2;g.globalCompositeOperation='source-over';g.fillStyle='rgb('+Math.round(m(74,255)*f)+','+Math.round(m(86,178)*f)+','+Math.round(m(138,140)*Math.min(1,f+0.05))+')';g.fillRect(0,0,w,h);
+  if(!fly&&d>0.1){
+    g.globalCompositeOperation='lighter';g.save();g.translate(w/2,h*0.80);g.scale(1,0.42);var q=g.createRadialGradient(0,0,0,0,0,w*0.42);q.addColorStop(0,'rgba(190,170,110,'+d+')');q.addColorStop(0.5,'rgba(110,98,60,'+d*0.8+')');q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(-w,-h*2,w*2,h*4);g.restore();
+  }
+  return WXC=c;
+}
+function wxDraw(g,hz,fly){
+  var x=S.wx,i,n;if(!x)return;
+  if(WXD>0.01||x.r>0.01){g.globalCompositeOperation='multiply';g.drawImage(wxLay(fly),-20,-20,W+40,H+40);g.globalCompositeOperation='source-over'}
+  if(WXD>0.15){
+    g.globalCompositeOperation='lighter';
+    for(i=0;i<GLW.length;i++){var q=GLW[i];if(q[0]<-60||q[0]>W+60)continue;if(q[3])glow(g,q[0],q[1],q[2]*1.6,'rgba(255,40,25,A)',0.9*WXD);else{glow(g,q[0],q[1],q[2]*2.4,'rgba(255,205,120,A)',0.75*WXD)}}
+    g.globalCompositeOperation='source-over';
+  }
+  if(RM)return;
+  var sp=S.sp/MAXS;
+  if(x.r>0.02){
+    g.strokeStyle='rgba(215,228,240,'+(0.42*x.r)+')';g.lineWidth=Math.max(1,W/900);g.beginPath();n=Math.round(150*x.r);
+    for(i=0;i<n;i++){var a=Math.random()*W,b=Math.random()*H,l=H*(0.03+Math.random()*0.05),dx=(a-W/2)/W*l*sp*1.6+(x.gs||0)*x.w*l*2;g.moveTo(a,b);g.lineTo(a+dx,b+l)}
+    g.stroke();
+    g.strokeStyle='rgba(225,235,245,'+(0.35*x.r)+')';g.beginPath();for(i=0;i<34*x.r;i++){var e=Math.random()*W,f=hz+H*0.06+Math.random()*(H-hz),s=(f-hz)/H*W*0.02+1;g.moveTo(e-s,f);g.lineTo(e+s,f)}g.stroke();
+  }
+  if(x.w>0.02){
+    g.strokeStyle='rgba(222,205,170,'+(0.3*x.w)+')';g.lineWidth=Math.max(1,W/500);g.beginPath();
+    for(i=0;i<16;i++){var y=hz*0.8+Math.random()*(H-hz*0.8),l2=W*(0.05+Math.random()*0.13),x0=Math.random()*W;g.moveTo(x0,y);g.quadraticCurveTo(x0+l2/2,y-H*0.012,x0+l2,y+H*0.006)}g.stroke();
+    g.fillStyle='rgba(120,98,52,'+(0.8*x.w)+')';for(i=0;i<9;i++){var t=(S.ph*(0.35+i*0.05)+i*0.37)%1,lx=((x.gs||1)>=0?t:1-t)*W*1.1-W*0.05,ly=H*(0.35+0.06*i)+Math.sin(S.ph*3+i)*H*0.03,z=H*(0.004+0.0012*i);g.save();g.translate(lx,ly);g.rotate(S.ph*5+i);g.fillRect(-z*1.6,-z/2,z*3.2,z);g.restore()}
+  }
+}
+var WG=null,WF=null;
+function wxSnd(){
+  if(!AC||!S.wx)return;var on=SND&&S.state!=='menu'&&S.state!=='pause'&&S.state!=='attract',a=on?S.wx.r*0.055:0,b=on?S.wx.w*(0.05+0.04*Math.abs(S.wx.gs||0)):0;
+  if(!WG){if(!a&&!b)return;try{
+    var mk=function(t,fr,q){var n=AC.sampleRate*2,bf=AC.createBuffer(1,n,AC.sampleRate),d=bf.getChannelData(0),i;for(i=0;i<n;i++)d[i]=Math.random()*2-1;var s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=bf;s.loop=true;f.type=t;f.frequency.value=fr;f.Q.value=q;g.gain.value=0;s.connect(f);f.connect(g);g.connect(AC.destination);s.start();return [g,f]};
+    WG=[mk('highpass',2600,0.4),mk('bandpass',420,2.2)]}catch(e){return}}
+  try{var t=AC.currentTime;WG[0][0].gain.setTargetAtTime(a,t,0.2);WG[1][0].gain.setTargetAtTime(b*2,t,0.3);WG[1][1].frequency.setTargetAtTime(330+500*Math.abs(S.wx.gs||0),t,0.5)}catch(e){}
+}
+/* ===== YANACAQ ===== tam çən yolun təxminən 0.76-na çatır, start 0.75 çənlədir */
+function fuNext(){var z=S.pos/SEG+4,i;for(i=0;i<(S.fs||[]).length;i++)if(z<S.fs[i].q+4)return S.fs[i];return null}
+function fuelCtl(c,dt){
+  if(!S.fs||!S.fs.length)return c;
+  var f=fuNext(),z=(S.pos+PZ)/SEG;
+  if(S.rf){
+    S.sp=Math.max(0,S.sp-MAXS*0.8*dt);
+    if(S.sp<MAXS*0.01){S.fu=Math.min(1,S.fu+dt*0.42);if(S.fu>=1){S.rf=0;S.launch=1.8;chat('Çən doludur, yaxşı yol!',2200);beep(990,0.15,0.05)}}
+    return {l:0,r:0,g:0,b:1,n:0};
+  }
+  if(S.fe>0){S.fe-=dt;if(S.fe<=0){S.fu=0.35;S.launch=1.8;chat('Yardım maşını bir az benzin gətirdi. Növbəti məntəqədə çəni doldurun.',4000)}return {l:0,r:0,g:0,b:1,n:0}}
+  if(f&&z>f.q-34&&z<f.q+3&&S.px*f.s>0.78&&S.fu<0.96){S.rf=1;chat('Yanacaq doldurulur…',2600);return {l:0,r:0,g:0,b:1,n:0}}
+  if(S.fu>0){
+    S.fu=Math.max(0,S.fu-dt*S.sp/(S.raceLen*0.76)*(S.nitOn?1.35:1));
+    if(S.fu<0.28&&!S.fw1){S.fw1=1;chat(f?'Benzin azdır! Qabaqda yanacaqdoldurma var, '+(f.s>0?'sağa':'sola')+' keçin.':'Benzin azdır! Nitrosuz sürün.',4500);beep(440,0.25,0.06)}
+    if(S.fu>0.5)S.fw1=0;
+  }
+  if(S.fu<=0){c={l:c.l,r:c.r,g:0,b:0,n:0};if(S.sp<MAXS*0.03){S.fe=8;showMsg('BENZİN BİTDİ',2);chat('Benzin bitdi. Yardım maşını 8 saniyəyə çatır.',6000)}}
+  return c;
+}
+function fuelAim(){var f=fuNext(),z=(S.pos+PZ)/SEG;return f&&S.fu<0.68&&z>f.q-80&&!S.rf?f.s*0.93:0}
+/* ===== RADİO ===== milli musiqi və iboArt Club elanları. RADF siyahısına {f:'radio/ad.mp3',t:'Ad'} yazılsa, onlar çalınır; siyahı boşdursa hava brauzerdə qurulur */
+var RADF=[],RAD=false,RG=null,RP=null,RI=0,RAN=0,RSP=0,RAU=null,KSB={},RTX=0;
+var MOD=[['Şur üstündə',[0,2,3,5,7,8,10],196],['Segah üstündə',[0,1.5,3.5,5,7,8.5,10.5],174.6],['Bayatı-Şiraz üstündə',[0,2,3,5,7,8,11],185],['Rast üstündə',[0,2,3.9,5,7,9,10],196]];
+function radTx(){return RAD?'Radionu söndür':'Radionu aç'}
+function radSw(){
+  RAD=!RAD;optTx();
+  if(RAD){initAudio();if(!SND)chat('Radionu eşitmək üçün səsi açın.',3000);RP=null;RAN=0;try{if(window.speechSynthesis){speechSynthesis.getVoices();var u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch(e){}radTick()}else radOff();
+}
+function radOff(){if(RG)try{RG.gain.setTargetAtTime(0,AC.currentTime,0.05)}catch(e){}if(RAU)try{RAU.pause()}catch(e){}if(RSP){RSP=0;try{speechSynthesis.cancel()}catch(e){}}if(RP&&!RP.a)RP=null}
+function ksB(f){
+  var k=Math.round(f*10);if(KSB[k])return KSB[k];
+  var sr=AC.sampleRate,n=Math.floor(sr*1.5),b=AC.createBuffer(1,n,sr),o=b.getChannelData(0);
+  [1,1.004].forEach(function(dt){var p=Math.max(2,Math.round(sr/(f*dt))),r=new Float32Array(p),i,j=0;for(i=0;i<p;i++)r[i]=(Math.random()*2-1)*(i<p*0.16?1.3:0.8);for(i=0;i<n;i++){var v=r[j],w=r[(j+1)%p];o[i]+=v*0.5;r[j]=(v*0.55+w*0.45)*0.9965;j=(j+1)%p}});
+  for(var q=0;q<n;q++)o[q]*=Math.min(1,(n-q)/(sr*0.2));
+  return KSB[k]=b;
+}
+/* havanı hissələrlə qurur: rəqs havası (6/8, tar və nağara) və ya muğam gəzişməsi (kamança, zil tar) */
+function radComp(k){
+  var m=MOD[k%4],sc=m[1],rt=m[2],E=[],R=Math.random,F=function(d){var o=Math.floor(d/7),i=((d%7)+7)%7;return rt*Math.pow(2,o+sc[i]/12)},t=0,i,j,b;
+  if(Math.floor(k/2)%2===0){
+    var u=0.19,rh=[[2,1,2,1],[1,1,1,2,1],[3,2,1],[2,1,1,1,1]],ph=function(a,z){var o=[],d=a,x;for(x=0;x<4;x++)rh[x===3?2:Math.floor(R()*4)].forEach(function(l,y,A){o.push([d,l]);d+=[-1,1,-1,1,2,-2][Math.floor(R()*6)];d=clamp(d,-1,9);if(x===3&&y===A.length-2)d=z});return o};
+    var A=ph(4,2),B=ph(2,0),C=ph(7,4),D=ph(4,0);
+    [A,B,A,B,C,D,C,D,A,B,C,D,A,B].forEach(function(p){var s=t;p.forEach(function(x){if(x[1]>2){for(j=0;j<x[1]*2;j++)E.push([t+j*u/2,'t',F(x[0]),0,0.3+(j?0:0.15)])}else{E.push([t,'t',F(x[0]),0,0.5]);if(R()<0.25)E.push([t+u*0.5,'t',F(x[0]+1),0,0.22])}t+=x[1]*u});
+      for(b=s;b<t-0.01;b+=6*u){E.push([b,'d',0,0,0.55],[b+2*u,'k',0,0,0.22],[b+3*u,'d',0,0,0.38],[b+4*u,'k',0,0,0.26],[b+5*u,'k',0,0,0.18]);E.push([b,'t',rt/2,0,0.22])}});
+  }else{
+    for(i=0;i<9;i++){
+      var c=[0,2,4,4,7,7,5,3,0][i],d=c+(R()<0.5?1:0),n=6+Math.floor(R()*5);
+      E.push([t,'o',rt/2,7.5,0.10]);
+      for(j=0;j<n;j++){var l=j===n-1?1.7:[0.18,0.24,0.36,0.6][Math.floor(R()*4)];if(j===n-1)d=c;if(i%2){E.push([t,'v',F(d),l+0.08,0.2])}else{for(b=0;b<l;b+=0.095)E.push([t+b,'t',F(d+(b===0.095&&R()<0.3?1:0)),0,b?0.2:0.42])}d=clamp(d+[-1,-1,1,1,2,-2][Math.floor(R()*6)],c-3,c+4);t+=l}
+      t+=0.5;
+    }
+  }
+  E.sort(function(a,b){return a[0]-b[0]});return {n:m[0],e:E,i:0,L:t+1};
+}
+function radNote(e,at){
+  var g=AC.createGain(),s,o,f;g.connect(RG);
+  if(e[1]==='t'){s=AC.createBufferSource();s.buffer=ksB(e[2]);g.gain.value=e[4];s.connect(g);s.start(at);return}
+  if(e[1]==='d'||e[1]==='k'){o=AC.createOscillator();var lo=e[1]==='d';o.frequency.setValueAtTime(lo?150:420,at);o.frequency.exponentialRampToValueAtTime(lo?72:300,at+0.09);g.gain.setValueAtTime(e[4],at);g.gain.exponentialRampToValueAtTime(0.001,at+(lo?0.26:0.07));o.connect(g);o.start(at);o.stop(at+0.3);return}
+  o=AC.createOscillator();f=AC.createBiquadFilter();o.type='sawtooth';o.frequency.value=e[2];f.type='lowpass';f.frequency.value=e[1]==='o'?420:1900;f.Q.value=1.2;
+  if(e[1]==='v'){var v=AC.createOscillator(),vg=AC.createGain();v.frequency.value=5.6;vg.gain.value=e[2]*0.011;v.connect(vg);vg.connect(o.frequency);v.start(at);v.stop(at+e[3])}
+  g.gain.setValueAtTime(0.0001,at);g.gain.linearRampToValueAtTime(e[4],at+Math.min(0.09,e[3]/3));g.gain.setValueAtTime(e[4],at+e[3]*0.7);g.gain.linearRampToValueAtTime(0.0001,at+e[3]);o.connect(f);f.connect(g);o.start(at);o.stop(at+e[3]+0.02);
+}
+/* elanlar rəsmi radio dili ilə; hər yolda başqa elandan başlayır, ona görə bölgədən bölgəyə dəyişir */
+function radAds(){
+  var v=null,P=POST[S.st.id],x=S.wx||{},A;try{v=window.iboVid&&window.iboVid()}catch(e){}
+  A=['Hörmətli dinləyicilər! iboArt Club hazırlıq mərkəzinə qeydiyyat başlanmışdır. Ətraflı məlumatı iboartclub.az saytından əldə edə bilərsiniz.',
+  'iboArt Club hazırlıq mərkəzinin tələbələri yüksək nəticələr əldə etmişlər. Tələbələrimizi təbrik edir, onlara yeni uğurlar arzulayırıq.',
+  'iboArt Club Tədris Mərkəzinin rəhbəri Zəka İbrahimov tərəfindən YouTube platformasına yeni video yüklənmişdir. '+(v&&v[1]?'Mövzu: '+v[1]+'. ':'')+'Videonu izləyərək biliklərinizi daha da təkmilləşdirə bilərsiniz.',
+  'Sürücülərin nəzərinə! '+(P?P.charAt(0)+P.slice(1).toLocaleLowerCase('az'):'Polis postu')+' ərazisində avtomobillər saxlanılır və sürücülərə DİM İnformatika sualı verilir. Xahiş olunur, hazırlıqlı olun.'];
+  A.push(x.rain?'Hava məlumatı. Marşrut boyunca yağış gözlənilir, yol örtüyü sürüşkəndir. Sürücülərdən sürət rejiminə riayət etmələri xahiş olunur.':x.wind?'Hava məlumatı. Marşrut boyunca güclü külək gözlənilir. Sürücülərdən ehtiyatlı olmaları xahiş olunur.':'Hava məlumatı. Marşrut boyunca hava yağmursuz olacaq. Sürücülərə uğurlu yol arzulayırıq.');
+  return A;
+}
+function radSay(){
+  var A=radAds(),i=(RAN+S.idx)%A.length,t=A[i],ms=Math.max(5000,t.length*75),vo=null,u,k=RAN,end=function(){if(RSP===k+1){RSP=0;RP=null}};RAN++;RSP=k+1;
+  chat('Radio: '+t,ms);
+  try{var vs=window.speechSynthesis?speechSynthesis.getVoices():[],f=function(l){return vs.filter(function(v){return v.lang.toLowerCase().indexOf(l)===0})[0]};vo=f('az')||f('tr');
+    if(vo&&SND){t=t.replace(/iboArt Club/g,'İbo Art Klab').replace(/iboartclub\.az/g,'ibo art klab nöqtə az').replace(/Python/g,'Payton').replace(/YouTube/g,'Yutub').replace(/DİM/g,'Dim').replace(/#/g,' ');if(/^tr/i.test(vo.lang))t=t.replace(/ə/g,'e').replace(/Ə/g,'E').replace(/x/g,'h').replace(/X/g,'H').replace(/q/g,'g').replace(/Q/g,'G');
+      u=new SpeechSynthesisUtterance(t);u.voice=vo;u.lang=vo.lang;u.rate=0.98;u.onend=end;u.onerror=end;speechSynthesis.cancel();speechSynthesis.speak(u);ms+=9000}}catch(e){}
+  setTimeout(end,ms);
+}
+function radTick(){
+  if(!RAD||!AC)return;
+  var on=SND&&routeOn()&&S.st&&S.state!=='pause'&&S.state!=='menu'&&S.state!=='attract';
+  if(!on){radOff();return}
+  if(!RG){RG=AC.createGain();RG.gain.value=0;RG.connect(AC.destination)}
+  var vl=RSP?0.12:S.state==='talk'?0.2:0.6;try{RG.gain.setTargetAtTime(vl*0.6,AC.currentTime,0.25)}catch(e){}
+  if(RAU&&RP&&RP.a){RAU.volume=vl;if(RAU.paused&&!RAU.ended){var pp=RAU.play();if(pp&&pp.catch)pp.catch(function(){})}}
+  if(!RP){
+    if(RSP)return;
+    if(RI&&RTX!==RI){RTX=RI;radSay();return}
+    RI++;
+    var F=RADF.filter(function(x){return !x.bad});
+    if(F.length){var tr=F[(RI-1+S.idx)%F.length];RP={a:1};RAU=RAU||new Audio();RAU.src=tr.f;RAU.volume=vl;RAU.onended=function(){RP=null};RAU.onerror=function(){tr.bad=1;RP=null};var p2=RAU.play();if(p2&&p2.catch)p2.catch(function(){});if(!RSP)chat('Radio: '+tr.t,3500);return}
+    RP=radComp(RI-1+S.idx);RP.t=AC.currentTime+0.3;chat('Radio: milli musiqi, '+RP.n,3000);
+  }
+  if(!RP.a){var nw=AC.currentTime;while(RP.i<RP.e.length&&RP.t+RP.e[RP.i][0]<nw+1){radNote(RP.e[RP.i],Math.max(nw,RP.t+RP.e[RP.i][0]));RP.i++}if(nw>RP.t+RP.L)RP=null}
+}
+setInterval(function(){try{radTick();wxSnd()}catch(e){}},300);
 function render(){
   if(!A_ok||!S.st)return;
   if(DAY){renderDay();return}
@@ -22674,7 +23037,8 @@ function hud(){
   if(S.heli){hudHeli();return}
   var ms=(st==='count')?0:Math.round((S.fin||S.t)*1000);
   setT(HE['by-time'],'t',fmt(ms));
-  setT(HE['by-spd'],'s',String(Math.round(S.sp/MAXS*195)));
+  setT(HE['by-spd'],'s',String(Math.round(S.sp/MAXS*KMH)));
+  var fv=S.fs&&S.fs.length?Math.round(S.fu*100)+'':'-';if(HK.f!==fv){HK.f=fv;$('by-fuw').hidden=fv==='-';$('by-fu').style.width=(fv==='-'?0:fv)+'%';$('by-fuw').classList.toggle('low',S.fu<0.28)}
   var nv=Math.round(S.nit*100)+'';
   if(HK.n!==nv){HK.n=nv;HE['by-nit'].style.width=nv+'%'}
   var rk=racers(),key=rk.map(function(r){return r.n}).join('|'),me=0;
@@ -22707,7 +23071,7 @@ function menuHtml(){
     var op=i<SAVE.u,bt=SAVE.t[s.id];
     h+='<button type="button" class="by-st" data-by="st" data-i="'+i+'"'+(op?'':' disabled')+'><span class="by-n">'+(i+1)+'</span><b>'+s.name+'</b><small>'+s.sub+'</small><em>'+(op?(bt?'Ən yaxşı: '+fmt(bt,1)+' '+medal(SAVE.m[s.id]):'Hələ keçilməyib'):'Bağlıdır: əvvəlki mərhələni ilk üçlükdə bitirin')+'</em></button>';
   });
-  h+='</div><button type="button" class="by-b by-bdl" data-by="dl">Dostla duel</button>'+heliBtn()+'<div class="by-opt"><button type="button" class="by-o" data-by="snd">'+sndTx()+'</button><button type="button" class="by-o" data-by="auto">'+autoTx()+'</button></div><p class="by-note">Klaviatura: ← → və ya A D sür · ↑ və ya W qaz · ↓ və ya S əyləc · <b>Boşluq və ya Shift: nitro</b> · P fasilə. Telefonda ekran düymələri var.</p><p class="by-note">Ən yaxşı vaxtlar yalnız bu cihazda saxlanılır.</p></div>';
+  h+='</div><button type="button" class="by-b by-bdl" data-by="dl">Dostla duel</button>'+heliBtn()+'<div class="by-opt"><button type="button" class="by-o" data-by="snd">'+sndTx()+'</button><button type="button" class="by-o" data-by="rad">'+radTx()+'</button><button type="button" class="by-o" data-by="auto">'+autoTx()+'</button></div><p class="by-note">Klaviatura: ← → və ya A D sür · ↑ və ya W qaz · ↓ və ya S əyləc · <b>Boşluq və ya Shift: nitro</b> · P fasilə. Telefonda ekran düymələri var.</p><p class="by-note">Ən yaxşı vaxtlar yalnız bu cihazda saxlanılır.</p></div>';
   return h;
 }
 function toMenu(){
@@ -22728,7 +23092,7 @@ function initAudio(){if(SND)sndInit()}
 /* Səs və avtoqaz başlanğıcda açıqdır; düymələr menyuda və oyunun altında eyni vaxtda yenilənir */
 function sndTx(){return SND?'Səsi bağla':'Səsi aç'}
 function autoTx(){return AUTOGAS?'Avtoqazı söndür':'Avtoqazı yandır'}
-function optTx(){[['by-snd','snd',sndTx()],['by-auto','auto',autoTx()]].forEach(function(o){$(o[0]).textContent=o[2];var m=OV.querySelector('[data-by="'+o[1]+'"]');if(m)m.textContent=o[2]})}
+function optTx(){[['by-snd','snd',sndTx()],['by-rad','rad',radTx()],['by-auto','auto',autoTx()]].forEach(function(o){$(o[0]).textContent=o[2];var m=OV.querySelector('[data-by="'+o[1]+'"]');if(m)m.textContent=o[2]})}
 function sndSw(){SND=!SND;if(SND)sndInit();sndTick();optTx()}
 function autoSw(){AUTOGAS=!AUTOGAS;optTx()}
 function startCount(){
@@ -23005,6 +23369,8 @@ OV.addEventListener('click',function(e){
   else if(a==='hl'){if(S.heli)toMenu();heliHome()}
   else if(a==='hq')heliTask(+b.dataset.i);
   else if(a==='hs')heliBuild();
+  else if(a==='hr')heliRes();
+  else if(a==='h2')heliAsk();
   else if(a==='hf')heliFly(+b.dataset.i);
   else if(a==='dsend')dlSend();
   else if(a==='dgo')dlGo(b.dataset.id);
@@ -23013,10 +23379,12 @@ OV.addEventListener('click',function(e){
   else if(a==='next')pickStage(S.idx+1);
   else if(/^q[0-4]$/.test(a))copAns(+a.slice(1));
   else if(a==='snd')sndSw();
+  else if(a==='rad')radSw();
   else if(a==='auto')autoSw();
 });
 $('by-pause').addEventListener('click',function(){if(S.state==='pause')resume();else pauseGame()});
 $('by-snd').addEventListener('click',function(){sndSw();this.blur()});
+$('by-rad').addEventListener('click',function(){radSw();this.blur()});
 $('by-auto').addEventListener('click',function(){autoSw();this.blur()});
 var bfs=$('by-fs');
 if(!(WRAP.requestFullscreen||WRAP.webkitRequestFullscreen))bfs.hidden=true;
@@ -23060,7 +23428,7 @@ function enter(){
 }
 function leave(){
   if(S.state==='count'||S.state==='race'||S.state==='done')pauseGame();
-  stopLoop();if(EG)try{EG.gain.value=0}catch(x){}
+  stopLoop();try{radOff();if(WG)WG.forEach(function(x){x[0].gain.value=0})}catch(x){}if(EG)try{EG.gain.value=0;if(HG){HG.gain.cancelScheduledValues(0);HG.gain.value=0}}catch(x){}
   K.l=K.r=K.g=K.b=K.n=0;T.l=T.r=T.g=T.b=T.n=0;
   var d=document;try{if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d)}catch(x){}
 }
@@ -23068,7 +23436,7 @@ function onRoute(){if(!routeOn())abandonDuel();if(routeOn()&&!document.hidden)en
 window.addEventListener('hashchange',onRoute);
 document.addEventListener('visibilitychange',function(){if(document.hidden){if(routeOn())leave()}else if(routeOn())enter()});
 onRoute();
-window.iboBY={day:function(){return DAY},plcAt:function(n){for(var i=0;i<S.N;i++)for(var j=0;j<S.segs[i].sp.length;j++){var o=S.segs[i].sp[j];if(o.kn===n)return i}return null},heli:function(){return heliFly},heliGrade:heliGrade,HQ:function(){return HQ},duel:{home:duelHome,go:dlGo,send:dlSend,abandon:abandonDuel,info:dlInfo,line:dlLine,invite:duelInvite},ordN:ordN,run:function(){return running},qb:QB,qpick:qpick,A:function(){return A},S:S,STAGES:STAGES,tick:tick,step:step,render:render,hud:hud,pick:pickStage,menu:toMenu,fit:fit,stop:stopLoop,go:startLoop,pause:pauseGame,resume:resume,racers:racers,save:SAVE,pe:function(){return SAVE}};
+window.iboBY={day:function(){return DAY},plcAt:function(n){for(var i=0;i<S.N;i++)for(var j=0;j<S.segs[i].sp.length;j++){var o=S.segs[i].sp[j];if(o.kn===n)return i}return null},heli:function(){return heliFly},heliGrade:heliGrade,crash:crashSnd,hsnd:heliSnd,spawnHo:spawnHo,radComp:radComp,radTick:radTick,radSw:radSw,radAds:radAds,HQ:function(){return HQ},duel:{home:duelHome,go:dlGo,send:dlSend,abandon:abandonDuel,info:dlInfo,line:dlLine,invite:duelInvite},ordN:ordN,run:function(){return running},qb:QB,qpick:qpick,A:function(){return A},S:S,STAGES:STAGES,tick:tick,step:step,render:render,hud:hud,pick:pickStage,menu:toMenu,fit:fit,stop:stopLoop,go:startLoop,pause:pauseGame,resume:resume,racers:racers,save:SAVE,pe:function(){return SAVE}};
 })();
 
 </script>
