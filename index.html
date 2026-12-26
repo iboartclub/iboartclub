@@ -21918,7 +21918,7 @@ function attach(c){var s=findSeg(c.z);s.cars.push(c);c.pct=(c.z%SEG)/SEG}
 /* avtoqaz yananda İRƏLİ düyməsi NİTRO olur, sönülü olanda nitro üçün ayrıca düymə görünür */
 function heliBt(h){$('by-nx').hidden=!h||HAG;[['n','NİTRO',HAG?'NİTRO':'İRƏLİ'],['b','ƏYLƏC','EN'],['g','QAZ','QALX']].forEach(function(x){var b=WRAP.querySelector('.by-pg [data-k="'+x[0]+'"]');if(b)b.textContent=h?x[2]:x[1]})}
 function loadStage(idx){
-  S.heli=0;HAG=false;heliBt(0);optTx();HE['by-pos'].style.display='';HE['by-nit'].parentNode.previousElementSibling.textContent='NİTRO';HK.n='';HK.f='';$('by-fuw').hidden=true;
+  S.heli=0;HAG=false;heliBt(0);HE['by-time'].style.visibility='';optTx();HE['by-pos'].style.display='';HE['by-nit'].parentNode.previousElementSibling.textContent='NİTRO';HK.n='';HK.f='';$('by-fuw').hidden=true;
   S.hrc=idx==='r';S.hv=[];if(S.hrc)idx=0;
   var st=S.hrc?HRC:STAGES[idx],R=rng(st.seed*31+5),b=build(st);
   S.st=st;S.idx=idx;S.segs=b.segs;S.N=b.segs.length;S.TL=S.N*SEG;S.finSeg=b.fin;S.laps=st.laps;
@@ -22798,7 +22798,7 @@ function stepHeli(dt){
   // nitro: ayrıca düymə (Shift), avtoqaz yananda İRƏLİ düyməsi də nitrodur
   if(!ap&&HAG&&c.n)c.x=1;if(c.x)c.n=1;if(S.ld)c.x=0;S.nitOn=!!c.x;
   /* vaxt yalnız oyunçu idarə edəndə və ya helikopter irəli gedəndə azalır */
-  if(SAVE.hl&&!ap&&!fl&&!S.ld&&(c.n||c.g||c.b||c.l||c.r||S.sp>MAXS*0.02)){var h0=SAVE.ht;SAVE.ht-=dt;if(Math.floor(h0/5)!==Math.floor(SAVE.ht/5))saveP();if(SAVE.ht<=0){SAVE.hl=0;SAVE.ht=0;SAVE.hq=null;saveP();chat('10 dəqiqə bitdi. Bu yolu axıra qədər uça bilərsiniz, sonra 5 yeni məsələ qurulur.',6000)}}
+  if(SAVE.hl&&!ap&&!fl&&!S.ld&&(c.n||c.g||c.b||c.l||c.r||S.sp>MAXS*0.02)){var h0=SAVE.ht;SAVE.ht-=dt;if(Math.floor(h0/5)!==Math.floor(SAVE.ht/5))saveP();if(SAVE.ht<=0){SAVE.hl=0;SAVE.ht=0;SAVE.hq=null;saveP()}}
   S.ph+=dt;S.hr+=dt*(fl?14:31);S.t+=dt;S.shake=Math.max(0,S.shake-dt);S.hg=Math.max(0,S.hg-dt);
   /* irəli yalnız İRƏLİ düyməsi aparır (avtoqaz yananda özü gedir), nitro sürəti yarıdan çox artırır. Qalxma, enmə və dönmə düymələri mövcud sürəti saxlayır,
      heç nə basılmayanda helikopter yavaşlayıb havada dayanır */
@@ -22882,7 +22882,7 @@ function padDraw(g,bs){
   [[-0.4,-0.24,-0.5,0.5],[0.24,0.4,-0.5,0.5],[-0.24,0.24,-0.09,0.09]].forEach(function(b){poly([[b[0],b[2]],[b[1],b[2]],[b[1],b[3]],[b[0],b[3]]],'#fff')});
 }
 function heliFin(){
-  showOv('<div class="by-res"><h3>Uçuş bitdi</h3><p class="by-tm">'+S.st.name+', '+fmt(Math.round(S.ftm*1000))+', zədə '+(100-S.hp)+'%</p><p class="by-fact"><b>'+S.st.fin+'.</b> '+S.st.fact+'</p>'+vidBtn()+'<div class="by-rb">'+(SAVE.hl&&S.idx+1<STAGES.length?'<button type="button" class="by-b" data-by="hf" data-i="'+(S.idx+1)+'">Növbəti yol</button><button type="button" class="by-b by-b2" data-by="hl">Yollar</button>':'<button type="button" class="by-b" data-by="hl">'+(SAVE.hl?'Yollar':'5 yeni məsələ')+'</button>')+'<button type="button" class="by-b by-b2" data-by="menu">Mərhələlər</button></div></div>');
+  showOv('<div class="by-res"><h3>Uçuş bitdi</h3><p class="by-tm">'+S.st.name+', '+fmt(Math.round(S.ftm*1000))+', zədə '+(100-S.hp)+'%</p>'+(SAVE.hl?'':'<p class="by-fact">10 dəqiqəlik uçuşunuz tamamlandı. Yenə uçmaq üçün 5 yeni məsələ qurun.</p>')+'<p class="by-fact"><b>'+S.st.fin+'.</b> '+S.st.fact+'</p>'+vidBtn()+'<div class="by-rb">'+(SAVE.hl&&S.idx+1<STAGES.length?'<button type="button" class="by-b" data-by="hf" data-i="'+(S.idx+1)+'">Növbəti yol</button><button type="button" class="by-b by-b2" data-by="hl">Yollar</button>':'<button type="button" class="by-b" data-by="hl">'+(SAVE.hl?'Yollar':'5 yeni məsələ')+'</button>')+'<button type="button" class="by-b by-b2" data-by="menu">Mərhələlər</button></div></div>');
 }
 /* qəzalar: birincidə xəbərdarlıq, ikincidə bir blok sxem məsələsi, üçüncüdə yol əvvəldən başlayır */
 function heliOver(){
@@ -22941,7 +22941,9 @@ function drawHeli(g){
   g.rotate(fl+bk*HBK);if(S.nitOn&&!RM){var nq=s*(0.2+Math.random()*0.06);glow(g,-s*0.17,s*0.42,nq,'rgba(90,190,255,A)',0.85);glow(g,s*0.17,s*0.42,nq,'rgba(90,190,255,A)',0.85)}
   rotor(g,0,-s*0.02,s*1.75,S.hf===2?0.4:S.hr,S.hf===2?0.2:0.15);g.restore();
 }
-function hudHeli(){setT(HE['by-time'],'t',fmt(Math.round((S.ld?S.ftm:S.t)*1000)));setT(HE['by-spd'],'s',String(Math.round(S.sp/MAXS*KMH)));setT(HE['by-lap'],'l',(COARSE?'':'Hündürlük: ')+Math.max(0,Math.round((S.alt-HMIN)/60))+' m · '+(SAVE.hl?hMin()+' dəq qalıb':'vaxt bitdi'));HE['by-nit'].style.width=S.hp+'%';HE['by-nit'].parentNode.previousElementSibling.textContent='VƏZİYYƏT '+S.hp+'%';
+function hudHeli(){setT(HE['by-time'],'t',fmt(Math.round((S.ld?S.ftm:S.t)*1000)));setT(HE['by-spd'],'s',String(Math.round(S.sp/MAXS*KMH)));setT(HE['by-lap'],'l',(COARSE?'':'Hündürlük: ')+Math.max(0,Math.round((S.alt-HMIN)/60))+' m · Yol: '+(S.ld?100:Math.min(99,Math.floor(clamp((S.pos/SEG-ARCH)/(S.finSeg-22-ARCH),0,1)*100)))+'%');
+  // adi uçuşda saniyəölçən görünmür, finişdə qeyd olunan vaxt göstərilir
+  HE['by-time'].style.visibility=S.hrc||S.ld?'':'hidden';HE['by-nit'].style.width=S.hp+'%';HE['by-nit'].parentNode.previousElementSibling.textContent='VƏZİYYƏT '+S.hp+'%';
   if(S.hrc){var L=heliRk(),k=L.map(function(r){return r.n}).join('|');if(HK.p!==k){HK.p=k;HE['by-pos'].innerHTML=L.map(function(r,i){return '<li'+(r.me?' class="me"':'')+'><b>'+(i+1)+'</b><i style="background:'+r.c+'"></i>'+ehtml(r.n)+'</li>'}).join('')}}
   drawMap()}
 /* ---- səslər: helikopterin pər vurması və turbini, qəza ---- */
