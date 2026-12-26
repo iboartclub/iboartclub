@@ -1192,6 +1192,21 @@ body.sx-ovo{overflow:hidden}
 .mc-gv{margin-top:12px}
 .mc-ed .yq-form label{display:block;margin:8px 0}
 .mc-ed .yq-form input[type=text],.mc-ed .yq-form input[type=number],.mc-ed .yq-form textarea,.mc-ed .yq-form select{width:100%}
+/* üçölçülü lövhə (macera.js) */
+.mc3{position:relative;border:3px solid var(--navy);border-radius:18px;overflow:hidden;box-sizing:content-box;max-width:100%;box-shadow:0 8px 22px rgba(13,34,80,.28);background:#4fb4e6}
+.mc3-cv{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.mc3-cv:active{cursor:grabbing}
+.mc3-st{position:absolute;left:10px;top:10px;padding:5px 12px;border-radius:999px;background:rgba(13,34,80,.82);color:#fff;font-weight:800;font-size:1rem;line-height:1.3;pointer-events:none}
+.mc3-st[hidden]{display:none}
+.mc3-st i{font-style:normal;color:#ffc93c}
+.mc3-st.all{background:#1f7a48}
+.mc3-sn{position:absolute;right:10px;top:10px;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:50%;background:rgba(13,34,80,.82);color:#fff;font-size:1.15rem;line-height:1;cursor:pointer}
+.mc3-sn:focus-visible{outline:3px solid var(--gold)}
+.mc3-cm{position:absolute;left:50%;bottom:12px;transform:translate(-50%,10px);padding:5px 14px;border-radius:999px;background:rgba(13,34,80,.82);color:#ffd34d;font-weight:800;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;white-space:nowrap}
+.mc3-cm.on{opacity:1;transform:translate(-50%,0)}
+.mc3-cm.bad{background:#c5281c;color:#fff}
+.mc3-cm.ok{background:#1f7a48;color:#fff}
+@media (prefers-reduced-motion:reduce){.mc3-cm{transition:none}}
 body.mc-vo{overflow:hidden}
 .mc-vd{position:fixed;inset:0;z-index:5000;background:rgba(8,16,40,.93);display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box}
 .mc-vb{width:min(960px,100%);display:flex;flex-direction:column;gap:10px}
@@ -15027,6 +15042,7 @@ if(!FB.apiKey){
   }
   function mcDrawList(){
     const vis=mcVis(),done=mcDone();
+    mc3Load();
     let h=mcWelcome(),tot=0,n=0;
     vis.forEach(s=>{if(done[s.id]){n++;tot+=done[s.id]|0}});
     h+='<div class="mc-top"><div class="mc-stat">Keçilən mərhələ: <b>'+n+'/'+vis.length+'</b></div><div class="mc-stat">Ulduz: <b>'+tot+'/'+vis.length*3+'</b> <span class="mc-stars"><i class="on">★</i></span></div></div>';
@@ -15364,7 +15380,31 @@ if(!FB.apiKey){
     }
     return out.join('');
   }
+  /* Üçölçülü lövhə ayrıca macera.js faylındadır və yalnız bu bölmə açılanda yüklənir.
+     Fayl tapılmasa və ya cihaz çox zəif olsa, aşağıdakı köhnə lövhə işləyir. MC3: 0 yüklənməyib, 1 yüklənir, 2 hazırdır, -1 yoxdur */
+  let MC3=0;
+  function mc3Load(){
+    if(MC3)return;
+    MC3=1;
+    const e=document.createElement('script');
+    e.src='macera.js?v=1';
+    e.onload=()=>{MC3=window.IBOMC3?2:-1;if(MC3===2&&here()==='macera'&&MC.cur&&$('mc-bd')&&!MC.run)mcBoard()};
+    e.onerror=()=>{MC3=-1};
+    document.head.appendChild(e);
+  }
+  function mc3Off(){MC3=-1;if(here()==='macera'&&MC.cur&&$('mc-bd')){mcStop();mcBoard()}}
+  function mc3Board(s){
+    const th=(s.th|0)%8,b=$('mc-bd');
+    try{
+      if(!$('mc-3'))b.innerHTML='<div id="mc-3" style="width:100%;display:flex;justify-content:center"></div><div class="mc-cap">iboartclub adası · '+MC_ZN[th]+' · '+((MC.idx|0)+1)+'-ci mərhələ</div>';
+      MC.me=null;
+      IBOMC3.mount($('mc-3'),s,{onfail:mc3Off,label:MC_ZN[th]});
+      return true;
+    }catch(e){MC3=-1;if(window.console)console.warn('macera.js',e);return false}
+  }
   function mcBoard(){
+    if(MC3===2&&mc3Board(MC.cur))return;
+    mc3Load();
     const s=MC.cur,g=mcGrid(s);
     MC.ang=(s.dir|0)*90;MC.px=g.x0;MC.py=g.y0;
     $('mc-bd').innerHTML='<div class="mc-board mc-th'+g.th+'" id="mc-board" style="--w:'+g.W+';--h:'+g.H+'">'+mcDeco(s,g.W,g.H)+'<div class="mc-land" id="mc-land">'+g.html+'<div class="mc-me" id="mc-me" style="--x:'+g.x0+';--y:'+g.y0+';--d:.3s"><i class="mc-sh"></i><div class="mc-hp"><div class="mc-bob"><div class="mc-rb" style="--a:'+MC.ang+'deg">'+MC_SVG.bot+'</div></div></div></div></div></div><div class="mc-cap">iboartclub adası · '+MC_ZN[g.th]+' · '+((MC.idx|0)+1)+'-ci mərhələ</div>';
@@ -15372,6 +15412,7 @@ if(!FB.apiKey){
     mcFit();
   }
   function mcFit(){
+    if(MC3===2&&$('mc-3')){IBOMC3.fit();return}
     const b=$('mc-board'),w=$('mc-bd');
     if(!b||!w)return;
     const W=+b.style.getPropertyValue('--w'),avail=Math.max(120,w.clientWidth-6),c=Math.max(20,Math.min(64,Math.floor(avail/(W+1.4))));
@@ -15466,13 +15507,14 @@ if(!FB.apiKey){
   }
   function mcStop(quiet){
     const R=MC.run;
-    if(R){R.on=false;clearTimeout(R.tm)}
+    if(R){R.on=false;clearTimeout(R.tm);if(MC3===2)IBOMC3.halt()}
     MC.run=null;
     const b=$('mc-run');
     if(b){b.textContent='▶ İşə sal';b.dataset.a='mcrun'}
     if(!quiet)return;
   }
-  function mcApply(e,d){
+  function mcApply(e,d,l,i){
+    if(MC3===2){IBOMC3.ev(e,d,l,i);return}
     const me=MC.me;
     if(!me)return;
     me.style.setProperty('--d',(d*.9)+'ms');
@@ -15492,6 +15534,7 @@ if(!FB.apiKey){
     }
   }
   function mcWin(){
+    if(MC3===2){IBOMC3.win();return}
     const me=MC.me,b=$('mc-board');
     if(!me||!b)return;
     me.classList.add('win');
@@ -15544,7 +15587,7 @@ if(!FB.apiKey){
         if(c)msg=c;
         else{ok=true;st=mcRate(s,mcLines(code))}
       }
-      if(!ok){mcShow(msg,false);return}
+      if(!ok){mcShow(msg,false);if(MC3===2)IBOMC3.sad();return}
       const vis=mcVis(),i=vis.findIndex(x=>x.id===s.id),nx=vis[i+1];
       const ln=mcLines(code);
       let ex='<div class="mc-win"><b>Mərhələ keçildi!</b> '+mcStarsHtml(st)+'<br><small>Kod '+ln+' sətirdir (ideal: '+s.par+' sətir və ya az).</small></div>';
@@ -15557,15 +15600,20 @@ if(!FB.apiKey){
       mcSaveProg(s.id,st);
     };
     const d=+MC.spd;
-    if(!d||!r.ev.length){r.ev.forEach(e=>mcApply(e,0));fin();return}
-    const R=MC.run={on:true,i:0,tm:null};
+    if(!d||!r.ev.length){r.ev.forEach((e,i)=>mcApply(e,0,r.ev,i));fin();return}
+    const R=MC.run={on:true,i:0,tm:null,nt:performance.now()};
     const b=$('mc-run');
     b.textContent='■ Dayandır';
+    {const bx=$('mc-bd'),q=bx&&bx.getBoundingClientRect();if(q&&(q.top<60||q.top+q.height*.8>innerHeight))scrollTo({top:Math.max(0,scrollY+q.top-80),behavior:'smooth'})}
     const step=()=>{
       if(!R.on)return;
       if(R.i>=r.ev.length){R.on=false;MC.run=null;b.textContent='▶ İşə sal';fin();return}
-      mcApply(r.ev[R.i++],d);
-      R.tm=setTimeout(step,d);
+      const e=r.ev[R.i++];
+      mcApply(e,d,r.ev,R.i-1);
+      if(MC3===2&&e.t==='s'){step();return}
+      const nw=performance.now();
+      R.nt=Math.max(R.nt+d,nw+d*.5);
+      R.tm=setTimeout(step,R.nt-nw);
     };
     step();
   }
