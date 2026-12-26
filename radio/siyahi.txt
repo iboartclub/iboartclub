@@ -1,6 +1,7 @@
 # iboartclub Grand Prix radiosunun siyahısı
 # Hər sətir: fayl adı və ya YouTube linki | mahnının adı | hava (külək, yağış və ya boş)
-# Əvvəlində # olan sətirlər oxunmur. Yeni mp3 faylını bu qovluğa qoyub buraya bir sətir əlavə edin.
+# Əvvəlində # olan sətirlər oxunmur. Yeni mp3 faylını bu qovluğa qoyub buraya bir sətir əlavə edin, məsələn: lacin.mp3 | Laçın
+# Siyahıda ən azı bir mp3 mahnı olsa, YouTube linkləri işlədilmir və ekranda video görünmür, yalnız səs gedir.
 
 https://www.youtube.com/watch?v=hY8jsdsfnJ0 | Eyyub Yaqubov, Yağış | yağış
 https://www.youtube.com/watch?v=M5d15g3EQZo | Abgül Mirzəliyev, Külək | külək
