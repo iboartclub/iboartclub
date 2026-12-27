@@ -20920,12 +20920,22 @@ if(!FB.apiKey){
         return {ok:1,id};
       }catch(e){return {err:e&&e.code==='permission-denied'?'Dəvət göndərilmədi (icazə yoxdur). firestore.rules faylı hələ yenilənməyib ola bilər.':'Dəvət göndərilmədi.'}}
     },
-    start:async(id,role)=>{await updateDoc(doc(db,'bduel',id),role==='h'?{hr:-1,hs:serverTimestamp()}:{gr:-1,gs:serverTimestamp()});return 1},
-    finish:async(id,role,ms)=>{await updateDoc(doc(db,'bduel',id),role==='h'?{hr:ms}:{gr:ms});return 1},
+    start:async(id,role)=>{if(GPL)throw new Error('yerli nüsxə');await updateDoc(doc(db,'bduel',id),role==='h'?{hr:-1,hs:serverTimestamp()}:{gr:-1,gs:serverTimestamp()});return 1},
+    finish:async(id,role,ms)=>{if(GPL)throw new Error('yerli nüsxə');await updateDoc(doc(db,'bduel',id),role==='h'?{hr:ms}:{gr:ms});return 1},
     del:async id=>{await writeBatchDel([doc(db,'bduel',id)]);return 1}
   };
 
+  /* hər yolun mümkün olan ən az vaxtı (ms): bütün yolu maneəsiz 260, nitro ilə 300 km/saat sürəndə. firestore.rules faylındakı gpMin ilə eyni olmalıdır */
+  const GPM={bulvar:45400,qiz:52300,sumqayit:95600,xirdalan:79800,masazir:64400,gencnaf:70900,gencyev:77100,samaxi:108900,sirvan:109100,samseki:115000,kurdemir:117800,qebele:124500,lerik:133800,yevbaki:137500,nafbaki:146800,gence:160400,susa:156700,lacin:166200,quba:116000,mingkur:96600},GPL=location.protocol==='file:'||/^(localhost|127\.)/.test(location.hostname);
   window.iboPub={duel:BD,
+    /* yalnız admin: mümkün olandan tez yazılmış nəticələr. Heç nə silmir */
+    adm:async()=>{const u=auth.currentUser;return !!u&&!!(await admChk(u.uid))},
+    susp:async()=>{
+      const s=await getDocs(collection(db,'byscore')),L=[];
+      s.docs.forEach(d=>{const o=d.data();Object.keys(GPM).forEach(k=>{const v=o['s_'+k];if(v>0&&v<GPM[k])L.push({uid:d.id,id:k,ms:v,mn:GPM[k]})})});
+      const nm={};await Promise.all([...new Set(L.map(x=>x.uid))].map(async id=>{try{const q=await getDoc(doc(db,'profiles',id));nm[id]=q.exists()?String(q.data().username||'?'):'?'}catch(e){nm[id]='?'}}));
+      return L.map(x=>({n:nm[x.uid],id:x.id,ms:x.ms,mn:x.mn})).sort((a,b)=>a.ms/a.mn-b.ms/b.mn);
+    },
     hof:async()=>{try{await hofLoad()}catch(e){}return (HOF.a||[]).map(e=>({id:e.id,n:miNum(e.id),top:e.top}))},
     /* «Şagirdlərə açıq» olan son LQT-nin siniflər üzrə ilk 10-luğu (#results səhifəsində görünən məlumatın eynisi) */
     lqt:async()=>{
@@ -20951,7 +20961,7 @@ if(!FB.apiKey){
       const u=auth.currentUser;
       if(!u)return {g:1};
       const SG=['bulvar','qiz','sumqayit','xirdalan','masazir','gencnaf','gencyev','samaxi','sirvan','samseki','kurdemir','qebele','lerik','yevbaki','nafbaki','gence','susa','lacin','quba','mingkur'];
-      if(SG.indexOf(id)<0||!(ms>=40000&&ms<=1800000))return null;
+      if(GPL||SG.indexOf(id)<0||!(ms>=GPM[id]&&ms<=1800000))return null;
       try{
         const ref=doc(db,'byscore',u.uid),f='s_'+id,s=await getDoc(ref),o=s.exists()?s.data():{};
         const nd={};
@@ -21749,7 +21759,37 @@ var CNM={};
 function cnKey(k,n){return k+'|'+n}
 function carRiv(pi,n){var key=cnKey('r'+pi,n);if(!CNM[key]){var p=RPAL[pi];CNM[key]=DAY?dF1(p,n):mkF1(p.c,{hi:p.hi,lo:p.lo,gl:hexA(p.c),nm:n,ty:'#f2f5ff'})}return CNM[key]}
 function carMe(n){var key=cnKey('p',n);if(!CNM[key]){CNM[key]=DAY?dF1({c:'#ffc61a'},n):mkF1('#ffc400',{taxi:true,hi:'#ffe98a',lo:'#d98a00',gl:'rgba(255,196,0,A)',nm:n,ty:'#ff3b3b'})}return CNM[key]}
-function myName(){if(S.duel&&S.duel.me)return S.duel.me;var P=window.iboPub&&window.iboPub.duel,m=null;try{m=P&&P.me&&P.me()}catch(e){}return m&&m.un?String(m.un):'Sən'}
+/* ===== DÜRÜST OYUN ===== nəticə yazan funksiyalar və oyunun daxili dəyərləri brauzer konsolundan əlçatan olmur.
+   Hər yarışda qət olunan yol, vaxt və nitro ayrıca sayılır; mümkün olandan artıqdırsa, yarış sayılmır */
+var GPLOC=location.protocol==='file:'||/^(localhost|127\.)/.test(location.hostname),PBX=null,IG={b:0};
+var MINT={bulvar:45400,qiz:52300,sumqayit:95600,xirdalan:79800,masazir:64400,gencnaf:70900,gencyev:77100,samaxi:108900,sirvan:109100,samseki:115000,kurdemir:117800,qebele:124500,lerik:133800,yevbaki:137500,nafbaki:146800,gence:160400,susa:156700,lacin:166200,quba:116000,mingkur:96600};
+function pbG(){if(GPLOC)return window.iboPub;if(!PBX&&window.iboPub){PBX=window.iboPub;try{delete window.iboPub}catch(e){}}return PBX||undefined}
+(function(){if(GPLOC)return;var n=0,t=setInterval(function(){if(pbG()||++n>600)clearInterval(t)},100)})();
+function igNew(){IG={b:0,z:null,t:0,d:0,s:0,n:0,w:0,l:S.raceLen,f:S.finSeg}}
+function igT(dt){
+  if(S.state==='attract'||IG.b)return;
+  var h=S.heli,z=h?S.pos:S.z,v=14400*(h?1.42:1.285);
+  if(IG.z===null){IG.z=IG.z0=IG.zw=z;IG.t=S.t;return}
+  IG.d+=v*dt;IG.s+=dt;IG.w+=dt;if(IG.w>=1){if(z-IG.zw>v*IG.w+600)IG.b=1;IG.zw=z;IG.w=0}
+  if(S.sp>v)IG.b=1;if(!h&&S.nitOn)IG.n+=dt;
+  if(z-IG.z>v*dt+1500||z-IG.z0>IG.d*1.01+3000||S.t-IG.t>dt*1.01+0.001||S.t<IG.t-0.001||S.raceLen!==IG.l||S.finSeg!==IG.f||!h&&IG.n>(1.4+0.03*IG.s)/0.22+1)IG.b=1;
+  IG.z=z;IG.t=S.t;
+}
+function igBad(ms){return !!IG.b||!S.hrc&&ms<(MINT[S.st.id]||0)*(S.heli?0.87:1)}
+function igMsg(dl){
+  S.duel=null;S.state='over';S.place=0;
+  showOv('<div class="by-res"><h3>Bu yarış sayılmadı</h3><p class="by-fact by-fkeep">Sürət, vaxt və ya yol oyunun qaydasına uyğun gəlmədi. Nəticə reytinqə yazılmır, yeni yol açılmır.</p>'+(dl?'<p class="by-rk" id="by-dr">Duel: bu yarışı uduzdunuz, nəticə yazılır…</p>':'')+'<div class="by-rb"><button type="button" class="by-b" data-by="restart">Yenidən</button><button type="button" class="by-b by-b2" data-by="menu">Yollar</button></div></div>');
+  if(dl)dlDone(dl,0);
+}
+/* yadda saxlanan irəliləyişin nəzarət cəmi: brauzerin yaddaşında əl ilə dəyişdirilən yol və dəqiqə qəbul edilmir */
+function svSum(o){var s=JSON.stringify([o.u,o.m,o.t,o.hl,o.ht,o.hs,o.hb]),h=5381,i;for(i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i)*(i%7+3))>>>0;return h.toString(36)}
+function svCheck(o){
+  if(o.c!==undefined&&o.c===svSum(o))return;
+  var n=0,k;for(k in SAVE.m)if(SAVE.m[k]>0&&SAVE.m[k]<=3)n++;
+  SAVE.u=Math.min(SAVE.u,n+1+(o.c===undefined?5:0));
+  if(o.c!==undefined){SAVE.hl=0;SAVE.hs=0;SAVE.hq=null}
+}
+function myName(){if(S.duel&&S.duel.me)return S.duel.me;var P=pbG()&&pbG().duel,m=null;try{m=P&&P.me&&P.me()}catch(e){}return m&&m.un?String(m.un):'Sən'}
 function thinkSec(q){var t=String(q[0]),n=(t.match(/\n/g)||[]).length;return clamp(3.5+t.length*0.03+n*2.2,5,38)}
 function shuf(a,rn){rn=rn||Math.random;for(var i=a.length-1;i>0;i--){var j=Math.floor(rn()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 var NRIV=7; /* rəqiblərin sayı: sürücü ilə birlikdə 8 maşın yarışır */
@@ -21774,9 +21814,9 @@ var GOALS=['Hədəf: DİM İnformatikadan 100%!','100% üçün hər gün bir mə
 var PUB={h:null,t:null,busy:0,tried:0,key:''};
 function pubLoad(){
   if(PUB.busy||PUB.h)return;
-  if(!window.iboPub){if(PUB.tried++<40)setTimeout(pubLoad,700);return}
+  if(!pbG()){if(PUB.tried++<40)setTimeout(pubLoad,700);return}
   PUB.busy=1;
-  Promise.all([window.iboPub.hof().catch(function(){return[]}),window.iboPub.top().catch(function(){return null})]).then(function(r){PUB.h=r[0]||[];PUB.t=r[1];PUB.busy=0}).catch(function(){PUB.busy=0});
+  Promise.all([pbG().hof().catch(function(){return[]}),pbG().top().catch(function(){return null})]).then(function(r){PUB.h=r[0]||[];PUB.t=r[1];PUB.busy=0}).catch(function(){PUB.busy=0});
 }
 
 var root=document.getElementById('grand-prix');
@@ -21790,7 +21830,7 @@ var S={state:'menu',st:null,segs:[],N:0,TL:0,cars:[],rivals:[],pos:0,z:0,px:0,sp
 var K={l:0,r:0,g:0,b:0,n:0,x:0},T={l:0,r:0,g:0,b:0,n:0,x:0},AUTOGAS=true,HAG=false,SND=true,PEND=false;
 var SAVE={u:1,t:{},m:{},hl:0,ht:0,hs:0,hd:[]};
 SAVE.L={};
-try{var sv=JSON.parse(localStorage.getItem('iboBY')||'null');if(sv&&typeof sv==='object'){SAVE.u=Math.max(1,Math.min(STAGES.length,sv.u|0));SAVE.t=sv.t||{};SAVE.m=sv.m||{};SAVE.L=sv.L||{};SAVE.v=sv.v|0;SAVE.ct=sv.ct===1?1:0;SAVE.tm=sv.tm===1||sv.tm===2?sv.tm:0;SAVE.hl=sv.hl?1:0;SAVE.hb=Math.max(0,sv.hb|0);SAVE.ht=sv.ht===undefined?600:Math.max(0,Math.min(600,+sv.ht||0));if(SAVE.hl&&!SAVE.ht)SAVE.hl=0;SAVE.hs=Math.max(0,Math.min(STAGES.length-1,sv.hs|0));SAVE.hd=Array.isArray(sv.hd)?sv.hd:[];if(sv.hq&&Array.isArray(sv.hq.v)&&sv.hq.v.length===5&&Array.isArray(sv.hq.ok))SAVE.hq={v:sv.hq.v,ok:[0,1,2,3,4].map(function(i){return sv.hq.ok[i]?1:0})}}}catch(e){}
+try{var sv=JSON.parse(localStorage.getItem('iboBY')||'null');if(sv&&typeof sv==='object'){SAVE.u=Math.max(1,Math.min(STAGES.length,sv.u|0));SAVE.t=sv.t||{};SAVE.m=sv.m||{};SAVE.L=sv.L||{};SAVE.v=sv.v|0;SAVE.ct=sv.ct===1?1:0;SAVE.tm=sv.tm===1||sv.tm===2?sv.tm:0;SAVE.hl=sv.hl?1:0;SAVE.hb=Math.max(0,sv.hb|0);SAVE.ht=sv.ht===undefined?600:Math.max(0,Math.min(600,+sv.ht||0));if(SAVE.hl&&!SAVE.ht)SAVE.hl=0;SAVE.hs=Math.max(0,Math.min(STAGES.length-1,sv.hs|0));SAVE.hd=Array.isArray(sv.hd)?sv.hd:[];if(sv.hq&&Array.isArray(sv.hq.v)&&sv.hq.v.length===5&&Array.isArray(sv.hq.ok))SAVE.hq={v:sv.hq.v,ok:[0,1,2,3,4].map(function(i){return sv.hq.ok[i]?1:0})};svCheck(sv)}}catch(e){}
 (function(){var OL={bulvar:4200,qiz:4800,sumqayit:5400,xirdalan:6000,masazir:6000};STAGES.forEach(function(s){var was=SAVE.L[s.id]===undefined?OL[s.id]:SAVE.L[s.id];if(was!==s.segs&&SAVE.t[s.id])delete SAVE.t[s.id];SAVE.L[s.id]=s.segs})})();
 if(SAVE.v===2&&SAVE.u===16&&SAVE.m.gence>0&&SAVE.m.gence<=3)SAVE.u=17;
 if(SAVE.u===17&&SAVE.m.susa>0&&SAVE.m.susa<=3)SAVE.u=18;
@@ -21809,7 +21849,7 @@ function tmHtml(){return '<div class="by-opt by-tmr" role="group" aria-label="S�
 function tmSet(v){SAVE.tm=v;saveP();OV.querySelectorAll('[data-by="tm"]').forEach(function(b){var o=+b.dataset.i===v;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)})}
 function carTx(){return 'Maşın: '+(SAVE.ct===1?'Formula 1':'Kupe')}
 function carSw(){SAVE.ct=SAVE.ct===1?0:1;saveP();CNM={};if(A&&A.car)A.car.player=carMe('Sən');S.pcar=carMe(S.myn||'Sən');(S.rivals||[]).forEach(function(c){if(c.rv&&!c.cp)c.im=carRiv(c.rv.pi,c.rv.n)});var m=OV.querySelector('[data-by="ct"]');if(m)m.textContent=carTx()}
-function saveP(){try{localStorage.setItem('iboBY',JSON.stringify(SAVE))}catch(e){}}
+function saveP(){try{SAVE.c=svSum(JSON.parse(JSON.stringify(SAVE)));localStorage.setItem('iboBY',JSON.stringify(SAVE))}catch(e){}}
 
 function clamp(v,a,b){return v<a?a:v>b?b:v}
 function lerp(a,b,p){return a+(b-a)*p}
@@ -22133,7 +22173,7 @@ function resetRace(){
   S.cars.forEach(function(c){c.z=c.z0;c.off=c.o0});
   S.rivals.forEach(function(c,i){var z0=arz-GRID*SEG+RIV[i].gz*SEG;c.rv=RIV[i];c.n=RIV[i].n;c.im=carRiv(RIV[i].pi,RIV[i].n);c.z=z0;c.d=z0-arz;c.sp=0;c.ft=0;c.jt=0;c.off=RIV[i].sl;c.cn=0;c.tw=0;c.cp=0;c.jit=0;c.dnf=0;c.fw=0;c.stopV=undefined;c.hw=0;S.cars.push(c)});
   S.cars.forEach(attach);
-  S.z=arz-GRID*SEG-PZ;S.pos=S.z;S.px=0;S.sp=0;S.t=0;S.fin=null;S.finT=0;S.nit=1;S.nitOn=false;S.shake=0;S.parts=[];S.sk=[0,0,0];S.rank=8;S.lastRank=8;S.chatT=0;S.ph=0;S.copD=0;S.jamM=0;S.askI=0;S.towed=0;S.cw=0;S.fu=0.85;S.rf=0;S.fe=0;S.fw1=0;S.fw2=0;S.fq=0;S.li=0;wxNew();
+  S.z=arz-GRID*SEG-PZ;S.pos=S.z;S.px=0;S.sp=0;S.t=0;S.fin=null;S.finT=0;S.nit=1;S.nitOn=false;S.shake=0;S.parts=[];S.sk=[0,0,0];S.rank=8;S.lastRank=8;S.chatT=0;S.ph=0;S.copD=0;S.jamM=0;S.askI=0;S.towed=0;S.cw=0;S.fu=0.85;S.rf=0;S.fe=0;S.fw1=0;S.fw2=0;S.fq=0;S.li=0;wxNew();igNew();
 }
 
 /* ===== KİÇİK XƏRİTƏ ===== yolun əyriliyindən sxematik xəritə çəkilir */
@@ -22238,7 +22278,9 @@ function step(dt){
   }else{
     if(c.l)S.px-=dx;else if(c.r)S.px+=dx;
     if(!S.rf)S.px-=dx*spct*ps.curve*CENT*(1+(S.wx?S.wx.r*0.22:0));if(st==='race')wxStep(dt,0);
-    var nit=!!(c.n&&S.nit>0&&c.g&&st==='race');
+    // nitro bitəndə düyməni basılı saxlamaq kömək etmir: çən onda bir dolana qədər gözləyir
+    if(S.nit<=0)S.nl=1;else if(S.nit>=0.1)S.nl=0;
+    var nit=!!(c.n&&S.nit>0&&!S.nl&&c.g&&st==='race');
     S.nitOn=nit;
     if(nit)S.nit=Math.max(0,S.nit-dt*0.22);else if(st==='race')S.nit=Math.min(1,S.nit+dt*0.03);
     var cap=nit?VNIT:VMAX;
@@ -23068,8 +23110,8 @@ function stepHeli(dt){
   while(S.pi<S.plc.length&&S.pos/SEG>S.plc[S.pi][0]-75){if(S.plc[S.pi][1]&&!fl)chat(S.plc[S.pi][1],3200);S.pi++}
   if(!fl&&S.pos/SEG>=S.finSeg-22){
     // nəticə vaxtı elə bu anda qeyd olunur, enmə ora əlavə olunmur
-    S.ftm=S.t;S.ld=1;S.ldt=0;var ms=Math.round(S.t*1000);S.nb=false;
-    if(S.hrc){S.nb=!SAVE.hb||ms<SAVE.hb;if(S.nb)SAVE.hb=ms}else if(S.idx===SAVE.hs&&S.idx+1<STAGES.length)SAVE.hs=S.idx+1;
+    S.ftm=S.t;S.ld=1;S.ldt=0;var ms=Math.round(S.t*1000);S.nb=false;S.nok=igBad(ms);
+    if(S.nok){}else if(S.hrc){S.nb=!SAVE.hb||ms<SAVE.hb;if(S.nb)SAVE.hb=ms}else if(S.idx===SAVE.hs&&S.idx+1<STAGES.length)SAVE.hs=S.idx+1;
     saveP();showMsg('FİNİŞ!',2);beep(990,0.4,0.06);chat('Vaxtınız: '+fmt(ms)+'. İndi helikopteri H yazılmış sahəyə endirin: ↓ enir, ← → düzəldir.',8000);
   }
 }
@@ -23081,7 +23123,7 @@ function heliLand(dt){
   if(S.ld===1){
     if(S.alt<=HMIN+4&&near&&on){S.ld=2;S.ldt=0;S.sp=0;S.vx=0;S.va=0;showMsg('ENDİ!',1.6);beep(1320,0.45,0.06);for(var i=0;i<14;i++)heliP('d',1);return}
     var m=near?on?3:heliX(findSeg(S.pos))>0?1:2:0;if(S.ldt>8||m!==S.ldm&&near&&S.ldt>1.5){S.ldt=0;S.ldm=m;chat(!near?'Enmə sahəsi qabaqdadır, İRƏLİ düyməsi ilə yaxınlaşın.':!on?(heliX(findSeg(S.pos))>0?'Sahə bir az solda qalıb.':'Sahə bir az sağda qalıb.'):'Sahənin üstündəsiniz. ↓ (EN) düyməsini saxlayın.',5000)}
-  }else if(S.ldt>1.8){S.state='over';if(S.hrc)heliRes2();else heliFin()}
+  }else if(S.ldt>1.8){S.state='over';if(S.nok)igMsg(S.duel);else if(S.hrc)heliRes2();else heliFin()}
 }
 /* yerdəki enmə sahəsi: dairə və H hərfi yolun perspektivinə görə çəkilir */
 function padDraw(g,bs){
@@ -23355,7 +23397,7 @@ function radSw(){
   initAudio();if(!SND)chat('Radionu eşitmək üçün səsi açın.',3000);
   // telefonda səs yalnız toxunuşla açılır, ona görə pleyerlər elə burada hazırlanır
   if(!RAU){RAU=new Audio();RAU.onended=function(){if(RP&&RP.a)RP=null};RAU.onerror=function(){if(RP&&RP.a){RP.a.bad=1;RP=null}};
-    RAE=new Audio();RAE.src='radio/elan1.mp3?v=4';RAE.muted=true;var q=RAE.play();if(q&&q.then)q.then(function(){if(!RSP)RAE.pause();RAE.muted=false}).catch(function(){RAE.muted=false})}
+    RAE=new Audio();RAE.src='radio/elan1.mp3?v=5';RAE.muted=true;var q=RAE.play();if(q&&q.then)q.then(function(){if(!RSP)RAE.pause();RAE.muted=false}).catch(function(){RAE.muted=false})}
   if(!RLD)radLoad();
   RP=null;RT=0;RNX=20;radTick();
 }
@@ -23417,15 +23459,15 @@ var RADT={
   2:'iboArt Club hazırlıq mərkəzinin tələbələri hər zaman yüksək nəticələri ilə seçilirlər. Onlar müxtəlif universitetlərin yüksək reytinqli İT ixtisaslarına qəbul olurlar. Siz də yüksək nəticə əldə etmək istəyirsinizsə, bizə yazın.',
   3:'Zəka İbrahimov YouTube-a yeni video yükləyib.',
   4:'Polis postunda DİM İnformatika sualı verilir.',
-  5:'Hava məlumatı: yağış gözlənilir.',
-  6:'Hava məlumatı: güclü külək gözlənilir.',
-  7:'Hava məlumatı: hava yağmursuz olacaq.',
+  5:'Hava məlumatı: yol boyunca yağmur yağacaq. Sürücülərdən xahiş olunur ki, yolda diqqətli sürsünlər.',
+  6:'Hava məlumatı: yol boyunca güclü külək əsəcək. Sürücülərdən xahiş olunur ki, sürəti azaltsınlar və yolda diqqətli olsunlar.',
+  7:'Hava məlumatı: yol boyunca hava yağmursuz olacaq. Sürücülərdən xahiş olunur ki, yenə də diqqətli olsunlar. Uğurlu yol arzulayırıq.',
   8:'Yüksək nəticə əldə etmək üçün saytımızda yerləşdirilən sınaq imtahanlarından istifadə edə bilərsiniz.',
-  9:'Saytımızda blok sxem və Python məsələləri mövcuddur. Sayta daxil olaraq o sualları işləyə bilərsiniz.',
+  9:'Saytımızda Python və blok sxem məsələləri mövcuddur. Şəxsi kabinetinizə daxil olaraq məsələlər işləməklə öz nəticələrinizi yüksəldə bilərsiniz. Müxtəlif məsələləri işləyib özünüzü yoxlaya bilərsiniz.',
   11:'Say sistemlərinə aid hesablama bölməsi saytımızda yerləşdirilib. Ora daxil olub hesablamalarınızı düzgün edib-etmədiyinizi yoxlaya bilərsiniz.',
   14:'Saytda DİM qəbul proqramının informatika üzrə 13 bölməsi var. Qrupa qoşulan şagirdlər test suallarını həll edə bilər.',
   15:'Saytımızda Python animasiyaları bölməsi var. Orada Python kodlarının necə işlədiyini addım-addım görə bilərsiniz.',
-  16:'Dostunuzla yarışmaq istəyirsinizsə, saytdakı Python Battle bölməsinə daxil olun.'
+  16:'Dostunuza dəvət göndərərək Python Battle yarışında iştirak edə bilərsiniz.'
 };
 var RADS={bulvar:[0,1],qiz:[9,3],sumqayit:[4,11],xirdalan:[0,2],masazir:[9,8],gencnaf:[15,3],gencyev:[16,9],samaxi:[0,14],sirvan:[1,11],samseki:[15,9],kurdemir:[8,16],qebele:[0,15],lerik:[9,3],yevbaki:[4,14],nafbaki:[1,9],gence:[2,15],susa:[0,8],lacin:[15,11],quba:[0,16],mingkur:[0,9]},RSN=0;
 function radAds(){
@@ -23436,7 +23478,7 @@ function radAds(){
 }
 function radSay(){
   var a=radAds()[RAN++],k=++RSN;if(!a)return;var end=function(){if(RSP===k)RSP=0};RSP=k;if(RP&&RP.a)RAU.pause();if(RP&&RP.y){RP.p=1;ytCmd('pauseVideo')}chat('Radio: '+a[1],Math.max(6000,a[1].length*75));
-  try{RAE.src='radio/elan'+a[0]+'.mp3?v=4';RAE.muted=false;RAE.volume=1;RAE.onended=end;RAE.onerror=end;var q=RAE.play();if(q&&q.catch)q.catch(end)}catch(e){end()}
+  try{RAE.src='radio/elan'+a[0]+'.mp3?v=5';RAE.muted=false;RAE.volume=1;RAE.onended=end;RAE.onerror=end;var q=RAE.play();if(q&&q.catch)q.catch(end)}catch(e){end()}
   setTimeout(end,30000);
 }
 /* növbəti mahnı: w 'w' külək, 'r' yağış; q verilsə, həmin yola bağlı mahnı; yolun öz mahnısı birinci səslənir */
@@ -23625,7 +23667,16 @@ function heliOn(){return DAY&&HQ.length>0}
 function goSec(m){if(secOf()===m){SEC=m;toMenu()}else location.hash='#grand-prix'+(m?'?m='+m:'')}
 function rootHtml(){
   var n=SAVE.hq?SAVE.hq.ok.reduce(function(a,b){return a+b},0):0,im=function(k){return DAY&&D[k]?'<img alt="" src="'+D[k].i.src+'">':''};
-  return '<div class="by-menu"><h3>iboartclub Grand Prix</h3><p class="by-sub">Nə sürmək istəyirsiniz?</p><div class="by-sc"><button type="button" class="by-scb" data-by="sec" data-m="masin">'+im('kupe')+'<b>Maşın</b><small>'+STAGES.length+' yol, yeddi rəqib, '+Math.min(SAVE.u,STAGES.length)+' yol açıqdır</small></button>'+(heliOn()?'<button type="button" class="by-scb" data-by="sec" data-m="heli">'+im('heli')+'<b>Helikopter</b><small>'+(SAVE.hl?'Açıqdır, '+hMin()+' dəqiqə uçuş vaxtınız var':'5 blok sxem qurun, 10 dəqiqə uçun ('+n+'/5)')+'</small></button>':'')+'</div><div class="by-opt"><button type="button" class="by-o" data-by="snd">'+sndTx()+'</button><button type="button" class="by-o" data-by="rad">'+radTx()+'</button></div></div>';
+  return '<div class="by-menu"><h3>iboartclub Grand Prix</h3><p class="by-sub">Nə sürmək istəyirsiniz?</p><div class="by-sc"><button type="button" class="by-scb" data-by="sec" data-m="masin">'+im('kupe')+'<b>Maşın</b><small>'+STAGES.length+' yol, yeddi rəqib, '+Math.min(SAVE.u,STAGES.length)+' yol açıqdır</small></button>'+(heliOn()?'<button type="button" class="by-scb" data-by="sec" data-m="heli">'+im('heli')+'<b>Helikopter</b><small>'+(SAVE.hl?'Açıqdır, '+hMin()+' dəqiqə uçuş vaxtınız var':'5 blok sxem qurun, 10 dəqiqə uçun ('+n+'/5)')+'</small></button>':'')+'</div><div class="by-opt"><button type="button" class="by-o" data-by="snd">'+sndTx()+'</button><button type="button" class="by-o" data-by="rad">'+radTx()+'</button><button type="button" class="by-o" data-by="susp" hidden>Şübhəli nəticələr (admin)</button></div></div>';
+}
+/* admin: mümkün olandan tez yazılmış nəticələrin siyahısı */
+function suspBt(){var P=pbG(),b=OV.querySelector('[data-by="susp"]');if(b&&P&&P.adm)P.adm().then(function(a){if(a)b.hidden=false}).catch(function(){})}
+function suspHome(){
+  var P=pbG();if(!P||!P.susp)return;
+  showOv('<div class="by-menu"><h3>Şübhəli nəticələr</h3><p class="by-sub">Yüklənir…</p>'+dlBack()+'</div>');
+  P.susp().then(function(L){
+    showOv('<div class="by-menu"><h3>Şübhəli nəticələr</h3><p class="by-sub">'+(L.length?'Bu vaxtlar yolu dayanmadan ən böyük sürətlə gedəndə alınan vaxtdan da azdır. Heç nə silinmir.':'Mümkün olandan tez yazılmış nəticə yoxdur.')+'</p><ol class="by-rl">'+L.map(function(x,i){return '<li><b>'+(i+1)+'</b><span>'+ehtml(x.n)+', '+ehtml(dlStName(x.id))+'</span><em>'+fmt(x.ms,1)+' (ən azı '+fmt(x.mn,1)+')</em></li>'}).join('')+'</ol>'+dlBack()+'</div>');
+  }).catch(function(){showOv('<div class="by-menu"><h3>Şübhəli nəticələr</h3><p class="by-sub">Siyahı yüklənmədi.</p>'+dlBack()+'</div>')});
 }
 function secBk(){return '<button type="button" class="by-b by-b2" data-by="sec" data-m="">Maşın və ya helikopter</button>'}
 function menuHtml(){
@@ -23642,7 +23693,7 @@ function toMenu(){
   S.state='attract';setHud(false);
   if(!S.st)loadStage(0);else loadStage(S.idx);
   S.sp=0;S.state='attract';
-  if(SEC==='heli'&&heliOn())heliHome();else showOv(SEC?menuHtml():rootHtml());
+  if(SEC==='heli'&&heliOn())heliHome();else {showOv(SEC?menuHtml():rootHtml());if(!SEC)suspBt()}
 }
 function pickStage(i){
   if(i<0||i>=STAGES.length||i>=SAVE.u)return;
@@ -23677,11 +23728,11 @@ function tick(dt){
   }
   if(S.msgT>0){S.msgT-=dt;if(S.msgT<=0)HE['by-msg'].classList.remove('on')}
   if(S.chatT>0)S.chatT-=dt;
-  if(S.heli&&st==='race'){stepHeli(dt);return}
+  if(S.heli&&st==='race'){stepHeli(dt);igT(dt);return}
   if(S.heli&&st==='count'){S.ph+=dt;S.hr+=dt*31;S.hv.forEach(function(h){h.p+=dt*31});return}
   var c0=ctl();S.brk=c0.b||(S.state==='race'&&!c0.g&&S.sp>1)||S.state==='done';
   S.sd=(S.sd||0)+(((c0.r?1:0)-(c0.l?1:0))-(S.sd||0))*Math.min(1,dt*9);
-  step(dt);
+  step(dt);igT(dt);
 }
 function pauseGame(){
   if(S.state==='count'||S.state==='race'||S.state==='done'){
@@ -23694,6 +23745,7 @@ function endRace(){
   var rk=racers(),me=0,i;
   rk.forEach(function(r,k){if(r.me)me=k+1});
   var ms=Math.round(S.fin*1000),id=S.st.id,nb=false;
+  if(igBad(ms)){igMsg(S.duel);return}
   if(!SAVE.t[id]||ms<SAVE.t[id]){SAVE.t[id]=ms;nb=true}
   if(!SAVE.m[id]||me<SAVE.m[id])SAVE.m[id]=me;
   var un=false;
@@ -23761,7 +23813,7 @@ function ordN(n){
   return n+'-'+s;
 }
 function rankLoad(id,ms){
-  var P=window.iboPub;
+  var P=pbG();
   if(!P||!P.rank){var e0=$('by-rk');if(e0)e0.textContent='';return}
   P.rank(id,ms).then(function(r){
     var e=$('by-rk');if(!e||S.state!=='over'||!S.st||S.st.id!==id)return;
@@ -23798,7 +23850,7 @@ function copAns(k){
 
 
 /* ===== DOSTLA DUEL ===== dəvət göndərilir; ikisi də eyni rəqiblərlə və eyni polis sualı ilə sürür; tez bitirən qalib */
-function dlP(){return window.iboPub&&window.iboPub.duel||null}
+function dlP(){return pbG()&&pbG().duel||null}
 function dlParam(){var q=(location.hash||'').split('?')[1]||'',m=/(?:^|&)d=([A-Za-z0-9_-]{3,120})/.exec(q);return m?m[1]:null}
 function dlRes(v,s){
   if(v===undefined||v===null)return {k:'none'};
@@ -23949,6 +24001,7 @@ OV.addEventListener('click',function(e){
   else if(a==='ddel')dlDel(b.dataset.id);
   else if(a==='menu')toMenu();
   else if(a==='sec')goSec(b.dataset.m);
+  else if(a==='susp')suspHome();
   else if(a==='next')pickStage(S.idx+1);
   else if(/^q[0-4]$/.test(a))copAns(+a.slice(1));
   else if(a==='snd')sndSw();
@@ -24018,7 +24071,7 @@ function onRoute(){if(!routeOn())abandonDuel();if(routeOn()&&!document.hidden)en
 window.addEventListener('hashchange',onRoute);
 document.addEventListener('visibilitychange',function(){if(document.hidden){if(routeOn())leave()}else if(routeOn())enter()});
 onRoute();
-window.iboBY={sec:function(x){if(x!==undefined)SEC=x;return SEC},fly:heliFly,day:function(){return DAY},plcAt:function(n){for(var i=0;i<S.N;i++)for(var j=0;j<S.segs[i].sp.length;j++){var o=S.segs[i].sp[j];if(o.kn===n)return i}return null},heli:function(){return heliFly},heliGrade:heliGrade,crash:crashSnd,hsnd:heliSnd,spawnHo:spawnHo,radComp:radComp,radTick:radTick,radSw:radSw,radAds:radAds,HQ:function(){return HQ},duel:{home:duelHome,go:dlGo,send:dlSend,abandon:abandonDuel,info:dlInfo,line:dlLine,invite:duelInvite},ordN:ordN,run:function(){return running},qb:QB,qpick:qpick,A:function(){return A},S:S,STAGES:STAGES,tick:tick,step:step,render:render,hud:hud,pick:pickStage,menu:toMenu,fit:fit,stop:stopLoop,go:startLoop,pause:pauseGame,resume:resume,racers:racers,save:SAVE,pe:function(){return SAVE}};
+if(GPLOC)window.iboBY={ig:function(){return IG},mint:MINT,sec:function(x){if(x!==undefined)SEC=x;return SEC},fly:heliFly,day:function(){return DAY},plcAt:function(n){for(var i=0;i<S.N;i++)for(var j=0;j<S.segs[i].sp.length;j++){var o=S.segs[i].sp[j];if(o.kn===n)return i}return null},heli:function(){return heliFly},heliGrade:heliGrade,crash:crashSnd,hsnd:heliSnd,spawnHo:spawnHo,radComp:radComp,radTick:radTick,radSw:radSw,radAds:radAds,HQ:function(){return HQ},duel:{home:duelHome,go:dlGo,send:dlSend,abandon:abandonDuel,info:dlInfo,line:dlLine,invite:duelInvite},ordN:ordN,run:function(){return running},qb:QB,qpick:qpick,A:function(){return A},S:S,STAGES:STAGES,tick:tick,step:step,render:render,hud:hud,pick:pickStage,menu:toMenu,fit:fit,stop:stopLoop,go:startLoop,pause:pauseGame,resume:resume,racers:racers,save:SAVE,pe:function(){return SAVE}};
 })();
 
 </script>
