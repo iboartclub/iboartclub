@@ -369,6 +369,11 @@ a.by-b{text-decoration:none;display:inline-block}
 .by-rk:empty{display:none}
 
 .by-bdl{margin:8px auto 4px;display:block}
+.by-sc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:14px 0 12px}
+.by-scb{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 12px 14px;border-radius:18px;border:1.5px solid rgba(0,229,255,.55);background:rgba(8,20,70,.8);color:#fff;font:inherit;cursor:pointer}
+.by-scb:hover,.by-scb:focus-visible{border-color:#ffc400;background:rgba(18,40,110,.9);outline:none}
+.by-scb img{height:110px;height:clamp(80px,19cqw,150px);max-width:100%;object-fit:contain}
+.by-scb b{font-size:22px;font-size:clamp(18px,3cqw,26px)}.by-scb small{color:#c4d6f3;font-size:13px;line-height:1.35}
 .by-hs{text-align:left;font-size:15px;line-height:1.5}.by-hs p{margin:0 0 8px}.by-hs code,.by-un code,.by-hst code{background:rgba(127,150,200,.22);border-radius:5px;padding:1px 6px;white-space:normal}.by-hst p{margin:0 0 6px}.by-bhl{background:linear-gradient(#1fb264,#0c6b3a)}
 .by-dl h4{margin:10px 0 4px;color:#ffd400;font-size:15px}
 .by-dr{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
@@ -511,6 +516,9 @@ label{font-size:.85rem}
 .menu .sub a{font-size:.88rem}
 /* ===== PAYLAŞ (link düymələri) ===== səhifə üstündə .sh-bar, kartlarda .sh-in; loqo keçidi .plate-a */
 .sh-bar{display:flex;justify-content:flex-end;margin:-6px 0 8px}
+.gr-btn{margin-right:auto}
+.gr-hz,.sx-ovw .gr-btn{display:none}
+.hzi .gr-hz{display:flex}
 .sh-in{margin:12px 0 0}
 .sh-btn{display:inline-flex;align-items:center;gap:6px;font-family:inherit;font-weight:700;font-size:.82rem;line-height:1;padding:8px 13px;border-radius:30px;border:1.5px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer}
 .sh-btn:hover{border-color:var(--gold);color:var(--ink)}
@@ -543,7 +551,7 @@ button.ol-btn{font-family:inherit;line-height:1.3;cursor:pointer}
 @media(min-width:1240px) and (max-width:1359px){.menu>ul{gap:0}.menu>ul>li>a,.menu>ul>li>.sub-btn{padding:8px 6px}}
 @media(max-width:1239px){
   .burger{display:flex}
-  .menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--navy);border-bottom:3px solid var(--gold);max-height:calc(100vh - 80px);overflow:auto}
+  .menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--navy);border-bottom:3px solid var(--gold);max-height:calc(100vh - var(--tbh) - 21px);overflow:auto}
   .topbar.open .menu{display:block}
   .menu>ul{flex-direction:column;gap:0;padding:8px 12px 14px}
   .menu a,.sub-btn{width:100%;text-align:left;padding:12px;font-size:1rem}
@@ -1603,13 +1611,15 @@ details.ol-c[open]{border-color:var(--gold)}
 :root[data-theme="dark"] .ky-big{color:var(--gold)}
 @media(max-width:640px){.ky-clock{max-width:200px;right:8px;bottom:10px}.ky-clock b{font-size:.95rem}.ky-cx{width:28px;height:28px}.mz-fab{left:8px;bottom:10px;max-width:calc(100vw - 150px);padding:8px 12px;font-size:.85rem}.ky-big{font-size:2rem}}
 
-.lg-warn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 68px);left:50%;transform:translateX(-50%);z-index:70;max-width:min(580px,92vw);padding:12px 18px;border-radius:12px;font-weight:700;box-shadow:0 10px 28px rgba(0,0,0,.3);background:#b42318;color:#fff;cursor:pointer;text-align:center}
+.lg-warn{position:fixed;top:calc(env(safe-area-inset-top,0px) + var(--tbh) + 9px);left:50%;transform:translateX(-50%);z-index:70;max-width:min(580px,92vw);padding:12px 18px;border-radius:12px;font-weight:700;box-shadow:0 10px 28px rgba(0,0,0,.3);background:#b42318;color:#fff;cursor:pointer;text-align:center}
 .lg-warn.info{background:var(--navy);border:1px solid var(--gold);font-weight:600}
 .lg-c{white-space:nowrap}
 
-.lg-pill{position:fixed;left:12px;bottom:62px;z-index:69;max-width:min(300px,calc(100vw - 24px));padding:6px 12px;border-radius:999px;font-size:.78rem;font-weight:700;line-height:1.3;background:var(--navy);color:var(--gold);border:1px solid var(--gold);box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none}
+/* yuxarı zolağın içində ayrıca sətirdir, ona görə xanaların və düymələrin üstünə düşmür */
+.lg-pill{padding:3px 12px 4px;font-size:.78rem;font-weight:700;line-height:1.3;text-align:center;background:var(--navy);color:var(--gold);border-top:1px solid rgba(255,255,255,.18);pointer-events:none}
+.sx-ovb .lg-pill{flex:1 1 100%;order:9;margin:0 -14px -10px}
 .lg-pill[hidden]{display:none}
-.lg-pill.bad{background:#8a1212;color:#fff;border-color:#ffb300}
+.lg-pill.bad{background:#8a1212;color:#fff}
 .lg-pill.pulse{animation:lgPl 1.4s ease-out}
 #sq-tl.sq-late{color:#b42318}
 .sq-gr{font-weight:700;font-size:.86rem;color:#b42318;text-align:center;align-self:center}
@@ -1673,7 +1683,9 @@ details.ol-c[open]{border-color:var(--gold)}
 :root[data-theme="dark"] .mz-best{background:linear-gradient(135deg,#3a2f0c,#4a3a0c);border-color:#b8962e;color:#ffe9a8}
 @media(max-width:640px){.mz-bests{grid-template-columns:1fr}}
 .lg-note{margin:10px 0;padding:10px 14px;border-left:4px solid #b42318;background:#fdecea;color:#8a1212;border-radius:8px;font-weight:600;font-size:.92rem}
-@media(max-width:640px){.lg-pill{left:8px;bottom:60px;font-size:.72rem;border-radius:14px;max-width:calc(100vw - 150px)}}
+@media(max-width:640px){.lg-pill{font-size:.72rem}}
+/* --fcs: telefonda aşağıdan açılan blok pəncərəsinin hündürlüyü, saat və qayıdış düyməsi onun üstündə durur */
+@media(max-width:860px){.ky-clock,.mz-fab{bottom:calc(var(--fcs,0px) + 10px)}}
 
 .mz-promo{display:flex;gap:14px;align-items:center;margin:22px 0 8px;padding:10px 14px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:var(--card,#fff);color:inherit;text-decoration:none;max-width:560px}
 .mz-promo:hover{border-color:var(--gold);box-shadow:0 6px 18px rgba(0,0,0,.12)}
@@ -2046,6 +2058,7 @@ label.st-btn{display:inline-block;cursor:pointer}
 <symbol id="i-teachers" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/></symbol>
 <symbol id="i-exam" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16l1.5 1.5L14 14"/></symbol>
 <symbol id="i-yaris" viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M11 5.5L4.5 12l6.5 6.5"/></symbol>
 <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></symbol>
 <symbol id="i-olimp" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/></symbol>
 <symbol id="i-kabinet" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-2 5.4-2 6 0M14 10h4M14 14h4"/></symbol>
@@ -6983,6 +6996,7 @@ var FC_DELAY=[700,350,140,40,0];
     else{$('fc-form').innerHTML='<p class="muted">Blokun üzərinə basın, burada dəyişə bilərsiniz. Blok əlavə etmək üçün oxların üzərindəki «+» işarəsinə basın.</p>';side.classList.remove('on')}
     $('fc-main').classList.toggle('sel',!!(M.sel&&BM[M.sel]));
   }
+  if(window.ResizeObserver)new ResizeObserver(function(){document.documentElement.style.setProperty('--fcs',$('fc-side').offsetHeight+'px')}).observe($('fc-side'));
   function select(id){M.sel=id;render();form()}
   function closeMenu(){var m=$('fc-menu');m.hidden=true;m._c=null}
   $('fc-svg').addEventListener('click',function(e){
@@ -8024,6 +8038,70 @@ var SH_PAGES=['movzular','meseleler','progyaris','battle','macera','sinaq','calc
     d.innerHTML='<button type="button" class="sh-btn" data-sh="'+id+'"><svg class="i"><use href="#i-share"/></svg><span>Linki paylaş</span></button>';
     sec.insertBefore(d,sec.firstChild);
   });
+  /* GERİ DÜYMƏSİ: hər səhifənin sol yuxarısında (ana səhifədən başqa), "Linki paylaş" ilə eyni sətirdə.
+     Hər basanda bir addım geri qaytarır. Addımın nömrəsi history.state.ib-də, ünvanlar sessionStorage iboNav-dadır.
+     Birbaşa linklə açılan səhifədə geri addım yoxdursa, üst səhifəyə aparır, saytdan çıxarmır.
+     GR_IN: ünvanı dəyişməyən daxili ekranların öz geri düymələri, görünəndə əvvəlcə onlar işləyir.
+     location.replace('#...') yazanda qabağına window.iboRep=1; qoyun ki, addım sayı düz qalsın. */
+  var GR_IN='#sq-back,#sa-res>.back,#yl-res>.back',GR_UP={'calc-bal':'calc','calc-base':'calc','python':'calc','sxem':'calc','anim':'calc'};
+  window.iboGeri=(function(){
+    var H=[],cur=0,rs=history.replaceState;
+    function norm(h){return !h||h==='#'?'#hazirliq':h}
+    function ib(){var t=history.state;return t&&typeof t.ib==='number'?t.ib:-1}
+    function save(){H[cur]=norm(location.hash);try{sessionStorage.setItem('iboNav',JSON.stringify(H))}catch(x){}}
+    function put(n){cur=n;try{rs.call(history,Object.assign({},history.state,{ib:n}),'')}catch(x){}}
+    try{H=JSON.parse(sessionStorage.getItem('iboNav'))||[]}catch(x){}
+    if(!Array.isArray(H))H=[];
+    if(ib()>=0)cur=ib();else{H=[];put(0)}
+    save();
+    /* saytın başqa yerlərindəki replaceState addım nömrəsini silməsin */
+    history.replaceState=function(st,t,u){
+      var n=ib(),r;
+      if(n>=0)st=Object.assign({},st,{ib:n});
+      r=u===undefined?rs.call(history,st,t):rs.call(history,st,t,u);
+      if(n>=0&&n===cur)save();
+      return r;
+    };
+    window.addEventListener('hashchange',function(){
+      var n=ib(),rp=window.iboRep;
+      window.iboRep=0;
+      if(n>=0)cur=n;
+      else if(rp)put(cur);
+      else{H.length=cur+1;put(cur+1)}
+      save();
+    });
+    function prev(){return cur>0?H[cur-1]:''}
+    function back(){
+      var pg=document.querySelector('.page.on'),l=pg?pg.querySelectorAll(GR_IN):[],i;
+      for(i=0;i<l.length;i++)if(l[i].offsetParent){l[i].click();return}
+      if(cur>0){history.back();return}
+      var h=norm(location.hash).slice(1).split('?');
+      window.iboRep=1;
+      location.replace('#'+(h[1]&&h[0]!=='hazirliq'?h[0]:GR_UP[h[0]]||'hazirliq'));
+    }
+    /* "← Yarışlar" kimi keçid elə əvvəlki addıma aparırsa, yeni addım yaratmır */
+    document.addEventListener('click',function(e){
+      var a=e.target.closest&&e.target.closest('a.back-link');
+      if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+      if(prev()&&a.getAttribute('href')===prev()){e.preventDefault();history.back()}
+    });
+    ROUTES.forEach(function(id){
+      var sec=document.getElementById(id),d=sec&&sec.querySelector(':scope>.sh-bar'),b;
+      if(!sec)return;
+      if(!d){
+        d=document.createElement('div');
+        d.className='sh-bar'+(id==='hazirliq'?' gr-hz':'');
+        sec.insertBefore(d,sec.firstChild);
+      }
+      b=document.createElement('button');
+      b.type='button';
+      b.className='sh-btn gr-btn';
+      b.innerHTML='<svg class="i"><use href="#i-back"/></svg><span>Geri</span>';
+      b.onclick=back;
+      d.insertBefore(b,d.firstChild);
+    });
+    return {back:back,step:function(){return cur}};
+  })();
   document.addEventListener('click',function(e){
     var b=e.target.closest('[data-sh]');
     if(!b)return;
@@ -12722,7 +12800,7 @@ if(!FB.apiKey){
     MZ.cx=cx||null;
     if(p.g&&!cx){mzDrawGate(p,dock);return}
     const kd=cx?mzKd(cx):mzKd(p),sx=kd==='sx';
-    if(sx&&!cx&&!dock){location.replace('#sxem?p='+ea(p.id));return}
+    if(sx&&!cx&&!dock){window.iboRep=1;location.replace('#sxem?p='+ea(p.id));return}
     if(dock)MZ.kd=kd;
     else if(cx)kyTabs('l');else{MZ.kd=kd;mzTabs('list')}
     MZ.cur=p;MZ.pc=0;MZ.tc=0;MZ.sx=0;MZ.t0=0;
@@ -12990,7 +13068,7 @@ if(!FB.apiKey){
     if(!p&&MZ.ready&&Date.now()-MZ.lt>3000){await mzLoad();p=MZ.list.find(x=>x.id===pid)}
     if(here()!=='sxem'||mzQ().get('p')!==pid)return;
     if(!p){pn.innerHTML='<p class="err">'+(MZ.ready?'Məsələ tapılmadı.':'Məsələ yüklənmədi.')+' <a href="#meseleler?k=sx">Məsələlərə qayıt</a></p>';return}
-    if(mzKd(p)!=='sx'){location.replace('#meseleler?p='+ea(pid));return}
+    if(mzKd(p)!=='sx'){window.iboRep=1;location.replace('#meseleler?p='+ea(pid));return}
     if(p.g&&p.f){
       p=await mzFull(p);
       if(here()!=='sxem'||mzQ().get('p')!==pid)return;
@@ -14273,18 +14351,34 @@ if(!FB.apiKey){
     LG.tf=setTimeout(()=>{el.hidden=true;el.style.transition='';el.style.transform='';el.style.opacity=''},760);
   }
   const LG_NOTE='Sınaq/yarış zamanı başqa səhifəyə, tətbiqə keçmək və ya ekranı aşağı salmaq sistem tərəfindən qeydə alınır.';
-  function lgPill(on){
+  /* sayğacın yeri: yuxarı zolaq, tam ekran blok sxem (#sx-ov) açıqdırsa onun öz zolağı */
+  function lgPlace(){
+    const to=lgPlace.at();
     let el=$('lg-pill');
-    if(!on){if(el)el.hidden=true;return}
+    if(el&&el.parentNode===to)return el;
     if(!el){
       el=document.createElement('div');
       el.id='lg-pill';
       el.className='lg-pill';
-      document.body.appendChild(el);
+      el.hidden=true;
     }
+    to.appendChild(el);
+    lgTbh();
+    return el;
+  }
+  lgPlace.at=()=>{const ov=$('sx-ov');return (ov&&ov.querySelector('.sx-ovb'))||$('topbar')};
+  function lgTbh(){
+    const el=$('lg-pill'),r=document.documentElement.style;
+    if(el&&!el.hidden&&el.parentNode===$('topbar'))r.setProperty('--tbh',$('topbar').offsetHeight+'px');
+    else r.removeProperty('--tbh');
+  }
+  function lgPill(on){
+    if(!on){const x=$('lg-pill');if(x)x.hidden=true;lgTbh();return}
+    const el=lgPlace();
     el.textContent='⚠ Səhifədən ayrılma qeydə alınır'+(LG.n>0?' · Ayrılma: '+LG.n:'');
     el.classList.toggle('bad',LG.n>0);
     el.hidden=false;
+    lgTbh();
   }
   function lgSave(){try{lsSet(lgLs(),JSON.stringify({n:LG.n,ms:LG.ms,ev:LG.ev}))}catch(e){}}
   async function lgFlush(){
@@ -14379,6 +14473,7 @@ if(!FB.apiKey){
     const a=KY.act,ph=a&&MZ.u&&!MZ.adm?kyPh(a):'over';
     if(ph==='run'||ph==='grace')lgStart('c',a.id,MZ.u,MZ.un);
     else if(LG.k==='c')lgStop();
+    if(LG.id){const el=$('lg-pill');if(!el||el.parentNode!==lgPlace.at())lgPill(true)}
   }
   const lgKn=e=>e.k==='h'?'səhifə gizləndi':e.k==='b'?'fokus itdi':'';
   function lgCnt(lv){
@@ -14665,12 +14760,18 @@ if(!FB.apiKey){
       box.innerHTML='<div class="mz-tw"><table class="mz-tb"><thead><tr><th>Yer</th><th>Ləqəb</th><th>Ad Soyad</th><th>Sinif</th><th>Bal</th><th>Vaxt</th><th>Cəhd</th>'+KY.probs.map((p,i)=>'<th>'+(i+1)+'-ci məsələ</th>').join('')+'<th>Səhifədən ayrılma</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+r.rk+'</td><td>'+mzE(r.un)+'</td><td>'+mzE((r.pf.ad||'')+' '+(r.pf.soyad||''))+'</td><td>'+mzE(r.pf.sinif||'')+'</td><td>'+r.tot+'</td><td>'+(r.tm?mzHms(r.tm):'')+'</td><td>'+r.att+'</td>'+KY.probs.map(p=>{const x=r.pr[p.id];return '<td>'+(x?x.best+'/'+(p.pt|0)+' ('+x.att+' cəhd)':'-')+'</td>'}).join('')+lgTd(r.lv)+'</tr>').join('')+'</tbody></table></div>';
     }catch(e){box.innerHTML='<p class="err">'+mzE(saWhy(e,'Nəticələr yüklənmədi'))+'</p>'}
   }
-  async function kyCsv(){
+  /* Excel faylı: sütunlar kyShowRes cədvəlindəki kimidir, hər məsələ bir xanadır: bal/maksimum (cəhd) */
+  async function kyXlsx(){
     const c=KY.cur,rows=await kyResults(c);
-    mzDownload('yaris-'+mzFile(c.t)+'-'+mzStamp()+'.csv',['Yer','Ləqəb','Ad','Soyad','Sinif','Ümumi bal','Bitirmə vaxtı (saat:dəq:san)','Cəhd cəmi'].concat(...KY.probs.map((p,i)=>[(i+1)+'. '+p.t+' (bal)',(i+1)+'. '+p.t+' (cəhd)']),['Yapışdırma % (orta)','Səhifədən ayrılma sayı','Ayrılma müddəti (san)']),rows.map(r=>{
-      const xs=Object.values(r.pr),pr=xs.length?Math.round(xs.reduce((a,x)=>a+x.pr,0)/xs.length):0;
-      return [r.rk,r.un,r.pf.ad||'',r.pf.soyad||'',r.pf.sinif||'',r.tot,r.tm?mzHms(r.tm):'',r.att].concat(...KY.probs.map(p=>{const x=r.pr[p.id];return x?[x.best,x.att]:[0,0]}),[pr,r.lv?r.lv.n:0,r.lv?Math.round(r.lv.ms/1000):0]);
-    }));
+    if(!rows.length)return 0;
+    const body=rows.map(r=>[r.rk,r.un,((r.pf.ad||'')+' '+(r.pf.soyad||'')).trim(),r.pf.sinif||'',r.tot,r.tm?mzHms(r.tm):'',r.att].concat(KY.probs.map(p=>{const x=r.pr[p.id];return x?x.best+'/'+(p.pt|0)+' ('+x.att+' cəhd)':'-'}),[r.lv&&r.lv.n>0?r.lv.n+' dəfə, '+lgFmt(r.lv.ms):'-']));
+    const w=(k,mn,mx)=>Math.min(mx,Math.max(mn,...body.map(r=>String(r[k]).length+3)));
+    const cols=[['Yer',7,'c'],['Ləqəb',w(1,14,30),'l'],['Ad Soyad',w(2,22,42),'l'],['Sinif',w(3,9,16),'c'],['Ümumi bal',10,'c'],['Vaxt',11,'c'],['Cəhd (cəmi)',10,'c']].concat(KY.probs.map((p,i)=>[(i+1)+'-ci məsələ',w(7+i,15,24),'c']),[['Səhifədən ayrılma',w(7+KY.probs.length,16,32),'c']]);
+    const a=document.createElement('a'),fnm=String(c.t||'').replace(/ə/g,'e').replace(/Ə/g,'E').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    a.href=URL.createObjectURL(saXlsx(c.t+' ('+mzKN(mzKd(c))+', '+mzDt(+c.st||0)+')',cols,body));
+    a.download='yaris-'+mzFile(fnm)+'-'+mzStamp()+'.xlsx';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
     return rows.length;
   }
   async function kyRemoveUser(uid){
@@ -14703,7 +14804,7 @@ if(!FB.apiKey){
     if(c.kd)h+='<h3 class="mz-h">Qoşulanlar</h3><div class="yq-act"><button class="st-btn" type="button" data-a="yjl">Siyahını göstər</button></div><div id="ky-jl"></div>';
     h+='<div id="ky-set">'+kyFormHtml(c)+'</div>';
     h+='<h3 class="mz-h">Yarışın məsələləri</h3><div id="mz-alist">'+mzProbRows(KY.probs,c)+'</div>'+kyBankBox(c)+'<div class="yq-act"><button class="submit-btn" type="button" data-a="new">Yeni məsələ</button></div><div id="mz-form"></div>';
-    h+='<h3 class="mz-h">Nəticələr və endirmə</h3><div class="yq-act"><button class="st-btn" type="button" data-a="yres">Nəticələri göstər</button><button class="st-btn" type="button" data-a="ycsv">Nəticələri yüklə (CSV)</button></div><div id="ky-res"></div>';
+    h+='<h3 class="mz-h">Nəticələr və endirmə</h3><div class="yq-act"><button class="st-btn" type="button" data-a="yres">Nəticələri göstər</button><button class="st-btn" type="button" data-a="yxls">Nəticələri yüklə (Excel)</button></div><div id="ky-res"></div>';
     h+='<h3 class="mz-h">Göndərilən kodlar</h3><div class="yq-act"><select id="mz-sp" aria-label="Məsələ">'+KY.probs.map(p=>'<option value="'+ea(p.id)+'">'+mzE(p.t)+'</option>').join('')+'</select><button class="st-btn" type="button" data-a="ysubs">Göstər</button></div><div id="mz-subs"></div>';
     $('ky-body').innerHTML=h;
     const kbn=$('ky-bn');
@@ -16067,7 +16168,7 @@ if(!FB.apiKey){
       else if(a==='ybk')kyBankAdd();
       else if(a==='ybl')kyBankList();
       else if(a==='yres')kyShowRes();
-      else if(a==='ycsv'){b.disabled=true;const n=await kyCsv();b.disabled=false;mzMsg(n?'Fayl yükləndi ('+n+' sətir).':'Hələ nəticə yoxdur, fayl yalnız başlıqdan ibarətdir.',!!n)}
+      else if(a==='yxls'){b.disabled=true;let n;try{n=await kyXlsx()}finally{b.disabled=false}mzMsg(n?'Excel faylı yükləndi ('+n+' şagird).':'Hələ nəticə yoxdur.',!!n)}
       else if(a==='yref')kyDrawRank(true);
       else if(a==='ylim'){KY.lim=+b.dataset.v;kyDrawRank(false)}
       else if(a==='yrm'){
@@ -20703,7 +20804,7 @@ if(!FB.apiKey){
   addEventListener('hashchange',()=>{if(here()==='hazirliq')hofLoad()});
   setTimeout(()=>{if(here()==='hazirliq')hofLoad()},0);
   const PUBC={t:0,a:null};
-  const BDS={bulvar:'Elmlər – Bulvar',qiz:'Elmlər – Qız qalası',sumqayit:'Sumqayıt – Bakı',xirdalan:'Xırdalan – Bakı',masazir:'Masazır – Bakı',gencnaf:'Gəncə – Naftalan',gencyev:'Gəncə – Yevlax',samaxi:'Şamaxı – Bakı',sirvan:'Şirvan – Bakı',samseki:'Şamaxı – Şəki',kurdemir:'Bakı – Kürdəmir',qebele:'Qəbələ – Bakı',lerik:'Lerik – Bakı',yevbaki:'Yevlax – Bakı',nafbaki:'Naftalan – Bakı',gence:'Gəncə – Bakı',susa:'Bakı – Şuşa'};
+  const BDS={bulvar:'Elmlər – Bulvar',qiz:'Elmlər – Qız qalası',sumqayit:'Sumqayıt – Bakı',xirdalan:'Xırdalan – Bakı',masazir:'Masazır – Bakı',gencnaf:'Gəncə – Naftalan',gencyev:'Gəncə – Yevlax',samaxi:'Şamaxı – Bakı',sirvan:'Şirvan – Bakı',samseki:'Şamaxı – Şəki',kurdemir:'Bakı – Kürdəmir',qebele:'Qəbələ – Bakı',lerik:'Lerik – Bakı',yevbaki:'Yevlax – Bakı',nafbaki:'Naftalan – Bakı',gence:'Gəncə – Bakı',susa:'Bakı – Şuşa',lacin:'Bakı – Laçın',quba:'Bakı – Quba'};
   const bdMe=()=>MZ.u&&MZ.un&&!MZ.adm&&!MZ.ban?{uid:MZ.u.uid,un:MZ.un}:null;
   const bdM=v=>v&&v.toMillis?v.toMillis():(typeof v==='number'?v:0);
   const bdN=d=>{const x=d.data();return {id:d.id,hu:x.hu,hn:x.hn,to:x.to,tn:x.tn,sg:x.sg,sd:x.sd,qi:x.qi,t:bdM(x.t),hr:x.hr,gr:x.gr,hs:bdM(x.hs),gs:bdM(x.gs)}};
@@ -20724,7 +20825,7 @@ if(!FB.apiKey){
       });
     }
     t.dataset.id=x.id;
-    t.innerHTML='<div><b>🏁 iboartclub Grand Prix: duel dəvəti</b><br><span><b>'+esc(x.hn)+'</b> sizi «'+esc(BDS[x.sg]||x.sg)+'» mərhələsində duelə çağırır.</span></div><div class="bt-tb"><button class="submit-btn" type="button" data-a="go">Aç</button><button class="st-btn" type="button" data-a="x">Bağla</button></div>';
+    t.innerHTML='<div><b>🏁 iboartclub Grand Prix: duel dəvəti</b><br><span><b>'+esc(x.hn)+'</b> sizi «'+esc(BDS[x.sg]||x.sg)+'» '+(x.qi>=900?'yolunda helikopter duelinə':'mərhələsində maşın duelinə')+' çağırır.</span></div><div class="bt-tb"><button class="submit-btn" type="button" data-a="go">Aç</button><button class="st-btn" type="button" data-a="x">Bağla</button></div>';
     t.hidden=false;
   }
   function bdWatch(){
@@ -20794,7 +20895,7 @@ if(!FB.apiKey){
     rank:async(id,ms)=>{
       const u=auth.currentUser;
       if(!u)return {g:1};
-      const SG=['bulvar','qiz','sumqayit','xirdalan','masazir','gencnaf','gencyev','samaxi','sirvan','samseki','kurdemir','qebele','lerik','yevbaki','nafbaki','gence','susa'];
+      const SG=['bulvar','qiz','sumqayit','xirdalan','masazir','gencnaf','gencyev','samaxi','sirvan','samseki','kurdemir','qebele','lerik','yevbaki','nafbaki','gence','susa','lacin','quba'];
       if(SG.indexOf(id)<0||!(ms>=40000&&ms<=1800000))return null;
       try{
         const ref=doc(db,'byscore',u.uid),f='s_'+id,s=await getDoc(ref),o=s.exists()?s.data():{};
@@ -21556,7 +21657,7 @@ function mkTruck(on){
   return c;
 }
 var SEG=200,RW=2000,CAMH=1000,CAMD=1/Math.tan(50*Math.PI/180),RUMBLE=4,LANES=3,FOGD=4.2;
-var MAXS=SEG*72,ACCEL=MAXS/5,BRAKEA=-MAXS,DECEL=-MAXS/5,OFFDEC=-MAXS/2,OFFLIM=MAXS/4,CENT=0.3;
+var MAXS=SEG*72,ACCEL=MAXS/5,BRAKEA=-MAXS,DECEL=-MAXS/5,VMAX=MAXS*260/235,VNIT=MAXS*300/235,OFFDEC=-MAXS/2,OFFLIM=MAXS/4,CENT=0.3;
 var PZ=CAMH*CAMD,PW=0.3,CARW=600,ARCH=24,ENDLEN=170,GRID=9;
 var STAGES=[
 {id:'bulvar',name:'Elmlər – Bulvar',sub:'Xəzərin sahili boyunca',laps:1,segs:4200,seed:23,curve:0.95,hill:0.8,land:'bulvar',fin:'Dənizkənarı Bulvar',fact:'Bakı Bulvarı Xəzər dənizinin sahili boyunca uzanır.',cop:1,cf:0.5,bbx:[['Elmlər','metro stansiyası'],['iboArt Club','tıxacda da test həll et']]},
@@ -21574,8 +21675,10 @@ var STAGES=[
 {id:'lerik',name:'Lerik – Bakı',sub:'Təxminən 265 km, Talış dağlarından',laps:1,segs:12600,seed:127,curve:1.35,hill:1.6,hw:1,land:'qiz',fin:'Qız qalası',fact:'Lerik Talış dağlarında yerləşir və uzunömürlü sakinləri ilə tanınır.',cop:1,cf:0.13,jam:2,jamA:0.86,msg:'Lökbatan girişində tıxac var!',bbx:[['Lerik','uzunömürlülər diyarı'],['iboartclub.az','DİM İnformatika hazırlığı']]},
 {id:'yevbaki',name:'Yevlax – Bakı',sub:'Təxminən 265 km, uzun magistral',laps:1,segs:12900,seed:131,curve:0.95,hill:0.8,hw:1,land:'heydar',fin:'Heydər Əliyev Mərkəzi',fact:'Yevlax Bakı ilə Gəncə arasındakı magistralın üzərində yerləşir.',goal:1,cop:1,cf:0.17,jam:1,jamA:0.86,msg:'Bakının girişində tıxac var!',bbx:[['Yevlax','yolunuz uğurlu olsun'],['Hədəf','100% DİM İnformatika']]},
 {id:'nafbaki',name:'Naftalan – Bakı',sub:'Təxminən 330 km, uzun magistral',laps:1,segs:13800,seed:97,curve:0.95,hill:0.9,hw:1,land:'alov',fin:'Alov qüllələri',fact:'Naftalan Goranboy rayonu ilə əhatə olunan, respublika tabeliyində olan şəhərdir.',cop:1,cf:0.1,jam:2,jamA:0.86,bbx:[['Bakı','hələ çox var, səbr et'],['iboartclub.az','DİM İnformatika hazırlığı']],msg:'Bakının girişində tıxac var!'},
-{id:'gence',name:'Gəncə – Bakı',sub:'Təxminən 360 km, ən uzun yarış',laps:1,segs:15000,seed:103,curve:1.05,hill:1,hw:1,land:'bulvar',fin:'Dənizkənarı Bulvar',fact:'Gəncə Azərbaycanın ən böyük şəhərlərindən biri və Nizami Gəncəvinin vətənidir.',goal:1,cop:1,cf:0.12,jam:2,jamA:0.87,bbx:[['Gəncə','Nizaminin vətəni'],['Hədəf','100% DİM İnformatika']],msg:'Bakının girişində tıxac var!'},
+{id:'gence',name:'Gəncə – Bakı',sub:'Təxminən 360 km, uzun magistral',laps:1,segs:15000,seed:103,curve:1.05,hill:1,hw:1,land:'bulvar',fin:'Dənizkənarı Bulvar',fact:'Gəncə Azərbaycanın ən böyük şəhərlərindən biri və Nizami Gəncəvinin vətənidir.',goal:1,cop:1,cf:0.12,jam:2,jamA:0.87,bbx:[['Gəncə','Nizaminin vətəni'],['Hədəf','100% DİM İnformatika']],msg:'Bakının girişində tıxac var!'},
 {id:'susa',name:'Bakı – Şuşa',sub:'Zəfər yolu ilə, uzun magistral',laps:1,segs:14700,seed:139,curve:1.15,hill:1.1,hw:1,land:'susa',fin:'Şuşa qalası',fact:'Şuşa şəhərinin əsasını 1752-ci ildə Qarabağ xanı Pənahəli xan qoyub.',goal:1,cop:1,cf:0.86,jam:2,jamA:0.1,bbx:[['Şuşa','Qarabağın tacı'],['Hədəf','100% DİM İnformatika']],msg:'Bakının çıxışında tıxac var!'},
+{id:'lacin',name:'Bakı – Laçın',sub:'Zəfər yolu ilə, ən uzun yarış',laps:1,segs:15600,seed:157,curve:1.2,hill:1.3,hw:1,land:'lacin',fin:'Laçın',fact:'Azərbaycan Ordusu Laçın şəhərinə 2022-ci il avqustun 26-da daxil oldu. Həmin gün hər il Laçın Şəhəri Günü kimi qeyd olunur.',goal:1,cop:1,cf:0.895,jam:2,jamA:0.1,bbx:[['Laçın','dağların qoynunda'],['Hədəf','100% DİM İnformatika']],msg:'Bakının çıxışında tıxac var!'},
+{id:'quba',name:'Bakı – Quba',sub:'Xəzər sahili ilə şimala, alma bağlarına',laps:1,segs:10800,seed:163,curve:1.1,hill:1,hw:1,land:'quba',fin:'Quba',fact:'Quba almaları və xalçaları ilə tanınır.',goal:1,cop:1,cf:0.85,jam:1,jamA:0.1,bbx:[['Quba','alma bağları'],['MSİ-3','imtahanına hazırsan?']],msg:'Bakının çıxışında tıxac var!'},
 ];
 var RIV=[
 {n:'Kəmalə',c:'#ff7a1a',hi:'#ffa24a',lo:'#d9560a',cr:0.77,sl:0.5,gz:1,pl:'101',pf:0.25},
@@ -21632,6 +21735,7 @@ SAVE.L={};
 try{var sv=JSON.parse(localStorage.getItem('iboBY')||'null');if(sv&&typeof sv==='object'){SAVE.u=Math.max(1,Math.min(STAGES.length,sv.u|0));SAVE.t=sv.t||{};SAVE.m=sv.m||{};SAVE.L=sv.L||{};SAVE.v=sv.v|0;SAVE.ct=sv.ct===1?1:0;SAVE.tm=sv.tm===1||sv.tm===2?sv.tm:0;SAVE.hl=sv.hl?1:0;SAVE.hb=Math.max(0,sv.hb|0);SAVE.ht=sv.ht===undefined?600:Math.max(0,Math.min(600,+sv.ht||0));if(SAVE.hl&&!SAVE.ht)SAVE.hl=0;SAVE.hs=Math.max(0,Math.min(STAGES.length-1,sv.hs|0));SAVE.hd=Array.isArray(sv.hd)?sv.hd:[];if(sv.hq&&Array.isArray(sv.hq.v)&&sv.hq.v.length===5&&Array.isArray(sv.hq.ok))SAVE.hq={v:sv.hq.v,ok:[0,1,2,3,4].map(function(i){return sv.hq.ok[i]?1:0})}}}catch(e){}
 (function(){var OL={bulvar:4200,qiz:4800,sumqayit:5400,xirdalan:6000,masazir:6000};STAGES.forEach(function(s){var was=SAVE.L[s.id]===undefined?OL[s.id]:SAVE.L[s.id];if(was!==s.segs&&SAVE.t[s.id])delete SAVE.t[s.id];SAVE.L[s.id]=s.segs})})();
 if(SAVE.v===2&&SAVE.u===16&&SAVE.m.gence>0&&SAVE.m.gence<=3)SAVE.u=17;
+if(SAVE.u===17&&SAVE.m.susa>0&&SAVE.m.susa<=3)SAVE.u=18;
 if(SAVE.u===5&&SAVE.m.masazir>0&&SAVE.m.masazir<=3)SAVE.u=6;
 /* Siyahının ortasına yeni marşrut əlavə olunub: əvvəl açılmış mərhələlər açıq qalsın deyə köhnə sıra nömrəsi yenisinə çevrilir */
 (function(){
@@ -21841,6 +21945,8 @@ var PLZ={
   yevbaki:{bk:1,z:[[0,0.17,'66'],[0.19,0.25,'03'],[0.28,0.38,'61'],[0.42,0.54,'33'],[0.6,0.76,'24']],mix:['66','45','20','09','55','33','18']},
   nafbaki:{bk:1,z:[[0,0.15,'46'],[0.17,0.22,'22'],[0.23,0.33,'66'],[0.36,0.42,'03'],[0.45,0.52,'61'],[0.55,0.65,'33'],[0.69,0.8,'24']],mix:['46','22','20','66','45','09','55','18']},
   susa:{bs:1,z:[[0.22,0.33,'01'],[0.34,0.46,'24'],[0.5,0.6,'30'],[0.64,0.72,'11'],[0.74,0.84,'19'],[0.87,1,'58']],mix:['58','19','11','30','49','18']},
+  lacin:{bs:1,z:[[0.2,0.31,'01'],[0.32,0.43,'24'],[0.47,0.56,'30'],[0.6,0.67,'11'],[0.7,0.785,'19'],[0.81,0.86,'58'],[0.89,1,'41']],mix:['41','58','19','11','30','39']},
+  quba:{bs:1,z:[[0.15,0.3,'50'],[0.34,0.44,'29'],[0.5,0.62,'53'],[0.8,1,'40']],mix:['40','50','53','29','01']},
   mingkur:{z:[[0,0.2,'45'],[0.24,0.42,'66'],[0.55,0.68,'61'],[0.78,1,'33']],mix:['45','66','03','61','33','10']},
   gence:{bk:1,z:[[0,0.16,'20'],[0.18,0.24,'22'],[0.28,0.37,'66'],[0.4,0.45,'03'],[0.48,0.54,'61'],[0.57,0.67,'33'],[0.71,0.81,'24']],mix:['20','25','22','66','45','60','55','18']}
 };
@@ -22054,7 +22160,7 @@ function step(dt){
     var nit=!!(c.n&&S.nit>0&&c.g&&st==='race');
     S.nitOn=nit;
     if(nit)S.nit=Math.max(0,S.nit-dt*0.22);else if(st==='race')S.nit=Math.min(1,S.nit+dt*0.03);
-    var cap=MAXS*(nit?1.22:1);
+    var cap=nit?VNIT:VMAX;
     if(c.g&&st==='race'){var am=nit?2.2:1;if(S.launch>0){am=Math.max(am,3.2);S.launch-=dt}S.sp+=ACCEL*am*dt}else if(c.b)S.sp+=BRAKEA*dt*(fn?0.8:1);else S.sp+=DECEL*dt;
     if((S.px<-1||S.px>1)&&S.sp>OFFLIM&&!S.rf)S.sp+=OFFDEC*dt;
     if(S.sp>cap)S.sp=Math.max(cap,S.sp-MAXS*0.6*dt);
@@ -22075,7 +22181,7 @@ function step(dt){
         }
       }
     }
-    S.px=clamp(S.px,-2.2,2.2);S.sp=clamp(S.sp,0,MAXS*1.25);
+    S.px=clamp(S.px,-2.2,2.2);S.sp=clamp(S.sp,0,VNIT);
   }
   var sk=att?0.4:spct,cu=ps.curve;
   S.sk[0]+=cu*sk*0.00014;S.sk[1]+=cu*sk*0.00032;S.sk[2]+=cu*sk*0.0006;
@@ -22141,12 +22247,12 @@ function updCars(dt,ps){
       }
       if(c.cp===2&&c.off!==c.rv.sl)c.off+=clamp(c.rv.sl-c.off,-0.45*dt,0.45*dt);
       if(go){
-        var gap=c.d-pd,tg=c.rv.cr,cs=Math.abs(os.curve);
+        var gap=c.d-pd,tg=c.rv.cr*(c.rv.ghost?1:1.085),cs=Math.abs(os.curve);
         if(!c.rv.ghost){if(gap>9000)tg-=0.07;else if(gap<-5000)tg+=0.06;else if(gap<-1500)tg+=0.025}
         tg-=cs*0.012;
         c.cn-=dt;if(c.cn<=0){c.cn=2+S.rn()*3;c.jit=(S.rn()-0.5)*0.04}
         tg+=c.jit||0;
-        tg=clamp(tg,0.5,0.985);
+        tg=clamp(tg,0.5,c.rv.ghost?0.985:1.08);
         if(S.st.jam){var bl=blockSp(c,os);if(bl>=0)tg=Math.min(tg,bl);if(c.d>=S.jamAt+(150-ARCH)*SEG&&(c.jt||0)<15.5+c.rv.ix){c.jt=(c.jt||0)+dt;tg=Math.min(tg,0.4)}}
         if(S.fs&&S.fs.length&&!c.rv.ghost&&c.d>=(S.fs[0].q-ARCH-16)*SEG&&(c.fw||0)<3.4){c.fw=(c.fw||0)+dt;tg=0.08;c.off+=clamp(S.fs[0].s*0.88-c.off,-0.8*dt,0.8*dt)}
         if(c.d>=S.raceLen)tg=0.2;
@@ -22246,7 +22352,7 @@ function dayLoad(cb){
       [['i','d'],['k','k']].forEach(function(q){if(!e[q[1]])return;n++;var im=new Image();im.onload=one;im.onerror=function(){bad=1;one()};im.src='data:image/webp;base64,'+e[q[1]];o[q[0]]=im})});
   }
   if(window.IBOGP){dec();return}
-  var s=document.createElement('script');s.src='grandprix.js?v=5';s.onload=dec;s.onerror=function(){clearTimeout(tm);end()};document.head.appendChild(s);
+  var s=document.createElement('script');s.src='grandprix.js?v=6';s.onload=dec;s.onerror=function(){clearTimeout(tm);end()};document.head.appendChild(s);
 }
 function wr(c,m){return {d:1,c:c,width:c.width,height:c.height,w:m*PXM,lv:[],sh:null}}
 function ds(n){var o=D[n];return o.w||(o.w=wr(o.i,o.m))}
@@ -22273,13 +22379,15 @@ function shSign(g,w,h){var q=g.createLinearGradient(0,0,w,h);q.addColorStop(0,'r
 function sg1(bg,t,tx){return function(g,w,h){g.fillStyle=bg;g.fillRect(0,0,w,h);fitT(g,t,w/2,h*0.54,w*0.9,h*0.74,tx||'#fff');shSign(g,w,h)}}
 function sg2(bg,t1,t2,c2){return function(g,w,h){g.fillStyle=bg;g.fillRect(0,0,w,h);fitT(g,t1,w/2,h*0.38,w*0.9,h*0.4,'#fff');fitT(g,t2,w/2,h*0.75,w*0.9,h*0.2,c2||'#ffe27a',700);shSign(g,w,h)}}
 /* Şuşa qalası: divarın üstündə iri hərflərlə ŞUŞA yazısı */
-function mkSusa(){
-  if(A.susaQ)return A.susaQ;var o=D.icheri,w=o.i.width,h=o.i.height,e=Math.round(w*0.13),c=cnv(w,h+e),g=c.getContext('2d'),t=Math.round(w*0.13),x=w/2,y=e+h*0.055;
-  g.drawImage(o.i,0,e);g.font='900 '+t+'px system-ui,Arial';g.textAlign='center';g.textBaseline='alphabetic';
-  g.fillStyle='#5b4a33';[-0.17,-0.06,0.06,0.17].forEach(function(k){g.fillRect(x+k*w-w*0.003,y-t*0.1,w*0.006,h*0.22)});
-  for(var i=5;i>0;i--){g.fillStyle='#7b1420';g.fillText('ŞUŞA',x+i*w*0.0007,y+i*w*0.0007)}
-  g.fillStyle='#fff';g.fillText('ŞUŞA',x,y);
-  return A.susaQ=wr(c,o.m);
+/* şəhərin girişindəki iri hərflər: daş kürsü üstündə yolun getdiyi yerin adı */
+function mkCity(t){
+  A.cty=A.cty||{};if(A.cty[t])return A.cty[t];var w=1000,h=360,c=cnv(w,h),g=c.getContext('2d'),q=g.createLinearGradient(0,262,0,h),i,f=250;
+  q.addColorStop(0,'#d8ccb4');q.addColorStop(1,'#a4957a');g.fillStyle=q;g.fillRect(20,272,w-40,h-272);g.fillStyle='#ece3cf';g.fillRect(8,258,w-16,18);
+  g.strokeStyle='rgba(90,75,50,.35)';g.lineWidth=2;for(i=0;i<9;i++){g.beginPath();g.moveTo(20+i*120,276);g.lineTo(20+i*120,h);g.stroke()}
+  g.textAlign='center';g.textBaseline='alphabetic';do{f-=4;g.font='900 '+f+'px system-ui,Arial'}while(g.measureText(t).width>w*0.86);
+  for(i=12;i>0;i--){g.fillStyle=i>9?'#081a45':'#143a80';g.fillText(t,w/2+i,256-i*0.4)}
+  g.fillStyle='#ffffff';g.fillText(t,w/2,256);g.lineWidth=3;g.strokeStyle='#c9d3e6';g.strokeText(t,w/2,256);
+  return A.cty[t]=wr(c,D.gate.m);
 }
 function dBill(t1,t2,k){return onSign('bill',sg2(['#0d4f8b','#8a1f3d','#13684a','#2b2f6b'][k%4],t1,t2))}
 function dArch(t1,t2,chk){return onSign('arch',function(g,w,h){g.fillStyle='#0c1c46';g.fillRect(0,0,w,h);if(chk)for(var i=0;i<40;i++)for(var j=0;j<2;j++){g.fillStyle=(i+j)%2?'#fff':'#111';g.fillRect(i*w/40,j*h*0.08,w/40+0.5,h*0.08)}fitT(g,t1,w/2,h*0.47,w*0.9,h*0.46,'#fff',900);fitT(g,t2,w/2,h*0.82,w*0.9,h*0.21,'#ffd84a',700)})}
@@ -22384,7 +22492,9 @@ var PLC={
   lerik:[[0.06,1,'houseR','Lerik','Talış dağları'],[0.23,-1,'bazar','Lənkəran','sitrus və çay'],[0.31,1,'mosque','Masallı'],[0.52,-1,'zavod','Salyan'],[0.63,1,'vulkan','Ələt','palçıq vulkanları'],[0.7,-1,'qobustan','Qobustan','qayaüstü rəsmlər'],[0.8,1,'pump','Lökbatan','neft buruqları']].concat(BK1.slice(1)),
   yevbaki:[[0.05,1,'vagzal','Yevlax','dəmir yolu vağzalı'],[0.22,-1,'bazar','Göyçay','nar bazarı'],[0.44,1,'vagzal','Kürdəmir','vağzal'],[0.6,-1,'vulkan','Ələt','palçıq vulkanları'],[0.7,1,'qobustan','Qobustan','qayaüstü rəsmlər'],[0.8,-1,'pump','Lökbatan','neft buruqları'],[0.92,1,'filarm','Filarmoniya','Bakı'],[0.96,-1,'hokumet','Azadlıq meydanı','Hökumət evi']],
   nafbaki:[[0.05,1,'sanator','Naftalan','müalicəvi neft'],[0.27,-1,'vagzal','Yevlax','dəmir yolu vağzalı'],[0.39,1,'bazar','Göyçay','nar bazarı'],[0.58,-1,'vagzal','Kürdəmir','vağzal'],[0.67,1,'vulkan','Ələt','palçıq vulkanları'],[0.74,-1,'qobustan','Qobustan','qayaüstü rəsmlər'],[0.81,1,'pump','Lökbatan','neft buruqları'],[0.92,-1,'filarm','Filarmoniya','Bakı'],[0.96,1,'hokumet','Azadlıq meydanı','Hökumət evi']],
-  susa:[[0.045,-1,'hokumet','Azadlıq meydanı','Hökumət evi'],[0.085,1,'filarm','Filarmoniya','Bakı'],[0.125,-1,'heydar','Heydər Əliyev Mərkəzi','Bakı'],[0.19,1,'pump','Lökbatan','neft buruqları'],[0.245,1,'qobustan','Qobustan','qayaüstü rəsmlər'],[0.31,1,'vulkan','Ələt','palçıq vulkanları'],[0.40,-1,'vagzal','Hacıqabul','vağzal'],[0.555,1,'zavod','İmişli','şəkər zavodu'],[0.68,-1,'bazar','Beyləqan','kənd məhsulları'],[0.945,1,'mosque','Şuşa','Gövhər ağa məscidi']],
+  susa:[[0.045,-1,'hokumet','Azadlıq meydanı','Hökumət evi'],[0.085,1,'filarm','Filarmoniya','Bakı'],[0.125,-1,'heydar','Heydər Əliyev Mərkəzi','Bakı'],[0.19,1,'pump','Lökbatan','neft buruqları'],[0.245,1,'qobustan','Qobustan','qayaüstü rəsmlər'],[0.31,1,'vulkan','Ələt','palçıq vulkanları'],[0.40,-1,'vagzal','Hacıqabul','vağzal'],[0.555,1,'zavod','İmişli','şəkər zavodu'],[0.68,-1,'bazar','Beyləqan','kənd məhsulları'],[0.945,1,'govher','Şuşa','Gövhər ağa məscidi']],
+  lacin:[[0.042,-1,'hokumet','Azadlıq meydanı','Hökumət evi'],[0.08,1,'filarm','Filarmoniya','Bakı'],[0.118,-1,'heydar','Heydər Əliyev Mərkəzi','Bakı'],[0.18,1,'pump','Lökbatan','neft buruqları'],[0.23,1,'qobustan','Qobustan','qayaüstü rəsmlər'],[0.295,1,'vulkan','Ələt','palçıq vulkanları'],[0.375,-1,'vagzal','Hacıqabul','vağzal'],[0.52,1,'zavod','İmişli','şəkər zavodu'],[0.635,-1,'bazar','Beyləqan','kənd məhsulları'],[0.825,1,'govher','Şuşa','Gövhər ağa məscidi'],[0.88,1,'univ','Laçın Beynəlxalq','Hava Limanı'],[0.935,-1,'bayraq','Laçın','Azərbaycan bayrağı'],[0.965,1,'sanator','Laçın','istirahət kompleksi']],
+  quba:[[0.045,1,'hokumet','Azadlıq meydanı','Hökumət evi'],[0.085,-1,'filarm','Filarmoniya','Bakı'],[0.2,-1,'zavod','Sumqayıt','sənaye zonası'],[0.45,-1,'besbarmaq','Beşbarmaq dağı','Siyəzən'],[0.58,-1,'pump','Siyəzən','neft buruqları'],[0.93,-1,'qubacume','Quba','Cümə məscidi'],[0.96,1,'bazar','Quba','alma bazarı']],
   gence:[[0.04,1,'gate','Gəncə','Gəncə qapıları'],[0.09,-1,'nizami','Nizami məqbərəsi','Gəncə'],[0.32,1,'vagzal','Yevlax','dəmir yolu vağzalı'],[0.43,-1,'bazar','Göyçay','nar bazarı'],[0.61,1,'vagzal','Kürdəmir','vağzal'],[0.69,-1,'vulkan','Ələt','palçıq vulkanları'],[0.75,1,'qobustan','Qobustan','qayaüstü rəsmlər'],[0.82,-1,'pump','Lökbatan','neft buruqları'],[0.92,1,'filarm','Filarmoniya','Bakı'],[0.96,-1,'hokumet','Azadlıq meydanı','Hökumət evi']]
 };
 /* yolun üstündən keçən körpülər, dairələr, bölgə girişləri və çay körpüləri: [yolun payı, növ, yazı, alt yazı] */
@@ -22394,7 +22504,7 @@ var LKB=[[0.835,'korpu','LÖKBATAN','Bakı → düz']],XRD=[[0.80,'demir','XIRDA
 var HRC={id:'mingkur',name:'Mingəçevir – Kürdəmir',sub:'Kür çayı boyunca helikopter yarışı',laps:1,segs:9000,seed:151,curve:0.9,hill:0.5,hw:1,land:'yevlax',fin:'Kürdəmir',fact:'Mingəçevir su anbarı Kür çayının üzərindədir.',goal:1,bbx:[['Mingəçevir','Kür sahili'],['Hədəf','100% DİM İnformatika']]};
 PLC.mingkur=[[0.055,1,'zavod','Mingəçevir','su elektrik stansiyası'],[0.27,1,'vagzal','Yevlax','dəmir yolu vağzalı'],[0.47,-1,'bazar','Göyçay','nar bazarı'],[0.62,1,'mosque','Ucar'],[0.88,-1,'bazar','Kürdəmir','üzüm bazarı']];
 var FUR={gence:1,nafbaki:1,susa:1};
-var POST={sumqayit:'EKOLOGİYA POSTU',xirdalan:'EKOLOGİYA POSTU',masazir:'EKOLOGİYA POSTU',gencnaf:'GƏNCƏ POSTU',gencyev:'GƏNCƏ POSTU',samaxi:'ŞAMAXI POSTU',sirvan:'ƏLƏT POSTU',samseki:'ŞAMAXI POSTU',kurdemir:'KÜRDƏMİR POSTU',qebele:'QƏBƏLƏ POSTU',lerik:'LERİK POSTU',yevbaki:'YEVLAX POSTU',nafbaki:'NAFTALAN POSTU',gence:'GƏNCƏ POSTU',susa:'ŞUŞA POSTU'};
+var POST={sumqayit:'EKOLOGİYA POSTU',xirdalan:'EKOLOGİYA POSTU',masazir:'EKOLOGİYA POSTU',gencnaf:'GƏNCƏ POSTU',gencyev:'GƏNCƏ POSTU',samaxi:'ŞAMAXI POSTU',sirvan:'ƏLƏT POSTU',samseki:'ŞAMAXI POSTU',kurdemir:'KÜRDƏMİR POSTU',qebele:'QƏBƏLƏ POSTU',lerik:'LERİK POSTU',yevbaki:'YEVLAX POSTU',nafbaki:'NAFTALAN POSTU',gence:'GƏNCƏ POSTU',susa:'ŞUŞA POSTU',lacin:'LAÇIN POSTU',quba:'QUBA POSTU'};
 var SPN={
   bulvar:[[0.5,'piyada','DƏNİZKƏNARI BULVAR']],qiz:[[0.5,'piyada','İÇƏRİŞƏHƏR']],
   sumqayit:[[0.10,'piyada','SUMQAYIT – BAKI'],[0.25,'korpu','MASAZIR DAİRƏSİ','Bakı → düz'],[0.345,'demir','XIRDALAN'],[0.385,'tunel','XIRDALAN DAİRƏSİ','Bakı → düz'],[0.55,'piyada','BAKIYA XOŞ GƏLMİSİNİZ'],[0.69,'korpu','BAKI','Mərkəz → düz']],
@@ -22408,20 +22518,24 @@ var SPN={
   kurdemir:[[0.165,'korpu','LÖKBATAN','Ələt → düz'],[0.45,'korpu','ƏLƏT','Kürdəmir → düz'],[0.55,'giris','HACIQABUL'],[0.9,'giris','KÜRDƏMİR']],
   qebele:[[0.03,'giris','QƏBƏLƏ'],[0.22,'giris','İSMAYILLI'],[0.5,'giris','ŞAMAXI'],[0.66,'cay','Pirsaat çayı']].concat(XRD),
   lerik:[[0.03,'giris','LERİK'],[0.19,'giris','LƏNKƏRAN'],[0.27,'giris','MASALLI'],[0.38,'giris','CƏLİLABAD'],[0.47,'cay','Kür çayı'],[0.575,'korpu','ƏLƏT','Bakı → düz']].concat(LKB),
-  yevbaki:[[0.03,'giris','YEVLAX'],[0.09,'cay','Kür çayı'],[0.28,'giris','UCAR'],[0.41,'giris','KÜRDƏMİR'],[0.55,'giris','HACIQABUL'],[0.65,'korpu','ƏLƏT','Bakı → düz']].concat(LKB),
-  nafbaki:[[0.03,'giris','NAFTALAN'],[0.16,'giris','GORANBOY'],[0.24,'giris','YEVLAX'],[0.31,'cay','Kür çayı'],[0.44,'giris','UCAR'],[0.54,'giris','KÜRDƏMİR'],[0.63,'giris','HACIQABUL'],[0.705,'korpu','ƏLƏT','Bakı → düz']].concat(LKB),
-  susa:[[0.165,'korpu','LÖKBATAN','Ələt → düz'],[0.285,'korpu','ƏLƏT','Şuşa → düz'],[0.335,'giris','HACIQABUL'],[0.485,'giris','İMİŞLİ'],[0.525,'cay','Araz çayı'],[0.735,'giris','HORADİZ'],[0.80,'giris','FÜZULİ'],[0.905,'giris','ŞUŞA']],
-  mingkur:[[0.03,'giris','MİNGƏÇEVİR'],[0.235,'giris','YEVLAX'],[0.36,'cay','Kür çayı'],[0.56,'giris','UCAR'],[0.8,'giris','KÜRDƏMİR']],
-  gence:[[0.03,'giris','GƏNCƏ'],[0.17,'giris','GORANBOY'],[0.28,'giris','YEVLAX'],[0.355,'cay','Kür çayı'],[0.48,'giris','UCAR'],[0.57,'giris','KÜRDƏMİR'],[0.65,'giris','HACIQABUL'],[0.72,'korpu','ƏLƏT','Bakı → düz']].concat(LKB)
+  yevbaki:[[0.03,'giris','YEVLAX'],[0.09,'cay','Kür çayı'],[0.16,'giris','AĞDAŞ'],[0.28,'giris','UCAR'],[0.41,'giris','KÜRDƏMİR'],[0.55,'giris','HACIQABUL'],[0.65,'korpu','ƏLƏT','Bakı → düz']].concat(LKB),
+  nafbaki:[[0.03,'giris','NAFTALAN'],[0.16,'giris','GORANBOY'],[0.24,'giris','YEVLAX'],[0.31,'cay','Kür çayı'],[0.355,'giris','AĞDAŞ'],[0.44,'giris','UCAR'],[0.54,'giris','KÜRDƏMİR'],[0.63,'giris','HACIQABUL'],[0.705,'korpu','ƏLƏT','Bakı → düz']].concat(LKB),
+  susa:[[0.165,'korpu','LÖKBATAN','Ələt → düz'],[0.285,'korpu','ƏLƏT','Şuşa → düz'],[0.335,'giris','HACIQABUL'],[0.485,'giris','İMİŞLİ'],[0.525,'cay','Araz çayı'],[0.63,'giris','BEYLƏQAN'],[0.735,'giris','HORADİZ'],[0.80,'giris','FÜZULİ'],[0.905,'giris','ŞUŞA']],
+  lacin:[[0.155,'korpu','LÖKBATAN','Ələt → düz'],[0.267,'korpu','ƏLƏT','Laçın → düz'],[0.315,'giris','HACIQABUL'],[0.455,'giris','İMİŞLİ'],[0.49,'cay','Araz çayı'],[0.585,'giris','BEYLƏQAN'],[0.69,'giris','HORADİZ'],[0.745,'giris','FÜZULİ'],[0.8,'giris','ŞUŞA'],[0.865,'cay','Həkəri çayı'],[0.925,'giris','LAÇIN']],
+  quba:[[0.15,'korpu','SUMQAYIT','Quba → düz'],[0.33,'giris','GİLƏZİ'],[0.53,'giris','SİYƏZƏN'],[0.67,'giris','ŞABRAN'],[0.77,'cay','Vəlvələ çayı'],[0.905,'giris','QUBA']],
+  mingkur:[[0.03,'giris','MİNGƏÇEVİR'],[0.235,'giris','YEVLAX'],[0.36,'cay','Kür çayı'],[0.425,'giris','AĞDAŞ'],[0.56,'giris','UCAR'],[0.8,'giris','KÜRDƏMİR']],
+  gence:[[0.03,'giris','GƏNCƏ'],[0.17,'giris','GORANBOY'],[0.28,'giris','YEVLAX'],[0.355,'cay','Kür çayı'],[0.395,'giris','AĞDAŞ'],[0.48,'giris','UCAR'],[0.57,'giris','KÜRDƏMİR'],[0.65,'giris','HACIQABUL'],[0.72,'korpu','ƏLƏT','Bakı → düz']].concat(LKB)
 };
 /* sağ tərəfdə su: Ələtdən Lökbatana qədər Xəzər, Hacıqabulda göl: [başlanğıc, son, növ, yazı, alt yazı] */
 /* BKS: Bakıdan başlayan yollar. Şəhər startdadır, dəniz isə sol tərəfdə qalır */
-var BKS={susa:1,kurdemir:1};
-var WTR={mingkur:[[0.075,0.14,'dsea','Mingəçevir su anbarı','',-1],[0.155,0.225,'lake','Kür çayı','',1],[0.29,0.35,'lake','Kür çayı','',1],[0.375,0.45,'lake','Kür çayı','',-1]],susa:[[0.20,0.27,'dsea','Xəzər dənizi','Lökbatan – Ələt'],[0.355,0.385,'lake','Hacıqabul gölü','']],sirvan:[[0.285,0.325,'lake','Hacıqabul gölü',''],[0.50,0.80,'dsea','Xəzər dənizi','Ələt – Lökbatan']],kurdemir:[[0.20,0.43,'dsea','Xəzər dənizi','Lökbatan – Ələt'],[0.575,0.62,'lake','Hacıqabul gölü','']],lerik:[[0.60,0.80,'dsea','Xəzər dənizi','Ələt – Lökbatan']],yevbaki:[[0.57,0.605,'lake','Hacıqabul gölü',''],[0.67,0.80,'dsea','Xəzər dənizi','Ələt – Lökbatan']],nafbaki:[[0.645,0.67,'lake','Hacıqabul gölü',''],[0.72,0.80,'dsea','Xəzər dənizi','Ələt – Lökbatan']],gence:[[0.665,0.69,'lake','Hacıqabul gölü',''],[0.735,0.80,'dsea','Xəzər dənizi','Ələt – Lökbatan']]};
+var BKS={susa:1,kurdemir:1,lacin:1,quba:1};
+var WTR={mingkur:[[0.075,0.14,'dsea','Mingəçevir su anbarı','',-1],[0.155,0.225,'lake','Kür çayı','',1],[0.29,0.35,'lake','Kür çayı','',1],[0.375,0.45,'lake','Kür çayı','',-1]],lacin:[[0.19,0.255,'dsea','Xəzər dənizi','Lökbatan – Ələt'],[0.333,0.362,'lake','Hacıqabul gölü','']],quba:[[0.24,0.42,'dsea','Xəzər dənizi','Sumqayıt – Siyəzən',1]],susa:[[0.20,0.27,'dsea','Xəzər dənizi','Lökbatan – Ələt'],[0.355,0.385,'lake','Hacıqabul gölü','']],sirvan:[[0.285,0.325,'lake','Hacıqabul gölü',''],[0.50,0.80,'dsea','Xəzər dənizi','Ələt – Lökbatan']],kurdemir:[[0.20,0.43,'dsea','Xəzər dənizi','Lökbatan – Ələt'],[0.575,0.62,'lake','Hacıqabul gölü','']],lerik:[[0.60,0.80,'dsea','Xəzər dənizi','Ələt – Lökbatan']],yevbaki:[[0.57,0.605,'lake','Hacıqabul gölü',''],[0.67,0.80,'dsea','Xəzər dənizi','Ələt – Lökbatan']],nafbaki:[[0.645,0.67,'lake','Hacıqabul gölü',''],[0.72,0.80,'dsea','Xəzər dənizi','Ələt – Lökbatan']],gence:[[0.665,0.69,'lake','Hacıqabul gölü',''],[0.735,0.80,'dsea','Xəzər dənizi','Ələt – Lökbatan']]};
 var SNW={samseki:1,qebele:1};
 var MSG={apark:['mall','#7a2a4d','A PARK'],riyad:['mall','#0f5a3c','RİYAD TİCARƏT MƏRKƏZİ'],univ:['univ','#1b3f74','BAKI MÜHƏNDİSLİK UNİVERSİTETİ'],dost:['dost','#0c6f73','DOST MƏRKƏZİ']};
+/* DAG: yolun bu payından sonra səhra dağlıq yaşıl yerə keçir (Qarabağ və Quba) */
+var DAG={susa:0.735,lacin:0.69,quba:0.67};
 var GRN={samseki:1,qebele:1,lerik:1,gencnaf:1,gencyev:1},NOBK={samseki:1,gencnaf:1,gencyev:1,mingkur:1},VINE={mingkur:[0.7,0.93],kurdemir:[0.7,0.93],yevbaki:[0.4,0.54],nafbaki:[0.52,0.64],gence:[0.55,0.66],samaxi:[0.02,0.3],gencnaf:[0.2,0.6]};
-var DLAND={bulvar:'bulvar',qiz:'qiz',alov:'alov',heydar:'heydar',tv:'tv',naftalan:'sanator',yevlax:'vagzal',seki:'xansaray',susa:'icheri'},SPW={alov:0.22,heydar:0.2,tv:0.42,hokumet:0.24,sanator:0.3,zavod:0.24,vagzal:0.36,aypara:0.24,qobustan:0.45,xalca:0.36,karvan:0.36,gate:0.33,icheri:0.32,duz:0.4,xansaray:0.42,rasad:0.4,pump:0.75,mosque:0.5,filarm:0.5,qiz:0.55,bayraq:0.55,qagayi:0.62,nizami:0.5,bazar:0.7,kabel:0.8,vulkan:0.6,houseR:0.6,houseL:0.6,bulvar:0.5};
+var DLAND={bulvar:'bulvar',qiz:'qiz',alov:'alov',heydar:'heydar',tv:'tv',naftalan:'sanator',yevlax:'vagzal',seki:'xansaray',susa:'qala',lacin:'lacin'},SPW={govher:0.62,qubacume:0.6,besbarmaq:0.42,alov:0.22,heydar:0.2,tv:0.42,hokumet:0.24,sanator:0.3,zavod:0.24,vagzal:0.36,aypara:0.24,qobustan:0.45,xalca:0.36,karvan:0.36,gate:0.33,icheri:0.32,duz:0.4,xansaray:0.42,rasad:0.4,pump:0.75,mosque:0.5,filarm:0.5,qiz:0.55,bayraq:0.55,qagayi:0.62,nizami:0.5,bazar:0.7,kabel:0.8,vulkan:0.6,houseR:0.6,houseL:0.6,bulvar:0.5};
 function decoDay(st,segs,fin){
   var N=segs.length,i,k,R=rng(st.seed*53+17),sea=st.id==='bulvar',busy=[{}, {}],BS=BKS[st.id],WS=BS?-1:1;
   var c0=Math.floor(N*(BS?0.15:0.07)),c1=Math.floor(N*(BS?0.93:0.85));function rur(i){return !!st.hw&&i>c0&&i<c1}
@@ -22435,7 +22549,7 @@ function decoDay(st,segs,fin){
   // tribunalar, start və finiş
   [ARCH+3].concat([fin-6]).forEach(function(q){put(q,A.stand[0],-1.3,5400,1,0.5);put(q,A.stand[0],1.3,5400,1,0.5)});
   put(ARCH,A.arch.start,0,5465,0,0);put(fin,dArch('FİNİŞ',st.fin,1),0,5465,0,0);
-  var ln=DLAND[st.land],lm=st.id==='susa'?mkSusa():ds(ln);put(fin+60,lm,0,ln==='tv'?6400:ln==='qiz'?6000:9800,0,0).ns=1;
+  var ln=DLAND[st.land],lm=st.id==='quba'?mkCity('QUBA'):ds(ln);put(fin+60,lm,0,!ln?5600:ln==='qala'?23000:ln==='lacin'?26000:ln==='tv'?6400:ln==='qiz'?6000:9800,0,0).ns=1;
   if(st.cop){
     var cs=S.copSeg,f1;res(cs,1,60,14);res(cs,-1,30,10);put(cs,dArch(POST[st.id]||'POLİS POSTU','DİM İnformatika sualı'),0,5465,0,0);S.plc.push([cs,POST[st.id]?POST[st.id].charAt(0)+POST[st.id].slice(1).toLocaleLowerCase('az').replace(' postu',' postu'):'Polis postu']);
     for(k=0;k<9;k++)put(cs-20+k*2,ds('cone'),1.2-k*0.035,170,0,0);
@@ -22479,15 +22593,15 @@ function decoDay(st,segs,fin){
   // yanacaqdoldurma, kafe, bazar: marşrut boyu ən çox 6
   var gst=Math.max(800,Math.floor((fin-ARCH)/6));k=st.seed%4;
   for(i=ARCH+430;i<fin-160;i+=gst){var gs=k%2?-1:1;if((sea&&gs>0)||wz((i-ARCH)/(fin-ARCH))*gs>0)gs=-gs;if(free(i,gs,26,4)){put(i,A.dRoad[k%4||1],gs*1.4,4300,1,0.4);res(i,gs,34,6)}k++}
-  for(i=ARCH+200;i<fin-100;i+=st.hw?900:1100){var ms=Math.floor(i/520)%2?-1:1;if((sea&&ms>0)||wz((i-ARCH)/(fin-ARCH))*ms>0)ms=-ms;if(free(i,ms,22,4)){put(i,ds('mosque'),ms*1.8,7600,1);res(i,ms,46,6)}}
-  // Şuşaya yaxınlaşanda: tək-tük əsgərlər və dayanan hərbi maşın
-  if(st.id==='susa')[[0.825,1,1],[0.885,-1],[0.92,1,1],[0.935,-1],[0.962,1]].forEach(function(p,j){var q=ARCH+Math.floor((fin-ARCH)*p[0]);while(!free(q,p[1],12,3)&&q<fin)q+=14;put(q,ds(j%2?'asger':'asger2'),p[1]*1.13,j%2?300:560,1,0.1);put(q+9,ds('asger'),p[1]*1.16,300,1,0.1);if(p[2]){put(q+24,ds('hkamaz'),p[1]*1.3,870,1,0.4)}res(q+6,p[1],20,3)});
+  for(i=ARCH+200;i<fin-100;i+=st.hw?900:1100){var ms=Math.floor(i/520)%2?-1:1;if((sea&&ms>0)||wz((i-ARCH)/(fin-ARCH))*ms>0)ms=-ms;if(!(st.id==='lacin'&&(i-ARCH)/(fin-ARCH)>DAG.lacin)&&free(i,ms,22,4)){put(i,ds('mosque'),ms*1.8,7600,1);res(i,ms,46,6)}}
+  // Şuşaya və Laçına yaxınlaşanda: tək-tük əsgərlər və dayanan hərbi maşın
+  (st.id==='susa'?[[0.825,1,1],[0.885,-1],[0.92,1,1],[0.935,-1],[0.962,1]]:st.id==='lacin'?[[0.785,-1,1],[0.845,1,1],[0.905,1,1],[0.95,-1,1],[0.978,1]]:[]).forEach(function(p,j){var q=ARCH+Math.floor((fin-ARCH)*p[0]);while(!free(q,p[1],12,3)&&q<fin)q+=14;put(q,ds(j%2?'asger':'asger2'),p[1]*1.13,j%2?300:560,1,0.1);put(q+9,ds('asger'),p[1]*1.16,300,1,0.1);if(p[2]){put(q+24,ds('hkamaz'),p[1]*1.3,870,1,0.4)}res(q+6,p[1],20,3)});
   // işıq dirəkləri
   for(i=2;i<N;i+=22){if(rur(i))continue;put(i,A.dLamp[1],0.95,960,0,0.1,1.17);put(i+11,A.dLamp[0],-0.95,960,0,0.1,-1.17)}
   // şəhər: ağac cərgəsi, arxada binalar; yol: bağlar, evlər, elektrik xətləri, qoyunlar, kollar
   var tw=['stalin','pan9','house','dukan','pan9'],bk=['stalin','khr','oilboom','glasst','tower','stalin','khr','pan9'],sub=['pan9','tower','house','dukan','stalin'];
   (WTR[st.id]||[]).forEach(function(p){var a=ARCH+Math.floor((fin-ARCH)*p[0]),b=Math.min(c1-2,ARCH+Math.floor((fin-ARCH)*p[1])),t;for(t=a;t<b;t++)if(segs[t]&&!segs[t].riv){segs[t].wt=p[2];segs[t].ws=p[5]||WS}put(a-30,dRoad(p[3],p[4]),(p[5]||WS)*1.12,1900,1,0.3);S.plc.push([a+20,p[3]])});
-  var GRP=GRN[st.id]?1:({samaxi:0.3,kurdemir:0.34,yevbaki:0.5,nafbaki:0.6,gence:0.6,susa:0.55})[st.id]||0;
+  var GRP=GRN[st.id]?1:({samaxi:0.3,kurdemir:0.34,yevbaki:0.5,nafbaki:0.6,gence:0.6,susa:0.55,lacin:0.5,quba:0.45})[st.id]||0;
   function wat(i,s){var q=segs[i%N];return q&&q.wt&&s*q.ws>0}
   [-1,1].forEach(function(s){
     var u=s>0?1:0,ta=0;
@@ -22517,7 +22631,7 @@ function decoDay(st,segs,fin){
       }
       i+=19+Math.floor(R()*8);
     }
-    for(i=12+u*7;i<N;i+=14){if(rur(i)||(sea&&s>0)||!free(i,s,0,0))continue;var t2=ds(['plane','plane2','cypress','plane','palm'][Math.floor(i/60)%5]);put(i,t2,s*1.56,t2.w*(0.62+R()*0.2),0,0.13)}
+    for(i=12+u*7;i<N;i+=14){if(rur(i)||(sea&&s>0)||!free(i,s,0,0))continue;var t2=ds(['plane','plane2','cypress','plane',DAG[st.id]&&i>N*0.5||NOBK[st.id]?'pine':'palm'][Math.floor(i/60)%5]);put(i,t2,s*1.56,t2.w*(0.62+R()*0.2),0,0.13)}
   });
   if(st.hw)for(i=c0+20;i<c1;i+=75)put(i,ds('pylon'),(Math.floor(i/900)%2?-1:1)*3.4,3600,0,0);
   for(i=ARCH+20;i<fin-20;i++){var sg=segs[i];if(sg.riv)continue;if(rur(i)&&Math.abs(sg.curve)>=1.7){sg.rl=sg.curve>0?1:2;if(i%5===0)sg.sp.push({im:NOIM,off:0,w:0,al:0,cx:sg.curve>0?-1.2:1.2,cw:0.1})}}
@@ -22587,13 +22701,14 @@ function renderDay(){
   if(!SKYC||SKYW!==W||SKYH!==H)mkSkyD();if(!VIG||VIG.width!==W)mkVigD();
   g.drawImage(SKYC,0,0);
   var si=D.sky.i,sw=hz*1.02*si.width/si.height*1.15,sx0=-((((S.sk[0]*W*0.16+S.ph*1.2)%sw)+sw)%sw);for(;sx0<W;sx0+=sw)g.drawImage(si,sx0,0,sw+1,hz+3);
-  var fr=S.pos/S.TL,grn=GRN[st.id],nb=NOBK[st.id],a0=nb?0:BKS[st.id]?clamp((0.24-fr)/0.08,0,1):st.hw?clamp((fr-0.78)/0.08,0,1):st.id==='bulvar'||st.id==='qiz'?1:clamp((fr-0.12)/0.2,0,1);
+  var fr=S.pos/S.TL,dg=DAG[st.id]?ARCH+(S.finSeg-ARCH)*DAG[st.id]:0,dk=dg?clamp((S.pos/SEG-dg+260)/300,0,1):0,grn=GRN[st.id]||dg&&S.pos/SEG>dg,nb=NOBK[st.id],a0=nb?0:BKS[st.id]?clamp((0.24-fr)/0.08,0,1):st.hw?clamp((fr-0.78)/0.08,0,1):st.id==='bulvar'||st.id==='qiz'?1:clamp((fr-0.12)/0.2,0,1);
   wxSky(g,hz);
-  pan(g,SNW[st.id]?'pan_q':grn?'pan_g':'pan_d',H*(SNW[st.id]?0.24:grn?0.17:0.095),hz,S.sk[0]*0.35,a0>0.9?0.55:1);
+  if(dg){if(dk<1)pan(g,'pan_d',H*0.095,hz,S.sk[0]*0.35,(a0>0.9?0.55:1)*(1-dk));if(dk>0)pan(g,st.id==='quba'?'pan_g':'pan_q',H*(st.id==='quba'?0.2:0.26),hz,S.sk[0]*0.35,dk)}
+  else pan(g,SNW[st.id]?'pan_q':grn?'pan_g':'pan_d',H*(SNW[st.id]?0.24:grn?0.17:0.095),hz,S.sk[0]*0.35,a0>0.9?0.55:1);
   if(a0>0)pan(g,'pan_city',H*0.27,hz,S.sk[1]*0.6,a0);
   if(a0<1)pan(g,'pan_kend',H*0.075,hz,S.sk[2]*0.8,1-a0);
   var DF=Math.round(S.dist*(fly?2.3:1.8)),DN=Math.max(30,Math.min(S.N-1-bs.i,DF)),x=0,dx=-(bs.curve*bp),maxy=H,cx=S.px*RW,cy=py+alt,rur=st.hw,bks=BKS[st.id],c0=S.N*(bks?0.15:0.07),c1=S.N*(bks?0.93:0.85),sea=st.id==='bulvar';
-  var rc=txGet('rc'),rr0=rur?txGet('rr'):null,gc=txGet(sea?'sea':'city'),gr0=rur?txGet(grn?'g':'d'):null,lastF=-1;
+  var rc=txGet('rc'),rr0=rur?txGet('rr'):null,gc=txGet(sea?'sea':'city'),gr0=rur?txGet(GRN[st.id]?'g':'d'):null,gr1=dg?txGet('g'):null,lastF=-1;
   for(n=0;n<DN;n++){
     seg=S.segs[(bs.i+n)%S.N];seg.looped=seg.i<bs.i;
     var d=n/DF;seg.fog=Math.exp(-d*d*2.7);seg.clip=maxy;
@@ -22601,7 +22716,7 @@ function renderDay(){
     proj(seg.p1,cx-x,cy,cz);proj(seg.p2,cx-x-dx,cy,cz);
     x+=dx;dx+=seg.curve;
     if(seg.p1.camera.z<=CAMD||seg.p2.screen.y>=seg.p1.screen.y||seg.p2.screen.y>=maxy)continue;
-    var ru=rur&&seg.i>c0&&seg.i<c1;seg.road=ru&&!seg.riv?rr0:rc;seg.grd=seg.riv?txGet('riv'):seg.duz?txGet('duz'):seg.wt?(seg.ws<0?txFl(seg.wt):txGet(seg.wt)):ru?gr0:gc;
+    var ru=rur&&seg.i>c0&&seg.i<c1;seg.road=ru&&!seg.riv?rr0:rc;seg.grd=seg.riv?txGet('riv'):seg.duz?txGet('duz'):seg.wt?(seg.ws<0?txFl(seg.wt):txGet(seg.wt)):ru?(dg&&seg.i>dg?gr1:gr0):gc;
     var tp=Math.max(0,seg.p2.screen.y),bt=Math.min(maxy,seg.p1.screen.y);
     rowsD(g,seg,tp,bt);
     if(seg.fog<0.99){g.globalAlpha=1-seg.fog;g.fillStyle=HZS;g.fillRect(0,tp,W,bt-tp);g.globalAlpha=1}
@@ -22658,7 +22773,6 @@ function heliNew(){
 }
 function heliQ(id){for(var i=0;i<HQ.length;i++)if(HQ[i][0]===id)return HQ[i];return null}
 function hMin(){return Math.max(1,Math.ceil(SAVE.ht/60))}
-function heliBtn(){if(!DAY||!HQ.length)return '';var n=SAVE.hq?SAVE.hq.ok.reduce(function(a,b){return a+b},0):0;return '<button type="button" class="by-b by-bdl by-bhl" data-by="hl">Helikopter'+(SAVE.hl?' · '+hMin()+' dəq':' · '+n+'/5')+'</button>'}
 function heliHome(msg){
   if(!SAVE.hl&&(!SAVE.hq||!SAVE.hq.v.every(heliQ)))heliNew();
   var h='<div class="by-menu"><h3>Helikopter</h3>';
@@ -22672,7 +22786,7 @@ function heliHome(msg){
     SAVE.hq.v.forEach(function(id,i){var q=heliQ(id),ok=SAVE.hq.ok[i];h+='<button type="button" class="by-st" data-by="hq" data-i="'+i+'"><span class="by-n">'+(i+1)+'</span><b>'+ehtml(q[1])+'</b><small>'+(ok?'Düzdür ✓':'Blok sxemi qurun')+'</small></button>'});
     h+='</div>';
   }
-  showOv(h+'<div class="by-rb"><button type="button" class="by-b by-b2" data-by="menu">Geri</button></div></div>');
+  showOv(h+(SAVE.hl?'<button type="button" class="by-b by-bdl" data-by="dl">Dostla helikopter dueli</button>':'<p class="by-note">Dostla helikopter dueli helikopter açılandan sonra işləyir.</p>')+'<div class="by-rb">'+secBk()+'</div></div>');
 }
 function heliStm(q){
   var ex=q[5][0];
@@ -22680,7 +22794,7 @@ function heliStm(q){
 }
 function heliTask(i,res){
   var q=hCur(i);S.hi=i;
-  showOv('<div class="by-menu by-hq"><h3>'+hName(i)+'</h3><div class="by-hs">'+heliStm(q)+'</div>'+(res||'')+'<div class="by-rb"><button type="button" class="by-b" data-by="hs">'+(i>=0&&SAVE.hq.ok[i]?'Sxemə bax':'Blok sxemi qur')+'</button><button type="button" class="by-b by-b2" data-by="'+(i<0?'menu">Mərhələlər':'hl">Məsələlər')+'</button></div></div>');
+  showOv('<div class="by-menu by-hq"><h3>'+hName(i)+'</h3><div class="by-hs">'+heliStm(q)+'</div>'+(res||'')+'<div class="by-rb"><button type="button" class="by-b" data-by="hs">'+(i>=0&&SAVE.hq.ok[i]?'Sxemə bax':'Blok sxemi qur')+'</button><button type="button" class="by-b by-b2" data-by="'+(i<0?'menu">Yollar':'hl">Məsələlər')+'</button></div></div>');
 }
 function heliNorm(t){return String(t==null?'':t).replace(/\r/g,'').split('\n').map(function(l){return l.trim().replace(/\s+/g,' ')}).join('\n').trim()}
 /* sxemin Python kodu bütün testlərdə işlədilir; səhv olanda hansı girişdə alınmadığı göstərilir */
@@ -22715,10 +22829,12 @@ function heliBuild(){
   var hh=ov.querySelector('.sx-ovh');if(hh)hh.outerHTML='<div class="sx-ovh by-hst">'+heliStm(q)+'<p>Sxem hazır olanda <b>«Sxemi yoxla»</b> düyməsinə basın. «Daxil et» blokuna izahat mətni yazmayın.</p></div>';
   [].forEach.call(d.querySelectorAll('[data-sx="take"]'),function(b){b.textContent='✔ Sxemi yoxla'});
 }
-function heliFly(ix){
-  if(!SAVE.hl||ix!=='r'&&ix>SAVE.hs){heliHome(SAVE.hl?'':'Uçuş vaxtı bitib. Davam etmək üçün 5 yeni məsələ qurun.');return}abandonDuel();loadStage(ix);resetRace();
+/* dl: helikopter dueli. Dueldə yolun açıq olması tələb edilmir */
+function heliFly(ix,dl){
+  if(!SAVE.hl||ix!=='r'&&!dl&&ix>SAVE.hs){heliHome(SAVE.hl?'':'Uçuş vaxtı bitib. Davam etmək üçün 5 yeni məsələ qurun.');return}abandonDuel();SEC='heli';S.duel=dl||null;loadStage(ix);resetRace();
+  if(!S.duel&&ix!=='r')wxBag(S.st.id,1);
   S.heli=1;S.cars=S.cars.filter(function(c){if(!c.rv)return true;var l=findSeg(c.z).cars,k=l.indexOf(c);if(k>=0)l.splice(k,1);return false});S.rivals=[];heliTraf();
-  S.ld=0;S.ftm=0;S.nitOn=false;S.hcr=0;S.hx=0;S.alt=1500;S.va=0;S.vx=0;S.vb=0;S.bk=0;S.cs=0;S.pi=0;S.hp=100;S.hf=0;S.hg=2;S.ho=[];S.hn=7;S.hr=0;S.ls=Math.floor(S.pos/SEG)+HZN;S.plc.sort(function(a,b){return a[0]-b[0]});S.state='race';hideOv();setHud(true);HK={t:'',p:'',s:'',l:'',n:''};HE['by-pos'].innerHTML='';initAudio();heliSnd();heliBt(1);optTx();HE['by-pos'].style.display='none';if(S.hrc){heliRace();return}showMsg('UÇUŞ!',1.2);chat('İRƏLİ (Boşluq) saxlayanda uçur, buraxanda dayanır. NİTRO (Shift) sürəti artırır. ↑ qalxır, ↓ enir, ← → döndərir. İstəsəniz, avtoqazı yandırın.',8000);
+  S.ld=0;S.ftm=0;S.nitOn=false;S.hcr=0;S.hx=0;S.alt=1500;S.va=0;S.vx=0;S.vb=0;S.bk=0;S.cs=0;S.pi=0;S.hp=100;S.hf=0;S.hg=2;S.ho=[];S.hn=7;S.hr=0;S.ls=Math.floor(S.pos/SEG)+HZN;S.plc.sort(function(a,b){return a[0]-b[0]});S.state='race';hideOv();setHud(true);HK={t:'',p:'',s:'',l:'',n:''};HE['by-pos'].innerHTML='';initAudio();heliSnd();heliBt(1);optTx();HE['by-pos'].style.display='none';if(S.hrc){heliRace();return}showMsg('UÇUŞ!',1.2);if(S.duel){chat(S.duel.opp+' ilə helikopter dueli: '+(S.duel.gh?'onun vaxtı '+fmt(S.duel.gh.t,1)+'.':'hələ uçmayıb.')+' Finişə daha tez çatan qalib olur.',7000);return}chat('İRƏLİ (Boşluq) saxlayanda uçur, buraxanda dayanır. NİTRO (Shift) sürəti artırır. ↑ qalxır, ↓ enir, ← → döndərir. İstəsəniz, avtoqazı yandırın.',8000);
 }
 /* uçuşda aşağıdakı yolda maşın daha çox olur: hər maşına iki maşın da əlavə edilir */
 function heliTraf(){
@@ -22758,7 +22874,7 @@ function rivHeli(dt){
 }
 function heliRes2(){
   var L=heliRk(),me=0,ms=Math.round(S.ftm*1000),nb=S.nb;L.forEach(function(r,i){if(r.me)me=i+1});
-  showOv('<div class="by-res"><div class="by-pl p'+Math.min(me,4)+'">'+ord(me)+' yer</div><h3>'+S.st.name+'</h3><p class="by-tm">Vaxtınız: <b>'+fmt(ms,1)+'</b>'+(nb?' <span class="by-new">yeni rekord</span>':' · ən yaxşı '+fmt(SAVE.hb,1))+'</p><ol class="by-rl">'+L.map(function(r,k){return '<li'+(r.me?' class="me"':'')+'><b>'+(k+1)+'</b><i style="background:'+r.c+'"></i><span>'+ehtml(r.n)+'</span><em>'+(r.ft?fmt(Math.round(r.ft*1000),1):'≈ '+fmt(Math.round(r.est*1000),1))+'</em></li>'}).join('')+'</ol><p class="by-fact"><b>'+S.st.fin+'.</b> '+S.st.fact+'</p>'+vidBtn()+'<div class="by-rb">'+(SAVE.hl?'<button type="button" class="by-b" data-by="restart">Yenidən</button><button type="button" class="by-b by-b2" data-by="hl">Yollar</button>':'<button type="button" class="by-b" data-by="hl">5 yeni məsələ</button>')+'<button type="button" class="by-b by-b2" data-by="menu">Mərhələlər</button></div></div>');
+  showOv('<div class="by-res"><div class="by-pl p'+Math.min(me,4)+'">'+ord(me)+' yer</div><h3>'+S.st.name+'</h3><p class="by-tm">Vaxtınız: <b>'+fmt(ms,1)+'</b>'+(nb?' <span class="by-new">yeni rekord</span>':' · ən yaxşı '+fmt(SAVE.hb,1))+'</p><ol class="by-rl">'+L.map(function(r,k){return '<li'+(r.me?' class="me"':'')+'><b>'+(k+1)+'</b><i style="background:'+r.c+'"></i><span>'+ehtml(r.n)+'</span><em>'+(r.ft?fmt(Math.round(r.ft*1000),1):'≈ '+fmt(Math.round(r.est*1000),1))+'</em></li>'}).join('')+'</ol><p class="by-fact"><b>'+S.st.fin+'.</b> '+S.st.fact+'</p>'+vidBtn()+'<div class="by-rb">'+(SAVE.hl?'<button type="button" class="by-b" data-by="restart">Yenidən</button><button type="button" class="by-b by-b2" data-by="hl">Yollar</button>':'<button type="button" class="by-b" data-by="hl">5 yeni məsələ</button>')+'</div></div>');
   beep(me===1?990:660,0.4,0.06);
 }
 /* yolun oxunun helikopterin altındakı yana sürüşməsi (yol eni ilə), görüntüdəki hesabla eynidir */
@@ -22860,7 +22976,7 @@ function stepHeli(dt){
   if(!fl&&S.pos/SEG>=S.finSeg-22){
     // nəticə vaxtı elə bu anda qeyd olunur, enmə ora əlavə olunmur
     S.ftm=S.t;S.ld=1;S.ldt=0;var ms=Math.round(S.t*1000);S.nb=false;
-    if(S.hrc){S.nb=!SAVE.hb||ms<SAVE.hb;if(S.nb)SAVE.hb=ms}else if(S.idx+1>SAVE.hs&&S.idx+1<STAGES.length)SAVE.hs=S.idx+1;
+    if(S.hrc){S.nb=!SAVE.hb||ms<SAVE.hb;if(S.nb)SAVE.hb=ms}else if(S.idx===SAVE.hs&&S.idx+1<STAGES.length)SAVE.hs=S.idx+1;
     saveP();showMsg('FİNİŞ!',2);beep(990,0.4,0.06);chat('Vaxtınız: '+fmt(ms)+'. İndi helikopteri H yazılmış sahəyə endirin: ↓ enir, ← → düzəldir.',8000);
   }
 }
@@ -22884,12 +23000,14 @@ function padDraw(g,bs){
   [[-0.4,-0.24,-0.5,0.5],[0.24,0.4,-0.5,0.5],[-0.24,0.24,-0.09,0.09]].forEach(function(b){poly([[b[0],b[2]],[b[1],b[2]],[b[1],b[3]],[b[0],b[3]]],'#fff')});
 }
 function heliFin(){
-  showOv('<div class="by-res"><h3>Uçuş bitdi</h3><p class="by-tm">'+S.st.name+', '+fmt(Math.round(S.ftm*1000))+', zədə '+(100-S.hp)+'%</p>'+(SAVE.hl?'':'<p class="by-fact">10 dəqiqəlik uçuşunuz tamamlandı. Yenə uçmaq üçün 5 yeni məsələ qurun.</p>')+'<p class="by-fact"><b>'+S.st.fin+'.</b> '+S.st.fact+'</p>'+vidBtn()+'<div class="by-rb">'+(SAVE.hl&&S.idx+1<STAGES.length?'<button type="button" class="by-b" data-by="hf" data-i="'+(S.idx+1)+'">Növbəti yol</button><button type="button" class="by-b by-b2" data-by="hl">Yollar</button>':'<button type="button" class="by-b" data-by="hl">'+(SAVE.hl?'Yollar':'5 yeni məsələ')+'</button>')+'<button type="button" class="by-b by-b2" data-by="menu">Mərhələlər</button></div></div>');
+  var dl=S.duel,ms=Math.round(S.ftm*1000);S.duel=null;
+  showOv('<div class="by-res"><h3>Uçuş bitdi</h3><p class="by-tm">'+S.st.name+', '+fmt(Math.round(S.ftm*1000))+', zədə '+(100-S.hp)+'%</p>'+(SAVE.hl?'':'<p class="by-fact">10 dəqiqəlik uçuşunuz tamamlandı. Yenə uçmaq üçün 5 yeni məsələ qurun.</p>')+''+(dl?'<p class="by-rk" id="by-dr">Duel nəticəsi yazılır…</p>':'')+'<p class="by-fact"><b>'+S.st.fin+'.</b> '+S.st.fact+'</p>'+vidBtn()+'<div class="by-rb">'+(SAVE.hl&&S.idx+1<STAGES.length&&S.idx+1<=SAVE.hs?'<button type="button" class="by-b" data-by="hf" data-i="'+(S.idx+1)+'">Növbəti yol</button><button type="button" class="by-b by-b2" data-by="hl">Yollar</button>':'<button type="button" class="by-b" data-by="hl">'+(SAVE.hl?'Yollar':'5 yeni məsələ')+'</button>')+'</div></div>');
+  if(dl)dlDone(dl,ms);
 }
 /* qəzalar: birincidə xəbərdarlıq, ikincidə bir blok sxem məsələsi, üçüncüdə yol əvvəldən başlayır */
 function heliOver(){
   S.state='over';S.hcr=(S.hcr||0)+1;
-  var n=S.hcr,w='<p class="by-fact">'+S.hw+' dəydiniz. '+S.st.name+' yolunun '+Math.round(wxPr()*100)+'%-ni uçmuşdunuz.</p>',h,b,m='<button type="button" class="by-b by-b2" data-by="menu">Mərhələlər</button>';
+  var n=S.hcr,w='<p class="by-fact">'+S.hw+' dəydiniz. '+S.st.name+' yolunun '+Math.round(wxPr()*100)+'%-ni uçmuşdunuz.</p>',h,b,m='<button type="button" class="by-b by-b2" data-by="menu">Yollar</button>';
   if(!SAVE.hl&&n>2){h='Üçüncü qəza: uçuş vaxtı da bitib';b='<button type="button" class="by-b" data-by="hl">5 yeni məsələ</button>'+m}
   else if(n===1){h='Diqqət, artıq bir qəzanız var!';w+='<p class="by-fact">İkinci qəzadan sonra davam etmək üçün blok sxem qurmalı olacaqsınız.</p>';b='<button type="button" class="by-b" data-by="hr">Davam et</button>'+m}
   else if(n===2){h='İkinci qəza: blok sxem məsələsi';w+='<p class="by-fact">Məsələni düz qursanız, uçuş qaldığı yerdən davam edir. Üçüncü qəzada yol əvvəldən başlayır.</p>';b='<button type="button" class="by-b" data-by="h2">Məsələni aç</button>'+m}
@@ -22980,18 +23098,31 @@ function crashSnd(p){
 }
 /* ===== HAVA VƏ GÜNÜN VAXTI ===== səhnəyə gecə-gündüz keçidi, yağış və Bakı küləyi əlavə edir */
 var WXD=0,GLW=[],WXC=null,WXK='',KMH=235,STR=null;
-/* yağış və külək: olub-olmaması, vaxtı və müddəti hər yarışda təsadüfidir; ardıcıl iki yarışda yağış az-az təkrarlanır */
-var WXR=0;
+/* bir yarışda ya yağış, ya külək olur, ikisi birlikdə olmur, hər yolda beş yarışdan biri yağışlı, biri küləkli, üçü açıq havada keçir, sırası, vaxtı və müddəti ixtiyaridir.
+   Yağışlı və ya küləkli yarışdan sonrakı yarışda, başqa yol olsa da, hava həmişə açıqdır */
+var WXR={};try{WXR=JSON.parse(localStorage.getItem('iboBYw'))||{}}catch(e){}if(typeof WXR!=='object')WXR={};
+/* yolun növbəti havası: 1 yağış, 2 külək, 0 açıq. Yarış başlayanda (use) siyahıdan çıxarılır */
+function wxBag(id,use){
+  var b=WXR[id],i,j,t;if(!Array.isArray(b)||!b.length){b=[1,2,0,0,0];for(i=4;i>0;i--){j=Math.floor(Math.random()*(i+1));t=b[i];b[i]=b[j];b[j]=t}WXR[id]=b}
+  if(b[0]&&WXR.son){i=b.indexOf(0);if(i>0)b.splice(i,1);b.unshift(0)}
+  if(use){WXR.son=b.shift();if(!WXR.son)WXR['*'+id]=wxPl(id)+1;try{localStorage.setItem('iboBYw',JSON.stringify(WXR))}catch(e){}return 0}
+  return b[0];
+}
+/* açıq havada mahnıların yeri hər dəfə dəyişir. 0: yolun öz mahnısı əvvəldə, 1: əvvəl başqa mahnı, öz mahnısı girişdə, 2: Şuşada əvvəl Qarabağ, girişdə "Şuşanın dağları" */
+function wxPl(id){var k='*'+id;if(typeof WXR[k]!=='number')WXR[k]=Math.floor(Math.random()*3);return WXR[k]%3}
+function radOwn(){return RADL.filter(function(z){return !z.bad&&!(z.y&&YBAD>1)&&z.rt&&z.rt!=='şuşa'&&RTK[z.rt][S.st.id]})[0]||null}
 function wxNew(){
   RAN=0;RNX=RT+25;
-  var r=S.duel?rng(S.duel.sd*5+1):Math.random,a=0.04+r()*0.8,b=0.04+r()*0.8,c=0.1+r()*0.3,d=0.1+r()*0.28,rn=r()<(WXR&&!S.duel?0.18:0.4);WXR=rn?1:0;
+  var r=S.duel?rng(S.duel.sd*5+1):Math.random,a=0.04+r()*0.8,b=0.04+r()*0.8,c=0.1+r()*0.3,d=0.1+r()*0.28,q=r(),rn=q<0.35,wn=q>=0.35&&q<0.7;
+  if(!S.duel){q=wxBag(S.st.id);rn=q===1;wn=q===2}
   // hava elanı 20-ci saniyədə oxunur, yağış və külək ondan sonra başlayır ki, elan həmişə düz çıxsın
   var e0=Math.min(0.5,2400/S.N);a=Math.max(a,e0);b=Math.max(b,e0);
-  // Bakı – Şuşa: iki yarışdan təxminən birində yağır, onda yağış elandan dərhal sonra başlayıb Şuşaya qədər davam edir
-  var ss=S.st.id==='susa';if(ss){rn=r()<0.5;WXR=rn?1:0;a=e0+0.005;c=0.885-a}
+  // Bakı – Şuşa: yağış və ya külək elandan dərhal sonra başlayıb Şuşaya qədər davam edir
+  if(S.st.id==='susa'){a=b=e0+0.005;c=d=0.885-a}
   // hər yeni başlanğıcda mahnı da dəyişir: yolun öz mahnısı varsa, o, yoxdursa siyahıdan başqası
-  RP=null;RPL['*'+S.st.id]=0;
-  S.wx={p:[0,0,0.22,0.22,0.6][Math.floor(r()*5)],rain:rn?[a,a+c]:null,wind:r()<0.4&&!(ss&&rn)?[b,b+d]:null,g:0,gt:0,r:0,w:0,ra:0,wa:0};WXD=0;
+  var pl=!S.duel&&!rn&&!wn?wxPl(S.st.id):0;if(pl===2&&S.st.id!=='susa')pl=0;
+  RP=null;RPL['*'+S.st.id]=pl?1:0;
+  S.wx={p:[0,0,0.22,0.22,0.6][Math.floor(r()*5)],rain:rn?[a,a+c]:null,wind:wn?[b,b+d]:null,g:0,gt:0,r:0,w:0,ra:0,wa:0,pl:pl};WXD=0;
 }
 function wxPr(){return clamp((S.pos/SEG-ARCH)/Math.max(1,S.finSeg-ARCH),0,1)}
 /* qaranlıq 0..1: axşam 0.34-dən başlayır, səhər 0.98-dən */
@@ -23102,11 +23233,11 @@ function fuelCtl(c,dt){
    Siyahı radio/siyahi.txt faylındadır, hər sətir: YouTube linki və ya fayl.mp3 | ad | nə vaxt
    ("külək", "yağış", yolun adı və ya boş). Mahnı açılmasa, oyunun öz milli melodiyası səslənir.
    elanN.mp3 fayllarında elanların səsi var; öz səsinizlə yazıb eyni adla əvəz edə bilərsiniz. */
-var RADF='https://youtu.be/hY8jsdsfnJ0 | Eyyub Yaqubov, Yağış | yağış\nhttps://youtu.be/M5d15g3EQZo | Abgül Mirzəliyev, Külək | külək\nhttps://youtu.be/pacadC0gjuo | Təyyar Bayramov, Qarabağ | Şuşa\nhttps://youtu.be/GAVvyqWa1jM | Aşıq Qəlbinur İbrahimli, Kürdəmirdədir | Kürdəmir\nhttps://youtu.be/xdInNRA_W9k | Aşıq Qəlbinur İbrahimli, Əli Səfəroğludan şeir | Naftalan\nhttps://youtu.be/8lYU3g7xlLE | Aşıq Qəlbinur İbrahimli, Desin | Şamaxı\nhttps://youtu.be/xcRc1X6hkKI | Alim Qasımov, Muğam\nhttps://youtu.be/hNRfaX5kkxk | Təyyar Bayramov, Heyratı zərb muğamı\nhttps://youtu.be/d55Zklfhat8 | Rəşid Behbudov, Evləri var xana-xana\nhttps://youtu.be/zcN15J_aQXY | Alim Qasımov, Bayatı-Şiraz\nhttps://youtu.be/IH1oPRSn6fI | Mənsum İbrahimov, Laçın\nhttps://youtu.be/eF4ylUswPYQ | Zeynəb Xanlarova, Azərbaycan\nhttps://youtu.be/8crqyLkj7Pk | Məhəbbət Kazımov, İlk məhəbbətim\nhttps://youtu.be/T4ZlhEsomBU | Rübabə Muradova, Qaragilə';
+var RADF='https://youtu.be/hY8jsdsfnJ0 | Eyyub Yaqubov, Yağış | yağış\nhttps://youtu.be/M5d15g3EQZo | Abgül Mirzəliyev, Külək | külək\nhttps://youtu.be/pacadC0gjuo | Təyyar Bayramov, Qarabağ | Şuşa girişi\nhttps://youtu.be/RsEiQ45Dgvo | Mənsum İbrahimov, Şuşanın dağları | Şuşa yolu\nhttps://youtu.be/MeD678QUelc | Məhəbbət Kazımov, Laçınım | Laçın yolu\nhttps://youtu.be/TZG63rzGqkY | Səxavət Məmmədov, Qubanın ağ alması | Quba yolu\nhttps://youtu.be/VLPkhBvjhO4 | Azər Zeynalov, Gəncədən gəlirəm | Gəncə yolu\nhttps://youtu.be/GAVvyqWa1jM | Aşıq Qəlbinur İbrahimli, Kürdəmirdədir | Kürdəmir\nhttps://youtu.be/xdInNRA_W9k | Aşıq Qəlbinur İbrahimli, Əli Səfəroğludan şeir | Naftalan\nhttps://youtu.be/8lYU3g7xlLE | Aşıq Qəlbinur İbrahimli, Desin | Şamaxı\nhttps://youtu.be/xcRc1X6hkKI | Alim Qasımov, Muğam\nhttps://youtu.be/hNRfaX5kkxk | Təyyar Bayramov, Heyratı zərb muğamı\nhttps://youtu.be/d55Zklfhat8 | Rəşid Behbudov, Evləri var xana-xana\nhttps://youtu.be/zcN15J_aQXY | Alim Qasımov, Bayatı-Şiraz\nhttps://youtu.be/IH1oPRSn6fI | Mənsum İbrahimov, Laçın\nhttps://youtu.be/eF4ylUswPYQ | Zeynəb Xanlarova, Azərbaycan\nhttps://youtu.be/8crqyLkj7Pk | Məhəbbət Kazımov, İlk məhəbbətim\nhttps://youtu.be/T4ZlhEsomBU | Rübabə Muradova, Qaragilə';
 /* yola bağlı mahnılar: siyahıdakı söz və həmin mahnının səsləndiyi yolların id-ləri. Şuşa mahnısı şəhərə girəndə başlayır */
-var RTK={'kürdəmir':{kurdemir:1,mingkur:1},'naftalan':{nafbaki:1},'şamaxı':{samaxi:1},'şuşa':{susa:1}};
+var RTK={'kürdəmir':{kurdemir:1,mingkur:1},'naftalan':{nafbaki:1},'şamaxı':{samaxi:1},'laçın yolu':{lacin:1},'quba yolu':{quba:1},'gəncə yolu':{gence:1},'şuşa yolu':{susa:1},'şuşa':{susa:1}};
 /* uçuşdan və yarışdan sonra baxmaq üçün videolar (YouTube pleyeri görünən halda açılır) */
-var RDV={kurdemir:'GAVvyqWa1jM',mingkur:'GAVvyqWa1jM',nafbaki:'xdInNRA_W9k',samaxi:'8lYU3g7xlLE'},CRV='WgeM1tLq4c8';
+var RDV={kurdemir:'GAVvyqWa1jM',mingkur:'GAVvyqWa1jM',nafbaki:'xdInNRA_W9k',samaxi:'8lYU3g7xlLE',susa:'RsEiQ45Dgvo',lacin:'MeD678QUelc',quba:'TZG63rzGqkY',gence:'VLPkhBvjhO4'},CRV='WgeM1tLq4c8';
 function vidBox(id){return '<div class="by-vid"><iframe title="Video" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen" src="https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0"></iframe></div>'}
 function vidBtn(){var v=RDV[S.st.id];return v?'<div class="by-vb"><button type="button" class="by-b by-b2" data-by="vd" data-v="'+v+'">Bu yolun mahnısına bax</button></div>':''}
 var RAD=false,RG=null,RP=null,RI=0,RAN=0,RSP=0,RAU=null,RAE=null,KSB={},RT=0,RNX=40,RLD=0,RLT=0,RPL={},RADL=[],YF=null,YM=0,YR=0,YBAD=0,RST='',RLS='';
@@ -23203,7 +23334,7 @@ var RADT={
   15:'Saytımızda Python animasiyaları bölməsi var. Orada Python kodlarının necə işlədiyini addım-addım görə bilərsiniz.',
   16:'Dostunuzla yarışmaq istəyirsinizsə, saytdakı Python Battle bölməsinə daxil olun.'
 };
-var RADS={bulvar:[0,1],qiz:[9,3],sumqayit:[4,11],xirdalan:[0,2],masazir:[9,8],gencnaf:[15,3],gencyev:[16,9],samaxi:[0,14],sirvan:[1,11],samseki:[15,9],kurdemir:[8,16],qebele:[0,15],lerik:[9,3],yevbaki:[4,14],nafbaki:[1,9],gence:[2,15],susa:[0,8],mingkur:[0,9]},RSN=0;
+var RADS={bulvar:[0,1],qiz:[9,3],sumqayit:[4,11],xirdalan:[0,2],masazir:[9,8],gencnaf:[15,3],gencyev:[16,9],samaxi:[0,14],sirvan:[1,11],samseki:[15,9],kurdemir:[8,16],qebele:[0,15],lerik:[9,3],yevbaki:[4,14],nafbaki:[1,9],gence:[2,15],susa:[0,8],lacin:[15,11],quba:[0,16],mingkur:[0,9]},RSN=0;
 function radAds(){
   var x=S.wx||{};
   // elan deyilən anda qabaqda nə varsa, o deyilir: 5 yağış, 6 külək, 7 yağmursuz
@@ -23225,7 +23356,7 @@ function radNext(w,q){
   b=n.filter(function(x){return !RPL[x.t]});if(!b.length){n.forEach(function(x){RPL[x.t]=0});b=n.length>1?n.filter(function(x){return x.t!==RLS}):n}
   return b[(S.idx+RI)%b.length];
 }
-function radStart(tr){RAU.pause();RPL[tr.t]=1;RLS=tr.t;chat('Radio: '+tr.t,3500);if(tr.y){RP={y:tr,s:Date.now()};ytPlay(tr);return}ytOff();RP={a:tr};RAU.src=tr.f;var p=RAU.play();if(p&&p.catch)p.catch(function(){})}
+function radStart(tr){if(S.wx&&S.wx.lt!==tr){S.wx.sn=(S.wx.sn||0)+1;S.wx.lt=tr}RAU.pause();RPL[tr.t]=1;RLS=tr.t;chat('Radio: '+tr.t,3500);if(tr.y){RP={y:tr,s:Date.now()};ytPlay(tr);return}ytOff();RP={a:tr};RAU.src=tr.f;var p=RAU.play();if(p&&p.catch)p.catch(function(){})}
 function radMel(k){RAU.pause();ytOff();RP=radComp(k);RP.t=AC.currentTime+0.3;chat('Radio: milli musiqi, '+RP.n,3000)}
 function radTick(){
   if(!RAD||!AC||!RAU)return;
@@ -23240,16 +23371,19 @@ function radTick(){
     if(!YR&&yt>(YM?35000:12000)){YBAD++;if(RP.y.rt==='şuşa')x.qs=0;RP=null;ytOff()}else if(yt>600000)RP=null}
   if(!RSP&&RP&&RP.a&&RAU.paused&&!RAU.ended&&RAU.readyState>1){var pp=RAU.play();if(pp&&pp.catch)pp.catch(function(){})}
   if(!RSP&&RAN<2&&RT>RNX){RNX=RT+60;radSay();return}
-  // hava dəyişəndə uyğun mahnıya keçilir
+  // yolun öz mahnısı axıra qədər gedir. Yalnız o bitəndən sonra, yol hələ uzanırsa, havaya uyğun mahnıya keçilir. Bir yarışda mahnı ən çoxu iki dəfə dəyişir (x.sn başlayan mahnıların sayıdır)
+  var own=RP&&(RP.y||RP.a)&&(RP.y||RP.a).rt;
+  // girişdə oxunan öz mahnısı finişə iki dəqiqəyə yaxın yol qalanda başlayır
+  if(x.pl&&!x.po&&!RSP&&(S.finSeg-S.pos/SEG)*SEG/MAXS<100){x.po=1;var ow=radOwn();if(ow&&RP&&(RP.y||RP.a)!==ow){radStart(ow);return}}
+  // Şuşa yolunda hava açıqdırsa, "Şuşanın dağları" bitəndə Qarabağ mahnısı gəlir, yağış və ya külək varsa, onun mahnısı
+  if(S.st.id==='susa'&&!x.pl&&!x.qs&&!RSP&&!x.rain&&!x.wind&&!RP&&RPL['*susa']&&S.t>90){x.qs=1;var tq=radNext('','şuşa');if(tq){radStart(tq);return}}
   var w=x.wa&&x.w>0.4&&!x.ws?'w':x.ra&&x.r>0.4&&!x.rs?'r':'';
-  if(w&&!RSP&&!x.qs){x[w==='w'?'ws':'rs']=1;var tw=radNext(w);if(tw){radStart(tw);return}}
-  // Qarabağ mahnısı Şuşaya tam sürətlə 95 saniyəlik yol qalmış başlayır (adi sürüşdə 2 dəqiqəyə yaxın), açılmırsa segah üstündə milli melodiya
-  if(S.st.id==='susa'&&!x.qs&&!RSP&&S.finSeg-S.pos/SEG<95*MAXS/SEG){x.qs=1;var tq=radNext('','şuşa');if(tq)radStart(tq);else radMel(1);return}
+  if(w&&!RSP&&!x.qs&&!own&&!((x.sn||0)>1)&&(RP||RPL['*'+S.st.id]||!RADL.some(function(z){return !z.bad&&z.rt&&z.rt!=='şuşa'&&RTK[z.rt][S.st.id]}))){x[w==='w'?'ws':'rs']=1;var tw=radNext(w);if(tw){radStart(tw);return}}
   // başqa yola keçiləndə həmin yolun öz mahnısı başlayır
   if(RST!==S.st.id&&!RSP){var pt=RP&&(RP.y||RP.a);RST=S.st.id;if(RP&&(pt&&pt.rt&&!RTK[pt.rt][RST]||RADL.some(function(z){return z.rt&&z.rt!=='şuşa'&&RTK[z.rt][RST]&&z!==pt&&!z.bad}))){RPL['*'+RST]=0;RP=null}}
   if(!RP&&!RSP){
     if(RLD===1&&Date.now()-RLT<4000&&!RADL.some(function(x){return x.y}))return;
-    var tr=radNext('');RI++;
+    var tr=(x.sn||0)>2&&x.lt&&!x.lt.bad&&!(x.lt.y&&YBAD>1)?x.lt:x.pl===2&&!x.sn&&radNext('','şuşa')||radNext('');RI++;
     if(tr)radStart(tr);else radMel(RI+S.idx);
   }
   if(RP&&RP.e){var nw=AC.currentTime;while(RP.i<RP.e.length&&RP.t+RP.e[RP.i][0]<nw+1){radNote(RP.e[RP.i],Math.max(nw,RP.t+RP.e[RP.i][0]));RP.i++}if(nw>RP.t+RP.L)RP=null}
@@ -23391,13 +23525,23 @@ function showOv(h){OV.className='by-ov';OV.innerHTML=h;OV.hidden=false;OV.scroll
 function hideOv(){OV.hidden=true;OV.innerHTML='';OV.className='by-ov'}
 function setHud(on){HUD.hidden=!on}
 function medal(m){return m?'<span class="by-md m'+m+'" title="'+ord(m)+' yer"></span>':''}
+/* ===== BÖLMƏLƏR ===== #grand-prix: seçim, #grand-prix?m=masin: maşın yarışı, #grand-prix?m=heli: helikopter. Hər bölmənin öz dueli var */
+var SEC='';
+function secOf(){var m=/(?:^|&)m=(masin|heli)(?:&|$)/.exec((location.hash||'').split('?')[1]||'');return m?m[1]==='heli'&&!heliOn()?'masin':m[1]:''}
+function heliOn(){return DAY&&HQ.length>0}
+function goSec(m){if(secOf()===m){SEC=m;toMenu()}else location.hash='#grand-prix'+(m?'?m='+m:'')}
+function rootHtml(){
+  var n=SAVE.hq?SAVE.hq.ok.reduce(function(a,b){return a+b},0):0,im=function(k){return DAY&&D[k]?'<img alt="" src="'+D[k].i.src+'">':''};
+  return '<div class="by-menu"><h3>iboartclub Grand Prix</h3><p class="by-sub">Nə sürmək istəyirsiniz?</p><div class="by-sc"><button type="button" class="by-scb" data-by="sec" data-m="masin">'+im('kupe')+'<b>Maşın</b><small>'+STAGES.length+' yol, yeddi rəqib, '+Math.min(SAVE.u,STAGES.length)+' yol açıqdır</small></button>'+(heliOn()?'<button type="button" class="by-scb" data-by="sec" data-m="heli">'+im('heli')+'<b>Helikopter</b><small>'+(SAVE.hl?'Açıqdır, '+hMin()+' dəqiqə uçuş vaxtınız var':'5 blok sxem qurun, 10 dəqiqə uçun ('+n+'/5)')+'</small></button>':'')+'</div><div class="by-opt"><button type="button" class="by-o" data-by="snd">'+sndTx()+'</button><button type="button" class="by-o" data-by="rad">'+radTx()+'</button></div></div>';
+}
+function secBk(){return '<button type="button" class="by-b by-b2" data-by="sec" data-m="">Maşın və ya helikopter</button>'}
 function menuHtml(){
-  var h='<div class="by-menu"><h3>iboartclub Grand Prix</h3><p class="by-sub">Bakının və bölgələrin yollarında rəqiblərlə yarışın. Mərhələni seçin; növbəti mərhələni açmaq üçün əvvəlkini ilk üçlükdə bitirin.</p>'+(DAY?'<p class="by-tml">Nə vaxt sürmək istəyirsiniz?</p>'+tmHtml():'')+'<div class="by-sg">';
+  var h='<div class="by-menu"><h3>Maşın yarışı</h3><p class="by-sub">Bakının və bölgələrin yollarında rəqiblərlə yarışın. Mərhələni seçin; növbəti mərhələni açmaq üçün əvvəlkini ilk üçlükdə bitirin.</p>'+(DAY?'<p class="by-tml">Nə vaxt sürmək istəyirsiniz?</p>'+tmHtml():'')+'<div class="by-sg">';
   STAGES.forEach(function(s,i){
     var op=i<SAVE.u,bt=SAVE.t[s.id];
     h+='<button type="button" class="by-st" data-by="st" data-i="'+i+'"'+(op?'':' disabled')+'><span class="by-n">'+(i+1)+'</span><b>'+s.name+'</b><small>'+s.sub+'</small><em>'+(op?(bt?'Ən yaxşı: '+fmt(bt,1)+' '+medal(SAVE.m[s.id]):'Hələ keçilməyib'):'Bağlıdır: əvvəlki mərhələni ilk üçlükdə bitirin')+'</em></button>';
   });
-  h+='</div><button type="button" class="by-b by-bdl" data-by="dl">Dostla duel</button>'+heliBtn()+'<div class="by-opt">'+(DAY?'<button type="button" class="by-o" data-by="ct">'+carTx()+'</button>':'')+'<button type="button" class="by-o" data-by="snd">'+sndTx()+'</button><button type="button" class="by-o" data-by="rad">'+radTx()+'</button><button type="button" class="by-o" data-by="auto">'+autoTx()+'</button></div><p class="by-note">Klaviatura: ← → və ya A D sür · ↑ və ya W qaz · ↓ və ya S əyləc · <b>Boşluq və ya Shift: nitro</b> · P fasilə. Telefonda ekran düymələri var.</p><p class="by-note">Ən yaxşı vaxtlar yalnız bu cihazda saxlanılır.</p></div>';
+  h+='</div><button type="button" class="by-b by-bdl" data-by="dl">Dostla maşın dueli</button><div class="by-opt">'+(DAY?'<button type="button" class="by-o" data-by="ct">'+carTx()+'</button>':'')+'<button type="button" class="by-o" data-by="snd">'+sndTx()+'</button><button type="button" class="by-o" data-by="rad">'+radTx()+'</button><button type="button" class="by-o" data-by="auto">'+autoTx()+'</button></div><p class="by-note">Klaviatura: ← → və ya A D sür · ↑ və ya W qaz · ↓ və ya S əyləc · <b>Boşluq və ya Shift: nitro</b> · P fasilə. Telefonda ekran düymələri var.</p><p class="by-note">Ən yaxşı vaxtlar yalnız bu cihazda saxlanılır.</p>'+(heliOn()?'<div class="by-rb">'+secBk()+'</div>':'')+'</div>';
   return h;
 }
 function toMenu(){
@@ -23405,7 +23549,7 @@ function toMenu(){
   S.state='attract';setHud(false);
   if(!S.st)loadStage(0);else loadStage(S.idx);
   S.sp=0;S.state='attract';
-  showOv(menuHtml());
+  if(SEC==='heli'&&heliOn())heliHome();else showOv(SEC?menuHtml():rootHtml());
 }
 function pickStage(i){
   if(i<0||i>=STAGES.length||i>=SAVE.u)return;
@@ -23435,7 +23579,7 @@ function tick(dt){
   if(st==='count'){
     S.cd-=dt;
     var n=Math.ceil(S.cd);
-    if(S.cd<=0){S.state='race';showMsg('SÜR!',1.2);beep(1320,0.45,0.07)}
+    if(S.cd<=0){S.state='race';if(!S.duel)wxBag(S.st.id,1);showMsg('SÜR!',1.2);beep(1320,0.45,0.07)}
     else if(n!==S.cdn&&n>=1&&n<=3){S.cdn=n;showMsg(String(n),0.9);beep(660,0.2,0.06)}
   }
   if(S.msgT>0){S.msgT-=dt;if(S.msgT<=0)HE['by-msg'].classList.remove('on')}
@@ -23590,6 +23734,9 @@ function dlLine(d,me){
   else t+='Rəqibin nəticəsini gözləyirsən. «Dostla duel» bölməsindən baxa bilərsən.';
   return t;
 }
+/* qi 900-dən böyükdürsə, duel helikopterlədir (maşın duelində qi polis sualının nömrəsidir) */
+var HDQ=900;
+function dlHe(d){return d.qi>=HDQ}
 function dlStName(id){var n=id;STAGES.forEach(function(s){if(s.id===id)n=s.name});return n}
 function abandonDuel(){
   var d=S.duel;if(!d)return;S.duel=null;
@@ -23608,15 +23755,15 @@ function duelHome(msg){
   var P=dlP(),me=P&&P.me();
   if(!P){showOv('<div class="by-menu by-dl"><h3>Dostla duel</h3><p class="by-sub">Bağlantı qurulur… bir az sonra yenidən cəhd edin.</p>'+dlBack()+'</div>');return}
   if(!me){showOv('<div class="by-menu by-dl"><h3>Dostla duel</h3><p class="by-sub">Duel üçün saytda <a href="#kabinet">şagird hesabı ilə daxil olun</a>. Adminlər və bloklanmış hesablar duelə qoşula bilmir.</p>'+dlBack()+'</div>');return}
-  var so='';STAGES.forEach(function(s,i){so+='<option value="'+s.id+'">'+(i+1)+'. '+s.name+'</option>'});
-  showOv('<div class="by-menu by-dl"><h3>Dostla duel</h3><p class="by-sub">Dostunun ləqəbini yaz və mərhələni seç. İkiniz də eyni rəqiblərlə və eyni polis sualı ilə sürürsünüz. Daha tez bitirən qalib olur; yanlış cavab verib evakuatora düşən uduzur.</p><div class="by-dr"><input id="by-du" type="text" maxlength="20" placeholder="Dostun ləqəbi" autocomplete="off" autocapitalize="none" spellcheck="false"><select id="by-ds">'+so+'</select><button type="button" class="by-b" data-by="dsend">Dəvət göndər</button></div><p class="by-dm" id="by-dm">'+(msg?ehtml(msg):'')+'</p><h4>Duellərim</h4><div id="by-dls" class="by-dls">Yüklənir…</div>'+dlBack()+'</div>');
+  var he=SEC==='heli',so='';STAGES.forEach(function(s,i){if(he&&s.id==='bulvar')return;so+='<option value="'+s.id+'">'+(i+1)+'. '+s.name+'</option>'});
+  showOv('<div class="by-menu by-dl"><h3>Dostla '+(he?'helikopter':'maşın')+' dueli</h3><p class="by-sub">'+(he?'Dostunun ləqəbini yaz və yolu seç. İkiniz də eyni yolu eyni havada uçursunuz. Finişə daha tez çatan qalib olur; yolu yarımçıq qoyan və ya üç dəfə qəza edən uduzur. Dostunun da helikopteri açıq olmalıdır.':'Dostunun ləqəbini yaz və mərhələni seç. İkiniz də eyni rəqiblərlə və eyni polis sualı ilə sürürsünüz. Daha tez bitirən qalib olur; yanlış cavab verib evakuatora düşən uduzur.')+'</p><div class="by-dr"><input id="by-du" type="text" maxlength="20" placeholder="Dostun ləqəbi" autocomplete="off" autocapitalize="none" spellcheck="false"><select id="by-ds">'+so+'</select><button type="button" class="by-b" data-by="dsend">Dəvət göndər</button></div><p class="by-dm" id="by-dm">'+(msg?ehtml(msg):'')+'</p><h4>Duellərim</h4><div id="by-dls" class="by-dls">Yüklənir…</div>'+dlBack()+'</div>');
   P.list().then(function(l){
-    var e=$('by-dls');if(!e)return;
+    var e=$('by-dls');if(!e)return;l=l.filter(function(d){return dlHe(d)===he});
     if(!l.length){e.textContent='Hələ duel yoxdur.';return}
     var h='';
     l.forEach(function(d){
       var i=dlInfo(d,me);
-      h+='<div class="by-di"><div class="by-dt"><b>'+ehtml(dlStName(d.sg))+'</b> · '+ehtml(i.opp)+'<br><small>Sən: '+dlSt(i.a)+' · '+ehtml(i.opp)+': '+dlSt(i.b)+'</small>'+(i.w?'<br><span class="by-dw w'+i.w+'">'+(i.w==='win'?'Qalib sənsən':i.w==='lose'?ehtml(i.opp)+' qalib oldu':i.w==='draw'?'Bərabərlik':'İkiniz də bitirə bilmədiniz')+'</span>':'')+'</div><div class="by-dbn">'+(i.a.k==='none'?'<button type="button" class="by-b" data-by="dgo" data-id="'+ehtml(d.id)+'">Sür</button>':'')+'<button type="button" class="by-b by-b2" data-by="ddel" data-id="'+ehtml(d.id)+'">Sil</button></div></div>';
+      h+='<div class="by-di"><div class="by-dt"><b>'+ehtml(dlStName(d.sg))+'</b> · '+ehtml(i.opp)+'<br><small>Sən: '+dlSt(i.a)+' · '+ehtml(i.opp)+': '+dlSt(i.b)+'</small>'+(i.w?'<br><span class="by-dw w'+i.w+'">'+(i.w==='win'?'Qalib sənsən':i.w==='lose'?ehtml(i.opp)+' qalib oldu':i.w==='draw'?'Bərabərlik':'İkiniz də bitirə bilmədiniz')+'</span>':'')+'</div><div class="by-dbn">'+(i.a.k==='none'?'<button type="button" class="by-b" data-by="dgo" data-id="'+ehtml(d.id)+'">'+(he?'Uç':'Sür')+'</button>':'')+'<button type="button" class="by-b by-b2" data-by="ddel" data-id="'+ehtml(d.id)+'">Sil</button></div></div>';
     });
     e.innerHTML=h;
   }).catch(function(){var e=$('by-dls');if(e)e.textContent='Siyahı yüklənmədi.'});
@@ -23626,9 +23773,9 @@ function dlSend(){
   var un=$('by-du'),sg=$('by-ds'),m=$('by-dm');
   if(!un||!sg||!m)return;
   m.textContent='Göndərilir…';
-  P.invite(un.value,sg.value,1+Math.floor(Math.random()*2000000000),Math.floor(Math.random()*QB.length)).then(function(r){
+  P.invite(un.value,sg.value,1+Math.floor(Math.random()*2000000000),SEC==='heli'?HDQ+Math.floor(Math.random()*100):Math.floor(Math.random()*QB.length)).then(function(r){
     if(r.err){var e=$('by-dm');if(e)e.textContent=r.err;return}
-    duelHome('Dəvət göndərildi. Dostunuz saytda olanda ekranda bildiriş görəcək. İstəsəniz, siz indi də sürə bilərsiniz.');
+    duelHome('Dəvət göndərildi. Dostunuz saytda olanda ekranda bildiriş görəcək. İstəsəniz, siz indi də '+(SEC==='heli'?'uça':'sürə')+' bilərsiniz.');
   });
 }
 function dlGo(id){
@@ -23638,10 +23785,12 @@ function dlGo(id){
     var i=dlInfo(d,me),si=-1;
     if(i.a.k!=='none'){duelHome('Bu duelə artıq sürmüsünüz.');return}
     STAGES.forEach(function(s,k){if(s.id===d.sg)si=k});
-    if(si<0)return;
+    if(si<0)return;var he=dlHe(d);SEC=he?'heli':'masin';
+    if(he&&!SAVE.hl){heliHome('Helikopter dueli üçün əvvəl helikopteri açın: 5 blok sxem qurun. Dəvət «Dostla helikopter dueli» bölməsində qalır.');return}
     return P.start(id,i.rl).then(function(){
-      S.duel={id:id,role:i.rl,sd:d.sd,qi:d.qi,opp:i.opp,sg:d.sg,me:me.un,gh:i.b.k==='time'?{n:i.opp,t:i.b.ms}:null};
-      loadStage(si);initAudio();startCount();
+      var q={id:id,role:i.rl,sd:d.sd,qi:d.qi,opp:i.opp,sg:d.sg,me:me.un,gh:i.b.k==='time'?{n:i.opp,t:i.b.ms}:null};
+      if(he){initAudio();heliFly(si,q);return}
+      S.duel=q;loadStage(si);initAudio();startCount();
     });
   }).catch(function(){duelHome('Duel başladıla bilmədi. İnterneti yoxlayın və ya sonra cəhd edin.')});
 }
@@ -23658,9 +23807,9 @@ function duelInvite(id){
     if(!me){duelHome();return}
     P.get(id).then(function(d){
       if(!d||(d.hu!==me.uid&&d.to!==me.uid)){duelHome('Duel tapılmadı. Silinmiş ola bilər.');return}
-      var i=dlInfo(d,me);
+      var i=dlInfo(d,me),he=dlHe(d);SEC=he?'heli':'masin';try{history.replaceState(null,'','#grand-prix?m='+SEC)}catch(x){}
       if(i.a.k!=='none'){duelHome('Bu duelə artıq sürmüsünüz.');return}
-      showOv('<div class="by-menu by-dl"><h3>Duel dəvəti</h3><p class="by-sub"><b>'+ehtml(i.opp)+'</b> ilə «'+ehtml(dlStName(d.sg))+'» mərhələsində duel. İkiniz də eyni rəqiblərlə və eyni polis sualı ilə sürürsünüz. Daha tez bitirən qalib olur; yanlış cavab verib evakuatora düşən uduzur. Başlayandan sonra çıxsanız, duelə uduzmuş sayılırsınız.</p><div class="by-rb"><button type="button" class="by-b" data-by="dgo" data-id="'+ehtml(d.id)+'">Qəbul et və sür</button><button type="button" class="by-b by-b2" data-by="ddel" data-id="'+ehtml(d.id)+'">Rədd et</button><button type="button" class="by-b by-b2" data-by="dl">Duellərim</button></div></div>');
+      showOv('<div class="by-menu by-dl"><h3>Duel dəvəti</h3><p class="by-sub"><b>'+ehtml(i.opp)+'</b> ilə «'+ehtml(dlStName(d.sg))+'» '+(he?'yolunda helikopter dueli. İkiniz də eyni havada uçursunuz. Finişə daha tez çatan qalib olur; üç dəfə qəza edən uduzur.':'mərhələsində duel. İkiniz də eyni rəqiblərlə və eyni polis sualı ilə sürürsünüz. Daha tez bitirən qalib olur; yanlış cavab verib evakuatora düşən uduzur.')+' Başlayandan sonra çıxsanız, duelə uduzmuş sayılırsınız.</p><div class="by-rb"><button type="button" class="by-b" data-by="dgo" data-id="'+ehtml(d.id)+'">Qəbul et və '+(he?'uç':'sür')+'</button><button type="button" class="by-b by-b2" data-by="ddel" data-id="'+ehtml(d.id)+'">Rədd et</button><button type="button" class="by-b by-b2" data-by="dl">Duellərim</button></div></div>');
     }).catch(function(){duelHome('Duel yüklənmədi.')});
   },300);
 }
@@ -23696,7 +23845,7 @@ OV.addEventListener('click',function(e){
   else if(a==='resume')resume();
   else if(a==='restart'){if(S.heli){heliFly(S.hrc?'r':S.idx);return}abandonDuel();startCount()}
   else if(a==='dl')duelHome();
-  else if(a==='hl'){if(S.heli)toMenu();heliHome()}
+  else if(a==='hl'){SEC='heli';if(S.heli)toMenu();else heliHome()}
   else if(a==='hq')heliTask(+b.dataset.i);
   else if(a==='hs')heliBuild();
   else if(a==='hr')heliRes();
@@ -23706,6 +23855,7 @@ OV.addEventListener('click',function(e){
   else if(a==='dgo')dlGo(b.dataset.id);
   else if(a==='ddel')dlDel(b.dataset.id);
   else if(a==='menu')toMenu();
+  else if(a==='sec')goSec(b.dataset.m);
   else if(a==='next')pickStage(S.idx+1);
   else if(/^q[0-4]$/.test(a))copAns(+a.slice(1));
   else if(a==='snd')sndSw();
@@ -23758,11 +23908,12 @@ function enter(){
   if(DAYL<2){if(!DAYL){showOv('<div class="by-menu"><h3>iboartclub Grand Prix</h3><p class="by-sub">Yarış yolu hazırlanır…</p></div>');dayLoad(function(){if(routeOn()&&!document.hidden)enter()})}return}
   pubLoad();
   initArt();fit();if(!VIG)mkVig();
-  if(!S.st){loadStage(0);toMenu()}
+  var ns=secOf(),dq=dlParam();
+  if(!S.st){loadStage(0);SEC=ns;toMenu()}
+  else if(ns!==SEC&&!dq){SEC=ns;toMenu()}
   else if(S.state==='count'||S.state==='race'||S.state==='done'){pauseGame()}
   startLoop();
-  var dq=dlParam();
-  if(dq){try{history.replaceState(null,'','#grand-prix')}catch(x){}if(S.state==='attract')duelInvite(dq)}
+  if(dq){try{history.replaceState(null,'','#grand-prix')}catch(x){}SEC='';if(S.state==='over')toMenu();if(S.state==='attract')duelInvite(dq)}
 }
 function leave(){
   if(S.state==='count'||S.state==='race'||S.state==='done')pauseGame();
@@ -23774,7 +23925,7 @@ function onRoute(){if(!routeOn())abandonDuel();if(routeOn()&&!document.hidden)en
 window.addEventListener('hashchange',onRoute);
 document.addEventListener('visibilitychange',function(){if(document.hidden){if(routeOn())leave()}else if(routeOn())enter()});
 onRoute();
-window.iboBY={day:function(){return DAY},plcAt:function(n){for(var i=0;i<S.N;i++)for(var j=0;j<S.segs[i].sp.length;j++){var o=S.segs[i].sp[j];if(o.kn===n)return i}return null},heli:function(){return heliFly},heliGrade:heliGrade,crash:crashSnd,hsnd:heliSnd,spawnHo:spawnHo,radComp:radComp,radTick:radTick,radSw:radSw,radAds:radAds,HQ:function(){return HQ},duel:{home:duelHome,go:dlGo,send:dlSend,abandon:abandonDuel,info:dlInfo,line:dlLine,invite:duelInvite},ordN:ordN,run:function(){return running},qb:QB,qpick:qpick,A:function(){return A},S:S,STAGES:STAGES,tick:tick,step:step,render:render,hud:hud,pick:pickStage,menu:toMenu,fit:fit,stop:stopLoop,go:startLoop,pause:pauseGame,resume:resume,racers:racers,save:SAVE,pe:function(){return SAVE}};
+window.iboBY={sec:function(x){if(x!==undefined)SEC=x;return SEC},fly:heliFly,day:function(){return DAY},plcAt:function(n){for(var i=0;i<S.N;i++)for(var j=0;j<S.segs[i].sp.length;j++){var o=S.segs[i].sp[j];if(o.kn===n)return i}return null},heli:function(){return heliFly},heliGrade:heliGrade,crash:crashSnd,hsnd:heliSnd,spawnHo:spawnHo,radComp:radComp,radTick:radTick,radSw:radSw,radAds:radAds,HQ:function(){return HQ},duel:{home:duelHome,go:dlGo,send:dlSend,abandon:abandonDuel,info:dlInfo,line:dlLine,invite:duelInvite},ordN:ordN,run:function(){return running},qb:QB,qpick:qpick,A:function(){return A},S:S,STAGES:STAGES,tick:tick,step:step,render:render,hud:hud,pick:pickStage,menu:toMenu,fit:fit,stop:stopLoop,go:startLoop,pause:pauseGame,resume:resume,racers:racers,save:SAVE,pe:function(){return SAVE}};
 })();
 
 </script>
