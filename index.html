@@ -3123,6 +3123,7 @@ label.st-btn{display:inline-block;cursor:pointer}
   <!-- ===== iboArt Club MSİ NƏTİCƏLƏRİ ===== Nəticələr → Sınaq imtahanı nəticələri → MSİ-1…MSİ-4 · bölmə #msi · məlumat Firebase-də (msr), iş nömrəsi IBO1000/IBO1100... -->
   <section id="msi" class="page">
     <h2>iboArt Club MSİ nəticələri</h2>
+    <div class="card" id="mi-xl" hidden><b>Nəticələri yüklə (Excel, yalnız admin)</b><div class="yq-act" id="mi-xlb"></div><p id="mi-xm" role="status"></p></div>
     <p class="muted" id="mi-sub"></p>
     <div class="mi-lay">
     <div class="card lq-find">
@@ -13302,6 +13303,7 @@ if(!FB.apiKey){
       }
       h+='<div class="mz-sts"><div><small>Həll etdiyiniz</small><b>'+o.sv+'</b></div><div><small>Cəhdləriniz</small><b>'+o.sb+'</b></div><div><small>Səhvsiz</small><b>'+o.cl+'</b></div><div><small>Doğruluq</small><b>'+o.ac+'%</b></div></div><small class="muted">Cəhd sayı, səhvsiz və doğruluq yalnız sizə görünür.</small></div></div>';
     }
+    if(MZ.adm)h+='<div class="mz-ctl"><button class="st-btn" type="button" data-a="csvr">'+mzKN(kd)+' reytinqini yüklə (Excel)</button></div>';
     const bw=mzRows(kd,'7')[0],bm=mzRows(kd,'30')[0];
     const bc=(ic,tt,r)=>'<div class="mz-best"><span class="mz-bi">'+ic+'</span><div><small>'+tt+'</small>'+(r?'<b>'+mzE(r.un)+'</b>'+mzRzIco(r.rz)+'<span class="mz-bp">'+r.p+' bal'+(r.sv==null?'':' · '+r.sv+' məsələ')+'</span>':'<b class="muted">Hələ yoxdur</b>')+'</div></div>';
     h+='<div class="mz-bests">'+bc('🏆',mzKN(kd)+': həftənin ən yaxşısı (son 7 gün)',bw)+bc('🥇',mzKN(kd)+': ayın ən yaxşısı (son 30 gün)',bm)+'</div>';
@@ -13632,7 +13634,7 @@ if(!FB.apiKey){
     h+='<h3 class="mz-h">Sürət yoxlaması</h3><p class="muted mz-note">Reytinq qeydlərindən bir gündə '+MZ_SPD+' və daha çox məsələ həll edənləri tapır (Python və Blok sxem ayrı yoxlanılır). Reytinq qeydlərindən oxuyur, hər istifadəçi üçün 1 oxuma xərclənir.</p><div class="yq-act"><button class="st-btn" type="button" data-a="spd">Yoxla</button></div><div id="mz-spd"></div>';
     h+='<h3 class="mz-h">Avtomatik xəbərdarlıqlar</h3><p class="muted mz-note">Şagird '+MZ_SPN+' məsələni ardıcıl olaraq hər biri 90 saniyədən az aralıqla həll edəndə sayt ona xəbərdarlıq göstərir, 3 dəqiqə göndərməni dayandırır və «Robot deyiləm» yoxlaması tələb edir. Eyni zamanda burada qeyd düşür. Şagird yoxlamadan 3 dəfə keçə bilməsə, «keçmədi» yazılır. Bu yoxlama brauzerdə işləyir, ona görə saytı keçərək birbaşa yazan skriptləri yalnız serverdəki 40 saniyəlik fasilə limiti və sizin düymələriniz saxlayır. Qərarı siz verirsiniz: xəbərdarlıq, dayandırma, sıfırlama və ya İstifadəçilər səhifəsində qadağa.</p><div id="mz-spal"><p class="muted">Yüklənir…</p></div>';
     h+='<h3 class="mz-h">Rozetlər</h3><p class="muted mz-note">Qaydalar: Alqoritm üçün gündə 15, 30 və 50 məsələ, 10 gün ardıcıl fəaliyyət, günün ən çox məsələ həll edəni; Python üçün hər səviyyədən 5 məsələ; birgə rozet üçün bir gündə hərəsindən 10 məsələ. Bu düymə reytinqdəki bütün şagirdlər üçün rozetləri yoxlayıb yazır. Mövcud rozetlər silinmir, bal və reytinq yeri dəyişmir. Həll olunmuş məsələ qeydləri oxunur, Firebase Spark planında gündə 50 000 oxuma limiti var.</p><div class="yq-act"><button class="st-btn" type="button" data-a="rzall">Rozetləri hamı üçün yenilə</button></div><p class="muted mz-note" id="mz-rzm" role="status"></p>';
-    h+='<h3 class="mz-h">Məlumatı endir ('+mzKN(MZ.kd)+')</h3><div class="yq-act"><button class="st-btn" type="button" data-a="csvs">Göndərmələr (CSV)</button><button class="st-btn" type="button" data-a="csvr">Reytinq (CSV)</button><button class="st-btn" type="button" data-a="svfix">Reytinqdə həll sayını bərpa et</button></div><p id="mz-fxm" class="mz-note" role="status"></p><div class="yq-act"><button class="st-btn" type="button" data-a="bkj">Məsələ bankını endir (JSON)</button><button class="st-btn" type="button" data-a="bkc">Məsələ bankını endir (CSV, Excel üçün)</button></div><p class="muted mz-note">Bank faylına Python və Blok sxem məsələlərinin hamısı daxildir: şərt, nümunələr, gizli testlərin gözlənilən çıxışları və etalon həll (siz redaktə etdiyiniz halda da). JSON faylı «Hazır məsələ bankı» idxalında olduğu kimi işləyir, ona görə ehtiyat nüsxə kimi saxlaya bilərsiniz; öz yazdığınız məsələlər «own» hissəsində ayrıca saxlanır. CSV Excel-də oxumaq üçündür. Fayl üçün bütün açarlar (~1200 sənəd) oxunur, ona görə Firebase-in günlük limitini nəzərə alıb gündə bir dəfədən çox yükləməyin. Şagirdlərin nəticələri üçün yuxarıdakı «Göndərmələr» və «Reytinq» düymələrindən istifadə edin.</p><p class="muted mz-note">Həll sayı yazılmamış köhnə reytinq sətirləri üçün: şagirdlərin həll olunmuş məsələləri sayılıb reytinqə yazılır (bal dəyişmir). Bir dəfə basmaq kifayətdir.</p><p class="muted mz-note">Fayl Excel-də açılır. Göndərmələrdə hər şagirdin hər məsələ üzrə cəhd sayı, balı, həll olunub-olunmaması, yapışdırma faizi və vaxtı var.</p>';
+    h+='<h3 class="mz-h">Məlumatı endir ('+mzKN(MZ.kd)+')</h3><div class="yq-act"><button class="st-btn" type="button" data-a="csvs">Göndərmələr (CSV)</button><button class="st-btn" type="button" data-a="csvr">Reytinq (Excel)</button><button class="st-btn" type="button" data-a="svfix">Reytinqdə həll sayını bərpa et</button></div><p id="mz-fxm" class="mz-note" role="status"></p><div class="yq-act"><button class="st-btn" type="button" data-a="bkj">Məsələ bankını endir (JSON)</button><button class="st-btn" type="button" data-a="bkc">Məsələ bankını endir (CSV, Excel üçün)</button></div><p class="muted mz-note">Bank faylına Python və Blok sxem məsələlərinin hamısı daxildir: şərt, nümunələr, gizli testlərin gözlənilən çıxışları və etalon həll (siz redaktə etdiyiniz halda da). JSON faylı «Hazır məsələ bankı» idxalında olduğu kimi işləyir, ona görə ehtiyat nüsxə kimi saxlaya bilərsiniz; öz yazdığınız məsələlər «own» hissəsində ayrıca saxlanır. CSV Excel-də oxumaq üçündür. Fayl üçün bütün açarlar (~1200 sənəd) oxunur, ona görə Firebase-in günlük limitini nəzərə alıb gündə bir dəfədən çox yükləməyin. Şagirdlərin nəticələri üçün yuxarıdakı «Göndərmələr» və «Reytinq» düymələrindən istifadə edin.</p><p class="muted mz-note">Həll sayı yazılmamış köhnə reytinq sətirləri üçün: şagirdlərin həll olunmuş məsələləri sayılıb reytinqə yazılır (bal dəyişmir). Bir dəfə basmaq kifayətdir.</p><p class="muted mz-note">Fayl Excel-də açılır. Göndərmələrdə hər şagirdin hər məsələ üzrə cəhd sayı, balı, həll olunub-olunmaması, yapışdırma faizi və vaxtı var.</p>';
     $('mz-body').innerHTML=h;
     pmRepDraw();
     mzSpAl();
@@ -14216,12 +14218,15 @@ if(!FB.apiKey){
     MZ.bd={};
     return [fixed,all,[...miss].sort()];
   }
-  async function mzCsvRank(){
+  async function mzXlsRank(){
     const kd=MZ.kd;
     await mzBoard(kd,true);
     const rows=mzRows(kd,'all'),pf=await mzProf(rows.map(r=>r.id));
     const b30=mzRows(kd,'30'),b7=mzRows(kd,'7'),g=(a,id)=>{const x=a.find(r=>r.id===id);return x?x.p:0};
-    mzDownload('mesele-reytingi-'+(kd==='sx'?'blok-sxem':'python')+'-'+mzStamp()+'.csv',['Yer','Ləqəb','Ad','Soyad','Sinif','Həll etdiyi məsələ','Ümumi bal','Son 30 gün','Son 7 gün'],rows.map(r=>{const p=pf[r.id]||{};return [r.rk,r.un,p.ad||'',p.soyad||'',p.sinif||'',r.sv==null?'':r.sv,r.p,g(b30,r.id),g(b7,r.id)]}));
+    if(!rows.length)return 0;
+    const body=rows.map(r=>{const p=pf[r.id]||{};return [r.rk,r.un,((p.ad||'')+' '+(p.soyad||'')).trim(),p.sinif||'',r.sv==null?'':r.sv,r.p,g(b30,r.id),g(b7,r.id)]});
+    const w=(k,mn,mx)=>Math.min(mx,Math.max(mn,...body.map(r=>String(r[k]).length+3)));
+    miSave(saXlsx(mzKN(kd)+' məsələləri: reytinq ('+mzDt(Date.now())+')',[['Yer',7,'c'],['Ləqəb',w(1,14,30),'l'],['Ad Soyad',w(2,22,42),'l'],['Sinif',w(3,9,16),'c'],['Həll etdiyi məsələ',12,'c'],['Ümumi bal',11,'c'],['Son 30 gün (bal)',12,'c'],['Son 7 gün (bal)',12,'c']],body),'mesele-reytingi-'+(kd==='sx'?'blok-sxem':'python')+'-'+mzStamp()+'.xlsx');
     return rows.length;
   }
 
@@ -14392,8 +14397,37 @@ if(!FB.apiKey){
     LG.ev.push({t:Math.round(t+(MZ.off||0)),d:Math.round(d),k});
     if(LG.ev.length>30)LG.ev.shift();
   }
+  /* Saytın öz iş səhifələri (LG_IN) ayrıca vərəqdə açılanda ora keçmək ayrılma deyil.
+     Öndə olan vərəq saniyədə bir localStorage.iboTab-a [vərəq, başlanğıc, son] yazır,
+     sayğac isə yalnız heç bir iş səhifəsinin öndə olmadığı vaxtı ayrılma hesab edir. */
+  const LG_IN=['sxem','python','progyaris','sinaq','meseleler'],LG_T=Math.random().toString(36).slice(2,8);
+  let lgB0=!document.hidden&&Date.now()-performance.timeOrigin<30000?performance.timeOrigin:0;
+  function lgTabs(){try{const a=JSON.parse(localStorage.getItem('iboTab')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
+  function lgBeat(end){
+    if(!LG_IN.includes(here())||(end!==true&&(document.hidden||!document.hasFocus())))return;
+    const n=Date.now(),a=lgTabs(),l=a[a.length-1],mine=l&&l[0]===LG_T&&n-l[2]<2500;
+    if(mine)l[2]=n;
+    else if(end===true)return;
+    else a.push([LG_T,Math.round(lgB0||n),n]);
+    lgB0=0;
+    try{localStorage.setItem('iboTab',JSON.stringify(a.slice(-40)))}catch(e){}
+  }
+  setInterval(lgBeat,1000);
+  ['focus','pageshow','hashchange'].forEach(t=>window.addEventListener(t,()=>lgBeat()));
+  ['blur','pagehide'].forEach(t=>window.addEventListener(t,()=>lgBeat(true)));
+  document.addEventListener('visibilitychange',()=>lgBeat(document.hidden));
+  lgBeat();
+  function lgOut(a,b){
+    let c=a,sum=0;
+    const add=g=>{if(g>=lgThr(lgK))sum+=g};
+    lgTabs().filter(x=>x[0]!==LG_T&&x[2]>a&&x[1]<b).sort((x,y)=>x[1]-y[1]).forEach(x=>{add(x[1]-c);c=Math.max(c,x[2])});
+    add(b-c);
+    return sum;
+  }
   function lgOpen(){
     if(!lgA||!LG.id)return;
+    const n=Date.now(),l=lgTabs().filter(x=>x[0]!==LG_T).pop();
+    if((l&&n-l[2]<2500)||!lgOut(lgA,n)){lgT=setTimeout(lgOpen,2000);return}
     lgOp=true;
     LG.n++;
     lgPush(lgA,0,lgK);
@@ -14424,10 +14458,10 @@ if(!FB.apiKey){
         lgK=document.hidden?'h':'b';
         lgOp=false;
         clearTimeout(lgT);
-        lgT=setTimeout(lgOpen,lgThr(lgK)+150);
+        lgT=setTimeout(lgOpen,10000);
       }else if(document.hidden)lgK='h';
     }else if(lgA){
-      const d=Date.now()-lgA;
+      const d=lgOut(lgA,Date.now());
       clearTimeout(lgT);
       lgFin(d);
       lgA=0;
@@ -14437,6 +14471,7 @@ if(!FB.apiKey){
   document.addEventListener('visibilitychange',lgChk);
   window.addEventListener('blur',()=>{lgBl=true;lgChk()});
   window.addEventListener('focus',()=>{lgBl=false;lgChk()});
+  setInterval(()=>{if(lgBl&&!document.hidden&&document.hasFocus()){lgBl=false;lgChk()}},500);
   window.addEventListener('pagehide',()=>{if(LG.dirty)lgFlush()});
   window.addEventListener('online',()=>{if(LG.dirty)lgFlush()});
   async function lgStart(k,id,u,un){
@@ -14729,7 +14764,7 @@ if(!FB.apiKey){
     catch(e){$('ky-body').innerHTML=kyHead(c)+kyTabsHtml(c,'r')+'<p class="err">Reytinq yüklənmədi. İnterneti yoxlayın; problem davam edərsə, müəllim firestore.rules faylını yeniləməlidir.</p>';return}
     const lim=KY.lim?KY.lim:rows.length;
     let h=kyHead(c)+kyTabsHtml(c,'r');
-    h+='<div class="mz-ctl"><div class="mz-seg">'+[[10,'İlk 10'],[20,'İlk 20'],[0,'Hamısı']].map(x=>'<button type="button" data-a="ylim" data-v="'+x[0]+'"'+(String(KY.lim)===String(x[0])?' class="on"':'')+'>'+x[1]+'</button>').join('')+'</div><button class="st-btn" type="button" data-a="yref">Yenilə</button></div>';
+    h+='<div class="mz-ctl"><div class="mz-seg">'+[[10,'İlk 10'],[20,'İlk 20'],[0,'Hamısı']].map(x=>'<button type="button" data-a="ylim" data-v="'+x[0]+'"'+(String(KY.lim)===String(x[0])?' class="on"':'')+'>'+x[1]+'</button>').join('')+'</div><button class="st-btn" type="button" data-a="yref">Yenilə</button><button class="st-btn" type="button" data-a="yxls">Nəticələri yüklə (Excel)</button></div>';
     if(!rows.length)h+='<p class="muted">Hələ reytinq yoxdur.</p>';
     else{
       const li=r=>'<li class="mz-r"><span class="mz-rk r'+(r.rk<4?r.rk:0)+'">'+r.rk+'</span><div class="mz-rn"><b>'+mzE(r.un)+'</b><small>vaxt: '+mzHms(r.tm)+'</small></div><span class="mz-rp">'+r.p+' bal</span>'+(MZ.adm?'<button class="st-btn mz-x" type="button" data-a="yrm" data-u="'+ea(r.uid)+'" title="Reytinqdən çıxar və bu şagirdin yarış nəticələrini sil">✕</button>':'')+'</li>';
@@ -16129,7 +16164,7 @@ if(!FB.apiKey){
         if(!r)mzMsg('Bank endirilmədi. İnterneti yoxlayın; Firebase-in günlük limiti dolubsa, limit sıfırlanandan sonra yenidən cəhd edin.',false);
         else mzMsg('Fayl yükləndi: '+r.n+' bank məsələsi'+(r.own?', '+r.own+' öz məsələniz':'')+(r.skip?'. Gizli testləri tapılmayan '+r.skip+' məsələ fayla düşmədi':'')+'.',true);
       }
-      else if(a==='csvr'){b.disabled=true;const n=await mzCsvRank();b.disabled=false;mzMsg(n?'Fayl yükləndi ('+n+' sətir).':'Reytinq boşdur, fayl boşdur.',!!n)}
+      else if(a==='csvr'){b.disabled=true;let n;try{n=await mzXlsRank()}finally{b.disabled=false}mzMsg(n?'Excel faylı yükləndi ('+n+' şagird).':'Reytinq boşdur.',!!n)}
       else if(a==='ynew'){KY.ed=true;$('ky-form').innerHTML=kyFormHtml(null)}
       else if(a==='ykd'){const rw=$('ky-kdr');if(rw)rw.hidden=!b.checked}
       else if(a==='ykrnd'){const ci=$('ky-fkc');if(ci)ci.value=kyRnd()}
@@ -20614,6 +20649,7 @@ if(!FB.apiKey){
     const pr=[...new Set(MI.exams.map(x=>miPre(x.id)).filter(Boolean))],p=$('mi-dpre'),pc=p.value;
     p.innerHTML=pr.map(x=>'<option value="'+esc(x)+'">'+esc(MI_AD[x]||x.toUpperCase())+'</option>').join('');
     if(pr.includes(pc))p.value=pc;
+    miXlBar();
   }
   const miFn=t=>mzFile(String(t||'').replace(/ə/gi,'e').replace(/ı/g,'i').replace(/İ/g,'I').normalize('NFD').replace(/[\u0300-\u036f]/g,'')).replace(/-+/g,'-');
   function miSave(blob,name){
@@ -20626,25 +20662,44 @@ if(!FB.apiKey){
     const s=await getDocs(query(collection(db,'msr'),where('ex','==',id)));
     return s.docs.map(d=>d.data());
   }
-  async function miDlExam(){
-    const id=$('mi-dx').value;
-    if(!id)return say('mi-dmsg','Əvvəlcə imtahanı seçin.');
-    say('mi-dmsg','Oxunur…',true);
+  /* MSİ səhifəsinin yuxarısındakı admin düymələri: hər imtahan üçün bir düymə, hər növ üçün orta bal */
+  function miXlBar(){
+    const L=MI.adm?MI.exams:[];
+    $('mi-xl').hidden=!L.length;
+    $('mi-xlb').innerHTML=L.map(x=>'<button class="st-btn" type="button" data-xe="'+ea(x.id)+'">'+esc(miNum(x.id))+'</button>').join('')+[...new Set(L.map(x=>miPre(x.id)).filter(Boolean))].map(p=>'<button class="st-btn" type="button" data-xa="'+ea(p)+'">'+esc(MI_AD[p]||p.toUpperCase())+' orta bal</button>').join('');
+  }
+  async function miXlClick(b){
+    b.disabled=true;
+    try{
+      if(b.dataset.xe)await miDlExam(b.dataset.xe,'mi-xm');
+      else{
+        MI.avg=null;
+        await miAvg(b.dataset.xa,'mi-xm');
+        miAvgX();
+      }
+    }finally{b.disabled=false}
+  }
+  async function miDlExam(xid,mid){
+    const id=xid||$('mi-dx').value;
+    mid=mid||'mi-dmsg';
+    if(!id)return say(mid,'Əvvəlcə imtahanı seçin.');
+    say(mid,'Oxunur…',true);
     try{
       const v=z=>z==null?'':z,r2=z=>typeof z==='number'?Math.round(100*z)/100:'';
       const L=(await miDxGet(id)).sort((a,b)=>(a.abs?1:0)-(b.abs?1:0)||(a.rk||99999)-(b.rk||99999)||String(a.ibo).localeCompare(String(b.ibo)));
-      if(!L.length)return say('mi-dmsg','Bu imtahan üçün qeyd tapılmadı.');
+      if(!L.length)return say(mid,'Bu imtahan üçün qeyd tapılmadı.');
       const ex=MI.exams.find(e=>e.id===id)||{};
       const cols=[['№',5,'c'],['İş nömrəsi',12,'c'],['Ad-Soyad',30,'l'],['Sinif',8,'c'],['Qrup',8,'c'],['Qapalı doğru',11,'c'],['Qapalı yanlış',11,'c'],['Qapalı (boş)',11,'c'],['Açıq doğru',11,'c'],['Yazılı',10,'c'],['Qapalı bal',11,'n'],['Açıq bal',11,'n'],['Yekun bal',13,'t'],['Ümumi yer',11,'c'],['Sinif üzrə yer',12,'c']];
       const rows=L.map((x,i)=>x.abs?[i+1,x.ibo,x.nm,v(x.g),v(x.grp),'','','','','','','','İştirak etməyib','','']:[i+1,x.ibo,x.nm,v(x.g),v(x.grp),v(x.cc),v(x.cw),v(x.cb),v(x.oc),v(x.wr),r2(x.qb),r2(x.ob),r2(x.tot),x.rk?x.rk+'/'+x.rn:'',x.rg?x.rg+'/'+x.rgn:'']);
       miSave(saXlsx((ex.ti||miNum(id))+' nəticələri',cols,rows),'iboartclub-'+miFn(miNum(id))+'-neticeleri-'+mzStamp()+'.xlsx');
-      say('mi-dmsg',L.length+' qeyd oxundu, fayl endirildi.',true);
-    }catch(e){say('mi-dmsg',saWhy(e,'Nəticələr oxunmadı'))}
+      say(mid,L.length+' qeyd oxundu, fayl endirildi.',true);
+    }catch(e){say(mid,saWhy(e,'Nəticələr oxunmadı'))}
   }
-  async function miAvg(){
-    const pre=$('mi-dpre').value,ex=MI.exams.filter(e=>miPre(e.id)===pre).sort((a,b)=>(a.o||0)-(b.o||0));
-    if(!ex.length)return say('mi-dmsg','Bu növ üçün dərc olunmuş imtahan yoxdur.');
-    say('mi-dmsg','Oxunur…',true);
+  async function miAvg(xp,mid){
+    mid=mid||'mi-dmsg';
+    const pre=xp||$('mi-dpre').value,ex=MI.exams.filter(e=>miPre(e.id)===pre).sort((a,b)=>(a.o||0)-(b.o||0));
+    if(!ex.length)return say(mid,'Bu növ üçün dərc olunmuş imtahan yoxdur.');
+    say(mid,'Oxunur…',true);
     try{
       const A=await Promise.all(ex.map(e=>miDxGet(e.id)));
       const m=new Map();
@@ -20664,8 +20719,8 @@ if(!FB.apiKey){
       MI.avg={pre,ex,rows};
       const dc=d=>d==null?'—':d>0.004?'<span class="lq-p">▲ +'+miF(d)+'</span>':d<-0.004?'<span class="lq-m">▼ −'+miF(-d)+'</span>':'0.00';
       $('mi-dtb').innerHTML='<div class="yq-act"><button class="st-btn" type="button" data-a="mdx">Excel kimi endir (.xlsx)</button></div><div class="sq-tw"><table class="sq-tbl mi-avt"><thead><tr><th>№</th><th>İş nömrəsi</th><th>Ad Soyad</th><th>Sinif</th>'+ex.map(e=>'<th>'+esc(miNum(e.id))+'</th>').join('')+'<th>İmtahan sayı</th><th>Orta bal</th><th>Son dəyişmə</th></tr></thead><tbody>'+rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(r.ibo)+'</td><td class="st-w">'+esc(r.nm)+'</td><td>'+esc(r.g)+'</td>'+ex.map(e=>'<td>'+(typeof r.sc[e.id]==='number'?miF(r.sc[e.id]):'<span class="muted">—</span>')+'</td>').join('')+'<td>'+r.n+'</td><td><b>'+(r.avg==null?'—':miF(r.avg))+'</b></td><td>'+dc(r.d)+'</td></tr>').join('')+'</tbody></table></div>';
-      say('mi-dmsg',rows.length+' şagird, '+ex.length+' imtahan, '+cnt+' qeyd oxundu (Firebase oxuma sayılır).',true);
-    }catch(e){say('mi-dmsg',saWhy(e,'Nəticələr oxunmadı'))}
+      say(mid,rows.length+' şagird, '+ex.length+' imtahan, '+cnt+' qeyd oxundu (Firebase oxuma sayılır).',true);
+    }catch(e){say(mid,saWhy(e,'Nəticələr oxunmadı'))}
   }
   function miAvgX(){
     const V=MI.avg;
@@ -20804,7 +20859,7 @@ if(!FB.apiKey){
   addEventListener('hashchange',()=>{if(here()==='hazirliq')hofLoad()});
   setTimeout(()=>{if(here()==='hazirliq')hofLoad()},0);
   const PUBC={t:0,a:null};
-  const BDS={bulvar:'Elmlər – Bulvar',qiz:'Elmlər – Qız qalası',sumqayit:'Sumqayıt – Bakı',xirdalan:'Xırdalan – Bakı',masazir:'Masazır – Bakı',gencnaf:'Gəncə – Naftalan',gencyev:'Gəncə – Yevlax',samaxi:'Şamaxı – Bakı',sirvan:'Şirvan – Bakı',samseki:'Şamaxı – Şəki',kurdemir:'Bakı – Kürdəmir',qebele:'Qəbələ – Bakı',lerik:'Lerik – Bakı',yevbaki:'Yevlax – Bakı',nafbaki:'Naftalan – Bakı',gence:'Gəncə – Bakı',susa:'Bakı – Şuşa',lacin:'Bakı – Laçın',quba:'Bakı – Quba'};
+  const BDS={bulvar:'Elmlər – Bulvar',qiz:'Elmlər – Qız qalası',sumqayit:'Sumqayıt – Bakı',xirdalan:'Xırdalan – Bakı',masazir:'Masazır – Bakı',gencnaf:'Gəncə – Naftalan',gencyev:'Gəncə – Yevlax',samaxi:'Şamaxı – Bakı',sirvan:'Şirvan – Bakı',samseki:'Şamaxı – Şəki',kurdemir:'Bakı – Kürdəmir',qebele:'Qəbələ – Bakı',lerik:'Lerik – Bakı',yevbaki:'Yevlax – Bakı',nafbaki:'Naftalan – Bakı',gence:'Gəncə – Bakı',susa:'Bakı – Şuşa',lacin:'Bakı – Laçın',quba:'Bakı – Quba',mingkur:'Mingəçevir – Kürdəmir'};
   const bdMe=()=>MZ.u&&MZ.un&&!MZ.adm&&!MZ.ban?{uid:MZ.u.uid,un:MZ.un}:null;
   const bdM=v=>v&&v.toMillis?v.toMillis():(typeof v==='number'?v:0);
   const bdN=d=>{const x=d.data();return {id:d.id,hu:x.hu,hn:x.hn,to:x.to,tn:x.tn,sg:x.sg,sd:x.sd,qi:x.qi,t:bdM(x.t),hr:x.hr,gr:x.gr,hs:bdM(x.hs),gs:bdM(x.gs)}};
@@ -20895,7 +20950,7 @@ if(!FB.apiKey){
     rank:async(id,ms)=>{
       const u=auth.currentUser;
       if(!u)return {g:1};
-      const SG=['bulvar','qiz','sumqayit','xirdalan','masazir','gencnaf','gencyev','samaxi','sirvan','samseki','kurdemir','qebele','lerik','yevbaki','nafbaki','gence','susa','lacin','quba'];
+      const SG=['bulvar','qiz','sumqayit','xirdalan','masazir','gencnaf','gencyev','samaxi','sirvan','samseki','kurdemir','qebele','lerik','yevbaki','nafbaki','gence','susa','lacin','quba','mingkur'];
       if(SG.indexOf(id)<0||!(ms>=40000&&ms<=1800000))return null;
       try{
         const ref=doc(db,'byscore',u.uid),f='s_'+id,s=await getDoc(ref),o=s.exists()?s.data():{};
@@ -21037,6 +21092,7 @@ if(!FB.apiKey){
   }
   function miGate(){
     $('mi-adm').hidden=!MI.adm;
+    miXlBar();
     if(here()==='msi'||(MI.adm&&here()==='results'))miExams();
     if(typeof RS==='object')rsPaint();
   }
@@ -21062,8 +21118,9 @@ if(!FB.apiKey){
   $('mi-rpub').onclick=function(){const n=MI.rp?MI.rp.sw.length:0;n?saSure(this,'Əminsiniz? '+n+' iş nömrəsi başqa şagirdə veriləcək, köhnə nəticələr silinəcək',miRpPub):miRpPub()};
   $('mi-apub').onclick=miPub;
   $('mi-acsv').onclick=miCsv;
-  $('mi-dxl').onclick=miDlExam;
-  $('mi-dav').onclick=miAvg;
+  $('mi-dxl').onclick=()=>miDlExam();
+  $('mi-dav').onclick=()=>miAvg();
+  $('mi-xlb').addEventListener('click',e=>{const b=e.target.closest('button');if(b)miXlClick(b)});
   $('mi-dtb').addEventListener('click',e=>{if(e.target.closest('[data-a="mdx"]'))miAvgX()});
   $('mi-adel').onclick=function(){saSure(this,'Əminsiniz? Bu imtahanın nəticələri silinəcək',miDel)};
   $('mi-ati').value=miTi0('msi1');
@@ -21667,7 +21724,7 @@ var STAGES=[
 {id:'masazir',name:'Masazır – Bakı',sub:'Tıxac və polis postu',laps:1,segs:6000,seed:67,curve:1.3,hill:1.3,land:'heydar',fin:'Heydər Əliyev Mərkəzi',fact:'Masazır Abşeron rayonunda yaşayış məntəqəsidir və Masazır gölü ilə tanınır.',goal:1,jam:1,jamA:0.16,cop:1,cf:0.38,bbx:[['Polis postu','Hazırlığa yazılmısınız?'],['iboArt Club','yazıl, sonra sür']],msg:'Masazır yolunda tıxac var, qabaqda polis postu!'},
 {id:'gencnaf',name:'Gəncə – Naftalan',sub:'Təxminən 50 km, qısa şəhərlərarası yol',laps:1,segs:6600,seed:71,curve:1.1,hill:1.2,hw:1,land:'naftalan',fin:'Naftalan',fact:'Naftalan müalicəvi nefti ilə tanınan kurort şəhəridir.',cop:1,cf:0.2,bbx:[['Naftalan','müalicəvi neft şəhəri'],['iboArt Club','yolda da məşq et']]},
 {id:'gencyev',name:'Gəncə – Yevlax',sub:'Təxminən 90 km, Kür çayına doğru',laps:1,segs:7200,seed:107,curve:1,hill:0.8,hw:1,land:'yevlax',fin:'Yevlax',fact:'Yevlax Kür çayının sahilində yerləşir və mühüm dəmir yolu qovşağıdır.',goal:1,cop:1,cf:0.2,bbx:[['Yevlax','Kür sahili'],['Python','öyrən, yarış, qazan']]},
-{id:'samaxi',name:'Şamaxı – Bakı',sub:'Təxminən 125 km, dağ yolu',laps:1,segs:9900,seed:79,curve:1.35,hill:1.6,hw:1,land:'heydar',fin:'Heydər Əliyev Mərkəzi',fact:'Şamaxı Şirvanşahlar dövlətinin paytaxtı olub, yaxınlığında Şamaxı Astrofizika Rəsədxanası yerləşir.',goal:1,jam:2,jamA:0.85,msg:'Xırdalan girişində tıxac var!',cop:1,cf:0.21,bbx:[['Şamaxı','rəsədxana şəhəri'],['DİM','İnformatika sualları']]},
+{id:'samaxi',name:'Şamaxı – Bakı',sub:'Təxminən 125 km, dolanbac dağ aşırımları',laps:1,segs:10200,seed:79,curve:1.2,hill:1.1,yol:'asirim',hw:1,land:'heydar',fin:'Heydər Əliyev Mərkəzi',fact:'Şamaxı Şirvanşahlar dövlətinin paytaxtı olub, yaxınlığında Şamaxı Astrofizika Rəsədxanası yerləşir.',goal:1,jam:2,jamA:0.85,msg:'Xırdalan girişində tıxac var!',cop:1,cf:0.21,bbx:[['Şamaxı','rəsədxana şəhəri'],['DİM','İnformatika sualları']]},
 {id:'sirvan',name:'Şirvan – Bakı',sub:'Təxminən 135 km, düz magistral',laps:1,segs:10200,seed:109,curve:0.9,hill:0.7,hw:1,land:'alov',fin:'Alov qüllələri',fact:'Şirvan şəhəri 2008-ci ilə qədər Əli Bayramlı adlanırdı.',cop:1,cf:0.54,bbx:[['Şirvan','magistrala çıxış'],['Sınaqlar','ödənişli və ödənişsiz']]},
 {id:'samseki',name:'Şamaxı – Şəki',sub:'Təxminən 180 km, meşəli dağ yolu',laps:1,segs:10800,seed:83,curve:1.45,hill:1.7,hw:1,land:'seki',fin:'Şəki Xan sarayı',fact:'Şəkinin tarixi mərkəzi Xan sarayı ilə birlikdə UNESCO-nun Dünya İrsi siyahısındadır.',cop:1,cf:0.21,bbx:[['Şəki','Xan sarayı'],['Python','öyrən, yarış, qazan']]},
 {id:'kurdemir',name:'Bakı – Kürdəmir',sub:'Təxminən 180 km, üzüm bağlarının arasından',laps:1,segs:11100,seed:113,curve:1,hill:0.8,hw:1,land:'yevlax',fin:'Kürdəmir',fact:'Kürdəmir üzümçülüyü və «Şirvanşahı» üzüm sortu ilə tanınır.',goal:1,jam:1,jamA:0.1,msg:'Bakının çıxışında tıxac var!',cop:1,cf:0.84,bbx:[['Kürdəmir','üzüm bağları'],['MSİ-3','imtahanına hazırsan?']]},
@@ -21678,7 +21735,8 @@ var STAGES=[
 {id:'gence',name:'Gəncə – Bakı',sub:'Təxminən 360 km, uzun magistral',laps:1,segs:15000,seed:103,curve:1.05,hill:1,hw:1,land:'bulvar',fin:'Dənizkənarı Bulvar',fact:'Gəncə Azərbaycanın ən böyük şəhərlərindən biri və Nizami Gəncəvinin vətənidir.',goal:1,cop:1,cf:0.12,jam:2,jamA:0.87,bbx:[['Gəncə','Nizaminin vətəni'],['Hədəf','100% DİM İnformatika']],msg:'Bakının girişində tıxac var!'},
 {id:'susa',name:'Bakı – Şuşa',sub:'Zəfər yolu ilə, uzun magistral',laps:1,segs:14700,seed:139,curve:1.15,hill:1.1,hw:1,land:'susa',fin:'Şuşa qalası',fact:'Şuşa şəhərinin əsasını 1752-ci ildə Qarabağ xanı Pənahəli xan qoyub.',goal:1,cop:1,cf:0.86,jam:2,jamA:0.1,bbx:[['Şuşa','Qarabağın tacı'],['Hədəf','100% DİM İnformatika']],msg:'Bakının çıxışında tıxac var!'},
 {id:'lacin',name:'Bakı – Laçın',sub:'Zəfər yolu ilə, ən uzun yarış',laps:1,segs:15600,seed:157,curve:1.2,hill:1.3,hw:1,land:'lacin',fin:'Laçın',fact:'Azərbaycan Ordusu Laçın şəhərinə 2022-ci il avqustun 26-da daxil oldu. Həmin gün hər il Laçın Şəhəri Günü kimi qeyd olunur.',goal:1,cop:1,cf:0.895,jam:2,jamA:0.1,bbx:[['Laçın','dağların qoynunda'],['Hədəf','100% DİM İnformatika']],msg:'Bakının çıxışında tıxac var!'},
-{id:'quba',name:'Bakı – Quba',sub:'Xəzər sahili ilə şimala, alma bağlarına',laps:1,segs:10800,seed:163,curve:1.1,hill:1,hw:1,land:'quba',fin:'Quba',fact:'Quba almaları və xalçaları ilə tanınır.',goal:1,cop:1,cf:0.85,jam:1,jamA:0.1,bbx:[['Quba','alma bağları'],['MSİ-3','imtahanına hazırsan?']],msg:'Bakının çıxışında tıxac var!'},
+{id:'quba',name:'Bakı – Quba',sub:'Xəzər sahili ilə şimala, alma bağlarına',laps:1,segs:10900,seed:163,curve:0.5,hill:0.4,yol:'duz',hw:1,land:'quba',fin:'Quba',fact:'Quba almaları və xalçaları ilə tanınır.',goal:1,cop:1,cf:0.85,jam:1,jamA:0.1,bbx:[['Quba','alma bağları'],['MSİ-3','imtahanına hazırsan?']],msg:'Bakının çıxışında tıxac var!'},
+{id:'mingkur',name:'Mingəçevir – Kürdəmir',sub:'Kür boyu, Yevlax, Ağdaş və Ucardan keçməklə',laps:1,segs:9000,seed:151,curve:0.9,hill:0.5,hw:1,land:'yevlax',fin:'Kürdəmir',fact:'Mingəçevir su anbarı Kür çayının üzərindədir.',goal:1,cop:1,cf:0.84,jam:1,jamA:0.2,msg:'Yevlaxın girişində tıxac var!',bbx:[['Mingəçevir','Kür sahili'],['Hədəf','100% DİM İnformatika']]},
 ];
 var RIV=[
 {n:'Kəmalə',c:'#ff7a1a',hi:'#ffa24a',lo:'#d9560a',cr:0.77,sl:0.5,gz:1,pl:'101',pf:0.25},
@@ -21736,6 +21794,7 @@ try{var sv=JSON.parse(localStorage.getItem('iboBY')||'null');if(sv&&typeof sv===
 (function(){var OL={bulvar:4200,qiz:4800,sumqayit:5400,xirdalan:6000,masazir:6000};STAGES.forEach(function(s){var was=SAVE.L[s.id]===undefined?OL[s.id]:SAVE.L[s.id];if(was!==s.segs&&SAVE.t[s.id])delete SAVE.t[s.id];SAVE.L[s.id]=s.segs})})();
 if(SAVE.v===2&&SAVE.u===16&&SAVE.m.gence>0&&SAVE.m.gence<=3)SAVE.u=17;
 if(SAVE.u===17&&SAVE.m.susa>0&&SAVE.m.susa<=3)SAVE.u=18;
+if(SAVE.u===19&&SAVE.m.quba>0&&SAVE.m.quba<=3)SAVE.u=20;
 if(SAVE.u===5&&SAVE.m.masazir>0&&SAVE.m.masazir<=3)SAVE.u=6;
 /* Siyahının ortasına yeni marşrut əlavə olunub: əvvəl açılmış mərhələlər açıq qalsın deyə köhnə sıra nömrəsi yenisinə çevrilir */
 (function(){
@@ -21828,7 +21887,29 @@ function build(st){
   function road(e,h,l,c,hl){var sy=ly(),ey=sy+hl*SEG,t=e+h+l,k=0,q;for(q=0;q<e;q++){add(eIn(0,c,q/e),eIO(sy,ey,k/t));k++}for(q=0;q<h;q++){add(c,eIO(sy,ey,k/t));k++}for(q=0;q<l;q++){add(eOut(c,0,q/l),eIO(sy,ey,k/t));k++}}
   road(10,80,10,0,0);
   var target=st.segs-ENDLEN-90,ci=0;
+  /* asirim: dağ aşırımları, dalbadal dolanbaclar, uzun qalxma və enmə. Post və çay körpüsü düz hissədə qalır */
+  if(st.yol==='asirim'){
+    var pe=Math.floor(target*0.55),up=1,nd=0,ps=R()<0.5?-1:1;
+    road(30,40,30,1.2,0);
+    while(segs.length<pe){
+      var q0=segs.length/st.segs,dz=q0>0.185&&q0<0.215||q0>0.435&&q0<0.462;
+      if(dz){road(20,50,20,0,0);continue}
+      if(R()<0.8)ps=-ps;
+      var cs=ps*(4+R()*2.4),hs=up*(22+R()*22);
+      road(16,Math.floor(22+R()*34),16,cs,hs);
+      if(R()<0.3)road(8,Math.floor(12+R()*26),8,0,hs*0.4);
+      if(++nd>=5+Math.floor(R()*3)){nd=0;up=-up;road(14,16,14,0,0)}
+    }
+    var yp=ly();road(60,120,60,1.4,-yp/SEG);
+  }
   while(segs.length<target){
+    /* duz: uzun düz hissələr, arabir yumşaq döngə */
+    if(st.yol==='duz'){
+      var rd=R(),dg=R()<0.5?-1:1;
+      if(rd<0.55)road(20,Math.floor(110+R()*150),20,0,R()<0.3?(R()<0.5?-1:1)*(5+R()*9):0);
+      else road(50,Math.floor(50+R()*70),50,dg*(0.6+R()*1.1),0);
+      continue;
+    }
     var r=R(),sg=R()<0.5?-1:1,cv=sg*(1.5+Math.floor(R()*3)*1.1)*st.curve,hl=(R()<0.5?-1:1)*(8+R()*26)*st.hill,L=function(a,b){return Math.floor(a+R()*b)};
     if(r<0.2)road(L(16,10),L(40,60),L(16,10),0,0);
     else if(r<0.55)road(L(22,16),L(36,50),L(22,16),cv,R()<0.4?hl:0);
@@ -22352,7 +22433,7 @@ function dayLoad(cb){
       [['i','d'],['k','k']].forEach(function(q){if(!e[q[1]])return;n++;var im=new Image();im.onload=one;im.onerror=function(){bad=1;one()};im.src='data:image/webp;base64,'+e[q[1]];o[q[0]]=im})});
   }
   if(window.IBOGP){dec();return}
-  var s=document.createElement('script');s.src='grandprix.js?v=6';s.onload=dec;s.onerror=function(){clearTimeout(tm);end()};document.head.appendChild(s);
+  var s=document.createElement('script');s.src='grandprix.js?v=7';s.onload=dec;s.onerror=function(){clearTimeout(tm);end()};document.head.appendChild(s);
 }
 function wr(c,m){return {d:1,c:c,width:c.width,height:c.height,w:m*PXM,lv:[],sh:null}}
 function ds(n){var o=D[n];return o.w||(o.w=wr(o.i,o.m))}
@@ -22504,7 +22585,7 @@ var LKB=[[0.835,'korpu','LÖKBATAN','Bakı → düz']],XRD=[[0.80,'demir','XIRDA
 var HRC={id:'mingkur',name:'Mingəçevir – Kürdəmir',sub:'Kür çayı boyunca helikopter yarışı',laps:1,segs:9000,seed:151,curve:0.9,hill:0.5,hw:1,land:'yevlax',fin:'Kürdəmir',fact:'Mingəçevir su anbarı Kür çayının üzərindədir.',goal:1,bbx:[['Mingəçevir','Kür sahili'],['Hədəf','100% DİM İnformatika']]};
 PLC.mingkur=[[0.055,1,'zavod','Mingəçevir','su elektrik stansiyası'],[0.27,1,'vagzal','Yevlax','dəmir yolu vağzalı'],[0.47,-1,'bazar','Göyçay','nar bazarı'],[0.62,1,'mosque','Ucar'],[0.88,-1,'bazar','Kürdəmir','üzüm bazarı']];
 var FUR={gence:1,nafbaki:1,susa:1};
-var POST={sumqayit:'EKOLOGİYA POSTU',xirdalan:'EKOLOGİYA POSTU',masazir:'EKOLOGİYA POSTU',gencnaf:'GƏNCƏ POSTU',gencyev:'GƏNCƏ POSTU',samaxi:'ŞAMAXI POSTU',sirvan:'ƏLƏT POSTU',samseki:'ŞAMAXI POSTU',kurdemir:'KÜRDƏMİR POSTU',qebele:'QƏBƏLƏ POSTU',lerik:'LERİK POSTU',yevbaki:'YEVLAX POSTU',nafbaki:'NAFTALAN POSTU',gence:'GƏNCƏ POSTU',susa:'ŞUŞA POSTU',lacin:'LAÇIN POSTU',quba:'QUBA POSTU'};
+var POST={sumqayit:'EKOLOGİYA POSTU',xirdalan:'EKOLOGİYA POSTU',masazir:'EKOLOGİYA POSTU',gencnaf:'GƏNCƏ POSTU',gencyev:'GƏNCƏ POSTU',samaxi:'ŞAMAXI POSTU',sirvan:'ƏLƏT POSTU',samseki:'ŞAMAXI POSTU',kurdemir:'KÜRDƏMİR POSTU',qebele:'QƏBƏLƏ POSTU',lerik:'LERİK POSTU',yevbaki:'YEVLAX POSTU',nafbaki:'NAFTALAN POSTU',gence:'GƏNCƏ POSTU',susa:'ŞUŞA POSTU',lacin:'LAÇIN POSTU',quba:'QUBA POSTU',mingkur:'KÜRDƏMİR POSTU'};
 var SPN={
   bulvar:[[0.5,'piyada','DƏNİZKƏNARI BULVAR']],qiz:[[0.5,'piyada','İÇƏRİŞƏHƏR']],
   sumqayit:[[0.10,'piyada','SUMQAYIT – BAKI'],[0.25,'korpu','MASAZIR DAİRƏSİ','Bakı → düz'],[0.345,'demir','XIRDALAN'],[0.385,'tunel','XIRDALAN DAİRƏSİ','Bakı → düz'],[0.55,'piyada','BAKIYA XOŞ GƏLMİSİNİZ'],[0.69,'korpu','BAKI','Mərkəz → düz']],
@@ -22533,7 +22614,7 @@ var WTR={mingkur:[[0.075,0.14,'dsea','Mingəçevir su anbarı','',-1],[0.155,0.2
 var SNW={samseki:1,qebele:1};
 var MSG={apark:['mall','#7a2a4d','A PARK'],riyad:['mall','#0f5a3c','RİYAD TİCARƏT MƏRKƏZİ'],univ:['univ','#1b3f74','BAKI MÜHƏNDİSLİK UNİVERSİTETİ'],dost:['dost','#0c6f73','DOST MƏRKƏZİ']};
 /* DAG: yolun bu payından sonra səhra dağlıq yaşıl yerə keçir (Qarabağ və Quba) */
-var DAG={susa:0.735,lacin:0.69,quba:0.67};
+var DAG={susa:0.735,lacin:0.69,quba:0.67,samaxi:0.56},DGR={samaxi:1}; /* DGR: əksinə, dağ yolun əvvəlindədir */
 var GRN={samseki:1,qebele:1,lerik:1,gencnaf:1,gencyev:1},NOBK={samseki:1,gencnaf:1,gencyev:1,mingkur:1},VINE={mingkur:[0.7,0.93],kurdemir:[0.7,0.93],yevbaki:[0.4,0.54],nafbaki:[0.52,0.64],gence:[0.55,0.66],samaxi:[0.02,0.3],gencnaf:[0.2,0.6]};
 var DLAND={bulvar:'bulvar',qiz:'qiz',alov:'alov',heydar:'heydar',tv:'tv',naftalan:'sanator',yevlax:'vagzal',seki:'xansaray',susa:'qala',lacin:'lacin'},SPW={govher:0.62,qubacume:0.6,besbarmaq:0.42,alov:0.22,heydar:0.2,tv:0.42,hokumet:0.24,sanator:0.3,zavod:0.24,vagzal:0.36,aypara:0.24,qobustan:0.45,xalca:0.36,karvan:0.36,gate:0.33,icheri:0.32,duz:0.4,xansaray:0.42,rasad:0.4,pump:0.75,mosque:0.5,filarm:0.5,qiz:0.55,bayraq:0.55,qagayi:0.62,nizami:0.5,bazar:0.7,kabel:0.8,vulkan:0.6,houseR:0.6,houseL:0.6,bulvar:0.5};
 function decoDay(st,segs,fin){
@@ -22601,14 +22682,26 @@ function decoDay(st,segs,fin){
   // şəhər: ağac cərgəsi, arxada binalar; yol: bağlar, evlər, elektrik xətləri, qoyunlar, kollar
   var tw=['stalin','pan9','house','dukan','pan9'],bk=['stalin','khr','oilboom','glasst','tower','stalin','khr','pan9'],sub=['pan9','tower','house','dukan','stalin'];
   (WTR[st.id]||[]).forEach(function(p){var a=ARCH+Math.floor((fin-ARCH)*p[0]),b=Math.min(c1-2,ARCH+Math.floor((fin-ARCH)*p[1])),t;for(t=a;t<b;t++)if(segs[t]&&!segs[t].riv){segs[t].wt=p[2];segs[t].ws=p[5]||WS}put(a-30,dRoad(p[3],p[4]),(p[5]||WS)*1.12,1900,1,0.3);S.plc.push([a+20,p[3]])});
-  var GRP=GRN[st.id]?1:({samaxi:0.3,kurdemir:0.34,yevbaki:0.5,nafbaki:0.6,gence:0.6,susa:0.55,lacin:0.5,quba:0.45})[st.id]||0;
+  var GRP=GRN[st.id]?1:({samaxi:0.55,kurdemir:0.34,yevbaki:0.5,nafbaki:0.6,gence:0.6,susa:0.55,lacin:0.5,quba:0.45})[st.id]||0;
   function wat(i,s){var q=segs[i%N];return q&&q.wt&&s*q.ws>0}
+  /* aşırım: yolun bir tərəfi dağ yamacı, o biri tərəfi sürahi və açıq mənzərə */
+  if(st.yol==='asirim'){
+    [0.075,0.33].forEach(function(f){var q=ARCH+Math.floor((fin-ARCH)*f);put(q,dRoad('Dağ aşırımı','dolanbac yol'),1.12,1900,1,0.3);res(q,1,4,2)});
+    var ye=ARCH+Math.floor((fin-ARCH)*0.54),ys=1,yn=0,yk=0;
+    for(i=ARCH+70;i<ye;i+=8){
+      if(yn--<=0){ys=-ys;yn=12+Math.floor(R()*16)}
+      if(segs[i].riv||wat(i,ys)||!free(i,ys,4,4))continue;
+      for(var yq=i-4;yq<i+8;yq++)if(segs[yq]){segs[yq].ym=ys;segs[yq].yr=1}
+      var yi=ds((ys>0?'yamacR':'yamacL')+(1+yk++%2));put(i,yi,ys*1.3,yi.w*(0.85+R()*0.35),1,0).ns=1;
+    }
+  }
   [-1,1].forEach(function(s){
     var u=s>0?1:0,ta=0;
     for(i=6+u*4;i<N;){
       var p=(i-ARCH)/(fin-ARCH),nx;
       if(rur(i)){
         nx=7+Math.floor(R()*7);
+        if(segs[i%N].ym===s){i+=9;continue}
         if(wat(i,s)){if(R()<0.4)put(i,ds('bush'),s*(1.3+R()*0.6),ds('bush').w*(0.3+R()*0.4),0,0);i+=nx;continue}
         if(free(i,s,0,0)){
           var r=R(),V=VINE[st.id],inV=V&&p>V[0]&&p<V[1];
@@ -22620,7 +22713,7 @@ function decoDay(st,segs,fin){
           else put(i,ds('bush'),s*(1.6+R()*2.6),ds('bush').w*(0.5+R()*0.5),0,0);
         }
         // arxa sıra: seyrək təbii meşə və bağ ağacları
-        if((BS?1-p:p)<GRP&&!segs[i%N].riv&&!wat(i,s)&&R()<(GRN[st.id]?0.85:0.5)){var t3=ds(['plane','plane2','plane','pine','plane2','cypress'][Math.floor(R()*(GRN[st.id]?6:3))]);put(i+3,t3,s*(3.1+R()*2.6),t3.w*(0.7+R()*0.5),0,0)}
+        if((BS?1-p:p)<GRP&&!segs[i%N].riv&&segs[(i+3)%N].ym!==s&&!wat(i,s)&&R()<(GRN[st.id]?0.85:0.5)){var t3=ds(['plane','plane2','plane','pine','plane2','cypress'][Math.floor(R()*(GRN[st.id]?6:3))]);put(i+3,t3,s*(3.1+R()*2.6),t3.w*(0.7+R()*0.5),0,0)}
         i+=nx;continue;
       }
       if(sea&&s>0){if(ta++%2)put(i,ds('palm'),1.55,1700,0,0.1);else put(i,ds('bush'),1.6,800,0,0);i+=13;continue}
@@ -22631,10 +22724,10 @@ function decoDay(st,segs,fin){
       }
       i+=19+Math.floor(R()*8);
     }
-    for(i=12+u*7;i<N;i+=14){if(rur(i)||(sea&&s>0)||!free(i,s,0,0))continue;var t2=ds(['plane','plane2','cypress','plane',DAG[st.id]&&i>N*0.5||NOBK[st.id]?'pine':'palm'][Math.floor(i/60)%5]);put(i,t2,s*1.56,t2.w*(0.62+R()*0.2),0,0.13)}
+    for(i=12+u*7;i<N;i+=14){if(rur(i)||(sea&&s>0)||!free(i,s,0,0))continue;var t2=ds(['plane','plane2','cypress','plane',DAG[st.id]&&!DGR[st.id]&&i>N*0.5||NOBK[st.id]?'pine':'palm'][Math.floor(i/60)%5]);put(i,t2,s*1.56,t2.w*(0.62+R()*0.2),0,0.13)}
   });
   if(st.hw)for(i=c0+20;i<c1;i+=75)put(i,ds('pylon'),(Math.floor(i/900)%2?-1:1)*3.4,3600,0,0);
-  for(i=ARCH+20;i<fin-20;i++){var sg=segs[i];if(sg.riv)continue;if(rur(i)&&Math.abs(sg.curve)>=1.7){sg.rl=sg.curve>0?1:2;if(i%5===0)sg.sp.push({im:NOIM,off:0,w:0,al:0,cx:sg.curve>0?-1.2:1.2,cw:0.1})}}
+  for(i=ARCH+20;i<fin-20;i++){var sg=segs[i];if(sg.riv)continue;if(rur(i)&&(sg.yr||Math.abs(sg.curve)>=1.7)){sg.rl=sg.yr?(sg.ym>0?1:2):sg.curve>0?1:2;if(i%5===0)sg.sp.push({im:NOIM,off:0,w:0,al:0,cx:sg.rl===1?-1.2:1.2,cw:0.1})}}
 }
 var NOIM={d:1,no:1,width:1,height:1,lv:[]};
 function railQ(g,s,sd,st){
@@ -22701,9 +22794,9 @@ function renderDay(){
   if(!SKYC||SKYW!==W||SKYH!==H)mkSkyD();if(!VIG||VIG.width!==W)mkVigD();
   g.drawImage(SKYC,0,0);
   var si=D.sky.i,sw=hz*1.02*si.width/si.height*1.15,sx0=-((((S.sk[0]*W*0.16+S.ph*1.2)%sw)+sw)%sw);for(;sx0<W;sx0+=sw)g.drawImage(si,sx0,0,sw+1,hz+3);
-  var fr=S.pos/S.TL,dg=DAG[st.id]?ARCH+(S.finSeg-ARCH)*DAG[st.id]:0,dk=dg?clamp((S.pos/SEG-dg+260)/300,0,1):0,grn=GRN[st.id]||dg&&S.pos/SEG>dg,nb=NOBK[st.id],a0=nb?0:BKS[st.id]?clamp((0.24-fr)/0.08,0,1):st.hw?clamp((fr-0.78)/0.08,0,1):st.id==='bulvar'||st.id==='qiz'?1:clamp((fr-0.12)/0.2,0,1);
+  var fr=S.pos/S.TL,dg=DAG[st.id]?ARCH+(S.finSeg-ARCH)*DAG[st.id]:0,dgr=DGR[st.id]?1:0,dk0=dg?clamp((S.pos/SEG-dg+260)/300,0,1):0,dk=dgr?1-dk0:dk0,grn=GRN[st.id]||dg&&(dgr?S.pos/SEG<dg:S.pos/SEG>dg),nb=NOBK[st.id],a0=nb?0:BKS[st.id]?clamp((0.24-fr)/0.08,0,1):st.hw?clamp((fr-0.78)/0.08,0,1):st.id==='bulvar'||st.id==='qiz'?1:clamp((fr-0.12)/0.2,0,1);
   wxSky(g,hz);
-  if(dg){if(dk<1)pan(g,'pan_d',H*0.095,hz,S.sk[0]*0.35,(a0>0.9?0.55:1)*(1-dk));if(dk>0)pan(g,st.id==='quba'?'pan_g':'pan_q',H*(st.id==='quba'?0.2:0.26),hz,S.sk[0]*0.35,dk)}
+  if(dg){if(dk<1)pan(g,'pan_d',H*0.095,hz,S.sk[0]*0.35,(a0>0.9?0.55:1)*(1-dk));if(dk>0)pan(g,st.id==='quba'||dgr?'pan_g':'pan_q',H*(dgr?0.23:st.id==='quba'?0.2:0.26),hz,S.sk[0]*0.35,dk)}
   else pan(g,SNW[st.id]?'pan_q':grn?'pan_g':'pan_d',H*(SNW[st.id]?0.24:grn?0.17:0.095),hz,S.sk[0]*0.35,a0>0.9?0.55:1);
   if(a0>0)pan(g,'pan_city',H*0.27,hz,S.sk[1]*0.6,a0);
   if(a0<1)pan(g,'pan_kend',H*0.075,hz,S.sk[2]*0.8,1-a0);
@@ -22716,7 +22809,7 @@ function renderDay(){
     proj(seg.p1,cx-x,cy,cz);proj(seg.p2,cx-x-dx,cy,cz);
     x+=dx;dx+=seg.curve;
     if(seg.p1.camera.z<=CAMD||seg.p2.screen.y>=seg.p1.screen.y||seg.p2.screen.y>=maxy)continue;
-    var ru=rur&&seg.i>c0&&seg.i<c1;seg.road=ru&&!seg.riv?rr0:rc;seg.grd=seg.riv?txGet('riv'):seg.duz?txGet('duz'):seg.wt?(seg.ws<0?txFl(seg.wt):txGet(seg.wt)):ru?(dg&&seg.i>dg?gr1:gr0):gc;
+    var ru=rur&&seg.i>c0&&seg.i<c1;seg.road=ru&&!seg.riv?rr0:rc;seg.grd=seg.riv?txGet('riv'):seg.duz?txGet('duz'):seg.wt?(seg.ws<0?txFl(seg.wt):txGet(seg.wt)):ru?(dg&&(dgr?seg.i<dg:seg.i>dg)?gr1:gr0):gc;
     var tp=Math.max(0,seg.p2.screen.y),bt=Math.min(maxy,seg.p1.screen.y);
     rowsD(g,seg,tp,bt);
     if(seg.fog<0.99){g.globalAlpha=1-seg.fog;g.fillStyle=HZS;g.fillRect(0,tp,W,bt-tp);g.globalAlpha=1}
@@ -23233,11 +23326,11 @@ function fuelCtl(c,dt){
    Siyahı radio/siyahi.txt faylındadır, hər sətir: YouTube linki və ya fayl.mp3 | ad | nə vaxt
    ("külək", "yağış", yolun adı və ya boş). Mahnı açılmasa, oyunun öz milli melodiyası səslənir.
    elanN.mp3 fayllarında elanların səsi var; öz səsinizlə yazıb eyni adla əvəz edə bilərsiniz. */
-var RADF='https://youtu.be/hY8jsdsfnJ0 | Eyyub Yaqubov, Yağış | yağış\nhttps://youtu.be/M5d15g3EQZo | Abgül Mirzəliyev, Külək | külək\nhttps://youtu.be/pacadC0gjuo | Təyyar Bayramov, Qarabağ | Şuşa girişi\nhttps://youtu.be/RsEiQ45Dgvo | Mənsum İbrahimov, Şuşanın dağları | Şuşa yolu\nhttps://youtu.be/MeD678QUelc | Məhəbbət Kazımov, Laçınım | Laçın yolu\nhttps://youtu.be/TZG63rzGqkY | Səxavət Məmmədov, Qubanın ağ alması | Quba yolu\nhttps://youtu.be/VLPkhBvjhO4 | Azər Zeynalov, Gəncədən gəlirəm | Gəncə yolu\nhttps://youtu.be/GAVvyqWa1jM | Aşıq Qəlbinur İbrahimli, Kürdəmirdədir | Kürdəmir\nhttps://youtu.be/xdInNRA_W9k | Aşıq Qəlbinur İbrahimli, Əli Səfəroğludan şeir | Naftalan\nhttps://youtu.be/8lYU3g7xlLE | Aşıq Qəlbinur İbrahimli, Desin | Şamaxı\nhttps://youtu.be/xcRc1X6hkKI | Alim Qasımov, Muğam\nhttps://youtu.be/hNRfaX5kkxk | Təyyar Bayramov, Heyratı zərb muğamı\nhttps://youtu.be/d55Zklfhat8 | Rəşid Behbudov, Evləri var xana-xana\nhttps://youtu.be/zcN15J_aQXY | Alim Qasımov, Bayatı-Şiraz\nhttps://youtu.be/IH1oPRSn6fI | Mənsum İbrahimov, Laçın\nhttps://youtu.be/eF4ylUswPYQ | Zeynəb Xanlarova, Azərbaycan\nhttps://youtu.be/8crqyLkj7Pk | Məhəbbət Kazımov, İlk məhəbbətim\nhttps://youtu.be/T4ZlhEsomBU | Rübabə Muradova, Qaragilə';
+var RADF='https://youtu.be/hY8jsdsfnJ0 | Eyyub Yaqubov, Yağış | yağış\nhttps://youtu.be/M5d15g3EQZo | Abgül Mirzəliyev, Külək | külək\nhttps://youtu.be/pacadC0gjuo | Təyyar Bayramov, Qarabağ | Şuşa girişi\nhttps://youtu.be/RsEiQ45Dgvo | Mənsum İbrahimov, Şuşanın dağları | Şuşa yolu\nhttps://youtu.be/96QplzXaDzI | Məhəbbət Kazımov, Laçınım | Laçın yolu\nhttps://youtu.be/TZG63rzGqkY | Səxavət Məmmədov, Qubanın ağ alması | Quba yolu\nhttps://youtu.be/VLPkhBvjhO4 | Azər Zeynalov, Gəncədən gəlirəm | Gəncə yolu\nhttps://youtu.be/GAVvyqWa1jM | Aşıq Qəlbinur İbrahimli, Kürdəmirdədir | Kürdəmir\nhttps://youtu.be/xdInNRA_W9k | Aşıq Qəlbinur İbrahimli, Əli Səfəroğludan şeir | Naftalan\nhttps://youtu.be/8lYU3g7xlLE | Aşıq Qəlbinur İbrahimli, Desin | Şamaxı\nhttps://youtu.be/xcRc1X6hkKI | Alim Qasımov, Muğam\nhttps://youtu.be/hNRfaX5kkxk | Təyyar Bayramov, Heyratı zərb muğamı\nhttps://youtu.be/d55Zklfhat8 | Rəşid Behbudov, Evləri var xana-xana\nhttps://youtu.be/zcN15J_aQXY | Alim Qasımov, Bayatı-Şiraz\nhttps://youtu.be/IH1oPRSn6fI | Mənsum İbrahimov, Laçın\nhttps://youtu.be/eF4ylUswPYQ | Zeynəb Xanlarova, Azərbaycan\nhttps://youtu.be/8crqyLkj7Pk | Məhəbbət Kazımov, İlk məhəbbətim\nhttps://youtu.be/T4ZlhEsomBU | Rübabə Muradova, Qaragilə';
 /* yola bağlı mahnılar: siyahıdakı söz və həmin mahnının səsləndiyi yolların id-ləri. Şuşa mahnısı şəhərə girəndə başlayır */
 var RTK={'kürdəmir':{kurdemir:1,mingkur:1},'naftalan':{nafbaki:1},'şamaxı':{samaxi:1},'laçın yolu':{lacin:1},'quba yolu':{quba:1},'gəncə yolu':{gence:1},'şuşa yolu':{susa:1},'şuşa':{susa:1}};
 /* uçuşdan və yarışdan sonra baxmaq üçün videolar (YouTube pleyeri görünən halda açılır) */
-var RDV={kurdemir:'GAVvyqWa1jM',mingkur:'GAVvyqWa1jM',nafbaki:'xdInNRA_W9k',samaxi:'8lYU3g7xlLE',susa:'RsEiQ45Dgvo',lacin:'MeD678QUelc',quba:'TZG63rzGqkY',gence:'VLPkhBvjhO4'},CRV='WgeM1tLq4c8';
+var RDV={kurdemir:'GAVvyqWa1jM',mingkur:'GAVvyqWa1jM',nafbaki:'xdInNRA_W9k',samaxi:'8lYU3g7xlLE',susa:'RsEiQ45Dgvo',lacin:'96QplzXaDzI',quba:'TZG63rzGqkY',gence:'VLPkhBvjhO4'},CRV='WgeM1tLq4c8';
 function vidBox(id){return '<div class="by-vid"><iframe title="Video" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen" src="https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0"></iframe></div>'}
 function vidBtn(){var v=RDV[S.st.id];return v?'<div class="by-vb"><button type="button" class="by-b by-b2" data-by="vd" data-v="'+v+'">Bu yolun mahnısına bax</button></div>':''}
 var RAD=false,RG=null,RP=null,RI=0,RAN=0,RSP=0,RAU=null,RAE=null,KSB={},RT=0,RNX=40,RLD=0,RLT=0,RPL={},RADL=[],YF=null,YM=0,YR=0,YBAD=0,RST='',RLS='';
