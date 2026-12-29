@@ -20236,9 +20236,83 @@ if(!FB.apiKey){
     return new Promise((r,j)=>{const t=d.transaction(st,mode),q=f(t);t.oncomplete=()=>r(q&&q.result);t.onerror=t.onabort=()=>j(t.error||new Error('yaddaş'))});
   }
   const ldRng=id=>IDBKeyRange.bound([id,0],[id,1e9]);
-  const ldBlob=async m=>new Blob(await ldTx('c','readonly',t=>t.objectStore('c').getAll(ldRng(m.id))),{type:'video/webm'});
+  const ldBlob=async m=>{
+    const b=new Blob(await ldTx('c','readonly',t=>t.objectStore('c').getAll(ldRng(m.id))),{type:m.mp4?'video/mp4':'video/webm'});
+    if(!m.mp4)return b;
+    try{return await ldMp4(b)}catch(e){console.warn('mp4',e);return b}
+  };
+  /* Brauzer mp4-ü kiçik parçalarla yazır, bir çox pleyer belə faylda müddəti göstərmir və irəli çəkə bilmir.
+     Burada parçaların cədvəli bir yerə yığılıb faylın əvvəlinə qoyulur, görüntü və səsin özü dəyişmir, yaddaşa da yüklənmir. */
+  async function ldMp4(b){
+    const buf=async(a,n)=>new DataView(await b.slice(a,a+n).arrayBuffer()),ty=(d,o)=>String.fromCharCode(d.getUint8(o),d.getUint8(o+1),d.getUint8(o+2),d.getUint8(o+3));
+    const kids=(d,a,z)=>{const L=[];while(a+8<=z){let n=d.getUint32(a),h=8;if(n===1){n=Number(d.getBigUint64(a+8));h=16}if(n<h||a+n>z)break;L.push({t:ty(d,a+4),a,h,n});a+=n}return L};
+    const box=(t,...p)=>{const n=p.reduce((x,y)=>x+y.byteLength,8),u=new Uint8Array(n);new DataView(u.buffer).setUint32(0,n);for(let i=0;i<4;i++)u[4+i]=t.charCodeAt(i);let o=8;p.forEach(x=>{u.set(x,o);o+=x.byteLength});return u};
+    const u32=a=>{const d=new DataView(new ArrayBuffer(a.length*4));a.forEach((x,i)=>d.setUint32(i*4,x));return new Uint8Array(d.buffer)};
+    let ft=null,mv=null,dOut=0,pend=null,back=[];const T={},body=[];
+    for(let a=0;a+8<=b.size;){
+      const h=await buf(a,Math.min(16,b.size-a));let n=h.getUint32(0),hl=8;const t=ty(h,4);
+      if(n===1){n=Number(h.getBigUint64(8));hl=16}else if(!n)n=b.size-a;
+      if(n<hl||a+n>b.size)break;
+      if(t==='ftyp')ft=b.slice(a,a+n);
+      else if(t==='moov'){
+        mv=await buf(a,n);
+        kids(mv,8,n).filter(x=>x.t==='trak').forEach(x=>{const k=kids(mv,x.a+x.h,x.a+x.n).find(y=>y.t==='tkhd'),id=mv.getUint32(k.a+(mv.getUint8(k.a+8)?28:20));T[id]={dur:[],sz:[],ct:[],key:[],ch:[],cn:[],end:0,c:false}});
+        kids(mv,8,n).filter(x=>x.t==='mvex').forEach(x=>kids(mv,x.a+8,x.a+x.n).filter(y=>y.t==='trex').forEach(y=>{const k=T[mv.getUint32(y.a+12)];if(k)k.def=[mv.getUint32(y.a+20),mv.getUint32(y.a+24),mv.getUint32(y.a+28)]}));
+      }else if(t==='moof'){
+        const d=await buf(a,n);pend=[];back=Object.values(T).map(k=>[k,k.dur.length,k.key.length,k.dur[k.dur.length-1]]);
+        kids(d,8,n).filter(x=>x.t==='traf').forEach(x=>{
+          const K=kids(d,x.a+8,x.a+x.n),f=K.find(y=>y.t==='tfhd'),fl=d.getUint32(f.a+8)&0xffffff,k=T[d.getUint32(f.a+12)],df=(k.def||[0,0,0]).slice();let o=f.a+16;
+          if(fl&1)throw new Error('ünvan');if(fl&2)o+=4;if(fl&8){df[0]=d.getUint32(o);o+=4}if(fl&16){df[1]=d.getUint32(o);o+=4}if(fl&32)df[2]=d.getUint32(o);
+          const q=K.find(y=>y.t==='tfdt');
+          if(q){const at=d.getUint8(q.a+8)?Number(d.getBigUint64(q.a+12)):d.getUint32(q.a+12);if(k.dur.length){const g=at-k.end;if(g>0||k.dur[k.dur.length-1]+g>0){k.dur[k.dur.length-1]+=g;k.end=at}}else{k.st=at;k.end=at}}
+          K.filter(y=>y.t==='trun').forEach(y=>{
+            const g=d.getUint32(y.a+8)&0xffffff,c=d.getUint32(y.a+12);let p=y.a+16,of=0,ff=null,sum=0;
+            if(g&1){of=d.getInt32(p);p+=4}else throw new Error('ünvan');if(g&4){ff=d.getUint32(p);p+=4}
+            for(let i=0;i<c;i++){
+              let du=df[0],sz=df[1],fg=i===0&&ff!==null?ff:df[2],ct=0;
+              if(g&256){du=d.getUint32(p);p+=4}if(g&512){sz=d.getUint32(p);p+=4}if(g&1024){fg=d.getUint32(p);p+=4}if(g&2048){ct=d.getInt32(p);p+=4;if(ct)k.c=true}
+              k.dur.push(du);k.sz.push(sz);k.ct.push(ct);k.end+=du;sum+=sz;if(!(fg&0x10000))k.key.push(k.dur.length);
+            }
+            if(c)pend.push({k,abs:a+of,c,sum});
+          });
+        });
+      }else if(t==='mdat'&&pend){
+        const s=a+hl;pend.forEach(x=>{if(x.abs<s||x.abs+x.sum>a+n)throw new Error('hədd');x.k.ch.push(dOut+x.abs-s);x.k.cn.push(x.c)});
+        body.push(b.slice(s,a+n));dOut+=n-hl;pend=null;
+      }
+      a+=n;
+    }
+    /* kompüter qəfil sönübsə, yarımçıq qalan son parça atılır */
+    if(pend)back.forEach(([k,n,q,l])=>{k.dur.length=k.sz.length=k.ct.length=n;k.key.length=q;if(n)k.dur[n-1]=l});
+    if(!ft||!mv||!dOut)throw new Error('quruluş');
+    const M=kids(mv,8,mv.byteLength),cut=x=>new Uint8Array(mv.buffer.slice(x.a,x.a+x.n)),mh=M.find(x=>x.t==='mvhd'),ts=mv.getUint32(mh.a+(mv.getUint8(mh.a+8)?28:20));
+    /* müddət yazılan yerlər: 0-cı versiyada 32, 1-cidə 64 bit */
+    const du=(x,v,o0,o1)=>{const u=cut(x),d=new DataView(u.buffer);d.getUint8(8)?d.setBigUint64(o1,BigInt(v)):d.setUint32(o0,v);return u};
+    const moov=base=>{
+      let all=0;
+      const tr=M.filter(x=>x.t==='trak').map(x=>{
+        const K=kids(mv,x.a+x.h,x.a+x.n),tk=K.find(y=>y.t==='tkhd'),k=T[mv.getUint32(tk.a+(mv.getUint8(tk.a+8)?28:20))];
+        if(!k.dur.length)return null;
+        const md=K.find(y=>y.t==='mdia'),D=kids(mv,md.a+8,md.a+md.n),mdh=D.find(y=>y.t==='mdhd'),sc=mv.getUint32(mdh.a+(mv.getUint8(mdh.a+8)?28:20)),len=k.dur.reduce((p,c)=>p+c,0),ms=Math.round(len/sc*ts);
+        all=Math.max(all,ms);
+        const run=A=>{const o=[];A.forEach(v=>{const l=o.length;if(l&&o[l-1]===v)o[l-2]++;else o.push(1,v)});return o};
+        const st=run(k.dur),ct=k.c?run(k.ct):null,sc2=[];k.cn.forEach((c,i)=>{if(!i||c!==k.cn[i-1])sc2.push(i+1,c,1)});
+        const co=new DataView(new ArrayBuffer(8+k.ch.length*8));co.setUint32(4,k.ch.length);k.ch.forEach((o,i)=>co.setBigUint64(8+i*8,BigInt(base+o)));
+        const vid=k.key.length<k.dur.length;
+        const mi=D.find(y=>y.t==='minf'),I=kids(mv,mi.a+8,mi.a+mi.n),sb=I.find(y=>y.t==='stbl'),sd=kids(mv,sb.a+8,sb.a+sb.n).find(y=>y.t==='stsd');
+        const stbl=box('stbl',cut(sd),box('stts',u32([0,st.length/2]),u32(st)),...(vid?[box('stss',u32([0,k.key.length]),u32(k.key))]:[]),...(ct?[box('ctts',u32([0x1000000,ct.length/2]),u32(ct))]:[]),box('stsc',u32([0,sc2.length/3]),u32(sc2)),box('stsz',u32([0,0,k.sz.length]),u32(k.sz)),box('co64',new Uint8Array(co.buffer)));
+        const minf=box('minf',...I.map(y=>y===sb?stbl:cut(y)));
+        const mdia=box('mdia',...D.map(y=>y===mdh?du(y,len,24,32):y===mi?minf:cut(y)));
+        return box('trak',...K.filter(y=>y.t!=='edts').map(y=>y===tk?du(y,ms,28,36):y===md?mdia:cut(y)));
+      }).filter(Boolean);
+      return box('moov',du(mh,all,24,32),...tr);
+    };
+    const hd=new DataView(new ArrayBuffer(16));hd.setUint32(0,1);hd.setUint32(4,0x6d646174);hd.setBigUint64(8,BigInt(dOut+16));
+    const base=ft.size+moov(0).byteLength+16;
+    return new Blob([ft,moov(base),hd.buffer,...body],{type:'video/mp4'});
+  }
   const ldMeta=m=>ldTx('r','readwrite',t=>{t.objectStore('r').put(m)});
-  const ldName=m=>{const d=new Date(m.t),z=n=>String(n).padStart(2,'0');return ((m.ttl||'Dərs')+' '+(m.gn||'')).replace(/[\\/:*?"<>|]+/g,' ').trim()+' '+d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+' '+z(d.getHours())+'-'+z(d.getMinutes())+'.webm'};
+  const ldName=m=>{const d=new Date(m.t),z=n=>String(n).padStart(2,'0');return ((m.ttl||'Dərs')+' '+(m.gn||'')).replace(/[\\/:*?"<>|]+/g,' ').trim()+' '+d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+' '+z(d.getHours())+'-'+z(d.getMinutes())+(m.mp4?'.mp4':'.webm')};
   async function ldRecs(){
     if(!LD.adm)return;
     try{LD.recs=(await ldTx('r','readonly',t=>t.objectStore('r').getAll())).sort((a,b)=>b.t-a.t)}catch(e){LD.recs=[]}
@@ -20265,9 +20339,12 @@ if(!FB.apiKey){
       return {s,l};
     }catch(e){throw new Error('mik')}
   }
+  /* mp4 üstündür (hər yerdə açılır), brauzer onu yaza bilməsə webm */
+  const ldTy=()=>window.MediaRecorder&&[...(LD.no4?[]:['avc1.640028,mp4a.40.2','avc1.42E028,mp4a.40.2','avc1.640028,opus','avc1.42E028,opus'].map(x=>'video/mp4;codecs='+x)),'video/webm;codecs=vp8,opus','video/webm'].find(x=>MediaRecorder.isTypeSupported(x))||'';
   async function ldRecStart(){
     if(LD.rec||!LD.cur||LD.busy)return;
-    if(!window.MediaRecorder||!MediaRecorder.isTypeSupported('video/webm'))return ldMsg('Bu cihazda video qeyd alınmır. Kompüterdə Chrome və ya Edge ilə girin.');
+    const ty=ldTy();
+    if(!ty)return ldMsg('Bu cihazda video qeyd alınmır. Kompüterdə Chrome və ya Edge ilə girin.');
     const lv=LD.live[LD.cur]||{};
     let vq=null,mic=null,ac=null;
     const off=()=>{if(vq)vq.stop();if(mic)mic.getTracks().forEach(t=>t.stop());if(ac)ac.close().catch(()=>{})};
@@ -20281,9 +20358,8 @@ if(!FB.apiKey){
       vq=LD.api.record(ac,out);
       let ms=ac.createMediaStreamSource(mic);
       ms.connect(g);g.connect(out);
-      const ty='video/webm;codecs=vp8,opus';
-      const mr=new MediaRecorder(new MediaStream([vq.track,...out.stream.getAudioTracks()]),{mimeType:MediaRecorder.isTypeSupported(ty)?ty:'video/webm',videoBitsPerSecond:4000000,audioBitsPerSecond:128000});
-      const m={id:rid(12),t:Date.now(),ttl:lv.ttl||'',gn:lv.gn||'',sz:0,n:0};
+      const mr=new MediaRecorder(new MediaStream([vq.track,...out.stream.getAudioTracks()]),{mimeType:ty,videoBitsPerSecond:4000000,audioBitsPerSecond:128000});
+      const m={id:rid(12),t:Date.now(),ttl:lv.ttl||'',gn:lv.gn||'',sz:0,n:0,mp4:/mp4/.test(ty)};
       await ldMeta(m);
       try{navigator.storage.persist().catch(()=>{})}catch(e){}
       /* dərs vaxtı başqa mikrofon seçiləndə yazı da ona keçir */
@@ -20309,6 +20385,8 @@ if(!FB.apiKey){
         }).catch(()=>{if(R.bad)return;R.bad=true;if(mr.state!=='inactive')mr.stop();ldMsg('Video qeyd dayandı: kompüterin yaddaşında yer qalmayıb. O vaxta qədərki hissə saxlanıb.')});
       };
       R.done=new Promise(r=>{mr.onstop=async()=>{clearInterval(mt);off();await R.q;LD.rec=null;ldFlag(R.g0,false);await ldRecs();ldDraw();r(m)}});
+      /* kompüterin mp4 kodlayıcısı işləməsə, növbəti qeyd webm olur */
+      mr.onerror=e=>{console.warn('qeyd',e.error||e);const w=m.mp4&&!m.sz;if(w)LD.no4=true;R.done.then(()=>{if(w){ldTx(['r'],'readwrite',t=>{t.objectStore('r').delete(m.id)}).then(ldRecs);ldRecStart()}else ldMsg('Video qeyd dayandı. O vaxta qədərki hissə saxlanıb, davam etmək üçün «Video qeyd» düyməsini yenidən basın.')});if(mr.state!=='inactive')mr.stop()};
       mr.start(5000);
       ldFlag(LD.cur,true);
       ldMsg('Video qeyd gedir.',true);
@@ -20356,7 +20434,7 @@ if(!FB.apiKey){
     const F='https://www.googleapis.com/drive/v3/files',nm='iboartclub dərslər',mt='application/vnd.google-apps.folder',js={'Content-Type':'application/json; charset=UTF-8'};
     const q=await(await ldApi(tok,F+'?fields=files(id)&q='+encodeURIComponent("name='"+nm+"' and mimeType='"+mt+"' and trashed=false"))).json();
     const id=q.files&&q.files[0]?q.files[0].id:(await(await ldApi(tok,F+'?fields=id',{method:'POST',headers:js,body:JSON.stringify({name:nm,mimeType:mt})})).json()).id;
-    const r=await ldApi(tok,'https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id,size,webViewLink',{method:'POST',headers:{...js,'X-Upload-Content-Type':'video/webm','X-Upload-Content-Length':String(size)},body:JSON.stringify({name:ldName(m),parents:[id]})});
+    const r=await ldApi(tok,'https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id,size,webViewLink',{method:'POST',headers:{...js,'X-Upload-Content-Type':m.mp4?'video/mp4':'video/webm','X-Upload-Content-Length':String(size)},body:JSON.stringify({name:ldName(m),parents:[id]})});
     const u=r.headers.get('Location');
     if(!u)throw new Error('drive');
     return u;
