@@ -780,6 +780,13 @@ table.st{border-collapse:collapse;width:100%;font-size:.84rem}
 #ld-qza label{display:flex;gap:8px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
 #ld-qza label input{width:auto;margin:0}
 #ld-qf textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+#ld-pk{margin:0 0 14px;padding:4px 14px 8px;border:1px solid var(--line);border-radius:10px;max-height:340px;overflow:auto}
+#ld-pk summary{padding:8px 0;font-weight:700;cursor:pointer}
+#ld-pk label{display:flex;gap:9px;align-items:center;padding:6px 2px;cursor:pointer;overflow-wrap:anywhere}
+#ld-pk label input{width:auto;margin:0;flex:none}
+#ld-pk .ld-pa{border-bottom:1px solid var(--line)}
+.kg-ok{font-weight:700;border-color:#16a34a}
+.st-btn.ld-onb{border-color:#16a34a;box-shadow:inset 0 0 0 1px #16a34a}
 @media(max-width:520px){.yq-it{flex-wrap:wrap}.yq-b{flex-basis:calc(100% - 48px)}.yq-a{width:100%;justify-content:flex-end}}
 .yq-json{margin-top:16px}
 .yq-json summary{cursor:pointer;color:var(--muted);font-weight:600}
@@ -2198,7 +2205,7 @@ label.st-btn{display:inline-block;cursor:pointer}
           <a class="acct-i" href="#iboart-meeting">iboart Meeting (canlı dərs)</a>
           <a class="acct-i" id="acct-msg" href="#mesajlar">Mesajlar</a>
           <button class="acct-i" id="acct-edit" type="button">Profili redaktə et</button>
-          <a class="acct-i" id="acct-grp" href="#kabinet?qrup=1" hidden>Qrup formalaşdır (admin)</a>
+          <a class="acct-i" id="acct-grp" href="#kabinet?qrup=1" hidden>Qruplar (admin)</a>
           <a class="acct-i" id="acct-rqm" href="#sinaq" hidden>Giriş sorğuları (admin)</a>
           <a class="acct-i" id="acct-rj" href="#users" hidden>Qayıdış sorğuları (admin)</a>
           <a class="acct-i" id="acct-al" href="#kabinet" hidden>Təhlükəsizlik xəbərdarlıqları (admin)</a>
@@ -2876,7 +2883,7 @@ label.st-btn{display:inline-block;cursor:pointer}
       </div>
       <div id="gp-admin" hidden>
         <h4 class="yq-h">Qruplara PDF əlavə et (admin)</h4>
-        <p class="muted">Qrup yaratmaq, adını və kodunu dəyişmək, qoşulanlara baxmaq Kabinetdədir: <a href="#kabinet?qrup=1">Qrup formalaşdır</a>.</p>
+        <p class="muted">Qrup yaratmaq, adını və kodunu dəyişmək, qoşulanlara baxmaq Kabinetdədir: <a href="#kabinet?qrup=1">Qruplar</a>.</p>
         <p id="gp-pmsg" class="err" role="status"></p>
         <div id="gp-plist"></div>
       </div>
@@ -3088,11 +3095,12 @@ label.st-btn{display:inline-block;cursor:pointer}
           <p><a id="kb-msg" href="#mesajlar">Mesajlar</a></p>
           <p><a id="kb-stat" href="#stat" hidden>Sayt statistikası (admin)</a></p>
           <p><a id="kb-users" href="#users" hidden>Qeydiyyatdan keçənlər (admin)</a></p>
-          <div class="yq-act kb-acts"><button class="st-btn" id="kb-edit" type="button">Profili redaktə et</button><button class="st-btn" id="kb-grp" type="button" aria-expanded="false" aria-controls="kb-gp" hidden>Qrup formalaşdır (admin)</button></div>
+          <div class="yq-act kb-acts"><button class="st-btn" id="kb-edit" type="button">Profili redaktə et</button><button class="st-btn" id="kb-grp" type="button" aria-expanded="false" aria-controls="kb-gp" hidden>Qruplar (admin)</button></div>
           <!-- ===== QRUP FORMALAŞDIR (yalnız admin) ===== qrup yaratmaq, ad və kod dəyişmək, qoşulanlar, silmək · ünvan #kabinet?qrup=1 · PDF-lər #matpay-dadır -->
           <div class="kg" id="kb-gp" hidden>
-            <h4>Qrup formalaşdır</h4>
-            <div class="yq-form" id="gp-new">
+            <h4>Qruplar</h4>
+            <button class="submit-btn" id="gp-newb" type="button" aria-expanded="false" aria-controls="gp-new">Yeni qrup formalaşdır</button>
+            <div class="yq-form" id="gp-new" hidden>
               <h4 class="yq-h">Yeni qrup</h4>
               <div class="yq-row eq">
                 <label>Qrupun adı<input type="text" id="gp-nn" maxlength="60" placeholder="məs. Hazırlıq qrupu 2026"></label>
@@ -3101,7 +3109,6 @@ label.st-btn{display:inline-block;cursor:pointer}
               <div class="yq-act"><button class="submit-btn" id="gp-mk" type="button">Qrup yarat</button><button class="st-btn" id="gp-rnd" type="button">Kod təklif et</button></div>
               <p id="gp-nmsg" class="err" role="status"></p>
             </div>
-            <h4 class="yq-h">Qruplarınız</h4>
             <p id="gp-amsg" class="err" role="status"></p>
             <div id="gp-alist"></div>
           </div>
@@ -3120,7 +3127,7 @@ label.st-btn{display:inline-block;cursor:pointer}
   <!-- ===== CANLI DƏRS ===== bölmə #iboart-meeting · müəllim qrupa video dərs başladır, qrupun üzvləri qoşulur -->
   <section id="iboart-meeting" class="page">
     <h2>iboart Meeting</h2>
-    <div class="card" id="ld-gate"><p>Dərsə qoşulmaq üçün <a href="#kabinet">kabinetə daxil olun</a>.</p><p id="ld-gi" hidden>Dəvət linki yadda qaldı: daxil olandan sonra dərs özü açılacaq. Hesabınız yoxdursa, kabinetdə qeydiyyatdan keçin.</p>
+    <div class="card" id="ld-gate"><p>Dərsə qoşulmaq üçün <a href="#kabinet">kabinetə daxil olun</a>.</p><p id="ld-gi" hidden>Dəvət linki yadda qaldı: daxil olan kimi qoşulacaqsınız. Hesabınız yoxdursa, kabinetdə qeydiyyatdan keçin.</p>
       <details id="ld-gd"><summary>Hesabım yoxdur, qonaq kimi qoşulmaq istəyirəm</summary>
         <p class="muted">Qonaq girişini müəllim açır və sizi dərsə özü buraxır.</p>
         <div class="fg full"><label>Ad və soyad<input type="text" id="ld-gn" maxlength="50" autocomplete="name"></label></div>
@@ -3168,6 +3175,7 @@ label.st-btn{display:inline-block;cursor:pointer}
         <div class="card" id="ld-new">
           <h3>Yeni dərs</h3>
           <div class="fg full"><label>Kim üçün<select id="ld-g"></select></label></div>
+          <div id="ld-pk" hidden></div>
           <div class="fg full"><label>Mövzu<input type="text" id="ld-t" maxlength="80" placeholder="məsələn: Dövr operatorları"></label></div>
           <button class="submit-btn" type="button" id="ld-go">Dərsi indi başlat</button>
           <div class="fg full"><label>Və ya gün və saat seçin<input type="datetime-local" id="ld-at"></label></div>
@@ -18334,14 +18342,16 @@ if(!FB.apiKey){
     $('gp-alist').innerHTML=GP.groups.length?GP.groups.map(g=>`<div class="card gp-c" data-g="${ea(g.id)}">
       <div class="gp-top"><h4>${esc(g.name)}</h4><span class="muted">Kod: <b>${esc(g.code)}</b> · <a href="#matpay">${(g.files||[]).length} fayl</a></span></div>
       <div class="yq-act">
+        <span style="display:contents" data-lgs="${ea(g.id)}">${ldGrBtn(g)}</span>
         <button class="st-btn" type="button" data-a="mem" data-g="${ea(g.id)}">Qoşulanlar</button>
+        <button class="st-btn" type="button" data-a="gxls" data-g="${ea(g.id)}">Excel kimi endir</button>
         <button class="st-btn" type="button" data-a="ren" data-g="${ea(g.id)}">Adı dəyiş</button>
         <button class="st-btn" type="button" data-a="cod" data-g="${ea(g.id)}">Kodu dəyiş</button>
         <button class="st-btn" type="button" data-a="gdel" data-g="${ea(g.id)}">Qrupu sil</button>
       </div>
       <div class="gp-ed" hidden><input type="text" class="gp-ei" maxlength="60"><button class="st-btn" type="button" data-a="ed-ok" data-g="${ea(g.id)}">Saxla</button></div>
       <div class="gp-mem" hidden></div>
-    </div>`).join(''):'<p class="muted">Hələ qrup yoxdur. Yuxarıda ad və kod yazıb yaradın.</p>';
+    </div>`).join(''):'<p class="muted">Hələ qrup yoxdur. Yuxarıdakı «Yeni qrup formalaşdır» düyməsi ilə yaradın.</p>';
     $('gp-plist').innerHTML=GP.groups.length?GP.groups.map(g=>`<div class="card gp-c" data-g="${ea(g.id)}">
       <div class="gp-top"><h4>${esc(g.name)}</h4><span class="muted">${(g.files||[]).length} fayl</span></div>
       ${gpFiles(g,true)}
@@ -18406,6 +18416,7 @@ if(!FB.apiKey){
       if(f)gpDownload(g,f,b,'gp-pmsg');
       return;
     }
+    if(a==='gxls')return gpXls(g,b);
     if(a==='mem')return gpMembers(gid,card.querySelector('.gp-mem'));
     if(a==='ren'||a==='cod'){
       const ed=card.querySelector('.gp-ed'),i=card.querySelector('.gp-ei');
@@ -18464,6 +18475,28 @@ if(!FB.apiKey){
       });
     }catch(err){say('gp-amsg',gpWhy(err))}
   }));
+  $('gp-newb').onclick=()=>{const f=$('gp-new');f.hidden=!f.hidden;$('gp-newb').setAttribute('aria-expanded',String(!f.hidden));if(!f.hidden)$('gp-nn').focus()};
+  /* qrupa qoşulanların siyahısı, ada görə sıralı */
+  async function gpXls(g,b){
+    if(!g)return;
+    b.disabled=true;
+    SA.users=null;
+    try{
+      const [s,us]=await Promise.all([getDocs(query(collection(db,'gmembers'),where('g','==',g.id))),saUsers()]);
+      const L=s.docs.map(d=>({t:saMs(d.data().t),u:us[d.data().uid]||{}})).sort((x,y)=>sqName(x.u).localeCompare(sqName(y.u),'az'));
+      if(!L.length)say('gp-amsg','«'+g.name+'» qrupuna hələ heç kim qoşulmayıb.');
+      else{
+        const rows=L.map((x,i)=>[i+1,x.u.soyad||'',x.u.ad||'',x.u.sinif||'',x.u.username||'',x.t?mzDt(x.t):'']),w=(k,mn,mx)=>Math.min(mx,Math.max(mn,...rows.map(r=>String(r[k]).length+3)));
+        const l=document.createElement('a'),fn=String(g.name).replace(/ə/g,'e').replace(/Ə/g,'E').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+        l.href=URL.createObjectURL(saXlsx(g.name+': qoşulanlar ('+mzDt(Date.now())+')',[['№',6,'c'],['Soyad',w(1,16,32),'l'],['Ad',w(2,14,28),'l'],['Sinif',w(3,9,16),'c'],['İstifadəçi adı',w(4,18,30),'l'],['Qoşulub',20,'c']],rows));
+        l.download='qrup-'+mzFile(fn)+'-'+mzStamp()+'.xlsx';
+        document.body.appendChild(l);l.click();l.remove();
+        setTimeout(()=>URL.revokeObjectURL(l.href),4000);
+        say('gp-amsg','Excel faylı yükləndi: '+L.length+' nəfər.',true);
+      }
+    }catch(e){say('gp-amsg',gpWhy(e))}
+    b.disabled=false;
+  }
   $('gp-rnd').onclick=()=>{$('gp-nc').value=gpRnd()};
   $('gp-mk').onclick=async()=>{
     const name=$('gp-nn').value.trim().slice(0,60),code=gpNorm($('gp-nc').value||gpRnd()),b=$('gp-mk');
@@ -19673,20 +19706,21 @@ if(!FB.apiKey){
   const ldPlans=()=>Object.entries(LD.plan).flatMap(([g,p])=>ldFresh(p.l).map(x=>({...x,g,gn:p.gn||''}))).sort((a,b)=>a.at-b.at);
   async function ldPlanSet(g,f){
     const r=doc(db,'liveplan',g),s=await getDoc(r),o=s.exists()?s.data():{l:[]},gr=LD.groups.find(x=>x.id===g);
-    const n={gn:(gr&&gr.name||'').replace(/^Qrup: | \(ID [\d ]+\)$/g,'')||o.gn||'',l:f(ldFresh(o.l)).sort((a,b)=>a.at-b.at)};
+    const n={gn:(gr&&gr.name||'').replace(/^Qrup: | \(ID [\d ]+\)$/g,'')||o.gn||'',l:f(ldFresh(o.l)).sort((a,b)=>a.at-b.at),...(typeof o.on==='boolean'?{on:o.on}:{})};
     await setDoc(r,n);
   }
   async function ldPlanAdd(){
-    const g=$('ld-g').value,at=new Date($('ld-at').value).getTime(),b=$('ld-plan');
+    let g=$('ld-g').value;const at=new Date($('ld-at').value).getTime(),b=$('ld-plan');
     if(!g)return ldMsg('Qrup seçin.');
     if(!at)return ldMsg('Dərsin gününü və saatını seçin.');
     if(at<Date.now())return ldMsg('Seçilən vaxt artıq keçib.');
     b.disabled=true;
     try{
+      if(g===LD_PK)g=await ldPkSave();
       await ldPlanSet(g,l=>{if(l.length>=30)throw new Error('çox');return [...l,{id:rid(8),ttl:$('ld-t').value.trim().slice(0,80),at}]});
       $('ld-t').value='';$('ld-at').value='';
       ldMsg('Dərs planlaşdırıldı: '+ldWhen(at)+'.',true);
-    }catch(e){ldMsg(e.message==='çox'?'Bir qrupda ən çoxu 30 dərs planlaşdırmaq olar.':'Dərs planlaşdırılmadı. İnterneti yoxlayın, firestore.rules faylının yeniləndiyinə baxın.')}
+    }catch(e){ldMsg(ldPkErr(e)||(e.message==='çox'?'Bir qrupda ən çoxu 30 dərs planlaşdırmaq olar.':'Dərs planlaşdırılmadı. İnterneti yoxlayın, firestore.rules faylının yeniləndiyinə baxın.'))}
     b.disabled=false;
   }
 
@@ -19702,17 +19736,101 @@ if(!FB.apiKey){
   }
   async function ldMtLoad(){
     const s=await getDocs(collection(db,'meetings'));
-    LD.mts=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.t-b.t);
+    const L=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.t-b.t);
+    LD.mts=L.filter(x=>!x.s);LD.pks=L.filter(x=>x.s);
     if(!LD.mts.length)await ldMtNew('Daimi görüş');
   }
-  const ldGrInv=g=>'iboart Meeting: '+g.name+'\nLink: '+location.origin+location.pathname+'#iboart-meeting?k='+encodeURIComponent(g.code)+'\nQrup kodu: '+g.code;
-  const ldCopy=t=>(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>ldMsg('Dəvət kopyalandı. WhatsApp-da uşaqlara yapışdırın.',true),()=>{prompt('Dəvəti kopyalayın:',t)});
+  /* hansı qrup onlayn dərsə qoşula bilir: liveplan/{qrup}.on, müəllim seçir. Seçilməyibsə, adında «online/onlayn» olan qrup açıqdır */
+  const ldOnl=(g,n)=>{const p=LD.plan[g];return p&&typeof p.on==='boolean'?p.on:/onla[yi]n|online/i.test(n||'')};
+  /* dəvət yalnız qrupa üzv edir, onlayn dərsdən söz açmır */
+  const ldGrInv=g=>'iboArt Club: «'+g.name+'» qrupuna dəvət\nLink: '+location.origin+location.pathname+'#kabinet?k='+encodeURIComponent(g.code)+'\nQrup kodu: '+g.code;
+  function ldGrBtn(g){const o=ldOnl(g.id,g.name);return `<button class="st-btn" type="button" data-lg="${ea(g.id)}">Dəvəti kopyala</button><button class="st-btn${o?' ld-onb':''}" type="button" data-lo="${ea(g.id)}" aria-pressed="${o}">Onlayn dərs: ${o?'açıqdır':'bağlıdır'}</button>`}
+  const ldGrps=()=>[...LD.grs,...GP.groups.filter(g=>!LD.grs.some(x=>x.id===g.id))];
+  function ldOnDraw(){document.querySelectorAll('[data-lgs]').forEach(e=>{const g=ldGrps().find(x=>x.id===e.dataset.lgs),h=g?ldGrBtn(g):'';if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}});ldSel()}
+  /* --- tək-tək seçilən şagirdlər: meetings/m{ID} {s: müəllim, u: [uid]}, hər seçilənə mjoin müəllim tərəfindən yazılır.
+     Eyni seçim köhnə sənədi işlədir; planı və ya gedən dərsi olan seçim dəyişdirilmir, yenisi yaranır --- */
+  const LD_PK='pick',LD_PKN='Seçilmiş şagirdlər';
+  LD.pks=[];LD.pl=null;LD.ps=new Set();LD.mtp=new Set();
+  async function ldPkLoad(){
+    const e=$('ld-pk');
+    if($('ld-g').value!==LD_PK){e.hidden=true;return}
+    e.hidden=false;
+    if(!LD.pl)e.innerHTML='<p class="muted">Şagirdlər yüklənir…</p>';
+    try{
+      const s=await getDocs(collection(db,'gmembers')),by={},ids=new Set();
+      s.docs.forEach(d=>{const x=d.data();if(x.uid===LD.u.uid)return;(by[x.g]=by[x.g]||new Set()).add(x.uid);ids.add(x.uid)});
+      const nm={};
+      await Promise.all([...ids].map(async u=>{const p=await getDoc(doc(db,'profiles',u));if(p.exists())nm[u]=ldNm(p.data())+(p.data().username?' (@'+p.data().username+')':'')}));
+      LD.pl=LD.groups.filter(g=>by[g.id]).map(g=>({id:g.id,n:g.name.replace(/^Qrup: /,''),u:[...by[g.id]].filter(u=>nm[u]).map(u=>({u,n:nm[u]})).sort((a,b)=>a.n.localeCompare(b.n,'az'))})).filter(g=>g.u.length);
+      LD.ps=new Set([...LD.ps].filter(u=>nm[u]));
+      e.innerHTML='<p class="muted">Seçdiyiniz şagird dərsi öz kabinetində görür, seçilməyən görmür. Siyahıda qruplara qoşulan şagirdlərdir.</p>'+(LD.pl.map(g=>`<details${LD.pl.length<2?' open':''}><summary><span>${esc(g.n)}</span> <small class="muted" data-pc="${ea(g.id)}"></small></summary><label class="ld-pa"><input type="checkbox" data-pg="${ea(g.id)}">Hamısı</label>${g.u.map(x=>`<label><input type="checkbox" data-pu="${ea(x.u)}">${esc(x.n)}</label>`).join('')}</details>`).join('')||'<p class="muted">Hələ heç bir qrupa şagird qoşulmayıb.</p>')+'<p><b id="ld-pn"></b></p>';
+      ldPkDraw();
+    }catch(x){e.innerHTML='<p class="muted">Şagirdlərin siyahısı açılmadı. İnterneti yoxlayıb yenidən seçin.</p>'}
+  }
+  function ldPkDraw(){
+    $('ld-pk').querySelectorAll('[data-pu]').forEach(i=>{i.checked=LD.ps.has(i.dataset.pu)});
+    (LD.pl||[]).forEach(g=>{
+      const k=g.u.filter(x=>LD.ps.has(x.u)).length,i=$('ld-pk').querySelector(`[data-pg="${CSS.escape(g.id)}"]`),c=$('ld-pk').querySelector(`[data-pc="${CSS.escape(g.id)}"]`);
+      if(i){i.checked=k===g.u.length;i.indeterminate=k>0&&k<g.u.length}
+      if(c)c.textContent=g.u.length+' şagird'+(k?', seçilib: '+k:'');
+    });
+    if($('ld-pn'))$('ld-pn').textContent='Seçilib: '+LD.ps.size;
+  }
+  $('ld-pk').addEventListener('change',e=>{
+    const i=e.target,set=(u,on)=>on?LD.ps.add(u):LD.ps.delete(u);
+    if(i.dataset.pu)set(i.dataset.pu,i.checked);
+    else if(i.dataset.pg)LD.pl.find(g=>g.id===i.dataset.pg).u.forEach(x=>set(x.u,i.checked));
+    ldPkDraw();
+  });
+  $('ld-g').addEventListener('change',ldPkLoad);
+  async function ldPkSave(){
+    const u=[...LD.ps].sort();
+    if(!u.length)throw new Error('seç');
+    if(u.length>150)throw new Error('çoxş');
+    const my=LD.pks.filter(x=>x.s===LD.u.uid),same=x=>x.u.length===u.length&&x.u.every((y,i)=>y===u[i]);
+    let m=my.find(same);
+    if(!m){
+      m=my.find(x=>!LD.live[x.id]&&!ldFresh((LD.plan[x.id]||{}).l).length);
+      const old=m?m.u:[],a=new Uint32Array(1);crypto.getRandomValues(a);
+      const id=m?m.id:'m'+(100000000+a[0]%900000000),x={n:LD_PKN,p:ldPw(),t:m?m.t:Date.now(),s:LD.u.uid,u},b=writeBatch(db);
+      b.set(doc(db,'meetings',id),x);
+      u.forEach(y=>b.set(doc(db,'mjoin',y+'_'+id),{uid:y,m:id,p:x.p,s:true,t:serverTimestamp()}));
+      old.filter(y=>!u.includes(y)).forEach(y=>b.delete(doc(db,'mjoin',y+'_'+id)));
+      await b.commit();
+      LD.pks=LD.pks.filter(y=>y.id!==id);m={id,...x};LD.pks.push(m);
+    }
+    if(!LD.groups.some(x=>x.id===m.id))LD.groups.push({id:m.id,name:LD_PKN,pk:true});
+    return m.id;
+  }
+  const ldPkErr=e=>({'seç':'Siyahıdan ən azı bir şagird seçin.','çoxş':'Tək-tək ən çoxu 150 şagird seçmək olar.'})[e&&e.message]||'';
+  /* «Kim üçün»: əvvəl onlayn dərsi açıq olan qruplar, sonra tək-tək seçmək, sonra görüşlər */
+  function ldSel(){
+    const c=$('ld-g').value,L=[...LD.groups.filter(g=>!/^m\d{9}$/.test(g.id)&&ldOnl(g.id,g.name)),...(LD.groups.length?[{id:LD_PK,name:'Şagirdləri tək-tək seç'}]:[]),...LD.groups.filter(g=>/^m\d{9}$/.test(g.id)&&!g.pk)],h=L.map(g=>`<option value="${ea(g.id)}">${esc(g.name||g.id)}</option>`).join('')||'<option value="">Hələ qrup yoxdur, Kabinetdə yaradın</option>';
+    if(LD.selH===h)return;
+    LD.selH=h;$('ld-g').innerHTML=h;
+    if(L.some(g=>g.id===c))$('ld-g').value=c;
+    if($('ld-g').value!==LD_PK)$('ld-pk').hidden=true;
+  }
+  const ldCopy=(t,m)=>(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>say(m||'ld-msg','Dəvət kopyalandı. WhatsApp-da uşaqlara yapışdırın.',true),()=>{prompt('Dəvəti kopyalayın:',t)});
+  document.addEventListener('click',async e=>{
+    const b=e.target.closest('button[data-lg],button[data-lo]');
+    if(!b||!LD.adm)return;
+    const g=ldGrps().find(x=>x.id===(b.dataset.lg||b.dataset.lo)),m=here()==='kabinet'?'gp-amsg':'ld-msg';
+    if(!g)return;
+    if(b.dataset.lg){b.textContent='Kopyalandı';setTimeout(()=>{b.textContent='Dəvəti kopyala'},2500);return ldCopy(ldGrInv(g),m)}
+    const on=!ldOnl(g.id,g.name);
+    b.disabled=true;
+    try{
+      await setDoc(doc(db,'liveplan',g.id),{gn:String(g.name||'').slice(0,80),on},{merge:true});
+      LD.plan[g.id]={...(LD.plan[g.id]||{}),on};
+      say(m,on?'«'+g.name+'» qrupu onlayn dərsə qoşula bilər.':'«'+g.name+'» qrupunda onlayn dərs bağlandı. Üzvlər və materiallar yerindədir.',true);
+    }catch(x){say(m,'Dəyişmədi. İnterneti yoxlayın.')}
+    b.disabled=false;ldOnDraw();ldDraw();
+  });
   function ldMtDraw(){
-    $('ld-mts').innerHTML='<h3 class="gp-h">Görüşlər: link, ID və parol</h3><p class="muted">Bu link, ID və parol dəyişmir. Dərsi başladanda «Kim üçün» siyahısından həmin görüşü seçin.</p>'+LD.mts.map((x,i)=>`<div class="yq-it"><div class="yq-b"><div class="yq-t">${esc(x.n)}</div><small class="muted">ID: ${ldIdF(x.id)} · Parol: ${esc(x.p)} · Qonaq girişi ${x.g?'açıqdır':'bağlıdır'}</small></div><div class="yq-a"><button class="st-btn" type="button" data-lm="gs" data-id="${ea(x.id)}">${x.g?'Qonağı bağla':'Qonağı aç'}</button><button class="st-btn" type="button" data-lm="cp" data-id="${ea(x.id)}">Dəvəti kopyala</button><button class="st-btn" type="button" data-lm="pw" data-id="${ea(x.id)}">Parolu dəyiş</button>${i?`<button class="st-btn" type="button" data-lm="rm" data-id="${ea(x.id)}">Sil</button>`:''}</div></div>`).join('')+(LD.grs.length?'<h3 class="gp-h">Qrupların linkləri</h3>'+LD.grs.map(g=>`<div class="yq-it"><div class="yq-b"><div class="yq-t">${esc(g.name||g.id)}</div><small class="muted">Qrup kodu: ${esc(g.code||'')}</small></div><div class="yq-a"><button class="st-btn" type="button" data-lg="${ea(g.id)}">Dəvəti kopyala</button></div></div>`).join(''):'');
+    $('ld-mts').innerHTML='<h3 class="gp-h">Görüşlər: link, ID və parol</h3><p class="muted">Bu link, ID və parol dəyişmir. Dərsi başladanda «Kim üçün» siyahısından həmin görüşü seçin.</p>'+LD.mts.map((x,i)=>`<div class="yq-it"><div class="yq-b"><div class="yq-t">${esc(x.n)}</div><small class="muted">ID: ${ldIdF(x.id)} · Parol: ${esc(x.p)} · Qonaq girişi ${x.g?'açıqdır':'bağlıdır'}</small></div><div class="yq-a"><button class="st-btn" type="button" data-lm="gs" data-id="${ea(x.id)}">${x.g?'Qonağı bağla':'Qonağı aç'}</button><button class="st-btn" type="button" data-lm="cp" data-id="${ea(x.id)}">Dəvəti kopyala</button><button class="st-btn" type="button" data-lm="pw" data-id="${ea(x.id)}">Parolu dəyiş</button>${i?`<button class="st-btn" type="button" data-lm="rm" data-id="${ea(x.id)}">Sil</button>`:''}</div></div>`).join('')+(LD.grs.length?'<h3 class="gp-h">Qruplar</h3><p class="muted">Dəvət uşağı qrupa üzv edir. Dərsə yalnız «Onlayn dərs: açıqdır» yazılan qruplar qoşula bilir.</p>'+LD.grs.map(g=>`<div class="yq-it"><div class="yq-b"><div class="yq-t">${esc(g.name||g.id)}</div><small class="muted">Qrup kodu: ${esc(g.code||'')}</small></div><div class="yq-a" data-lgs="${ea(g.id)}">${ldGrBtn(g)}</div></div>`).join(''):'');
   }
   $('ld-mts').addEventListener('click',e=>{
-    const c=e.target.closest('button[data-lg]'),cg=c&&LD.grs.find(y=>y.id===c.dataset.lg);
-    if(cg)return ldCopy(ldGrInv(cg));
     const b=e.target.closest('button[data-lm]'),x=b&&LD.mts.find(y=>y.id===b.dataset.id);
     if(!x)return;
     if(b.dataset.lm==='cp')ldCopy(ldInvite(x));
@@ -19738,25 +19856,40 @@ if(!FB.apiKey){
     if(!LD.mt.includes(k))LD.mt.push(k);
     if(LD.subs[k]){LD.subs[k]();delete LD.subs[k]}
     LD.wait=k;
-    ldMsg('Qoşuldunuz. Müəllim dərsi başladanda dərs özü açılacaq.',true);
+    ldMsg('Görüşə qoşuldunuz.',true);
     ldSubs();
   }
-  /* qrupun linki və ya kodu: üzv deyilsə, üzv olur, sonra dərsi gözləyir */
+  /* qrupun linki və ya kodu: üzv edir. Onlayn dərsi açıq qrupda dərs gedirsə, dərsə də salır */
   async function ldGrJoin(c){
+    const kb=here()==='kabinet',m=kb?'kg-msg':'ld-msg';
     c=gpNorm(c);
-    if(LD.adm)return ldMsg('Siz müəllimsiniz: dərsi aşağıda başladın.');
-    if(!GP_RE.test(c))return ldMsg('Kod yanlışdır.');
+    if(LD.adm)return say(m,'Siz müəllimsiniz, bu link şagirdlər üçündür.');
+    if(!GP_RE.test(c))return say(m,'Kod yanlışdır.');
     try{
       const s=await getDoc(doc(db,'codes',c));
-      if(!s.exists())return ldMsg('Kod yanlışdır.');
-      const g=s.data().g,id=LD.u.uid+'_'+g,my=await getDocs(query(collection(db,'gmembers'),where('uid','==',LD.u.uid)));
-      if(!my.docs.some(d=>d.id===id))await setDoc(doc(db,'gmembers',id),{uid:LD.u.uid,g,c,t:serverTimestamp()});
+      if(!s.exists())return say(m,'Kod yanlışdır.');
+      const g=s.data().g,id=LD.u.uid+'_'+g,my=await getDocs(query(collection(db,'gmembers'),where('uid','==',LD.u.uid))),was=my.docs.some(d=>d.id===id);
+      if(!was)await setDoc(doc(db,'gmembers',id),{uid:LD.u.uid,g,c,t:serverTimestamp()});
       $('ld-mi').value='';
-      LD.wait=g;
-      ldMsg('Qoşuldunuz. Müəllim dərsi başladanda dərs özü açılacaq.',true);
+      let n='';
+      try{const x=await getDoc(doc(db,'groups',g));if(x.exists())n=x.data().name||''}catch(e){}
+      try{const x=await getDoc(doc(db,'liveplan',g));if(x.exists())LD.plan[g]=x.data()}catch(e){}
+      const t=(was?'Siz artıq ':'')+(n?'«'+n+'» qrupun':'qrup')+(was?'dasınız.':'a qoşuldunuz.');
+      /* onlayn dərsi açıq qrup: dərs indi gedirsə və ya şagird dərs səhifəsindən gəlibsə, dərsə yönəlir */
+      let go=false;
+      if(ldOnl(g,n)){go=!kb;if(kb)try{const x=await getDoc(doc(db,'live',g));go=x.exists()&&Date.now()-ldMs(x.data())<LD_MAX}catch(e){}}
+      if(go){
+        if(here()!=='iboart-meeting')location.hash='#iboart-meeting';
+        ldMsg(t,true);
+        LD.wait=g;
+      }else{
+        if(here()!=='kabinet')location.hash='#kabinet';
+        ldMsg('');
+      }
       await kgLoad();
+      if(!go){say('kg-msg',t,true);const k=$('kg-inv');k.textContent=t;k.className='card kg-ok';k.hidden=false;setTimeout(()=>k.scrollIntoView({block:'center'}),80)}
       ldTry();
-    }catch(e){ldMsg(await banWhy(LD.u,'m','Alınmadı. İnterneti yoxlayın.'))}
+    }catch(e){say(m,await banWhy(LD.u,'m','Alınmadı. İnterneti yoxlayın.'))}
   }
   function ldTry(){
     if(LD.cur||!LD.wait||here()!=='iboart-meeting'||!ldOn().some(y=>y.g===LD.wait))return false;
@@ -19769,19 +19902,22 @@ if(!FB.apiKey){
   $('ld-mp').onkeydown=e=>{if(e.key==='Enter')$('ld-mgo').click()};
   /* dəvət linki: #iboart-meeting?m=ID&p=parol; daxil olmayıbsa, girişdən sonra davam edir */
   function ldLink(){
-    if(here()==='iboart-meeting'&&location.hash.includes('?')){
+    if(['iboart-meeting','kabinet'].includes(here())&&/[?&][km]=/.test(location.hash)){
       const q=new URLSearchParams(location.hash.split('?')[1]);
       if(q.get('k'))try{sessionStorage.setItem(LD_INV,JSON.stringify([q.get('k')]))}catch(e){}
       else if(q.get('m')&&q.get('p'))try{sessionStorage.setItem(LD_INV,JSON.stringify([q.get('m'),q.get('p')]))}catch(e){}
-      try{history.replaceState(history.state,'','#iboart-meeting')}catch(e){}
+      try{history.replaceState(history.state,'','#'+here())}catch(e){}
     }
     let v=null;
     try{v=JSON.parse(sessionStorage.getItem(LD_INV))}catch(e){}
     $('ld-gi').hidden=!v;
+    let kn=$('kg-inv');
+    if(!kn){kn=document.createElement('p');kn.id='kg-inv';kn.className='muted';kn.textContent='Qrup dəvəti yadda qaldı: daxil olan və ya qeydiyyatdan keçən kimi qrupa qoşulacaqsınız.';$('kb-main').before(kn)}
+    if(!LD.u||v||here()!=='kabinet')kn.hidden=!v||!!LD.u;
     if(v&&v.length>1&&!LD.u&&!$('ld-gm').value){$('ld-gm').value=v[0];$('ld-gp').value=v[1]}
     if(!v||!LD.u)return;
     try{sessionStorage.removeItem(LD_INV)}catch(e){}
-    if(here()!=='iboart-meeting')location.hash='#iboart-meeting';
+    if(v.length>1&&here()!=='iboart-meeting')location.hash='#iboart-meeting';
     if(v.length>1)ldMtJoin(v[0],v[1]);else ldGrJoin(v[0]);
   }
 
@@ -19804,10 +19940,13 @@ if(!FB.apiKey){
     document.body.classList.toggle('ld-mini',incall&&!cv);
     $('ld-mv').hidden=!(incall&&!cv);
     const row=x=>`<div class="yq-it"><div class="yq-b"><div class="yq-t"><span class="ld-on"></span>${esc(x.ttl||'Canlı dərs')}</div><small class="muted">${esc(x.gn||'')} · dərs gedir</small></div><div class="yq-a">${LD.cur===x.g?'<button class="st-btn" type="button" data-ld="back">Dərsə qayıt</button>':`<button class="st-btn" type="button" data-ld="join" data-g="${ea(x.g)}">Dərsə qoşul</button>`}${LD.adm&&LD.cur!==x.g?`<button class="st-btn" type="button" data-ld="end" data-g="${ea(x.g)}">Bitir</button>`:''}</div></div>`;
-    const none=LD.adm?'':KG.my.length||LD.mt.length?'Hazırda dərs yoxdur. Müəllim başladanda «Dərsə qoşul» düyməsi burada görünəcək.':'Canlı dərsə qoşulmaq üçün əvvəlcə kabinetdə qrup kodunu yazıb üzv olun və ya görüşün ID və parolunu yazın.';
+    /* onlayn dərsi olmayan qrupun şagirdinə kabinetdə canlı dərsdən söz açılmır */
+    const has=LD.adm||LD.mt.some(x=>!LD.mtp.has(x))||KG.my.some(x=>ldOnl(x.g,x.name));
+    const none=LD.adm?'':has?'Hazırda dərs yoxdur. Müəllim başladanda «Dərsə qoşul» düyməsi burada görünəcək.':'Canlı dərsə qoşulmaq üçün müəllimin verdiyi linkə basın və ya aşağıda kodu yazın.';
     const pl=ldPlans(),prow=x=>`<div class="yq-it"><div class="yq-b"><div class="yq-t">${esc(ldWhen(x.at))}</div><small class="muted">${esc([x.ttl,x.gn].filter(Boolean).join(' · '))}</small></div>${LD.adm?`<div class="yq-a"><button class="st-btn" type="button" data-ld="pgo" data-g="${ea(x.g)}" data-p="${ea(x.id)}">Başlat</button><button class="st-btn" type="button" data-ld="prm" data-g="${ea(x.g)}" data-p="${ea(x.id)}">Ləğv et</button></div>`:''}</div>`;
     const plan=pl.length?'<h4>Planlaşdırılmış dərslər</h4>'+pl.map(prow).join(''):'';
     $('ld-list').innerHTML=incall?'':(on.map(row).join('')||(none?`<p class="muted">${none}</p>`:''))+plan;
+    $('ld-kb').hidden=!has&&!on.length&&!plan;
     $('ld-kb').innerHTML='<h4>iboart Meeting: canlı dərs</h4>'+(on.map(row).join('')||(none?`<p class="muted">${none}</p>`:''))+plan+(LD.adm?'<p><a class="st-btn" style="display:inline-block;text-decoration:none" href="#iboart-meeting">Dərs başlat</a></p>':'<p><a href="#iboart-meeting">ID və parolla qoşul</a></p>');
     const p=$('ld-pill');
     p.hidden=(!LD.u&&!gin)||cv||!(incall||(!LD.adm&&on.length&&here()!=='kabinet'));
@@ -19836,7 +19975,7 @@ if(!FB.apiKey){
       if(k.startsWith('p/')){
         const g=k.slice(2);
         LD.subs[k]=g==='*'
-          ?onSnapshot(collection(db,'liveplan'),s=>{LD.plan={};s.forEach(d=>{LD.plan[d.id]=d.data()});ldDraw()},drop)
+          ?onSnapshot(collection(db,'liveplan'),s=>{LD.plan={};s.forEach(d=>{LD.plan[d.id]=d.data()});ldOnDraw();ldDraw()},drop)
           :onSnapshot(doc(db,'liveplan',g),d=>{if(d.exists())LD.plan[g]=d.data();else delete LD.plan[g];ldDraw()},drop);
         return;
       }
@@ -19918,8 +20057,16 @@ if(!FB.apiKey){
     return LD.cfg;
   }
   async function ldStart(pg,pid,pt){
-    const g=pg||$('ld-g').value,gr=LD.groups.find(x=>x.id===g),b=$('ld-go');
+    const b=$('ld-go');
+    let g=pg||$('ld-g').value;
+    if(g===LD_PK){
+      b.disabled=true;
+      try{await ldCfg();g=await ldPkSave()}catch(e){b.disabled=false;if(e&&e.message==='ayar')$('ld-set').open=true;return ldMsg(ldPkErr(e)||(e&&e.message==='ayar'?ldNoCfg():'Dərs başlamadı. İnterneti yoxlayın, firestore.rules faylının yeniləndiyinə baxın.'))}
+      b.disabled=false;
+    }
+    const gr=LD.groups.find(x=>x.id===g);
     if(!gr)return ldMsg('Qrup seçin.');
+    if(!/^m\d{9}$/.test(g)&&!ldOnl(g,gr.name))return ldMsg('Bu qrupda onlayn dərs bağlıdır. Aşağıda «Qruplar» hissəsində açın.');
     if(LD.live[g]&&ldOn().some(x=>x.g===g))return ldMsg('Bu qrupda dərs artıq gedir. Yuxarıdakı «Dərsə qoşul» düyməsini basın.');
     b.disabled=true;
     try{
@@ -20519,9 +20666,9 @@ if(!FB.apiKey){
       try{await ldMtLoad();ldMtDraw()}catch(e){LD.mts=[]}
       LD.grs=s.docs.map(d=>({id:d.id,...d.data()})).filter(g=>g.code).sort((a,b)=>(b.ord||0)-(a.ord||0));
       ldMtDraw();
-      LD.groups=[...LD.mts.map(x=>({id:x.id,name:x.n+' (ID '+ldIdF(x.id)+')'})),...s.docs.map(d=>({id:d.id,...d.data(),name:'Qrup: '+(d.data().name||d.id)})).sort((a,b)=>(b.ord||0)-(a.ord||0))];
-      $('ld-g').innerHTML=LD.groups.map(g=>`<option value="${ea(g.id)}">${esc(g.name||g.id)}</option>`).join('')||'<option value="">Hələ qrup yoxdur, Kabinetdə yaradın</option>';
-      if(LD.groups.some(g=>g.id===c))$('ld-g').value=c;
+      LD.groups=[...LD.pks.map(x=>({id:x.id,name:LD_PKN,pk:true})),...LD.mts.map(x=>({id:x.id,name:x.n+' (ID '+ldIdF(x.id)+')'})),...s.docs.map(d=>({id:d.id,...d.data(),name:'Qrup: '+(d.data().name||d.id)})).sort((a,b)=>(b.ord||0)-(a.ord||0))];
+      LD.selH='';ldSel();if([...$('ld-g').options].some(o=>o.value===c))$('ld-g').value=c;
+      ldOnDraw();
     }catch(e){}
     try{await ldCfg()}catch(e){if(e.message==='ayar')$('ld-set').open=true}
     if(LD.cfg){
@@ -20605,7 +20752,7 @@ if(!FB.apiKey){
     if(LD.rec)ldRecStop();
     if(LD.gs&&u)ldGsEnd('');
     if(!LD.gs)ldLeave();
-    LD.u=null;LD.adm=false;LD.own=false;LD.tch=[];LD.cfg=null;LD.n=LD.gs?LD.gs.n:'';LD.tok='';LD.atts=[];LD.attM={};LD.mt=[];LD.mts=[];LD.wait='';ldAttDraw();ldSubs();
+    LD.u=null;LD.adm=false;LD.own=false;LD.tch=[];LD.cfg=null;LD.n=LD.gs?LD.gs.n:'';LD.tok='';LD.atts=[];LD.attM={};LD.mt=[];LD.mts=[];LD.pks=[];LD.pl=null;LD.ps=new Set();LD.mtp=new Set();LD.wait='';if(LD.mtU){LD.mtU();LD.mtU=null}ldAttDraw();ldSubs();
     ldMsg('');
     if(!u){
       try{const v=JSON.parse(sessionStorage.getItem(LD_GS));if(v&&!LD.gs)ldGsWait(v[0],v[1])}catch(e){}
@@ -20617,10 +20764,9 @@ if(!FB.apiKey){
     if(!adm)try{adm=(await getDoc(doc(db,'liveteach',u.uid))).exists()&&(await getDoc(doc(db,'livecfg','main')).then(()=>true,()=>false))}catch(e){}
     try{const p=await getDoc(doc(db,'profiles',u.uid));if(p.exists()){n=ldNm(p.data())}}catch(e){}
     if(auth.currentUser!==u)return;
-    let mt=[];
-    if(!adm)try{mt=(await getDocs(query(collection(db,'mjoin'),where('uid','==',u.uid)))).docs.map(d=>d.data().m)}catch(e){}
-    if(auth.currentUser!==u)return;
-    LD.u=u;LD.adm=!!adm;LD.own=own;LD.n=n;LD.mt=mt;
+    LD.u=u;LD.adm=!!adm;LD.own=own;LD.n=n;
+    /* müəllim şagirdi dərsə seçəndə səhifə açıqdırsa, dərs özü görünür */
+    if(!adm)LD.mtU=onSnapshot(query(collection(db,'mjoin'),where('uid','==',u.uid)),s=>{if(s.metadata.hasPendingWrites)return;const L=s.docs.map(d=>d.data());LD.mt=L.map(x=>x.m);LD.mtp=new Set(L.filter(x=>x.s).map(x=>x.m));ldSubs();ldDraw()},()=>{});
     ldSubs();
     ldLink();
     if(here()==='iboart-meeting')ldAdm();
