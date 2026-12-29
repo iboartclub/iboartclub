@@ -18272,6 +18272,7 @@ if(!FB.apiKey){
       try{
         const s=await getDocs(collection(db,'groups'));
         GP.groups=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ord||0)-(a.ord||0));
+        await gpAnLoad();
         GP.ok=true;
       }catch(e){GP.groups=[];GP.ok=true;['gp-amsg','gp-pmsg'].forEach(m=>say(m,'Qruplar yüklənmədi. firestore.rules faylının yenilənməsini yoxlayın.'))}
     }
@@ -18337,12 +18338,31 @@ if(!FB.apiKey){
     if(f)gpDownload(g,f,b,'gp-msg');
   };
 
+  /* animasiya dərsləri pulsuz olan qruplar: pcfg/anq.g. Sənəd hələ yoxdursa, adında «ümumi» olan qrup açılır (müəllimin istəyi) */
+  const gpAn=id=>(GP.anq||[]).includes(id);
+  async function gpAnLoad(){
+    try{
+      const s=await getDoc(doc(db,'pcfg','anq'));
+      if(s.exists()){GP.anq=s.data().g||[];return}
+      GP.anq=[];
+      const L=GP.groups.filter(g=>/[üu]mum[iı]/i.test(String(g.name).replace(/İ/g,'i'))).map(g=>g.id);
+      if(L.length){await setDoc(doc(db,'pcfg','anq'),{g:L});GP.anq=L}
+    }catch(e){GP.anq=GP.anq||[]}
+  }
+  async function gpAnSet(g){
+    const on=!gpAn(g.id),L=GP.groups.map(x=>x.id).filter(x=>x===g.id?on:gpAn(x));
+    await setDoc(doc(db,'pcfg','anq'),{g:L});
+    GP.anq=L;
+    gpAdminDraw();
+    say('gp-amsg',on?'«'+g.name+'» üzvlərinə bütün animasiya dərsləri pulsuz açıldı. Kiməsə bağlamaq üçün «Qoşulanlar»a baxın.':'«'+g.name+'» qrupunda animasiya dərsləri yenə Premium ilədir (ilk '+PL_FREE+' dərs hamıya açıqdır).',true);
+  }
   function gpAdminDraw(){
     if(!GP.ok){$('gp-alist').innerHTML=$('gp-plist').innerHTML='<p class="muted">Qruplar yüklənir…</p>';return}
     $('gp-alist').innerHTML=GP.groups.length?GP.groups.map(g=>`<div class="card gp-c" data-g="${ea(g.id)}">
       <div class="gp-top"><h4>${esc(g.name)}</h4><span class="muted">Kod: <b>${esc(g.code)}</b> · <a href="#matpay">${(g.files||[]).length} fayl</a></span></div>
       <div class="yq-act">
         <span style="display:contents" data-lgs="${ea(g.id)}">${ldGrBtn(g)}</span>
+        <button class="st-btn${gpAn(g.id)?' ld-onb':''}" type="button" data-a="anq" data-g="${ea(g.id)}" aria-pressed="${gpAn(g.id)}">Animasiyalar: ${gpAn(g.id)?'pulsuz':'Premium'}</button>
         <button class="st-btn" type="button" data-a="mem" data-g="${ea(g.id)}">Qoşulanlar</button>
         <button class="st-btn" type="button" data-a="gxls" data-g="${ea(g.id)}">Excel kimi endir</button>
         <button class="st-btn" type="button" data-a="ren" data-g="${ea(g.id)}">Adı dəyiş</button>
@@ -18391,13 +18411,14 @@ if(!FB.apiKey){
       await gpLoad();
     }catch(e){say('gp-pmsg',gpWhy(e))}
   }
+  const gpAnBtn=(b,on)=>{b.textContent='Animasiyalar: '+(on?'açıqdır':'bağlıdır');b.setAttribute('aria-pressed',String(on));b.classList.toggle('ld-onb',on)};
   const gpMembers=async(gid,box)=>{
     box.hidden=false;
     box.innerHTML='<p class="muted">Yüklənir…</p>';
     try{
-      const [s,us]=await Promise.all([getDocs(query(collection(db,'gmembers'),where('g','==',gid))),saUsers()]);
+      const an=gpAn(gid),[s,us,of]=await Promise.all([getDocs(query(collection(db,'gmembers'),where('g','==',gid))),saUsers(),an?getDocs(query(collection(db,'anoff'),where('g','==',gid))):null]),no=new Set(of?of.docs.map(d=>d.id):[]);
       const ms=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>saMs(b.t)-saMs(a.t));
-      box.innerHTML=ms.length?`<p class="muted">Qoşulanlar: <b>${ms.length}</b></p>`+ms.map(m=>{const u=us[m.uid];return `<div class="yq-it"><div class="yq-b"><div class="yq-t">${esc(sqName(u))}</div><small class="muted">${u&&u.username?'@'+esc(u.username):''}${u&&u.sinif?' · '+esc(u.sinif):''}</small></div><div class="yq-a"><button class="st-btn" type="button" data-a="mdel" data-id="${ea(m.id)}" data-g="${ea(gid)}">Çıxar</button></div></div>`}).join(''):'<p class="muted">Hələ heç kim qoşulmayıb.</p>';
+      box.innerHTML=ms.length?`<p class="muted">Qoşulanlar: <b>${ms.length}</b></p>`+ms.map(m=>{const u=us[m.uid];return `<div class="yq-it"><div class="yq-b"><div class="yq-t">${esc(sqName(u))}</div><small class="muted">${u&&u.username?'@'+esc(u.username):''}${u&&u.sinif?' · '+esc(u.sinif):''}</small></div><div class="yq-a">${an?`<button class="st-btn${no.has(m.id)?'':' ld-onb'}" type="button" data-a="anm" data-id="${ea(m.id)}" data-g="${ea(gid)}" aria-pressed="${!no.has(m.id)}">Animasiyalar: ${no.has(m.id)?'bağlıdır':'açıqdır'}</button>`:''}<button class="st-btn" type="button" data-a="mdel" data-id="${ea(m.id)}" data-g="${ea(gid)}">Çıxar</button></div></div>`}).join(''):'<p class="muted">Hələ heç kim qoşulmayıb.</p>';
     }catch(e){box.innerHTML='<p class="err">Yüklənmədi.</p>'}
   };
   $('gp-plist').addEventListener('change',e=>{
@@ -18417,6 +18438,15 @@ if(!FB.apiKey){
       return;
     }
     if(a==='gxls')return gpXls(g,b);
+    if(a==='anq'){b.disabled=true;return gpAnSet(g).catch(x=>{b.disabled=false;say('gp-amsg',gpWhy(x))})}
+    if(a==='anm'){
+      const off=b.getAttribute('aria-pressed')==='true',r=doc(db,'anoff',b.dataset.id);
+      b.disabled=true;
+      try{if(off)await setDoc(r,{g:gid,t:serverTimestamp()});else await saCommit([['del',r]]);gpAnBtn(b,!off)}
+      catch(x){say('gp-amsg',gpWhy(x))}
+      b.disabled=false;
+      return;
+    }
     if(a==='mem')return gpMembers(gid,card.querySelector('.gp-mem'));
     if(a==='ren'||a==='cod'){
       const ed=card.querySelector('.gp-ed'),i=card.querySelector('.gp-ei');
@@ -18628,7 +18658,7 @@ if(!FB.apiKey){
   }
   const plHtml=()=>PL.items.filter(v=>v.k==='html');
   const plFr=id=>{const i=plHtml().findIndex(v=>v.id===id);return i>=0&&i<PL_FREE};
-  const plLock=v=>v.k==='html'&&!PL.adm&&!PL.prem&&!PL.free&&!plFr(v.id);
+  const plLock=v=>v.k==='html'&&!PL.adm&&!PL.prem&&!PL.free&&!PL.grp&&!plFr(v.id);
   function plShow(){
     $('pyl-adm').hidden=!PL.adm;
     const nh=plHtml().length,q=($('pyl-q').value||'').trim().toLocaleLowerCase('az'),L=PL.items.filter(v=>!q||((v.t||'')+' '+(v.d||'')).toLocaleLowerCase('az').includes(q));
@@ -18638,10 +18668,11 @@ if(!FB.apiKey){
     let pm='';
     if(PL.adm)pm='Admin kimi bütün dərslər sizə açıqdır. Siyahıdakı ilk '+PL_FREE+' dərs hamıya pulsuzdur, qalanları Premium abunəçilər üçündür.';
     else if(PL.prem)pm='✅ <b>Premium abunə olduğunuz üçün bütün animasiya dərslərinə giriş edə bilərsiniz.</b> Animasiya dərsləri üçün ayrıca ödəniş yoxdur.'+pmxSt(PL.pd).html;
+    else if(PL.grp)pm='✅ <b>Qrup üzvü olduğunuz üçün bütün animasiya dərsləri sizə pulsuzdur.</b>';
     else if(!PL.free&&nh>PL_FREE)pm='İlk '+PL_FREE+' dərs hamıya açıqdır. 🔒 işarəli dərslərin başlıqlarını görə bilərsiniz. Bütün dərsləri açmaq üçün Premium abunə lazımdır: animasiya dərsləri üçün ayrıca ödəniş yoxdur, Python və ya Blok sxem Premium-u olan hər kəsə açılır. Abunə olmaq üçün aşağıdakı addımları izləyin.';
     $('pyl-pm').innerHTML=pm;
     $('pyl-pm').hidden=!pm;
-    const bx=!PL.adm&&!PL.prem&&!PL.free&&nh>PL_FREE,was=$('pyl-buy').hidden;
+    const bx=!PL.adm&&!PL.prem&&!PL.free&&!PL.grp&&nh>PL_FREE,was=$('pyl-buy').hidden;
     $('pyl-buy').hidden=!bx;
     if(bx&&was)pmxPaint();
     $('pyl-grid').innerHTML=L.map(v=>v.k==='link'
@@ -18658,10 +18689,27 @@ if(!FB.apiKey){
     try{e.scrollIntoView({block:'start',behavior:'smooth'})}catch(x){}
   }
   async function plPrem(u){
-    PL.u=u||null;PL.prem=false;PL.free=false;
+    PL.u=u||null;PL.prem=false;PL.free=false;PL.grp=false;
     try{const c=await getDoc(doc(db,'pcfg','main'));if(c.exists()&&c.data().on===false)PL.free=true}catch(e){}
     PL.pd=null;
     if(u&&!PL.adm){try{const p=await getDoc(doc(db,'premium',u.uid));if(p.exists()){PL.pd=p.data();PL.prem=pmUntil(PL.pd,'py').act||pmUntil(PL.pd,'sx').act}}catch(e){}}
+  }
+  /* müəllimin seçdiyi qrupun üzvü: giriş qeydi animacc/{uid}-dədir, icazəni qaydalar yoxlayır */
+  async function plGrp(u){
+    let r=false;
+    if(u&&!PL.adm&&!PL.prem&&!PL.free)try{
+      const c=await getDoc(doc(db,'pcfg','anq')),L=c.exists()?c.data().g||[]:[];
+      if(L.length){
+        const s=await getDocs(query(collection(db,'gmembers'),where('uid','==',u.uid))),gs=s.docs.map(d=>d.data().g).filter(g=>L.includes(g));
+        for(const g of gs){
+          if((await getDoc(doc(db,'anoff',u.uid+'_'+g))).exists())continue;
+          const a=await getDoc(doc(db,'animacc',u.uid));
+          if(!a.exists()||a.data().g!==g)await setDoc(doc(db,'animacc',u.uid),{g,t:serverTimestamp()});
+          r=true;break;
+        }
+      }
+    }catch(e){r=false}
+    if(PL.u===u)PL.grp=r;
   }
   async function plSync(){
     if(!PL.adm)return;
@@ -18823,7 +18871,7 @@ if(!FB.apiKey){
       $('pyl-fr').srcdoc=h;
       $('pyl-st').hidden=true;
     }catch(err){
-      if(err&&err.code==='permission-denied'){if(plDlg.close)plDlg.close();else plDlg.removeAttribute('open');alAdd('anim',v.id);plLockShow(v);return}
+      if(err&&err.code==='permission-denied'){if(plDlg.close)plDlg.close();else plDlg.removeAttribute('open');if(PL.grp){await plGrp(PL.u);plShow()}else alAdd('anim',v.id);plLockShow(v);return}
       $('pyl-st').textContent='Animasiya yüklənmədi. İnterneti yoxlayıb yenidən cəhd edin.'
     }
   }
@@ -18843,11 +18891,12 @@ if(!FB.apiKey){
     PL.adm=false;
     if(u){try{PL.adm=(await admChk(u.uid))}catch(e){}}
     await plPrem(u);
+    await plGrp(u);
     plShow();
     if(PL.adm&&here()==='anim')plLoad();
   });
   $('pyl-q').oninput=plShow;
-  addEventListener('hashchange',()=>{if(here()==='anim')plLoad()});
+  addEventListener('hashchange',()=>{if(here()!=='anim')return;plLoad();if(PL.u&&!PL.adm&&!PL.prem)plGrp(PL.u).then(plShow)});
 
   /* ===== YOUTUBE PLAYLIST (#anim) =====
      pcfg/yt {v: video kodu, l: playlist kodu} hamı oxuyur, yalnız admin yazır. Video yalnız «oynat» basılanda yüklənir.
