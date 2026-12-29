@@ -20415,19 +20415,23 @@ if(!FB.apiKey){
     }
   }
   $('ld-save').onclick=async()=>{
-    const c={key:$('ld-kid').value.trim(),sec:$('ld-pem').value.trim()||(LD.cfg&&LD.cfg.sec)||'',cid:$('ld-cid').value.trim()},b=$('ld-save');
-    if(!/^[a-z0-9]{8,20}$/i.test(c.key))return say('ld-smsg','API Key qısa koddur (hərf və rəqəm). Stream səhifəsindən tam köçürün.');
-    if(!/^[a-z0-9]{40,}$/i.test(c.sec))return say('ld-smsg','API Secret uzun koddur (hərf və rəqəm). Stream səhifəsindən tam köçürün.');
+    /* açarların forması dəyişə bilər: yalnız köçürmə səhvləri tutulur, düzlüyünü Stream özü yoxlayır */
+    const cl=x=>x.replace(/^[\w\s]*(key|secret)\s*[=:]/i,'').replace(/[\s"'`\u200b-\u200d\ufeff]/g,'');
+    const c={key:cl($('ld-kid').value),sec:cl($('ld-pem').value)||(LD.cfg&&LD.cfg.sec)||'',cid:$('ld-cid').value.trim()},b=$('ld-save');
+    if(!c.key)return say('ld-smsg','API Key yazılmayıb.');
+    if(!c.sec)return say('ld-smsg','API Secret yazılmayıb.');
+    if(/[^\x21-\x7e]|[*•]/.test(c.key+c.sec))return say('ld-smsg','Açarda ulduz, nöqtə və ya kənar işarə var. Stream-də göz və ya Copy düyməsini basıb açarı tam köçürün.');
+    if(c.key===c.sec)return say('ld-smsg','Hər iki xanaya eyni kod yazılıb. Biri Key, o biri Secret olmalıdır.');
     if(c.cid&&!/\.apps\.googleusercontent\.com$/.test(c.cid))return say('ld-smsg','Client ID «.apps.googleusercontent.com» ilə bitməlidir.');
     b.disabled=true;
     say('ld-smsg','Açarlar yoxlanır…',true);
     let r='fayl';
     try{await ldTag(LD_JS,()=>!!window.IboMeet);r=await window.IboMeet.check(c.key,LD.u.uid,await ldJwt(c,'yoxlama',true,LD.u.uid))}catch(e){}
     b.disabled=false;
-    if(r==='açar')return say('ld-smsg','Stream bu açarları qəbul etmədi. Key və Secret eyni tətbiqdən olmalıdır, ikisini də yenidən köçürün.');
-    try{await setDoc(doc(db,'livecfg','main'),c);LD.cfg=c;$('ld-pem').value='';ldAdm();
-      if(r===true)say('ld-smsg','Yadda saxlandı, açarlar işləyir.',true);
-      else say('ld-smsg',r==='fayl'?'Yadda saxlandı, amma meeting.js faylı tapılmadı. Onu da GitHub-a yükləyin.':'Yadda saxlandı, amma Stream-ə qoşulub yoxlamaq alınmadı. İnterneti yoxlayıb yenidən basın.')}
+    if(r==='açar')return say('ld-smsg','Stream bu açarları qəbul etmədi. Key və Secret-in yeri dəyişik düşməsin və ikisi də eyni tətbiqdən olsun. Yenidən köçürün.');
+    /* yoxlanmamış açar saxlanmır: Secret səhvən Key xanasına düşsə, dərslə birgə şagirdlərə gedərdi */
+    if(r!==true)return say('ld-smsg',r==='fayl'?'Saxlanmadı: meeting.js faylı tapılmadı. Onu da GitHub-a yükləyin.':'Saxlanmadı: Stream-ə qoşulub açarları yoxlamaq alınmadı. İnterneti yoxlayıb yenidən basın.');
+    try{await setDoc(doc(db,'livecfg','main'),c);LD.cfg=c;$('ld-pem').value='';ldAdm();say('ld-smsg','Yadda saxlandı, açarlar işləyir.',true)}
     catch(e){say('ld-smsg','Saxlanmadı. İnterneti yoxlayın, firestore.rules faylının yeniləndiyinə baxın.')}
   };
   $('ld-go').onclick=()=>ldStart();
