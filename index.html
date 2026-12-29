@@ -3186,8 +3186,9 @@ label.st-btn{display:inline-block;cursor:pointer}
         <div id="ld-recs"></div>
         <div id="ld-att"></div>
         <details class="ld-set" id="ld-tch">
-          <summary>Dərs başlada bilən müəllimlər</summary>
+          <summary>Müəllim icazələri: dərs və mesaj</summary>
           <p class="muted">Müəllim öz hesabı ilə girib dərs başladır, admin hesabı lazım deyil. O, bütün qruplarda dərs keçə bilir, davamiyyəti görür. Video açarları da onun brauzerinə gedir, ona görə yalnız etibar etdiyiniz adama verin.</p>
+          <p class="muted">«Mesaj göndərmək» düyməsini açsanız, müəllim qruplara və şagirdlərə öz adından mesaj göndərir. Öz mesajlarını düzəldir və silir, sizin mesajlarınıza və kimin oxuduğuna yalnız baxır.</p>
           <div id="ld-tl"></div>
           <div class="fg full"><label>Müəllimin istifadəçi adı<input type="text" id="ld-tu" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="21"></label></div>
           <button class="submit-btn" type="button" id="ld-tg">İcazə ver</button>
@@ -3220,9 +3221,9 @@ label.st-btn{display:inline-block;cursor:pointer}
           <div id="ms-nt-list"></div>
           <div class="yq-act"><button class="st-btn" id="ms-nt-clr" type="button">Hamısını təmizlə</button></div>
         </div>
-        <h3 class="gp-h">Mesaj göndər (admin)</h3>
+        <h3 class="gp-h" id="ms-ah">Mesaj göndər (admin)</h3>
         <p class="muted sq-h"><a href="#mesajlar" id="ms-jump">↓ Göndərilənlərə və oxuyanlara keç</a></p>
-        <p class="muted sq-h">Qrupa, hamıya və ya seçdiyiniz istifadəçilərə mesaj, link və sual göndərə bilərsiniz. Hər kəsin mesajı oxuyub-oxumadığı və cavabı aşağıda görünür.</p>
+        <p class="muted sq-h" id="ms-ap">Qrupa, hamıya və ya seçdiyiniz istifadəçilərə mesaj, link və sual göndərə bilərsiniz. Hər kəsin mesajı oxuyub-oxumadığı və cavabı aşağıda görünür.</p>
         <div class="yq-form">
           <div class="yq-row eq">
             <label>Kimə<select id="ms-to"></select></label>
@@ -19172,9 +19173,21 @@ if(!FB.apiKey){
   /* ===== MESAJLAR (#mesajlar) =====
      admin qrupa, hamıya və ya seçilmişlərə mesaj, link və sorğu (poll) göndərir; kimin oxuduğunu və cavabını görür.
      msgs/{id} mesajın özü (admin düzəldə bilər) · inbox/{uid_id} hər alıcı üçün bir sənəd (oxundu, cavab; cavab bir dəfə verilir) */
-  const MS={go:0,u:null,adm:false,groups:[],pick:{},sent:[],items:[],cache:{},det:null,edit:null,unread:0,last:0,nt:[],ntN:0,timer:0};
+  const MS={go:0,u:null,adm:false,tch:false,bn:'',tu:{},groups:[],pick:{},sent:[],items:[],cache:{},det:null,edit:null,unread:0,last:0,nt:[],ntN:0,timer:0};
   const msId=()=>Date.now().toString(36)+rid(4);
   const msAns=a=>a?String(a).split('\n').filter(Boolean):[];
+  /* mesaj icazəsi olan müəllim (liveteach.ms): öz mesajları tam, admininki yalnız baxmaq üçün. users siyahısı ona bağlıdır,
+     ona görə şagirdlər qrupların üzvlərindən və profillərdən yığılır */
+  const msMine=m=>MS.adm||(MS.tch&&!!MS.u&&m.by===MS.u.uid);
+  async function msUsers(){
+    if(MS.adm)return saUsers();
+    const s=await getDocs(collection(db,'gmembers')),ids=[...new Set(s.docs.map(d=>d.data().uid))].filter(x=>x!==MS.u.uid),o={};
+    await Promise.all(ids.map(async id=>{
+      if(!MS.tu[id]){const p=await getDoc(doc(db,'profiles',id));if(p.exists())MS.tu[id]=p.data()}
+      if(MS.tu[id])o[id]=MS.tu[id];
+    }));
+    return o;
+  }
   function msBadge(n){
     MS.unread=n;
     const t=n+(MS.adm?MS.ntN:0);
@@ -19234,7 +19247,7 @@ if(!FB.apiKey){
     return '<div class="ms-res">'+ops.map((o,i)=>{const c=+res[i]||0,p=n?Math.round(c*100/n):0;return '<div class="ms-r"><div class="ms-rt"><span>'+esc(o)+'</span><b>'+c+' · '+p+'%</b></div><div class="ms-bar"><i style="width:'+p+'%"></i></div></div>'}).join('')+'<small class="muted">Cəmi səs verən: '+n+'</small></div>';
   }
   function msHtml(m,it){
-    let h=m.tx?'<p class="ms-tx">'+rich(m.tx)+'</p>':'';
+    let h=(m.bn?'<small class="muted">Göndərən: '+esc(m.bn)+'</small>':'')+(m.tx?'<p class="ms-tx">'+rich(m.tx)+'</p>':'');
     const u=lkUrl(m.lk);
     if(u)h+='<p><a class="submit-btn ms-lk" href="'+ea(u)+'" target="_blank" rel="noopener noreferrer">'+esc(m.lt||'Linkə keç')+'</a></p>';
     if(m.q){
@@ -19313,7 +19326,7 @@ if(!FB.apiKey){
 
   /* admin: alıcılar */
   async function msPickDraw(){
-    const us=await saUsers(),q=$('ms-pq').value.trim().toLowerCase();
+    const us=await msUsers(),q=$('ms-pq').value.trim().toLowerCase();
     const l=Object.keys(us).map(id=>({id,...us[id]})).sort((a,b)=>sqName(a).localeCompare(sqName(b),'az')).filter(u=>!q||[u.ad,u.soyad,u.username].some(v=>String(v||'').toLowerCase().indexOf(q)>=0));
     const n=Object.keys(MS.pick).filter(k=>MS.pick[k]).length;
     $('ms-pn').textContent='Seçilib: '+n;
@@ -19337,7 +19350,7 @@ if(!FB.apiKey){
     if(p)msPickDraw();
   };
   async function msRecipients(){
-    const us=await saUsers(),to=$('ms-to').value;
+    const us=await msUsers(),to=$('ms-to').value;
     let ids;
     if(to==='*')ids=Object.keys(us).filter(x=>x!==MS.u.uid);
     else if(to==='#')ids=Object.keys(MS.pick).filter(k=>MS.pick[k]&&us[k]);
@@ -19361,7 +19374,7 @@ if(!FB.apiKey){
   }
   async function msEditStart(id){
     const m=MS.sent.find(x=>x.id===id);
-    if(!m)return;
+    if(!m||!msMine(m))return;
     let had=false;
     try{const s=await getDocs(query(collection(db,'inbox'),where('m','==',id)));had=s.docs.some(d=>d.data().a)}catch(e){}
     MS.edit={id,had};
@@ -19435,8 +19448,10 @@ if(!FB.apiKey){
         if(lk){m.lk=lk;if(lt)m.lt=lt}
         if(q){m.q=q;if(qo.length){m.qo=qo;if(mc)m.mc=true}}
         const ops=[['set',doc(db,'msgs',id),m]];
-        rc.forEach(u=>ops.push(['set',doc(db,'inbox',u.id+'_'+id),{uid:u.id,m:id,t:serverTimestamp(),ti,r:false,n:sqName(u),u:u.username||''}]));
-        await saCommit(ops);
+        /* müəllimdə əvvəl mesaj yazılır: qaydalar alıcı sənədini həmin mesajın göndərəninə görə yoxlayır */
+        if(!MS.adm){m.by=MS.u.uid;m.bn=MS.bn;await saCommit(ops.splice(0))}
+        rc.forEach(u=>ops.push(['set',doc(db,'inbox',u.id+'_'+id),{uid:u.id,m:id,t:serverTimestamp(),ti,r:false,n:sqName(u),u:u.username||'',...(MS.adm?{}:{f:MS.u.uid})}]));
+        try{await saCommit(ops)}catch(e){if(!MS.adm)try{await saCommit([['del',doc(db,'msgs',id)]])}catch(x){}throw e}
         ['ms-ti','ms-tx','ms-lk','ms-lt','ms-q','ms-qo'].forEach(k=>{$(k).value=''});
         $('ms-mc').checked=false;
         say('ms-smsg','Göndərildi: '+rc.length+' nəfər.',true);
@@ -19448,7 +19463,7 @@ if(!FB.apiKey){
 
   /* admin: göndərilənlər, oxunma statusu, sorğu nəticələri */
   function msSentDraw(){
-    $('ms-sent').innerHTML=MS.sent.length?MS.sent.map(m=>`<div class="yq-it"><div class="yq-b"><div class="yq-t">${esc(m.ti||'')}</div><small class="muted">${ylDate(m.t)} · ${esc(m.to||'')} · ${m.n||0} nəfər${m.q?(m.qo&&m.qo.length?' · sorğu'+(m.mc?' (çox seçimli)':''):' · sual'):''}${m.cl?' · bağlıdır':''}${m.ed?' · düzəliş edilib':''}</small></div><div class="yq-a"><button class="st-btn" type="button" data-a="view" data-id="${ea(m.id)}">Kim oxuyub</button><button class="st-btn" type="button" data-a="edit" data-id="${ea(m.id)}">Düzəlt</button><button class="st-btn" type="button" data-a="del" data-id="${ea(m.id)}">Sil</button></div></div>`).join(''):'<p class="muted">Hələ mesaj göndərilməyib.</p>';
+    $('ms-sent').innerHTML=MS.sent.length?MS.sent.map(m=>`<div class="yq-it"><div class="yq-b"><div class="yq-t">${esc(m.ti||'')}</div><small class="muted">${ylDate(m.t)} · ${m.bn?'göndərən: '+esc(m.bn)+' · ':MS.adm?'':'göndərən: admin · '}${esc(m.to||'')} · ${m.n||0} nəfər${m.q?(m.qo&&m.qo.length?' · sorğu'+(m.mc?' (çox seçimli)':''):' · sual'):''}${m.cl?' · bağlıdır':''}${m.ed?' · düzəliş edilib':''}</small></div><div class="yq-a"><button class="st-btn" type="button" data-a="view" data-id="${ea(m.id)}">${msMine(m)?'Kim oxuyub':'Bax'}</button>${msMine(m)?`<button class="st-btn" type="button" data-a="edit" data-id="${ea(m.id)}">Düzəlt</button><button class="st-btn" type="button" data-a="del" data-id="${ea(m.id)}">Sil</button>`:''}</div></div>`).join(''):'<p class="muted">Hələ mesaj göndərilməyib.</p>';
   }
   async function msSentLoad(){
     try{
@@ -19468,7 +19483,7 @@ if(!FB.apiKey){
       rows=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.r?1:0)-(b.r?1:0)||String(a.n||'').localeCompare(String(b.n||''),'az'));
     }catch(e){$('ms-det').innerHTML='<p class="err">'+esc(saWhy(e,'Yüklənmədi'))+'</p>';return}
     let us={};
-    try{us=await saUsers()}catch(e){}
+    try{us=await msUsers()}catch(e){}
     MS.det={id,rows,us};
     if(go)setTimeout(msGoDet,120);
     const rd=rows.filter(x=>x.r).length,voters=rows.filter(x=>x.a).length,ops=Array.isArray(m.qo)?m.qo:[];
@@ -19480,8 +19495,9 @@ if(!FB.apiKey){
       sum='<p class="muted">Sərbəst cavab verənlər: <b>'+voters+'</b> / '+rows.length+'</p>';
       btn='<button class="st-btn" type="button" data-a="close" data-id="'+ea(id)+'">'+(m.cl?'Sualı yenidən aç':'Sualı bağla')+'</button>';
     }
+    if(!msMine(m)){btn='';sum=msHtml({...m,q:'',ed:null},{})+sum}
     const cls=u=>u&&u.sinif?esc(u.sinif):'';
-    $('ms-det').innerHTML=`<div class="card ms-dc"><h4>${esc(m.ti||'')}</h4><p class="muted">Oxuyub: <b>${rd}</b> / ${rows.length} · Oxumayıb: <b>${rows.length-rd}</b></p>${sum}${m.q?'<p class="muted">Sual: '+esc(m.q)+(m.cl?' <b>(bağlıdır)</b>':'')+(m.res?' · nəticələr paylaşılıb':'')+'</p>':''}<div class="yq-act">${btn}<button class="st-btn" type="button" data-a="cpun">Oxumayanların emaillərini kopyala</button><button class="st-btn" type="button" data-a="cpall">Hamısının emaillərini kopyala</button><button class="st-btn" type="button" data-a="rf" data-id="${ea(id)}">Yenilə</button></div><p class="muted" id="ms-cpm" role="status"></p><div class="sq-tw"><table class="sq-tbl"><thead><tr><th>№</th><th>Ad Soyad</th><th>İstifadəçi</th><th>Sinif</th><th>Status</th>${m.q?'<th>Cavab</th>':''}</tr></thead><tbody>${rows.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.n||'')}</td><td>@${esc(x.u||'')}</td><td>${cls(us[x.uid])}</td><td>${x.r?'<b class="ms-ok">Oxuyub</b> '+ylDate(x.rt):'<span class="ms-no">Oxumayıb</span>'}</td>${m.q?'<td>'+esc(msAns(x.a).join(' · '))+'</td>':''}</tr>`).join('')}</tbody></table></div></div>`;
+    $('ms-det').innerHTML=`<div class="card ms-dc"><h4>${esc(m.ti||'')}</h4><p class="muted">Oxuyub: <b>${rd}</b> / ${rows.length} · Oxumayıb: <b>${rows.length-rd}</b></p>${sum}${m.q?'<p class="muted">Sual: '+esc(m.q)+(m.cl?' <b>(bağlıdır)</b>':'')+(m.res?' · nəticələr paylaşılıb':'')+'</p>':''}<div class="yq-act">${btn}${MS.adm?'<button class="st-btn" type="button" data-a="cpun">Oxumayanların emaillərini kopyala</button><button class="st-btn" type="button" data-a="cpall">Hamısının emaillərini kopyala</button>':''}<button class="st-btn" type="button" data-a="rf" data-id="${ea(id)}">Yenilə</button></div><p class="muted" id="ms-cpm" role="status"></p><div class="sq-tw"><table class="sq-tbl"><thead><tr><th>№</th><th>Ad Soyad</th><th>İstifadəçi</th><th>Sinif</th><th>Status</th>${m.q?'<th>Cavab</th>':''}</tr></thead><tbody>${rows.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.n||'')}</td><td>@${esc(x.u||'')}</td><td>${cls(us[x.uid])}</td><td>${x.r?'<b class="ms-ok">Oxuyub</b> '+ylDate(x.rt):'<span class="ms-no">Oxumayıb</span>'}</td>${m.q?'<td>'+esc(msAns(x.a).join(' · '))+'</td>':''}</tr>`).join('')}</tbody></table></div></div>`;
   }
   function msCopy(list,okTxt){
     const txt=list.join(', '),note=$('ms-cpm');
@@ -19590,15 +19606,15 @@ if(!FB.apiKey){
     msBadge(MS.unread);
     if(!MS.u)return;
     msInbox();
-    if(!MS.adm)return;
-    msNotesLoad().then(()=>msBadge(MS.unread));
+    if(!MS.adm&&!MS.tch)return;
+    if(MS.adm)msNotesLoad().then(()=>msBadge(MS.unread));
     SA.users=null;
     try{
       const s=await getDocs(collection(db,'groups'));
       MS.groups=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ord||0)-(a.ord||0));
     }catch(e){MS.groups=[]}
     const cur=$('ms-to').value;
-    $('ms-to').innerHTML='<option value="*">Hamıya (bütün qeydiyyatdan keçənlər, özünüzdən başqa)</option>'+MS.groups.map(g=>'<option value="g:'+ea(g.id)+'">Qrup: '+esc(g.name||g.id)+'</option>').join('')+'<option value="#">Seçilmiş istifadəçilər…</option>';
+    $('ms-to').innerHTML=(MS.adm?'<option value="*">Hamıya (bütün qeydiyyatdan keçənlər, özünüzdən başqa)</option>':'')+MS.groups.map(g=>'<option value="g:'+ea(g.id)+'">Qrup: '+esc(g.name||g.id)+'</option>').join('')+'<option value="#">'+(MS.adm?'Seçilmiş istifadəçilər…':'Seçilmiş şagirdlər…')+'</option>';
     if([...$('ms-to').options].some(o=>o.value===cur))$('ms-to').value=cur;
     if(!MS.edit)$('ms-pickbox').hidden=$('ms-to').value!=='#';
     if($('ms-to').value==='#'&&!MS.edit)msPickDraw();
@@ -19607,12 +19623,18 @@ if(!FB.apiKey){
   function msGate(){
     $('ms-gate').hidden=!!MS.u;
     $('ms-main').hidden=!MS.u;
-    $('ms-adm').hidden=!MS.adm;
+    $('ms-adm').hidden=!MS.adm&&!MS.tch;
+    $('ms-ah').textContent=MS.adm?'Mesaj göndər (admin)':'Mesaj göndər';
+    if(!MS.adm)$('ms-ap').textContent='Qrupa və ya seçdiyiniz şagirdlərə mesaj, link və sual göndərə bilərsiniz. Şagird mesajı «'+MS.bn+'» adından görür. Öz mesajlarınızı düzəldə və silə bilərsiniz, adminin mesajlarına yalnız baxırsınız.';
     if(MS.u&&here()==='mesajlar')msOpen();
   }
   onAuthStateChanged(auth,async u=>{
     MS.u=u;
     MS.adm=false;
+    MS.tch=false;
+    MS.bn='';
+    MS.tu={};
+    MS.pick={};
     MS.last=0;
     MS.items=[];
     MS.cache={};
@@ -19627,6 +19649,8 @@ if(!FB.apiKey){
     msNotesDraw();
     msBadge(0);
     if(u){try{MS.adm=(await admChk(u.uid))}catch(e){}}
+    if(u&&!MS.adm)try{const t=await getDoc(doc(db,'liveteach',u.uid));if(t.exists()&&t.data().ms===true){MS.tch=true;MS.bn=t.data().n||''}}catch(e){}
+    if(auth.currentUser!==u)return;
     msGate();
     msUnread(true);
     if(MS.adm)MS.timer=setInterval(()=>{if(!document.hidden&&Date.now()-ACT.t<ACT_IDLE)msUnread(true)},300000);
@@ -20676,7 +20700,7 @@ if(!FB.apiKey){
   /* --- admin bölməsi --- */
   /* --- dərs başlada bilən müəllimlər: liveteach/{uid}, yalnız admin verir və götürür --- */
   function ldTchDraw(){
-    $('ld-tl').innerHTML=LD.tch.map(x=>`<div class="yq-it"><div class="yq-b"><div class="yq-t">${esc(x.n)}</div><small class="muted">${esc(x.un)}</small></div><div class="yq-a"><button class="st-btn" type="button" data-lt="${ea(x.id)}">İcazəni götür</button></div></div>`).join('')||'<p class="muted">Hələ heç kimə icazə verilməyib.</p>';
+    $('ld-tl').innerHTML=LD.tch.map(x=>`<div class="yq-it"><div class="yq-b"><div class="yq-t">${esc(x.n)}</div><small class="muted">${esc(x.un)}</small></div><div class="yq-a"><button class="st-btn${x.ms?' ld-onb':''}" type="button" data-lw="${ea(x.id)}" aria-pressed="${!!x.ms}">Mesaj göndərmək: ${x.ms?'açıqdır':'bağlıdır'}</button><button class="st-btn" type="button" data-lt="${ea(x.id)}">İcazəni götür</button></div></div>`).join('')||'<p class="muted">Hələ heç kimə icazə verilməyib.</p>';
   }
   async function ldTchLoad(){
     if(!LD.own)return;
@@ -20692,7 +20716,7 @@ if(!FB.apiKey){
       if(!s.exists())m('Belə istifadəçi adı yoxdur.');
       else{
         const id=s.data().uid,p=await getDoc(doc(db,'profiles',id)),n=(p.exists()&&ldNm(p.data()))||un;
-        await setDoc(doc(db,'liveteach',id),{n,un,t:serverTimestamp()});
+        await setDoc(doc(db,'liveteach',id),{n,un,t:serverTimestamp()},{merge:true});
         $('ld-tu').value='';
         await ldTchLoad();
         m(n+' indi dərs başlada bilər. Hesabı açıqdırsa, səhifəni yeniləsin.',true);
@@ -20701,6 +20725,14 @@ if(!FB.apiKey){
     b.disabled=false;
   };
   $('ld-tl').addEventListener('click',e=>{
+    const c=e.target.closest('button[data-lw]');
+    if(c){
+      const x=LD.tch.find(y=>y.id===c.dataset.lw);
+      if(!x)return;
+      c.disabled=true;
+      updateDoc(doc(db,'liveteach',x.id),{ms:!x.ms}).then(ldTchLoad).then(()=>say('ld-tm',x.n+(x.ms?': mesaj göndərmək bağlandı.':' indi mesaj göndərə bilər. Hesabı açıqdırsa, səhifəni yeniləsin.'),true)).catch(()=>{c.disabled=false;say('ld-tm','Alınmadı. İnterneti yoxlayın, firestore.rules faylının yeniləndiyinə baxın.')});
+      return;
+    }
     const b=e.target.closest('button[data-lt]');
     if(b)saSure(b,'İcazə götürülsün?',async()=>{try{await deleteDocX(doc(db,'liveteach',b.dataset.lt));await ldTchLoad();say('ld-tm','İcazə götürüldü.',true)}catch(x){say('ld-tm','Alınmadı. İnterneti yoxlayın.')}});
   });
