@@ -3178,6 +3178,14 @@ label.st-btn{display:inline-block;cursor:pointer}
         <div class="yq-act" id="ld-mnw"><input type="text" class="st-btn" id="ld-mn" maxlength="60" placeholder="Yeni görüşün adı" aria-label="Yeni görüşün adı"><button class="st-btn" type="button" id="ld-mnew">Yeni ID ilə görüş yarat</button></div>
         <div id="ld-recs"></div>
         <div id="ld-att"></div>
+        <details class="ld-set" id="ld-tch">
+          <summary>Dərs başlada bilən müəllimlər</summary>
+          <p class="muted">Müəllim öz hesabı ilə girib dərs başladır, admin hesabı lazım deyil. O, bütün qruplarda dərs keçə bilir, davamiyyəti görür. Video açarları da onun brauzerinə gedir, ona görə yalnız etibar etdiyiniz adama verin.</p>
+          <div id="ld-tl"></div>
+          <div class="fg full"><label>Müəllimin istifadəçi adı<input type="text" id="ld-tu" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="21"></label></div>
+          <button class="submit-btn" type="button" id="ld-tg">İcazə ver</button>
+          <p id="ld-tm" class="err" role="status"></p>
+        </details>
         <details class="ld-set" id="ld-set">
           <summary>iboart Meeting ayarları</summary>
           <p class="muted">Bunlar bir dəfə yazılır və yalnız adminə görünür.</p>
@@ -19619,8 +19627,8 @@ if(!FB.apiKey){
      Video: Stream (getstream.io), kodu meeting.js faylındadır. livecfg/main: Stream açarları və Drive Client ID, yalnız admin.
      Biletlər adminin brauzerində imzalanır, server lazım deyil.
      Yazı: ekran + səslər + müəllimin mikrofonu, hissə-hissə IndexedDB-də (iboDers) saxlanır, sonra Drive-a göndərilir və ya endirilir. */
-  const LD={grs:[],gs:null,gw:[],gp:false,mt:[],mts:[],wait:'',qa:[],qu:null,qd:'',qo:false,cam:{},camT:0,me:'',att:null,atts:[],attO:'',attM:{},u:null,adm:false,n:'',subs:{},live:{},plan:{},cur:null,api:null,cfg:null,groups:[],rec:null,recs:[],up:{},tok:'',tokT:0,mod:false,muted:false,busy:false};
-  const LD_MAX=12*36e5,LD_JS='meeting.js?v=1';
+  const LD={own:false,tch:[],grs:[],gs:null,gw:[],gp:false,mt:[],mts:[],wait:'',qa:[],qu:null,qd:'',qo:false,cam:{},camT:0,me:'',att:null,atts:[],attO:'',attM:{},u:null,adm:false,n:'',subs:{},live:{},plan:{},cur:null,api:null,cfg:null,groups:[],rec:null,recs:[],up:{},tok:'',tokT:0,mod:false,muted:false,busy:false};
+  const LD_MAX=12*36e5,LD_JS='meeting.js?v=2';
   const ldMs=x=>x.t&&x.t.toMillis?x.t.toMillis():Date.now();
   const ldOn=()=>Object.values(LD.live).filter(x=>Date.now()-ldMs(x)<LD_MAX);
   const ldMsg=(m,ok)=>say('ld-msg',m,ok);
@@ -19788,6 +19796,7 @@ if(!FB.apiKey){
     $('ld-call').hidden=!incall;
     $('ld-ctl').hidden=!LD.adm;
     $('ld-adm').hidden=!LD.adm;
+    $('ld-set').hidden=$('ld-tch').hidden=!LD.own;
     $('ld-new').hidden=incall;
     $('ld-mnw').hidden=incall;
     $('ld-idc').hidden=LD.adm||incall||gin;
@@ -19800,7 +19809,7 @@ if(!FB.apiKey){
     const pl=ldPlans(),prow=x=>`<div class="yq-it"><div class="yq-b"><div class="yq-t">${esc(ldWhen(x.at))}</div><small class="muted">${esc([x.ttl,x.gn].filter(Boolean).join(' · '))}</small></div>${LD.adm?`<div class="yq-a"><button class="st-btn" type="button" data-ld="pgo" data-g="${ea(x.g)}" data-p="${ea(x.id)}">Başlat</button><button class="st-btn" type="button" data-ld="prm" data-g="${ea(x.g)}" data-p="${ea(x.id)}">Ləğv et</button></div>`:''}</div>`;
     const plan=pl.length?'<h4>Planlaşdırılmış dərslər</h4>'+pl.map(prow).join(''):'';
     $('ld-list').innerHTML=incall?'':(on.map(row).join('')||(none?`<p class="muted">${none}</p>`:''))+plan;
-    $('ld-kb').innerHTML='<h4>iboart Meeting: canlı dərs</h4>'+(on.map(row).join('')||(none?`<p class="muted">${none}</p>`:''))+plan+(LD.adm?'<p><a href="#iboart-meeting">Dərs başlat, yazılara bax</a></p>':'<p><a href="#iboart-meeting">ID və parolla qoşul</a></p>');
+    $('ld-kb').innerHTML='<h4>iboart Meeting: canlı dərs</h4>'+(on.map(row).join('')||(none?`<p class="muted">${none}</p>`:''))+plan+(LD.adm?'<p><a class="st-btn" style="display:inline-block;text-decoration:none" href="#iboart-meeting">Dərs başlat</a></p>':'<p><a href="#iboart-meeting">ID və parolla qoşul</a></p>');
     const p=$('ld-pill');
     p.hidden=(!LD.u&&!gin)||cv||!(incall||(!LD.adm&&on.length&&here()!=='kabinet'));
     p.textContent=incall?'Dərsə qayıt':'Canlı dərs gedir, qoşul';
@@ -19881,7 +19890,7 @@ if(!FB.apiKey){
     }catch(e){
       ldLeave();
       if(e&&e.message==='bitib')ldMsg('Dərs bitdi.',true);
-      else ldMsg(e&&e.message==='ayar'?'Əvvəlcə aşağıda canlı dərsin ayarlarını doldurun.':e&&e.message==='bilet'?'Giriş bileti hələ gəlməyib. Müəllim dərsdə olanda «Dərsə qoşul» düyməsini yenidən basın.':'Dərs açılmadı. İnterneti yoxlayıb yenidən cəhd edin.');
+      else ldMsg(e&&e.message==='ayar'?ldNoCfg():e&&e.message==='bilet'?'Giriş bileti hələ gəlməyib. Müəllim dərsdə olanda «Dərsə qoşul» düyməsini yenidən basın.':'Dərs açılmadı. İnterneti yoxlayıb yenidən cəhd edin.');
     }
     LD.busy=false;
     ldDraw();
@@ -19904,6 +19913,7 @@ if(!FB.apiKey){
     $('ld-fr').innerHTML='';
     ldDraw();ldAttDraw();
   }
+  const ldNoCfg=()=>LD.own?'Əvvəlcə aşağıda canlı dərsin ayarlarını doldurun.':'Video açarları hələ yazılmayıb. Admin hesabı ilə girib iboart Meeting ayarlarını doldurmaq lazımdır.';
   async function ldCfg(){
     if(!LD.cfg){const d=await getDoc(doc(db,'livecfg','main'));LD.cfg=d.exists()?d.data():{}}
     if(!LD.cfg.key||!LD.cfg.sec)throw new Error('ayar');
@@ -19924,7 +19934,7 @@ if(!FB.apiKey){
       await ldJoin(g);
     }catch(e){
       if(e&&e.message==='ayar')$('ld-set').open=true;
-      ldMsg(e&&e.message==='ayar'?'Əvvəlcə aşağıda canlı dərsin ayarlarını doldurun.':'Dərs başlamadı. İnterneti yoxlayın, firestore.rules faylının yeniləndiyinə baxın.');
+      ldMsg(e&&e.message==='ayar'?ldNoCfg():'Dərs başlamadı. İnterneti yoxlayın, firestore.rules faylının yeniləndiyinə baxın.');
     }
     b.disabled=false;
   }
@@ -20100,7 +20110,8 @@ if(!FB.apiKey){
     b.disabled=false;
   };
   function ldGwDraw(){
-    const L=LD.adm?LD.gw.filter(x=>Date.now()-ldMs(x)<LD_MAX):[];
+    /* başqa müəllimin gedən görüşünə gələn qonaq burada görünmür */
+    const L=LD.adm?LD.gw.filter(x=>Date.now()-ldMs(x)<LD_MAX&&!(LD.cur&&x.m!==LD.cur&&ldOn().some(y=>y.g===x.m))):[];
     $('ld-gw').innerHTML=L.length?`<div class="card"><h4>Qonaq icazə gözləyir: ${L.length}</h4>${LD.cur?'':'<p class="muted">Buraxmaq üçün əvvəlcə dərsi başladın və ya dərsə qoşulun.</p>'}${L.map(x=>`<div class="yq-it"><div class="yq-b"><div class="yq-t">${esc(x.n)}</div></div><div class="yq-a">${LD.cur?`<button class="st-btn" type="button" data-gw="ok" data-id="${ea(x.id)}">Burax</button>`:''}<button class="st-btn" type="button" data-gw="no" data-id="${ea(x.id)}">İmtina et</button></div></div>`).join('')}${LD.cur&&L.length>1?'<div class="yq-act"><button class="st-btn" type="button" data-gw="all">Hamısını burax</button></div>':''}</div>`:'';
   }
   const ldPubD=x=>({q:x.q||null,cam:x.cam||null,rec:!!x.rec});
@@ -20129,7 +20140,7 @@ if(!FB.apiKey){
     const b=e.target.closest('button[data-gw]');
     if(!b)return;
     b.disabled=true;
-    ldGwAns(b.dataset.gw==='all'?LD.gw.slice():LD.gw.filter(x=>x.id===b.dataset.id),b.dataset.gw!=='no').then(ldGwDraw);
+    ldGwAns(b.dataset.gw==='all'?LD.gw.filter(x=>[...$('ld-gw').querySelectorAll('[data-gw=ok]')].some(y=>y.dataset.id===x.id)):LD.gw.filter(x=>x.id===b.dataset.id),b.dataset.gw!=='no').then(ldGwDraw);
   });
   /* dərs bitəndə qonaqların biletləri silinir */
   async function ldGwClean(room){
@@ -20394,8 +20405,40 @@ if(!FB.apiKey){
   }
 
   /* --- admin bölməsi --- */
+  /* --- dərs başlada bilən müəllimlər: liveteach/{uid}, yalnız admin verir və götürür --- */
+  function ldTchDraw(){
+    $('ld-tl').innerHTML=LD.tch.map(x=>`<div class="yq-it"><div class="yq-b"><div class="yq-t">${esc(x.n)}</div><small class="muted">${esc(x.un)}</small></div><div class="yq-a"><button class="st-btn" type="button" data-lt="${ea(x.id)}">İcazəni götür</button></div></div>`).join('')||'<p class="muted">Hələ heç kimə icazə verilməyib.</p>';
+  }
+  async function ldTchLoad(){
+    if(!LD.own)return;
+    try{LD.tch=(await getDocs(collection(db,'liveteach'))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.n.localeCompare(b.n,'az'))}catch(e){}
+    ldTchDraw();
+  }
+  $('ld-tg').onclick=async()=>{
+    const m=(t,ok)=>say('ld-tm',t,ok),un=$('ld-tu').value.trim().toLowerCase().replace(/^@/,''),b=$('ld-tg');
+    if(!/^[a-z0-9_]{3,20}$/.test(un))return m('İstifadəçi adını yazın (latın hərfləri, rəqəm, alt xətt).');
+    b.disabled=true;
+    try{
+      const s=await getDoc(doc(db,'usernames',un));
+      if(!s.exists())m('Belə istifadəçi adı yoxdur.');
+      else{
+        const id=s.data().uid,p=await getDoc(doc(db,'profiles',id)),n=(p.exists()&&ldNm(p.data()))||un;
+        await setDoc(doc(db,'liveteach',id),{n,un,t:serverTimestamp()});
+        $('ld-tu').value='';
+        await ldTchLoad();
+        m(n+' indi dərs başlada bilər. Hesabı açıqdırsa, səhifəni yeniləsin.',true);
+      }
+    }catch(e){m('Alınmadı. İnterneti yoxlayın, firestore.rules faylının yeniləndiyinə baxın.')}
+    b.disabled=false;
+  };
+  $('ld-tl').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-lt]');
+    if(b)saSure(b,'İcazə götürülsün?',async()=>{try{await deleteDocX(doc(db,'liveteach',b.dataset.lt));await ldTchLoad();say('ld-tm','İcazə götürüldü.',true)}catch(x){say('ld-tm','Alınmadı. İnterneti yoxlayın.')}});
+  });
+
   async function ldAdm(){
     if(!LD.adm)return;
+    ldTchLoad();
     ldRecs();
     ldAttLoad();
     try{
@@ -20489,20 +20532,22 @@ if(!FB.apiKey){
     if(LD.rec)ldRecStop();
     if(LD.gs&&u)ldGsEnd('');
     if(!LD.gs)ldLeave();
-    LD.u=null;LD.adm=false;LD.cfg=null;LD.n=LD.gs?LD.gs.n:'';LD.tok='';LD.atts=[];LD.attM={};LD.mt=[];LD.mts=[];LD.wait='';ldAttDraw();ldSubs();
+    LD.u=null;LD.adm=false;LD.own=false;LD.tch=[];LD.cfg=null;LD.n=LD.gs?LD.gs.n:'';LD.tok='';LD.atts=[];LD.attM={};LD.mt=[];LD.mts=[];LD.wait='';ldAttDraw();ldSubs();
     ldMsg('');
     if(!u){
       try{const v=JSON.parse(sessionStorage.getItem(LD_GS));if(v&&!LD.gs)ldGsWait(v[0],v[1])}catch(e){}
       return;
     }
-    let adm=false,n='';
-    try{adm=await admChk(u.uid)}catch(e){}
+    let adm=false,own=false,n='';
+    try{own=!!await admChk(u.uid)}catch(e){}
+    adm=own;
+    if(!adm)try{adm=(await getDoc(doc(db,'liveteach',u.uid))).exists()&&(await getDoc(doc(db,'livecfg','main')).then(()=>true,()=>false))}catch(e){}
     try{const p=await getDoc(doc(db,'profiles',u.uid));if(p.exists()){n=ldNm(p.data())}}catch(e){}
     if(auth.currentUser!==u)return;
     let mt=[];
     if(!adm)try{mt=(await getDocs(query(collection(db,'mjoin'),where('uid','==',u.uid)))).docs.map(d=>d.data().m)}catch(e){}
     if(auth.currentUser!==u)return;
-    LD.u=u;LD.adm=!!adm;LD.n=n;LD.mt=mt;
+    LD.u=u;LD.adm=!!adm;LD.own=own;LD.n=n;LD.mt=mt;
     ldSubs();
     ldLink();
     if(here()==='iboart-meeting')ldAdm();
