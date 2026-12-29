@@ -3138,8 +3138,7 @@ label.st-btn{display:inline-block;cursor:pointer}
         <div class="yq-act" id="ld-ctl" hidden>
           <button class="st-btn" type="button" id="ld-mute">Hamının səsini bağla</button>
           <button class="st-btn" type="button" id="ld-mod">Səsi yalnız icazə ilə açsınlar</button>
-          <select class="st-btn" id="ld-src" aria-label="Nə yazılsın"><option value="monitor">Yazı: bütün ekran</option><option value="browser">Yazı: yalnız dərs səhifəsi</option></select>
-          <button class="st-btn" type="button" id="ld-rec">Dərsi yaz</button>
+          <button class="st-btn" type="button" id="ld-rec">Video qeyd</button>
           <button class="st-btn" type="button" id="ld-ps" hidden>Fasilə</button>
           <button class="st-btn" type="button" id="ld-qb">Sual ver</button>
           <button class="st-btn" type="button" id="ld-end">Dərsi hamı üçün bitir</button>
@@ -19626,9 +19625,9 @@ if(!FB.apiKey){
      live/{qrup id}: gedən dərs (otaq adı), yalnız qrupun üzvləri və admin oxuyur.
      Video: Stream (getstream.io), kodu meeting.js faylındadır. livecfg/main: Stream açarları və Drive Client ID, yalnız admin.
      Biletlər adminin brauzerində imzalanır, server lazım deyil.
-     Yazı: ekran + səslər + müəllimin mikrofonu, hissə-hissə IndexedDB-də (iboDers) saxlanır, sonra Drive-a göndərilir və ya endirilir. */
+     Video qeyd: dərsin görüntüsü + səslər + müəllimin mikrofonu (ekran seçimi yoxdur, IboMeet.record), hissə-hissə IndexedDB-də (iboDers) saxlanır, sonra Drive-a göndərilir və ya endirilir. */
   const LD={own:false,tch:[],grs:[],gs:null,gw:[],gp:false,mt:[],mts:[],wait:'',qa:[],qu:null,qd:'',qo:false,cam:{},camT:0,me:'',att:null,atts:[],attO:'',attM:{},u:null,adm:false,n:'',subs:{},live:{},plan:{},cur:null,api:null,cfg:null,groups:[],rec:null,recs:[],up:{},tok:'',tokT:0,mod:false,muted:false,busy:false};
-  const LD_MAX=12*36e5,LD_JS='meeting.js?v=2';
+  const LD_MAX=12*36e5,LD_JS='meeting.js?v=3';
   const ldMs=x=>x.t&&x.t.toMillis?x.t.toMillis():Date.now();
   const ldOn=()=>Object.values(LD.live).filter(x=>Date.now()-ldMs(x)<LD_MAX);
   const ldMsg=(m,ok)=>say('ld-msg',m,ok);
@@ -19816,12 +19815,11 @@ if(!FB.apiKey){
     const r=$('ld-rst'),lv=LD.cur&&LD.live[LD.cur];
     r.hidden=!(LD.rec||(lv&&lv.rec));
     $('ld-ps').hidden=!LD.rec;
-    $('ld-ps').textContent=LD.rec&&LD.rec.pa?'Yazını davam etdir':'Fasilə';
+    $('ld-ps').textContent=LD.rec&&LD.rec.pa?'Qeydi davam etdir':'Fasilə';
     $('ld-out').textContent=LD.adm?'Özüm çıxım (dərs davam edir)':'Dərsdən çıx';
-    if(LD.rec){const s=Math.floor(((LD.rec.pa||Date.now())-LD.rec.t0-LD.rec.pd)/1000),z=n=>String(n).padStart(2,'0');r.textContent=(LD.rec.pa?'Yazıda fasilə ':'Yazılır ')+z(Math.floor(s/3600))+':'+z(Math.floor(s/60)%60)+':'+z(s%60)}
-    else r.textContent='Dərs yazılır';
-    $('ld-rec').textContent=LD.rec?'Yazını dayandır':'Dərsi yaz';
-    $('ld-src').hidden=!!LD.rec;
+    if(LD.rec){const s=Math.floor(((LD.rec.pa||Date.now())-LD.rec.t0-LD.rec.pd)/1000),z=n=>String(n).padStart(2,'0');r.textContent=(LD.rec.pa?'Qeyddə fasilə ':'Video qeyd ')+z(Math.floor(s/3600))+':'+z(Math.floor(s/60)%60)+':'+z(s%60)}
+    else r.textContent='Video qeyd gedir';
+    $('ld-rec').textContent=LD.rec?'Qeydi dayandır':'Video qeyd';
     $('ld-mod').textContent=LD.mod?'Səsi özləri aça bilsin':'Səsi yalnız icazə ilə açsınlar';
   }
   setInterval(()=>{if(LD.rec)ldDraw()},1000);
@@ -19861,7 +19859,7 @@ if(!FB.apiKey){
   async function ldJoin(g){
     const x=LD.live[g];
     if(!x||LD.busy)return;
-    if(LD.rec)return ldMsg('Əvvəlcə yazını dayandırın.');
+    if(LD.rec)return ldMsg('Əvvəlcə video qeydi dayandırın.');
     LD.busy=true;
     if(LD.cur)ldLeave();
     if(here()!=='iboart-meeting')location.hash='#iboart-meeting';
@@ -20248,7 +20246,7 @@ if(!FB.apiKey){
   }
   function ldRecDraw(){
     const L=LD.recs.filter(m=>!(LD.rec&&LD.rec.m.id===m.id));
-    $('ld-recs').innerHTML=L.length?'<h3 class="gp-h">Dərs yazıları</h3>'+L.map(m=>{
+    $('ld-recs').innerHTML=L.length?'<h3 class="gp-h">Video qeydlər</h3>'+L.map(m=>{
       const u=LD.up[m.id],mb=Math.max(1,Math.round(m.sz/1048576));
       const st=m.url?'Google Drive-dadır':u!==undefined?'Drive-a göndərilir: '+u+'%. Bu səhifəni bağlamayın.':'Bu kompüterdədir, '+mb+' MB';
       return `<div class="yq-it"><div class="yq-b"><div class="yq-t">${esc(ldName(m))}</div><small class="muted">${st}</small>${u!==undefined?`<div class="ld-bar"><i style="width:${u}%"></i></div>`:''}</div><div class="yq-a">${m.url?`<a class="st-btn" href="${ea(m.url)}" target="_blank" rel="noopener noreferrer">Drive-da aç</a>`:u!==undefined?'':`<button class="st-btn" type="button" data-lr="up" data-id="${ea(m.id)}">Drive-a göndər</button><button class="st-btn" type="button" data-lr="dl" data-id="${ea(m.id)}">Endir</button>`}${u!==undefined?'':`<button class="st-btn" type="button" data-lr="rm" data-id="${ea(m.id)}">${m.url?'Siyahıdan sil':'Sil'}</button>`}</div></div>`;
@@ -20269,24 +20267,22 @@ if(!FB.apiKey){
   }
   async function ldRecStart(){
     if(LD.rec||!LD.cur||LD.busy)return;
-    if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia||!window.MediaRecorder)return ldMsg('Bu cihazda yazı alınmır. Kompüterdə Chrome və ya Edge ilə girin.');
-    const src=$('ld-src').value,lv=LD.live[LD.cur]||{};
-    let ds=null,mic=null,ac=null;
-    const off=()=>{[ds,mic].forEach(s=>s&&s.getTracks().forEach(t=>t.stop()));if(ac)ac.close().catch(()=>{})};
+    if(!window.MediaRecorder||!MediaRecorder.isTypeSupported('video/webm'))return ldMsg('Bu cihazda video qeyd alınmır. Kompüterdə Chrome və ya Edge ilə girin.');
+    const lv=LD.live[LD.cur]||{};
+    let vq=null,mic=null,ac=null;
+    const off=()=>{if(vq)vq.stop();if(mic)mic.getTracks().forEach(t=>t.stop());if(ac)ac.close().catch(()=>{})};
     LD.busy=true;
     try{
-      ds=await navigator.mediaDevices.getDisplayMedia({video:{displaySurface:src,frameRate:15},audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},preferCurrentTab:src==='browser',selfBrowserSurface:'include',systemAudio:'include',monitorTypeSurfaces:'include'});
-      if(!ds.getAudioTracks().length)throw new Error('səs');
       const mk=await ldMic();
       mic=mk.s;
       try{LD.muted=await LD.api.isAudioMuted()}catch(e){}
-      ac=new AudioContext();
+      ac=new AudioContext();ac.resume().catch(()=>{});
       const out=ac.createMediaStreamDestination(),g=ac.createGain();
-      ac.createMediaStreamSource(new MediaStream(ds.getAudioTracks())).connect(out);
+      vq=LD.api.record(ac,out);
       let ms=ac.createMediaStreamSource(mic);
       ms.connect(g);g.connect(out);
       const ty='video/webm;codecs=vp8,opus';
-      const mr=new MediaRecorder(new MediaStream([...ds.getVideoTracks(),...out.stream.getAudioTracks()]),{mimeType:MediaRecorder.isTypeSupported(ty)?ty:'video/webm',videoBitsPerSecond:1500000,audioBitsPerSecond:96000});
+      const mr=new MediaRecorder(new MediaStream([vq.track,...out.stream.getAudioTracks()]),{mimeType:MediaRecorder.isTypeSupported(ty)?ty:'video/webm',videoBitsPerSecond:4000000,audioBitsPerSecond:128000});
       const m={id:rid(12),t:Date.now(),ttl:lv.ttl||'',gn:lv.gn||'',sz:0,n:0};
       await ldMeta(m);
       try{navigator.storage.persist().catch(()=>{})}catch(e){}
@@ -20310,16 +20306,15 @@ if(!FB.apiKey){
           const k=[m.id,m.n];
           m.n++;m.sz+=e.data.size;
           await ldTx(['r','c'],'readwrite',t=>{t.objectStore('c').put(e.data,k);t.objectStore('r').put(m)});
-        }).catch(()=>{if(R.bad)return;R.bad=true;if(mr.state!=='inactive')mr.stop();ldMsg('Yazı dayandı: kompüterin yaddaşında yer qalmayıb. O vaxta qədər yazılan hissə saxlanıb.')});
+        }).catch(()=>{if(R.bad)return;R.bad=true;if(mr.state!=='inactive')mr.stop();ldMsg('Video qeyd dayandı: kompüterin yaddaşında yer qalmayıb. O vaxta qədərki hissə saxlanıb.')});
       };
       R.done=new Promise(r=>{mr.onstop=async()=>{clearInterval(mt);off();await R.q;LD.rec=null;ldFlag(R.g0,false);await ldRecs();ldDraw();r(m)}});
-      ds.getVideoTracks()[0].addEventListener('ended',()=>{if(mr.state!=='inactive')mr.stop()});
       mr.start(5000);
       ldFlag(LD.cur,true);
-      ldMsg('Yazı gedir.',true);
+      ldMsg('Video qeyd gedir.',true);
     }catch(e){
       off();LD.rec=null;
-      ldMsg(e.message==='səs'?'Yazı başlamadı: açılan pəncərədə səsi paylaşmaq seçilməyib. Yenidən basıb səs düyməsini yandırın.':e.message==='mik'?'Yazı başlamadı: mikrofona icazə verin.':e.name==='NotAllowedError'?'Yazı başlamadı: ekranı paylaşmağa icazə verilmədi.':'Yazı başlamadı. Yenidən cəhd edin.');
+      ldMsg(e.message==='mik'?'Video qeyd başlamadı: mikrofona icazə verin.':'Video qeyd başlamadı. Yenidən cəhd edin.');
     }
     LD.busy=false;
     ldDraw();ldRecDraw();
@@ -20331,9 +20326,9 @@ if(!FB.apiKey){
     if(LD.cfg&&LD.cfg.cid)ldTok().catch(()=>{});
     if(R.mr.state!=='inactive')R.mr.stop();
     R.done.then(m=>{
-      if(!m.sz)return ldMsg('Yazı boş alındı.');
+      if(!m.sz)return ldMsg('Video qeyd boş alındı.');
       if(LD.cfg&&LD.cfg.cid)ldUp(m.id);
-      else ldMsg('Yazı bu kompüterdə saxlanıb. Aşağıda «Endir» düyməsi ilə götürün.',true);
+      else ldMsg('Video qeyd bu kompüterdə saxlanıb. Aşağıda «Endir» düyməsi ilə götürün.',true);
     });
   }
 
@@ -20395,10 +20390,10 @@ if(!FB.apiKey){
       if(+out.size!==N)throw new Error('ölçü');
       m.url=out.webViewLink||'https://drive.google.com/file/d/'+out.id+'/view';m.up='';
       await ldTx(['r','c'],'readwrite',t=>{t.objectStore('c').delete(ldRng(id));t.objectStore('r').put(m)});
-      ldMsg('Yazı Google Drive-dadır, «iboartclub dərslər» qovluğunda.',true);
+      ldMsg('Video qeyd Google Drive-dadır, «iboartclub dərslər» qovluğunda.',true);
     }catch(e){
       if(e.message==='ölçü'){m.up='';ldMeta(m).catch(()=>{})}
-      ldMsg(e.message==='cid'||e.message==='ayar'?'Drive üçün əvvəlcə ayarlarda Client ID yazın.':e.message==='icazə'?'Google icazəsi alınmadı. «Drive-a göndər» düyməsini basıb hesabı seçin.':'Drive-a göndərmək alınmadı. Yazı bu kompüterdə qalır, «Drive-a göndər» düyməsini yenidən basın.');
+      ldMsg(e.message==='cid'||e.message==='ayar'?'Drive üçün əvvəlcə ayarlarda Client ID yazın.':e.message==='icazə'?'Google icazəsi alınmadı. «Drive-a göndər» düyməsini basıb hesabı seçin.':'Drive-a göndərmək alınmadı. Video qeyd bu kompüterdə qalır, «Drive-a göndər» düyməsini yenidən basın.');
     }
     delete LD.up[id];
     ldRecDraw();
@@ -20479,15 +20474,15 @@ if(!FB.apiKey){
   };
   $('ld-go').onclick=()=>ldStart();
   $('ld-plan').onclick=ldPlanAdd;
-  $('ld-out').onclick=()=>{if(LD.rec)return ldMsg('Əvvəlcə yazını dayandırın.');ldBye()};
+  $('ld-out').onclick=()=>{if(LD.rec)return ldMsg('Əvvəlcə video qeydi dayandırın.');ldBye()};
   $('ld-mute').onclick=()=>LD.api&&LD.api.executeCommand('muteEveryone','audio');
   $('ld-mod').onclick=()=>{if(!LD.api)return;LD.mod=!LD.mod;LD.api.executeCommand('toggleModeration',LD.mod,'audio');if(LD.mod)LD.api.executeCommand('muteEveryone','audio');ldDraw()};
   $('ld-rec').onclick=()=>LD.rec?ldRecStop():ldRecStart();
   $('ld-ps').onclick=()=>{
     const R=LD.rec;
     if(!R||R.mr.state==='inactive')return;
-    if(R.pa){R.mr.resume();R.pd+=Date.now()-R.pa;R.pa=0;ldMsg('Yazı davam edir.',true)}
-    else{R.mr.pause();R.pa=Date.now();ldMsg('Yazıda fasilə. Bu hissə videoya düşmür.',true)}
+    if(R.pa){R.mr.resume();R.pd+=Date.now()-R.pa;R.pa=0;ldMsg('Video qeyd davam edir.',true)}
+    else{R.mr.pause();R.pa=Date.now();ldMsg('Qeyddə fasilə. Bu hissə videoya düşmür.',true)}
     ldFlag(R.g0,!R.pa);
     ldDraw();
   };
@@ -20513,8 +20508,8 @@ if(!FB.apiKey){
     const b=e.target.closest('button[data-lr]'),id=b&&b.dataset.id,m=b&&LD.recs.find(x=>x.id===id);
     if(!m)return;
     if(b.dataset.lr==='up'){if(LD.cfg&&LD.cfg.cid&&!m.up)ldTok().catch(()=>{});ldUp(id)}
-    else if(b.dataset.lr==='dl')ldBlob(m).then(x=>{const a=document.createElement('a');a.href=URL.createObjectURL(x);a.download=ldName(m);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e5)}).catch(()=>ldMsg('Yazı oxunmadı.'));
-    else saSure(b,m.url?'Siyahıdan silinsin? Drive-dakı fayl qalır.':'Yazı bu kompüterdən silinsin?',async()=>{await ldTx(['r','c'],'readwrite',t=>{t.objectStore('c').delete(ldRng(id));t.objectStore('r').delete(id)});ldRecs()});
+    else if(b.dataset.lr==='dl')ldBlob(m).then(x=>{const a=document.createElement('a');a.href=URL.createObjectURL(x);a.download=ldName(m);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e5)}).catch(()=>ldMsg('Video qeyd oxunmadı.'));
+    else saSure(b,m.url?'Siyahıdan silinsin? Drive-dakı fayl qalır.':'Video qeyd bu kompüterdən silinsin?',async()=>{await ldTx(['r','c'],'readwrite',t=>{t.objectStore('c').delete(ldRng(id));t.objectStore('r').delete(id)});ldRecs()});
   });
   $('ld-att').addEventListener('click',e=>{
     const b=e.target.closest('button[data-la]'),id=b&&b.dataset.id;
