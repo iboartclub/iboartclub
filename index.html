@@ -20578,7 +20578,8 @@ if(!FB.apiKey){
       vq=LD.api.record(ac,out);
       let ms=ac.createMediaStreamSource(mic);
       ms.connect(g);g.connect(out);
-      const mr=new MediaRecorder(new MediaStream([vq.track,...out.stream.getAudioTracks()]),{mimeType:ty,videoBitsPerSecond:4000000,audioBitsPerSecond:128000});
+      /* mp4-də 1,5 Mbit/s: kod yazıları 4 Mbit/s-dəki kimi aydın qalır, fayl yarıdan kiçik olur. Bundan aşağıda rəngli xırda yazılar solur */
+      const mr=new MediaRecorder(new MediaStream([vq.track,...out.stream.getAudioTracks()]),{mimeType:ty,videoBitsPerSecond:/mp4/.test(ty)?1500000:4000000,audioBitsPerSecond:128000});
       const m={id:rid(12),t:Date.now(),ttl:lv.ttl||'',gn:lv.gn||'',sz:0,n:0,mp4:/mp4/.test(ty)};
       await ldMeta(m);
       try{navigator.storage.persist().catch(()=>{})}catch(e){}
