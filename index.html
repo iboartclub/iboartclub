@@ -742,6 +742,13 @@ table.st{border-collapse:collapse;width:100%;font-size:.84rem}
 .ld-fr{position:relative;width:100%;height:calc(100vh - var(--tbh) - 150px);height:calc(100dvh - var(--tbh) - 150px);min-height:380px;background:#111;border-radius:14px;overflow:hidden;margin:10px 0}
 .ld-on{display:inline-block;width:10px;height:10px;border-radius:50%;background:#dc2626;margin-right:8px}
 .ld-rec{color:#dc2626;font-weight:700}
+.ld-qk[hidden]{display:none}
+.ld-tmr{padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-variant-numeric:tabular-nums;white-space:nowrap}
+/* tam ekranda dərsin vaxtı videonun üstündə görünür */
+.ld-fr .ld-tm{display:none;position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:3;padding:3px 10px;border-radius:8px;background:rgba(0,0,0,.65);color:#fff;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}
+.ld-fr:fullscreen .ld-tm:not([hidden]){display:block}
+@media(max-width:700px){.ld-fr .ld-tm{left:8px;top:48px;transform:none}}
+.ld-fr:has(.im-wb) .ld-tm{left:auto;right:8px;top:54px;transform:none}
 .ld-pill{position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;padding:11px 16px;border:0;border-radius:999px;background:#dc2626;color:#fff;font:700 .95rem inherit;font-family:inherit;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer}
 .ld-bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px}
 .ld-bar i{display:block;height:100%;background:#15803d}
@@ -3141,14 +3148,15 @@ label.st-btn{display:inline-block;cursor:pointer}
       <p id="ld-msg" class="err" role="status"></p>
       <div id="ld-gw"></div>
       <div id="ld-call" hidden>
-        <div class="yq-act"><b id="ld-ttl"></b><span class="ld-rec" id="ld-rst" hidden></span><button class="st-btn" type="button" id="ld-out">Dərsdən çıx</button></div>
+        <div class="yq-act"><b id="ld-ttl"></b><b class="ld-tmr" id="ld-tm" hidden></b><span class="ld-rec" id="ld-rst" hidden></span><button class="st-btn" type="button" id="ld-out">Dərsdən çıx</button></div>
         <div class="yq-act" id="ld-ctl" hidden>
           <button class="st-btn" type="button" id="ld-mute">Hamının səsini bağla</button>
           <button class="st-btn" type="button" id="ld-mod">Səsi yalnız icazə ilə açsınlar</button>
+          <button class="st-btn" type="button" id="ld-nq">Şagird mesajlarını bağla</button>
           <button class="st-btn" type="button" id="ld-rec">Video qeyd</button>
           <button class="st-btn" type="button" id="ld-ps" hidden>Fasilə</button>
           <button class="st-btn" type="button" id="ld-qb">Sual ver</button>
-          <button class="st-btn" type="button" id="ld-end">Dərsi hamı üçün bitir</button>
+          <button class="st-btn" type="button" id="ld-end">Dərsi bitir</button>
         </div>
         <div class="card" id="ld-qf" hidden>
           <div class="fg full"><label>Sual<input type="text" id="ld-qt" maxlength="300" placeholder="məsələn: range(2, 10, 3) neçə ədəd verir?"></label></div>
@@ -3158,8 +3166,9 @@ label.st-btn{display:inline-block;cursor:pointer}
         <div id="ld-qr"></div>
         <div id="ld-cams"></div>
         <div class="ld-fr" id="ld-fr"></div>
+        <p class="muted" id="ld-qn" hidden>Müəllim mesajları bağlayıb. Sözünüz varsa, əl qaldırın.</p>
         <div class="ld-qk" id="ld-qk">
-          <button class="st-btn" type="button" data-lq="👍" aria-label="Əla">👍</button><button class="st-btn" type="button" data-lq="❤️" aria-label="Ürək">❤️</button><button class="st-btn" type="button" data-lq="👏" aria-label="Alqış">👏</button><button class="st-btn" type="button" data-lq="😂" aria-label="Gülüş">😂</button><button class="st-btn" type="button" data-lq="Aydındır ✅">Aydındır</button><button class="st-btn" type="button" data-lq="Aydın deyil ❓">Aydın deyil</button>
+          <button class="st-btn" type="button" data-lq="👍" aria-label="Əla">👍</button><button class="st-btn" type="button" data-lq="❤️" aria-label="Ürək">❤️</button><button class="st-btn" type="button" data-lq="👏" aria-label="Alqış">👏</button><button class="st-btn" type="button" data-lq="😂" aria-label="Gülüş">😂</button><button class="st-btn" type="button" data-lq="Aydındır ✅">Aydındır</button><button class="st-btn" type="button" data-lq="Aydın deyil">Aydın deyil</button>
           <input type="text" id="ld-qi" maxlength="100" placeholder="Qısa yazın" aria-label="Qısa mesaj" autocomplete="off"><button class="st-btn" type="button" id="ld-qs">Göndər</button>
         </div>
       </div>
@@ -3208,6 +3217,7 @@ label.st-btn{display:inline-block;cursor:pointer}
   </section>
   <button class="ld-pill" id="ld-pill" type="button" hidden></button><button class="ld-mv" id="ld-mv" type="button" hidden>Yuxarı apar</button>
   <div class="ld-ask" id="ld-ask" role="alertdialog" aria-labelledby="ld-askt" hidden><p id="ld-askt">Müəllim kameranı açmağını istəyir.</p><div class="yq-act"><button class="submit-btn" type="button" id="ld-asky">Kameranı aç</button><button class="st-btn" type="button" id="ld-askn">İndi yox</button></div></div>
+  <div class="ld-ask" id="ld-be" role="alertdialog" aria-labelledby="ld-bet" hidden><p id="ld-bet">Əminsiniz? Dərs hamı üçün bitəcək.</p><div class="yq-act"><button class="submit-btn" type="button" id="ld-by">Əminəm</button><button class="st-btn" type="button" id="ld-bn">Yox</button></div></div>
   <div class="ld-ask" id="ld-qz" role="dialog" aria-labelledby="ld-qzt" hidden><p id="ld-qzt"></p><div id="ld-qza"></div><div class="yq-act"><button class="submit-btn" type="button" id="ld-qzs">Cavabı göndər</button><button class="st-btn" type="button" id="ld-qzx">Bağla</button></div><p class="err" id="ld-qzm" role="status"></p></div>
   <!-- ===== QEYDİYYATDAN KEÇƏNLƏR ===== hesab menyusunda və kabinetdə admin üçün link · bölmə #users -->
   <!-- ===== MESAJLAR ===== bölmə #mesajlar · admin qrupa/hamıya mesaj, link və sual göndərir, oxunmanı izləyir; şagird gələn qutusunu görür -->
@@ -19733,8 +19743,22 @@ if(!FB.apiKey){
      Biletlər adminin brauzerində imzalanır, server lazım deyil.
      Video qeyd: dərsin görüntüsü + səslər + müəllimin mikrofonu (ekran seçimi yoxdur, IboMeet.record), hissə-hissə IndexedDB-də (iboDers) saxlanır, sonra Drive-a göndərilir və ya endirilir. */
   const LD={own:false,tch:[],grs:[],gs:null,gw:[],gp:false,mt:[],mts:[],wait:'',qa:[],qu:null,qd:'',qo:false,cam:{},camT:0,me:'',att:null,atts:[],attO:'',attM:{},u:null,adm:false,n:'',subs:{},live:{},plan:{},cur:null,api:null,cfg:null,groups:[],rec:null,recs:[],up:{},tok:'',tokT:0,mod:false,muted:false,busy:false};
-  const LD_MAX=12*36e5,LD_JS='meeting.js?v=3';
+  const LD_MAX=12*36e5,LD_JS='meeting.js?v=4';
   const ldMs=x=>x.t&&x.t.toMillis?x.t.toMillis():Date.now();
+  /* dərsin gedən vaxtı: müəllimin dərsi başlatdığı andan, hamıda eyni. Cihazın saatı səhvdirsə, saytın serverinə görə düzəlir (mzSync) */
+  const ldT0=x=>x&&x.t?(x.t.toMillis?x.t.toMillis():+x.t||0):0;
+  function ldClock(){
+    const t=LD.cur?ldT0(LD.live[LD.cur]):0,s=Math.max(0,Math.floor((Date.now()+(MZ.off||0)-t)/1000)),z=n=>String(n).padStart(2,'0'),x=t?Math.floor(s/3600)+':'+z(Math.floor(s/60)%60)+':'+z(s%60):'',e=$('ld-tm');
+    e.hidden=!t;
+    e.textContent='Dərs vaxtı '+x;
+    let c=$('ld-fr').querySelector('.ld-tm');
+    if(t&&!c&&LD.api){c=document.createElement('div');c.className='ld-tm';$('ld-fr').appendChild(c)}
+    if(c){c.hidden=!t;c.textContent='Dərs vaxtı '+x}
+    if(LD.api&&LD.api.clock)LD.api.clock(x);
+  }
+  /* müəllim yalnız başqasının dərsində və ya ikinci cihazında olanda dərsi bitirmədən çıxır */
+  const ldGst=x=>!!(LD.adm&&x&&x.by&&LD.u&&x.by!==LD.u.uid);
+  const ldSolo=()=>!LD.adm||ldGst(LD.live[LD.cur])||!!(LD.api&&LD.api.solo&&LD.api.solo());
   const ldOn=()=>Object.values(LD.live).filter(x=>Date.now()-ldMs(x)<LD_MAX);
   const ldMsg=(m,ok)=>say('ld-msg',m,ok);
   const ldTag=(src,ok)=>new Promise((r,j)=>{
@@ -20011,6 +20035,7 @@ if(!FB.apiKey){
     ldGwDraw();
     document.body.classList.toggle('ld-in',incall&&cv);
     document.body.classList.toggle('ld-mini',incall&&!cv);
+    if(!cv&&LD.api&&LD.api.flat)LD.api.flat();
     $('ld-mv').hidden=!(incall&&!cv);
     const row=x=>`<div class="yq-it"><div class="yq-b"><div class="yq-t"><span class="ld-on"></span>${esc(x.ttl||'Canlı dərs')}</div><small class="muted">${esc(x.gn||'')} · dərs gedir</small></div><div class="yq-a">${LD.cur===x.g?'<button class="st-btn" type="button" data-ld="back">Dərsə qayıt</button>':`<button class="st-btn" type="button" data-ld="join" data-g="${ea(x.g)}">Dərsə qoşul</button>`}${LD.adm&&LD.cur!==x.g?`<button class="st-btn" type="button" data-ld="end" data-g="${ea(x.g)}">Bitir</button>`:''}</div></div>`;
     /* onlayn dərsi olmayan qrupun şagirdinə kabinetdə canlı dərsdən söz açılmır */
@@ -20028,13 +20053,15 @@ if(!FB.apiKey){
     r.hidden=!(LD.rec||(lv&&lv.rec));
     $('ld-ps').hidden=!LD.rec;
     $('ld-ps').textContent=LD.rec&&LD.rec.pa?'Qeydi davam etdir':'Fasilə';
-    $('ld-out').textContent=LD.adm?'Özüm çıxım (dərs davam edir)':'Dərsdən çıx';
+    $('ld-out').hidden=!ldSolo();
+    ldClock();
     if(LD.rec){const s=Math.floor(((LD.rec.pa||Date.now())-LD.rec.t0-LD.rec.pd)/1000),z=n=>String(n).padStart(2,'0');r.textContent=(LD.rec.pa?'Qeyddə fasilə ':'Video qeyd ')+z(Math.floor(s/3600))+':'+z(Math.floor(s/60)%60)+':'+z(s%60)}
     else r.textContent='Video qeyd gedir';
     $('ld-rec').textContent=LD.rec?'Qeydi dayandır':'Video qeyd';
+    ldNqDraw();
     $('ld-mod').textContent=LD.mod?'Səsi özləri aça bilsin':'Səsi yalnız icazə ilə açsınlar';
   }
-  setInterval(()=>{if(LD.rec)ldDraw()},1000);
+  setInterval(()=>{if(LD.rec)ldDraw();else if(LD.cur){$('ld-out').hidden=!ldSolo();ldClock()}},1000);
 
   /* --- gedən dərsləri izləmək: şagird yalnız öz qruplarını, admin hamısını --- */
   const ldForget=k=>{if(k==='w'){LD.gw=[];return}const p=k.startsWith('p/'),o=p?'plan':'live',g=p?k.slice(2):k;if(g==='*')LD[o]={};else delete LD[o][g]};
@@ -20086,7 +20113,8 @@ if(!FB.apiKey){
       $('ld-ttl').textContent=x.ttl||'Canlı dərs';
       ldDraw();
       $('ld-call').scrollIntoView({block:'start'});
-      const api=LD.api=new window.IboMeet({parentNode:$('ld-fr'),app:x.app,room:x.room,jwt,id,name:LD.n||(LD.adm?'Müəllim':'Şagird'),teacher:LD.adm,micOn:LD.adm});
+      const api=LD.api=new window.IboMeet({parentNode:$('ld-fr'),app:x.app,room:x.room,jwt,id,name:LD.n||(LD.adm?'Müəllim':'Şagird'),teacher:LD.adm,micOn:LD.adm,guest:ldGst(x)});
+      mzSync();
       LD.me='';LD.camT=(x.cam&&x.cam.t)||0;
       if(LD.adm){LD.gp=false;getDoc(doc(db,'gpub',x.room)).then(d=>{if(d.exists()&&LD.room===x.room){LD.gp=true;ldPub()}}).catch(()=>{});ldAttStart(x,api);ldCamWatch(api);ldQWatch(g);LD.tw=ldTkWatch(g,x.room)}
       const own=f=>e=>{if(LD.api===api)f(e||{})};
@@ -20096,6 +20124,8 @@ if(!FB.apiKey){
       api.addListener('videoMuteStatusChanged',own(e=>{if(!e.muted)$('ld-ask').hidden=true}));
       api.addListener('incomingMessage',own(e=>{const t=e.stamp?new Date(e.stamp).getTime():0;if(t&&Date.now()-t>15000)return;ldBub(e.nick||'',e.message||'')}));
       api.addListener('readyToClose',own(()=>{if(LD.rec)ldRecStop();ldBye()}));
+      api.addListener('endAsked',own(ldEndQ));
+      api.addListener('chatBlock',own(e=>{const y=LD.live[g];if(!y)return;const nu=(y.nu||[]).filter(k=>k!==e.u);if(e.on)nu.push(e.u);ldNqSet({nu},e.name+(e.on?': mesajları bağlandı.':': mesajları açıldı.'))}));
       api.addListener('errorOccurred',own(e=>{const er=e.error||{};if(er.isFatal)ldMsg('Dərsə qoşulmaq alınmadı ('+(er.name||'xəta')+'). Səhifəni yeniləyib yenidən yoxlayın.')}));
     }catch(e){
       ldLeave();
@@ -20119,6 +20149,7 @@ if(!FB.apiKey){
     if(LD.qu){LD.qu();LD.qu=null}
     if(LD.tw){LD.tw();LD.tw=null}
     LD.qa=[];LD.qo=false;LD.qd='';
+    ldFs(true);$('ld-be').hidden=true;
     $('ld-ask').hidden=true;$('ld-qz').hidden=true;ldCamDraw();ldQDraw();
     $('ld-fr').innerHTML='';
     ldDraw();ldAttDraw();
@@ -20143,7 +20174,7 @@ if(!FB.apiKey){
     if(LD.live[g]&&ldOn().some(x=>x.g===g))return ldMsg('Bu qrupda dərs artıq gedir. Yuxarıdakı «Dərsə qoşul» düyməsini basın.');
     b.disabled=true;
     try{
-      const c=await ldCfg(),room='ders'+rid(20),x={gn:(gr.name||'').replace(/^Qrup: | \(ID [\d ]+\)$/g,''),ttl:pg?pt:$('ld-t').value.trim().slice(0,80),app:c.key,room,rec:false,t:serverTimestamp()};
+      const c=await ldCfg(),room='ders'+rid(20),x={gn:(gr.name||'').replace(/^Qrup: | \(ID [\d ]+\)$/g,''),ttl:pg?pt:$('ld-t').value.trim().slice(0,80),app:c.key,room,rec:false,by:LD.u.uid,t:serverTimestamp()};
       await ldTkGive(room,(await getDocs(ldTkQ(g))).docs.map(d=>d.data().uid));
       await setDoc(doc(db,'live',g),x);
       LD.live[g]={...x,t:null,g};
@@ -20155,6 +20186,14 @@ if(!FB.apiKey){
       ldMsg(e&&e.message==='ayar'?ldNoCfg():'Dərs başlamadı. İnterneti yoxlayın, firestore.rules faylının yeniləndiyinə baxın.');
     }
     b.disabled=false;
+  }
+  /* tam ekranda səhifənin qalan hissəsi görünmür, ona görə pəncərələr videonun içinə keçirilir */
+  const ldFs=out=>['ld-ask','ld-qz','ld-be'].forEach(i=>(!out&&document.fullscreenElement===$('ld-fr')?$('ld-fr'):document.body).appendChild($(i)));
+  document.addEventListener('fullscreenchange',()=>ldFs());
+  function ldEndQ(){
+    if(!LD.cur)return;
+    $('ld-be').hidden=false;
+    $('ld-by').focus();
   }
   async function ldEnd(g){
     if(LD.cur===g){
@@ -20211,6 +20250,18 @@ if(!FB.apiKey){
   };
 
   /* --- qısa yazı və emojilər: dərsin öz çatı ilə gedir, video üstündə 8 saniyə görünür --- */
+  /* şagird mesajları (düymələr, smayliklər, yazışma): live/{qrup}.nq hamıya, .nu tək-tək bağlıdır. Yalnız bu dərsə aiddir, əl qaldırmaq qalır */
+  function ldNqDraw(){
+    const x=LD.cur&&LD.live[LD.cur],a=!!(x&&x.nq),u=(x&&x.nu)||[],off=!!x&&!LD.adm&&(a||u.includes(LD.cur==='qonaq'?ldGsId(LD.gs.id):LD.u.uid));
+    $('ld-nq').textContent=a?'Şagird mesajlarını aç':'Şagird mesajlarını bağla';
+    $('ld-qk').hidden=off;
+    $('ld-qn').hidden=!off;
+    if(LD.api&&LD.api.chatLock)LD.api.chatLock(a,u);
+  }
+  async function ldNqSet(o,m){
+    try{await updateDoc(doc(db,'live',LD.cur),o);ldMsg(m,true)}catch(e){ldMsg('Alınmadı. İnterneti yoxlayıb yenidən basın.')}
+  }
+  $('ld-nq').onclick=()=>{const x=LD.cur&&LD.live[LD.cur];if(x)ldNqSet({nq:!x.nq},x.nq?'Şagirdlər yenə mesaj göndərə bilir.':'Şagird mesajları hamı üçün bağlandı.')};
   function ldBub(n,m){
     let f=$('ld-fr').querySelector('.ld-fd');
     if(!f){f=document.createElement('div');f.className='ld-fd';$('ld-fr').appendChild(f)}
@@ -20332,7 +20383,7 @@ if(!FB.apiKey){
     const L=LD.adm?LD.gw.filter(x=>Date.now()-ldMs(x)<LD_MAX&&!(LD.cur&&x.m!==LD.cur&&ldOn().some(y=>y.g===x.m))):[];
     $('ld-gw').innerHTML=L.length?`<div class="card"><h4>Qonaq icazə gözləyir: ${L.length}</h4>${LD.cur?'':'<p class="muted">Buraxmaq üçün əvvəlcə dərsi başladın və ya dərsə qoşulun.</p>'}${L.map(x=>`<div class="yq-it"><div class="yq-b"><div class="yq-t">${esc(x.n)}</div></div><div class="yq-a">${LD.cur?`<button class="st-btn" type="button" data-gw="ok" data-id="${ea(x.id)}">Burax</button>`:''}<button class="st-btn" type="button" data-gw="no" data-id="${ea(x.id)}">İmtina et</button></div></div>`).join('')}${LD.cur&&L.length>1?'<div class="yq-act"><button class="st-btn" type="button" data-gw="all">Hamısını burax</button></div>':''}</div>`:'';
   }
-  const ldPubD=x=>({q:x.q||null,cam:x.cam||null,rec:!!x.rec});
+  const ldPubD=x=>({q:x.q||null,cam:x.cam||null,rec:!!x.rec,t:ldT0(x)||null,nq:!!x.nq,nu:(x.nu||[]).filter(u=>String(u).startsWith('qonaq-'))});
   let ldPubS='';
   function ldPub(){
     const x=LD.adm&&LD.gp&&LD.cur&&LD.live[LD.cur];
@@ -20793,7 +20844,9 @@ if(!FB.apiKey){
     ldFlag(R.g0,!R.pa);
     ldDraw();
   };
-  $('ld-end').onclick=e=>saSure(e.target,'Dərs hamı üçün bitsin?',()=>LD.cur&&ldEnd(LD.cur));
+  $('ld-end').onclick=ldEndQ;
+  $('ld-bn').onclick=()=>{$('ld-be').hidden=true};
+  $('ld-by').onclick=()=>{$('ld-be').hidden=true;if(LD.cur)ldEnd(LD.cur)};
   $('ld-pill').onclick=()=>{if(LD.cur)location.hash='#iboart-meeting';else{const x=ldOn()[0];if(x)ldJoin(x.g)}};
   const ldClick=e=>{
     const b=e.target.closest('button[data-ld]');
