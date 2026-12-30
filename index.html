@@ -3156,7 +3156,7 @@ label.st-btn{display:inline-block;cursor:pointer}
           <button class="st-btn" type="button" id="ld-rec">Video qeyd</button>
           <button class="st-btn" type="button" id="ld-ps" hidden>Fasilə</button>
           <button class="st-btn" type="button" id="ld-qb">Sual ver</button>
-          <button class="st-btn" type="button" id="ld-end">Dərsi bitir</button>
+          <button class="st-btn" type="button" id="ld-end">Görüşü bitir</button>
         </div>
         <div class="card" id="ld-qf" hidden>
           <div class="fg full"><label>Sual<input type="text" id="ld-qt" maxlength="300" placeholder="məsələn: range(2, 10, 3) neçə ədəd verir?"></label></div>
@@ -3201,7 +3201,7 @@ label.st-btn{display:inline-block;cursor:pointer}
           <div id="ld-tl"></div>
           <div class="fg full"><label>Müəllimin istifadəçi adı<input type="text" id="ld-tu" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="21"></label></div>
           <button class="submit-btn" type="button" id="ld-tg">İcazə ver</button>
-          <p id="ld-tm" class="err" role="status"></p>
+          <p id="ld-tmsg" class="err" role="status"></p>
         </details>
         <details class="ld-set" id="ld-set">
           <summary>iboart Meeting ayarları</summary>
@@ -19743,7 +19743,7 @@ if(!FB.apiKey){
      Biletlər adminin brauzerində imzalanır, server lazım deyil.
      Video qeyd: dərsin görüntüsü + səslər + müəllimin mikrofonu (ekran seçimi yoxdur, IboMeet.record), hissə-hissə IndexedDB-də (iboDers) saxlanır, sonra Drive-a göndərilir və ya endirilir. */
   const LD={own:false,tch:[],grs:[],gs:null,gw:[],gp:false,mt:[],mts:[],wait:'',qa:[],qu:null,qd:'',qo:false,cam:{},camT:0,me:'',att:null,atts:[],attO:'',attM:{},u:null,adm:false,n:'',subs:{},live:{},plan:{},cur:null,api:null,cfg:null,groups:[],rec:null,recs:[],up:{},tok:'',tokT:0,mod:false,muted:false,busy:false};
-  const LD_MAX=12*36e5,LD_JS='meeting.js?v=4';
+  const LD_MAX=12*36e5,LD_JS='meeting.js?v=5';
   const ldMs=x=>x.t&&x.t.toMillis?x.t.toMillis():Date.now();
   /* dərsin gedən vaxtı: müəllimin dərsi başlatdığı andan, hamıda eyni. Cihazın saatı səhvdirsə, saytın serverinə görə düzəlir (mzSync) */
   const ldT0=x=>x&&x.t?(x.t.toMillis?x.t.toMillis():+x.t||0):0;
@@ -20037,7 +20037,7 @@ if(!FB.apiKey){
     document.body.classList.toggle('ld-mini',incall&&!cv);
     if(!cv&&LD.api&&LD.api.flat)LD.api.flat();
     $('ld-mv').hidden=!(incall&&!cv);
-    const row=x=>`<div class="yq-it"><div class="yq-b"><div class="yq-t"><span class="ld-on"></span>${esc(x.ttl||'Canlı dərs')}</div><small class="muted">${esc(x.gn||'')} · dərs gedir</small></div><div class="yq-a">${LD.cur===x.g?'<button class="st-btn" type="button" data-ld="back">Dərsə qayıt</button>':`<button class="st-btn" type="button" data-ld="join" data-g="${ea(x.g)}">Dərsə qoşul</button>`}${LD.adm&&LD.cur!==x.g?`<button class="st-btn" type="button" data-ld="end" data-g="${ea(x.g)}">Bitir</button>`:''}</div></div>`;
+    const row=x=>`<div class="yq-it"><div class="yq-b"><div class="yq-t"><span class="ld-on"></span>${esc(x.ttl||'Canlı dərs')}</div><small class="muted">${esc(x.gn||'')} · dərs gedir</small></div><div class="yq-a">${LD.cur===x.g?'<button class="st-btn" type="button" data-ld="back">Dərsə qayıt</button>':`<button class="st-btn" type="button" data-ld="join" data-g="${ea(x.g)}">Dərsə qoşul</button>`}${LD.adm&&LD.cur!==x.g?`<button class="st-btn" type="button" data-ld="end" data-g="${ea(x.g)}">Görüşü bitir</button>`:''}</div></div>`;
     /* onlayn dərsi olmayan qrupun şagirdinə kabinetdə canlı dərsdən söz açılmır */
     const has=LD.adm||LD.mt.some(x=>!LD.mtp.has(x))||KG.my.some(x=>ldOnl(x.g,x.name));
     const none=LD.adm?'':has?'Hazırda dərs yoxdur. Müəllim başladanda «Dərsə qoşul» düyməsi burada görünəcək.':'Canlı dərsə qoşulmaq üçün müəllimin verdiyi linkə basın və ya aşağıda kodu yazın.';
@@ -20057,6 +20057,7 @@ if(!FB.apiKey){
     ldClock();
     if(LD.rec){const s=Math.floor(((LD.rec.pa||Date.now())-LD.rec.t0-LD.rec.pd)/1000),z=n=>String(n).padStart(2,'0');r.textContent=(LD.rec.pa?'Qeyddə fasilə ':'Video qeyd ')+z(Math.floor(s/3600))+':'+z(Math.floor(s/60)%60)+':'+z(s%60)}
     else r.textContent='Video qeyd gedir';
+    if(LD.api&&LD.api.recState)LD.api.recState(LD.rec?{t:r.textContent.replace(/^\D+/,'').replace(/^00:/,''),pa:!!LD.rec.pa}:null);
     $('ld-rec').textContent=LD.rec?'Qeydi dayandır':'Video qeyd';
     ldNqDraw();
     $('ld-mod').textContent=LD.mod?'Səsi özləri aça bilsin':'Səsi yalnız icazə ilə açsınlar';
@@ -20114,6 +20115,7 @@ if(!FB.apiKey){
       ldDraw();
       $('ld-call').scrollIntoView({block:'start'});
       const api=LD.api=new window.IboMeet({parentNode:$('ld-fr'),app:x.app,room:x.room,jwt,id,name:LD.n||(LD.adm?'Müəllim':'Şagird'),teacher:LD.adm,micOn:LD.adm,guest:ldGst(x)});
+      if(api.slot)api.slot([$('ld-qn'),$('ld-qk')],LD.adm?$('ld-ctl'):null,LD.adm?$('ld-cams'):null);
       mzSync();
       LD.me='';LD.camT=(x.cam&&x.cam.t)||0;
       if(LD.adm){LD.gp=false;getDoc(doc(db,'gpub',x.room)).then(d=>{if(d.exists()&&LD.room===x.room){LD.gp=true;ldPub()}}).catch(()=>{});ldAttStart(x,api);ldCamWatch(api);ldQWatch(g);LD.tw=ldTkWatch(g,x.room)}
@@ -20124,6 +20126,7 @@ if(!FB.apiKey){
       api.addListener('videoMuteStatusChanged',own(e=>{if(!e.muted)$('ld-ask').hidden=true}));
       api.addListener('incomingMessage',own(e=>{const t=e.stamp?new Date(e.stamp).getTime():0;if(t&&Date.now()-t>15000)return;ldBub(e.nick||'',e.message||'')}));
       api.addListener('readyToClose',own(()=>{if(LD.rec)ldRecStop();ldBye()}));
+      api.addListener('rec',own(e=>$(e==='ps'?'ld-ps':'ld-rec').click()));
       api.addListener('endAsked',own(ldEndQ));
       api.addListener('chatBlock',own(e=>{const y=LD.live[g];if(!y)return;const nu=(y.nu||[]).filter(k=>k!==e.u);if(e.on)nu.push(e.u);ldNqSet({nu},e.name+(e.on?': mesajları bağlandı.':': mesajları açıldı.'))}));
       api.addListener('errorOccurred',own(e=>{const er=e.error||{};if(er.isFatal)ldMsg('Dərsə qoşulmaq alınmadı ('+(er.name||'xəta')+'). Səhifəni yeniləyib yenidən yoxlayın.')}));
@@ -20140,10 +20143,13 @@ if(!FB.apiKey){
     const g=LD.cur,on=g&&LD.live[g],gs=!!LD.gs;
     ldLeave();
     if(gs)return ldGsEnd('Dərsdən çıxdınız.');
-    ldMsg(on?(LD.adm?'Siz çıxdınız, dərs davam edir. Hamı üçün bitirmək üçün «Bitir» düyməsini basın.':'Dərsdən çıxdınız. Dərs hələ gedir, istəsəniz yenidən qoşulun.'):'',true);
+    ldMsg(on?(LD.adm?'Siz çıxdınız, dərs davam edir. Hamı üçün bitirmək üçün «Görüşü bitir» düyməsini basın.':'Dərsdən çıxdınız. Dərs hələ gedir, istəsəniz yenidən qoşulun.'):'',true);
   }
   function ldLeave(){
     ldAttStop();
+    $('ld-fr').after($('ld-qn'),$('ld-qk'));
+    $('ld-fr').before($('ld-cams'));
+    $('ld-qf').before($('ld-ctl'));
     if(LD.api){try{LD.api.dispose()}catch(e){}LD.api=null}
     LD.cur=null;LD.room='';LD.me='';LD.cam={};
     if(LD.qu){LD.qu();LD.qu=null}
@@ -20281,7 +20287,7 @@ if(!FB.apiKey){
     return true;
   }
   $('ld-qk').addEventListener('click',e=>{const b=e.target.closest('button[data-lq]');if(b)ldSay(b.dataset.lq)});
-  $('ld-qs').onclick=()=>{if(ldSay($('ld-qi').value))$('ld-qi').value=''};
+  $('ld-qs').onclick=()=>{if(ldSay($('ld-qi').value)){$('ld-qi').value='';$('ld-qi').blur()}};
   $('ld-qi').onkeydown=e=>{if(e.key==='Enter')$('ld-qs').click()};
 
   /* --- tez sual: live.q {id, t, o, on}, cavablar liveans/{qrup_uid} --- */
@@ -20298,7 +20304,7 @@ if(!FB.apiKey){
     const body=q.o&&q.o.length?q.o.map(o=>{const w=A.filter(a=>a.a===o),p=n?Math.round(w.length/n*100):0;return `<p><b>${esc(o)}</b>: ${w.length} (${p}%)<span class="ld-bar" style="display:block"><i style="width:${p}%"></i></span><small class="muted">${esc(w.map(a=>a.n).join(', '))}</small></p>`}).join(''):A.map(a=>`<p><b>${esc(a.n)}:</b> ${esc(a.a)}</p>`).join('');
     $('ld-qr').innerHTML=`<div class="card"><h4>${esc(q.t)}</h4><small class="muted">Cavab verən: ${n}${q.on?'':' · sual bağlıdır'}</small>${body}<div class="yq-act">${q.on?'<button class="st-btn" type="button" data-lz="off">Cavabları dayandır</button>':''}<button class="st-btn" type="button" data-lz="rm">Ekrandan götür</button></div></div>`;
   }
-  $('ld-qb').onclick=()=>{LD.qo=!LD.qo;ldQDraw();if(LD.qo)$('ld-qt').focus()};
+  $('ld-qb').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});LD.qo=!LD.qo;ldQDraw();if(LD.qo)$('ld-qt').focus()};
   $('ld-qgo').onclick=async()=>{
     const t=$('ld-qt').value.trim(),o=[...new Set($('ld-qo').value.split('\n').map(x=>x.trim().slice(0,200)).filter(Boolean))];
     if(!LD.cur)return;
@@ -20760,7 +20766,7 @@ if(!FB.apiKey){
     ldTchDraw();
   }
   $('ld-tg').onclick=async()=>{
-    const m=(t,ok)=>say('ld-tm',t,ok),un=$('ld-tu').value.trim().toLowerCase().replace(/^@/,''),b=$('ld-tg');
+    const m=(t,ok)=>say('ld-tmsg',t,ok),un=$('ld-tu').value.trim().toLowerCase().replace(/^@/,''),b=$('ld-tg');
     if(!/^[a-z0-9_]{3,20}$/.test(un))return m('İstifadəçi adını yazın (latın hərfləri, rəqəm, alt xətt).');
     b.disabled=true;
     try{
@@ -20782,11 +20788,11 @@ if(!FB.apiKey){
       const x=LD.tch.find(y=>y.id===c.dataset.lw);
       if(!x)return;
       c.disabled=true;
-      updateDoc(doc(db,'liveteach',x.id),{ms:!x.ms}).then(ldTchLoad).then(()=>say('ld-tm',x.n+(x.ms?': mesaj göndərmək bağlandı.':' indi mesaj göndərə bilər. Hesabı açıqdırsa, səhifəni yeniləsin.'),true)).catch(()=>{c.disabled=false;say('ld-tm','Alınmadı. İnterneti yoxlayın, firestore.rules faylının yeniləndiyinə baxın.')});
+      updateDoc(doc(db,'liveteach',x.id),{ms:!x.ms}).then(ldTchLoad).then(()=>say('ld-tmsg',x.n+(x.ms?': mesaj göndərmək bağlandı.':' indi mesaj göndərə bilər. Hesabı açıqdırsa, səhifəni yeniləsin.'),true)).catch(()=>{c.disabled=false;say('ld-tmsg','Alınmadı. İnterneti yoxlayın, firestore.rules faylının yeniləndiyinə baxın.')});
       return;
     }
     const b=e.target.closest('button[data-lt]');
-    if(b)saSure(b,'İcazə götürülsün?',async()=>{try{await deleteDocX(doc(db,'liveteach',b.dataset.lt));await ldTchLoad();say('ld-tm','İcazə götürüldü.',true)}catch(x){say('ld-tm','Alınmadı. İnterneti yoxlayın.')}});
+    if(b)saSure(b,'İcazə götürülsün?',async()=>{try{await deleteDocX(doc(db,'liveteach',b.dataset.lt));await ldTchLoad();say('ld-tmsg','İcazə götürüldü.',true)}catch(x){say('ld-tmsg','Alınmadı. İnterneti yoxlayın.')}});
   });
 
   async function ldAdm(){
