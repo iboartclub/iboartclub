@@ -1397,6 +1397,34 @@ body.mc-vo{overflow:hidden}
 .kb-acts{margin:12px 0}
 #kb-gp>.yq-h{margin-top:16px}
 #kb-gp .gp-c{background:var(--card)}
+/* ===== DAVAMİYYƏT (adi sinif dərsi, yalnız admin) ===== #kabinet?dav=1 */
+#kb-dv .gp-c{background:var(--card)}
+#kb-dv .back{margin:0 0 10px}
+#kb-dv h4{margin:0}
+.dv-in{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin:10px 0}
+.dv-in input{flex:1;min-width:150px;margin-top:0}
+.dv-in .submit-btn,.dv-in .st-btn{width:auto;margin:0;padding:10px 16px}
+.dv-ct{position:sticky;top:var(--tbh);z-index:3;display:flex;gap:6px;flex-wrap:wrap;padding:8px 0;margin:8px 0;background:var(--bg)}
+.dv-ct b{padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:.92rem}
+.dv-r{border:1px solid var(--line);border-left-width:6px;border-radius:12px;background:var(--card);margin:8px 0;overflow:hidden}
+.dv-r>button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 14px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.dv-r>button b{min-width:0;overflow-wrap:anywhere}
+.dv-r>button span{flex:none;color:var(--muted);font-size:.9rem;text-align:right}
+.dv-r.ok{border-color:var(--fg);background:color-mix(in srgb,var(--fg) 14%,var(--card))}
+.dv-r.late{border-color:var(--fo);background:color-mix(in srgb,var(--fo) 12%,var(--card))}
+.dv-r.no{border-left-color:var(--fr)}
+.dv-r.ok>button span{color:var(--fg);font-weight:700}
+.dv-r.late>button span{color:var(--fo);font-weight:700}
+.dv-r.no>button span{color:var(--fr);font-weight:700}
+.dv-e{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:0 14px 12px}
+.dv-e input,.dv-s input,.dv-s select{width:auto;margin:0 0 0 6px}
+.dv-e .st-btn{padding:9px 14px}
+.dv-s{display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.dv-tw{overflow-x:auto;margin:12px 0}
+.dv-tw table{border-collapse:collapse;width:100%;font-size:.8rem}
+.dv-tw th,.dv-tw td{padding:7px 4px;border:1px solid var(--line);text-align:center}
+.dv-tw th:first-child,.dv-tw td:first-child{text-align:left}
+#dv-msg:not(:empty){position:sticky;bottom:10px;z-index:4;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);box-shadow:var(--sh)}
 #materials{max-width:900px;margin-left:auto;margin-right:auto}
 .yh-pl{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .yh-pl span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.92rem;overflow-wrap:anywhere}
@@ -2213,6 +2241,7 @@ label.st-btn{display:inline-block;cursor:pointer}
           <a class="acct-i" id="acct-msg" href="#mesajlar">Mesajlar</a>
           <button class="acct-i" id="acct-edit" type="button">Profili redaktə et</button>
           <a class="acct-i" id="acct-grp" href="#kabinet?qrup=1" hidden>Qruplar (admin)</a>
+          <a class="acct-i" id="acct-dav" href="#kabinet?dav=1" hidden>Davamiyyət (admin)</a>
           <a class="acct-i" id="acct-rqm" href="#sinaq" hidden>Giriş sorğuları (admin)</a>
           <a class="acct-i" id="acct-rj" href="#users" hidden>Qayıdış sorğuları (admin)</a>
           <a class="acct-i" id="acct-al" href="#kabinet" hidden>Təhlükəsizlik xəbərdarlıqları (admin)</a>
@@ -3102,7 +3131,7 @@ label.st-btn{display:inline-block;cursor:pointer}
           <p><a id="kb-msg" href="#mesajlar">Mesajlar</a></p>
           <p><a id="kb-stat" href="#stat" hidden>Sayt statistikası (admin)</a></p>
           <p><a id="kb-users" href="#users" hidden>Qeydiyyatdan keçənlər (admin)</a></p>
-          <div class="yq-act kb-acts"><button class="st-btn" id="kb-edit" type="button">Profili redaktə et</button><button class="st-btn" id="kb-grp" type="button" aria-expanded="false" aria-controls="kb-gp" hidden>Qruplar (admin)</button></div>
+          <div class="yq-act kb-acts"><button class="st-btn" id="kb-edit" type="button">Profili redaktə et</button><button class="st-btn" id="kb-grp" type="button" aria-expanded="false" aria-controls="kb-gp" hidden>Qruplar (admin)</button><button class="st-btn" id="kb-dav" type="button" aria-expanded="false" aria-controls="kb-dv" hidden>Davamiyyət (admin)</button></div>
           <!-- ===== QRUP FORMALAŞDIR (yalnız admin) ===== qrup yaratmaq, ad və kod dəyişmək, qoşulanlar, silmək · ünvan #kabinet?qrup=1 · PDF-lər #matpay-dadır -->
           <div class="kg" id="kb-gp" hidden>
             <h4>Qruplar</h4>
@@ -3118,6 +3147,12 @@ label.st-btn{display:inline-block;cursor:pointer}
             </div>
             <p id="gp-amsg" class="err" role="status"></p>
             <div id="gp-alist"></div>
+          </div>
+          <!-- ===== DAVAMİYYƏT (yalnız admin) ===== adi sinif dərsində gəldi, gecikdi, gəlmədi · ünvan #kabinet?dav=1 · qruplar cgrp, dərslər catt -->
+          <div class="kg" id="kb-dv" hidden>
+            <div id="dv-v"></div>
+            <p id="dv-msg" class="err" role="status"></p>
+            <p id="dv-net" class="muted" role="status"></p>
           </div>
           <button class="submit-btn" id="kb-out" type="button">Çıxış</button>
         </div>
@@ -8202,7 +8237,7 @@ var SH_PAGES=['movzular','meseleler','progyaris','battle','macera','sinaq','calc
      Birbaşa linklə açılan səhifədə geri addım yoxdursa, üst səhifəyə aparır, saytdan çıxarmır.
      GR_IN: ünvanı dəyişməyən daxili ekranların öz geri düymələri, görünəndə əvvəlcə onlar işləyir.
      location.replace('#...') yazanda qabağına window.iboRep=1; qoyun ki, addım sayı düz qalsın. */
-  var GR_IN='#sq-back,#sa-res>.back,#yl-res>.back',GR_UP={'calc-bal':'calc','calc-base':'calc','python':'calc','sxem':'calc','anim':'calc'};
+  var GR_IN='#dv-back,#sq-back,#sa-res>.back,#yl-res>.back',GR_UP={'calc-bal':'calc','calc-base':'calc','python':'calc','sxem':'calc','anim':'calc'};
   window.iboGeri=(function(){
     var H=[],cur=0,rs=history.replaceState;
     function norm(h){return !h||h==='#'?'#hazirliq':h}
@@ -18302,6 +18337,7 @@ if(!FB.apiKey){
     $('gp').hidden=false;
     if(here()==='matpay')gpLoad();else gpDraw();
     gpHash();
+    if(GP.u===u)dvUser(u,GP.adm);
   });
   addEventListener('hashchange',()=>{if(here()==='matpay')gpOpen();gpHash()});
   if(here()==='matpay')gpOpen();
@@ -18538,6 +18574,305 @@ if(!FB.apiKey){
     }catch(e){say('gp-amsg',gpWhy(e))}
     b.disabled=false;
   }
+  /* ===== DAVAMİYYƏT: adi sinif dərsi (iboart Meeting-ə aidiyyəti yoxdur), yalnız admin =====
+     cgrp/{id}: {n: ad, o: sıra, x: [{i, n}]} · catt/{id}: {g, at: başlama (ms), o: siyahının açıldığı an, r: yoxlamanın bitdiyi an (0 = gedir), f: bitib, m: o günün siyahısı, e: {şagird: gəldiyi an (ms)}}
+     Hər dəyişiklik əvvəlcə telefonun yaddaşına (localStorage) yazılır, sonra Firebase-ə göndərilir: internet kəsiləndə itmir. d: hələ göndərilməyənlər */
+  const DV={adm:false,uid:'',g:{},l:{},d:{},fly:{},v:'g',gid:'',lid:'',op:'',mon:'',undo:null,got:{},n:0,bad:'',owns:new Set()};
+  const DV_OPEN=4*3600000,DV_ROLL=5*60000,DV_KEEP=70*86400000;
+  const dvKey=()=>'iboDav_'+DV.uid;
+  const dv2=n=>String(n).padStart(2,'0');
+  const dvHM=ms=>{const d=new Date(ms);return dv2(d.getHours())+':'+dv2(d.getMinutes())};
+  const dvD=ms=>{const d=new Date(ms);return dv2(d.getDate())+'.'+dv2(d.getMonth()+1)};
+  const dvYM=ms=>{const d=new Date(ms);return d.getFullYear()+'-'+dv2(d.getMonth()+1)};
+  const DV_AY=['yanvar','fevral','mart','aprel','may','iyun','iyul','avqust','sentyabr','oktyabr','noyabr','dekabr'];
+  const dvMon=k=>DV_AY[+k.slice(5)-1]+' '+k.slice(0,4);
+  const dvSort=x=>x.slice().sort((a,b)=>a.n.localeCompare(b.n,'az'));
+  const dvGs=()=>Object.values(DV.g).sort((a,b)=>(a.o||0)-(b.o||0));
+  const dvLs=gid=>Object.values(DV.l).filter(l=>l.g===gid).sort((a,b)=>a.at-b.at);
+  const dvAct=gid=>dvLs(gid).filter(l=>!l.f).pop();
+  /* dəqiqə saata görə sayılır: 10:00-da başlayan dərsə 10:07-də gələn 7 dəqiqə gecikib */
+  const dvMin=(l,ms)=>Math.max(0,Math.floor(ms/60000)-Math.floor(l.at/60000));
+  const dvSt=(l,i)=>{const t=l.e[i];if(!t)return l.f?['no','gəlmədi',0]:['','hələ yoxdur',0];const m=dvMin(l,t);return m>0?['late',dvHM(t)+', '+m+' dəq gecikdi',m]:['ok','vaxtında gəldi',0]};
+  /* yoxlama gedəndə işarələnən hər kəs vaxtında gəlib; düymə ilə və ya 5 dəqiqədən sonra özü bitir, sonrakı işarə gəldiyi andır */
+  const dvRoll=l=>!l.f&&!l.r&&Date.now()-l.o<DV_ROLL;
+  const dvCnt=l=>{const c={ok:0,late:0,no:0};l.m.forEach(p=>{const s=dvSt(l,p.i)[0];c[s==='ok'||s==='late'?s:'no']++});return c};
+  function dvStore(){
+    const old=Date.now()-DV_KEEP,l={};
+    Object.values(DV.l).forEach(x=>{if(x.at>old||DV.d['catt/'+x.id])l[x.id]=x});
+    try{localStorage.setItem(dvKey(),JSON.stringify({g:DV.g,l,d:DV.d}));DV.bad=''}catch(e){DV.bad='Telefonun yaddaşına yazılmadı, internet kəsilsə qeyd itə bilər.'}
+  }
+  function dvNet(){
+    const n=Object.keys(DV.d).length;
+    $('dv-net').textContent=(DV.bad?DV.bad+' ':'')+(n?(navigator.onLine===false?'İnternet yoxdur. Qeydlər bu telefonda saxlanılıb, internet gələndə özü göndəriləcək.':'Göndərilir…'):'Bütün qeydlər saxlanılıb.');
+  }
+  function dvPush(k){
+    const v=DV.d[k],del=v<0,[c,id]=k.split('/'),src=c==='cgrp'?DV.g[id]:DV.l[id];
+    if(!v||DV.fly[k]===v)return;
+    if(!del&&!src){delete DV.d[k];return}
+    DV.fly[k]=v;
+    const o=del?null:JSON.parse(JSON.stringify(src));
+    if(o)delete o.id;
+    const uid=DV.uid;
+    (del?saCommit([['del',doc(db,c,id)]]):setDoc(doc(db,c,id),o)).then(()=>{
+      if(DV.uid!==uid)return;
+      if(DV.fly[k]===v)delete DV.fly[k];
+      if(DV.d[k]===v){delete DV.d[k];dvStore()}
+      dvNet();
+    }).catch(e=>{
+      if(DV.uid!==uid)return;
+      if(DV.fly[k]===v)delete DV.fly[k];
+      say('dv-msg',gpWhy(e)+' Qeyd bu telefonda qalır.');
+      dvNet();
+    });
+  }
+  const dvFlush=()=>{if(DV.adm)Object.keys(DV.d).forEach(dvPush)};
+  function dvSave(c,id,del){
+    DV.n=Math.max(DV.n+1,Date.now());
+    DV.d[c+'/'+id]=del?-DV.n:DV.n;
+    DV.owns.forEach(o=>o.add(c+'/'+id));
+    dvStore();
+    dvPush(c+'/'+id);
+    dvNet();
+  }
+  /* unudulan dərs 4 saatdan sonra özü bağlanır */
+  function dvClose(){const now=Date.now();Object.values(DV.l).forEach(l=>{if(!l.f&&now-l.at>DV_OPEN){l.f=true;dvSave('catt',l.id)}})}
+  async function dvLoad(from,to){
+    /* sorğu başlayanda göndərilməmiş və ya sorğu gedəndə dəyişən qeydin telefondakı variantı yenidir, köhnə cavab onu əvəz etməsin */
+    const uid=DV.uid,own=new Set(Object.keys(DV.d)),put=(c,M,s,inR)=>{
+      const seen=new Set();
+      s.docs.forEach(d=>{seen.add(d.id);if(!own.has(c+'/'+d.id))M[d.id]={id:d.id,...d.data()}});
+      Object.keys(M).forEach(i=>{if(!seen.has(i)&&!own.has(c+'/'+i)&&inR(M[i]))delete M[i]});
+    };
+    DV.owns.add(own);
+    try{
+      const [gs,ls]=await Promise.all([getDocs(collection(db,'cgrp')),getDocs(query(collection(db,'catt'),where('at','>=',from),where('at','<',to)))]);
+      if(DV.uid!==uid||gs.metadata.fromCache||ls.metadata.fromCache)return false;
+      put('cgrp',DV.g,gs,()=>true);
+      put('catt',DV.l,ls,l=>l.at>=from&&l.at<to);
+      dvStore();
+      return true;
+    }catch(e){if(DV.uid===uid)say('dv-msg',gpWhy(e));return false}
+    finally{DV.owns.delete(own)}
+  }
+  const dvMs=(k,p)=>new Date(+k.slice(0,4),+k.slice(5)-1+p,1).getTime();
+  async function dvOpen(){
+    dvClose();
+    dvDraw();
+    dvFlush();
+    const now=dvYM(Date.now());
+    if(await dvLoad(dvMs(now,-1),dvMs(now,2))){DV.got[now]=DV.got[dvYM(dvMs(now,-1))]=1;dvClose();if(!$('kb-dv').contains(document.activeElement)||!/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))dvDraw()}
+  }
+  const dvBack=t=>`<button class="back" id="dv-back" type="button" data-d="back">← ${t}</button>`;
+  function dvDraw(){
+    const g=DV.g[DV.gid],l=DV.l[DV.lid];
+    if(DV.v!=='g'&&!g||DV.v==='l'&&!l)DV.v='g';
+    $('dv-v').innerHTML=DV.v==='r'?dvRoster(g):DV.v==='l'?dvLesson(g,l):DV.v==='h'?dvHist(g):dvGroups();
+    dvNet();
+  }
+  const dvGroups=()=>`<h4>Davamiyyət</h4>
+    <p class="muted">Sinifdə keçdiyiniz adi dərslər üçündür. Qrupu yaradın, şagirdlərin adını bir dəfə yazın.</p>
+    ${dvGs().map(g=>{const a=dvAct(g.id);return `<div class="card gp-c"><div class="gp-top"><h4>${esc(g.n)}</h4><span class="muted">${g.x.length} şagird</span></div>
+      <div class="yq-act"><button class="submit-btn" style="width:auto" type="button" data-d="${g.x.length?'start':'ros'}" data-g="${ea(g.id)}">${g.x.length?(a?'Dərs gedir, siyahını aç':'Dərsə başla'):'Şagirdləri yaz'}</button>
+      <button class="st-btn" type="button" data-d="ros" data-g="${ea(g.id)}">Şagirdlər</button><button class="st-btn" type="button" data-d="his" data-g="${ea(g.id)}">Keçmiş dərslər və Excel</button></div></div>`}).join('')}
+    <div class="dv-in"><input type="text" id="dv-gn" maxlength="60" placeholder="Yeni qrupun adı" aria-label="Yeni qrupun adı"><button class="st-btn" type="button" data-d="gadd">Qrup əlavə et</button></div>`;
+  const dvRoster=g=>`${dvBack('Qruplar')}<h4>${esc(g.n)}: şagirdlər</h4>
+    <label>Hər sətirdə bir şagird: soyad və ad (Excel-dən kopyalayıb yapışdırmaq olar)<textarea id="dv-ta" rows="6" placeholder="Məmmədov Əli&#10;Həsənova Aysel"></textarea></label>
+    <div class="yq-act"><button class="submit-btn" style="width:auto" type="button" data-d="radd">Siyahıya əlavə et</button></div>
+    <label class="sq-up">Excel faylından götür (.xlsx)<input type="file" id="dv-xl" accept=".xlsx,.csv"></label>
+    <p class="muted">Siyahıda: <b>${g.x.length}</b></p>
+    ${dvSort(g.x).map(p=>DV.op===p.i?`<div class="dv-in"><input type="text" id="dv-pn" maxlength="80" value="${ea(p.n)}" aria-label="Soyad və ad"><button class="st-btn" type="button" data-d="rok" data-i="${ea(p.i)}">Saxla</button></div>`:`<div class="yq-it"><div class="yq-b"><div class="yq-t">${esc(p.n)}</div></div><div class="yq-a"><button class="st-btn" type="button" data-d="red" data-i="${ea(p.i)}">Düzəlt</button><button class="st-btn" type="button" data-d="rdel" data-i="${ea(p.i)}">Çıxar</button></div></div>`).join('')}
+    <h4 class="yq-h">Qrupun adı</h4>
+    <div class="dv-in"><input type="text" id="dv-gr" maxlength="60" value="${ea(g.n)}" aria-label="Qrupun adı"><button class="st-btn" type="button" data-d="gren">Adı saxla</button><button class="st-btn" type="button" data-d="gdel">Qrupu sil</button></div>`;
+  function dvLesson(g,l){
+    const c=dvCnt(l),ro=DV.ro=dvRoll(l);
+    return `${dvBack('Qruplar')}<h4>${esc(g.n)}, ${dvD(l.at)}</h4>
+    <div class="dv-s"><label>Dərsin başlaması<input type="time" id="dv-at" value="${dvHM(l.at)}"></label></div>
+    <div class="dv-ct"><b>Gəldi: ${c.ok+c.late}</b><b>Gecikdi: ${c.late}</b><b>${l.f?'Gəlmədi':'Hələ yoxdur'}: ${c.no}</b></div>
+    <p>${l.f?'Dərs bitib. Düzəltmək üçün ada toxunun.':ro?'<b>Yoxlama gedir.</b> Sinifdə olanların adına toxunun, hamısı vaxtında gəlmiş yazılır.':'<b>Yoxlama bitib.</b> Gec gələnin adına qapıdan girəndə toxunun, saatı və gecikməni sayt yazır.'}</p>
+    ${dvSort(l.m).map(p=>{const s=dvSt(l,p.i),o=DV.op===p.i;return `<div class="dv-r ${s[0]}"><button type="button" data-d="tap" data-i="${ea(p.i)}" aria-expanded="${o}"><b>${esc(p.n)}</b><span>${s[1]}</span></button>${o?`<div class="dv-e"><label>Gəldiyi saat<input type="time" class="dv-t" data-i="${ea(p.i)}" value="${dvHM(l.e[p.i]||l.at)}"></label><button class="st-btn" type="button" data-d="tset" data-i="${ea(p.i)}">Saatı saxla</button><button class="st-btn" type="button" data-d="ton" data-i="${ea(p.i)}">Vaxtında gəldi</button><button class="st-btn" type="button" data-d="tno" data-i="${ea(p.i)}">Gəlməyib</button></div>`:''}</div>`}).join('')}
+    <div class="yq-act">${ro?'<button class="submit-btn" style="width:auto" type="button" data-d="rend">Yoxlama bitdi</button>':''}${ro&&c.no?'<button class="st-btn" type="button" data-d="all">Hamısı buradadır</button>':''}${DV.undo&&DV.undo.id===l.id?'<button class="st-btn" type="button" data-d="und">Geri al</button>':''}</div>
+    <div class="dv-in"><input type="text" id="dv-nn" maxlength="80" placeholder="Siyahıda olmayan şagird: soyad və ad" aria-label="Siyahıda olmayan şagird"><button class="st-btn" type="button" data-d="nadd">Əlavə et</button></div>
+    <div class="yq-act">${l.f?'<button class="st-btn" type="button" data-d="reo">Dərsi yenidən aç</button>':ro?'':'<button class="submit-btn" style="width:auto" type="button" data-d="end">Dərsi bitir</button>'}<button class="st-btn" type="button" data-d="ldel">Bu dərsi sil</button></div>`;
+  }
+  /* ayın yekunu: dərs siyahısında olmayan şagirdin həmin günü boş qalır */
+  function dvSum(gid,mon){
+    const L=dvLs(gid).filter(l=>dvYM(l.at)===mon),P={},nm=Object.fromEntries((DV.g[gid]||{x:[]}).x.map(p=>[p.i,p.n]));
+    L.forEach(l=>l.m.forEach(p=>{P[p.i]={i:p.i,n:nm[p.i]||p.n}}));
+    return {L,R:dvSort(Object.values(P)).map(p=>{
+      const r={n:p.n,c:[],ok:0,late:0,no:0,min:0};
+      L.forEach(l=>{
+        if(!l.m.some(x=>x.i===p.i))return r.c.push('');
+        const s=dvSt(l,p.i);
+        if(s[0]==='late'){r.late++;r.min+=s[2];r.c.push(s[2]+' dəq')}else if(s[0]==='ok'){r.ok++;r.c.push('+')}else if(l.f){r.no++;r.c.push('yox')}else r.c.push('');
+      });
+      return r;
+    })};
+  }
+  function dvHist(g){
+    const now=dvYM(Date.now()),ms=[];
+    for(let i=0,k=now;k>='2026-12'||!i;k=dvYM(dvMs(now,-++i)))ms.push(k); /* bölmənin başladığı aydan bu günə */
+    const {L,R}=dvSum(g.id,DV.mon);
+    return `${dvBack('Qruplar')}<h4>${esc(g.n)}: keçmiş dərslər</h4>
+    <div class="dv-s"><label>Ay<select id="dv-mon">${ms.map(m=>`<option value="${m}"${m===DV.mon?' selected':''}>${dvMon(m)}</option>`).join('')}</select></label>${L.length?'<button class="st-btn" type="button" data-d="xls">Excel kimi endir</button>':''}</div>
+    ${L.length?`<div class="dv-tw"><table><thead><tr><th>Şagird</th><th>Vaxtında</th><th>Gecikdi</th><th>Dəqiqə</th><th>Gəlmədi</th></tr></thead><tbody>${R.map(r=>`<tr><td>${esc(r.n)}</td><td>${r.ok}</td><td>${r.late}</td><td>${r.min}</td><td>${r.no}</td></tr>`).join('')}</tbody></table></div>
+    ${L.slice().reverse().map(l=>{const c=dvCnt(l);return `<div class="yq-it"><div class="yq-b"><div class="yq-t">${dvD(l.at)}, ${dvHM(l.at)}</div><small class="muted">gəldi ${c.ok+c.late}, gecikdi ${c.late}, ${l.f?'gəlmədi':'hələ yoxdur'} ${c.no}</small></div><div class="yq-a"><button class="st-btn" type="button" data-d="lop" data-l="${ea(l.id)}">Aç</button></div></div>`}).join('')}`:`<p class="muted">${DV.got[DV.mon]?'Bu ayda dərs qeydi yoxdur.':'Bu ayın qeydləri yüklənməyib.'}</p>`}`;
+  }
+  function dvXls(g){
+    const {L,R}=dvSum(g.id,DV.mon),a=document.createElement('a');
+    const cols=[['№',6,'c'],['Soyad, ad',Math.min(40,Math.max(22,...R.map(r=>r.n.length+3))),'l'],...L.map(l=>[dvD(l.at)+' '+dvHM(l.at),9,'c']),['Vaxtında',10,'c'],['Gecikdi',10,'c'],['Gecikmə, dəq',11,'c'],['Gəlmədi',10,'c']];
+    const fn=g.n.replace(/ə/g,'e').replace(/Ə/g,'E').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    a.href=URL.createObjectURL(saXlsx(g.n+': davamiyyət, '+dvMon(DV.mon),cols,R.map((r,i)=>[i+1,r.n,...r.c,r.ok,r.late,r.min,r.no])));
+    a.download='davamiyyet-'+mzFile(fn)+'-'+DV.mon+'.xlsx';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    say('dv-msg','Excel faylı yükləndi.',true);
+  }
+  /* bu qrupun son dərslərindən biri indidən ən çox 20 dəqiqə əvvəlki saatda başlayıbsa, həmin saat təklif olunur */
+  function dvPlan(gid,now){
+    for(const p of dvLs(gid).reverse().slice(0,10)){const t=dvAt({at:now},dvHM(p.at));if(now-t>=0&&now-t<=20*60000)return t}
+    return now;
+  }
+  /* Excel-dən adlar: başlıqda soyad və ad sütunu varsa onlar, yoxdursa sətrin mətn xanaları */
+  function dvXlNames(rows){
+    const T=r=>Array.from(r||[],x=>String(x==null?'':x).trim()),lo=x=>x.toLocaleLowerCase('az');
+    for(let h=0;h<Math.min(rows.length,15);h++){
+      const r=T(rows[h]).map(lo),s=r.findIndex(x=>/soyad|s\.\s*a\.\s*a|^şagird/.test(x)&&x.length<40),a=r.findIndex(x=>/^ad[ıi]?$/.test(x));
+      if(s<0||r.filter(Boolean).length<2&&r[s].length>12)continue;
+      return rows.slice(h+1).map(T).map(q=>[q[s],a>=0&&a!==s?q[a]:''].join(' ').trim()).filter(x=>/\p{L}/u.test(x));
+    }
+    return rows.map(r=>{const t=T(r).filter(x=>/\p{L}{2}/u.test(x));return t.length?(/\s/.test(t[0])||!t[1]?t[0]:t[0]+' '+t[1]):''}).filter(Boolean);
+  }
+  const dvAt=(l,v)=>{const m=/^(\d\d):(\d\d)/.exec(v||'');if(!m)return 0;const d=new Date(l.at);d.setHours(+m[1],+m[2],0,0);return d.getTime()};
+  const dvNames=s=>String(s).split(/\r?\n/).map(x=>x.replace(/^\s*\d+[.)]?\s+/,'').replace(/^\s*\d+[.)]/,'').replace(/\s+/g,' ').trim().slice(0,80)).filter(Boolean);
+  $('dv-v').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-d]');
+    if(!b)return;
+    const a=b.dataset.d,i=b.dataset.i,g=DV.g[b.dataset.g||DV.gid],l=DV.l[DV.lid];
+    const go=(v,top)=>{DV.v=v;DV.op='';dvDraw();if(top)$('kb-dv').scrollIntoView({block:'start'})};
+    const sl=()=>{dvSave('catt',l.id);dvDraw()},sg=()=>{dvSave('cgrp',g.id);dvDraw()};
+    say('dv-msg','');
+    if(a==='back'){DV.undo=null;return go(DV.v==='l'&&DV.from==='h'?'h':'g',true)}
+    if(a==='gadd'){
+      const n=$('dv-gn').value.trim();
+      if(!n)return say('dv-msg','Qrupun adını yazın.');
+      const id=rid(10);
+      DV.g[id]={id,n,o:Date.now(),x:[]};DV.gid=id;dvSave('cgrp',id);return go('r',true);
+    }
+    if(!g)return;
+    DV.gid=g.id;
+    if(a==='ros')return go('r',true);
+    if(a==='his'){DV.mon=dvYM(Date.now());return go('h',true)}
+    if(a==='start'){
+      dvClose();
+      let x=dvAct(g.id);
+      if(!x){
+        const id=rid(12),now=Date.now();
+        x=DV.l[id]={id,g:g.id,at:dvPlan(g.id,now),o:now,r:0,f:false,m:g.x.map(q=>({i:q.i,n:q.n})),e:{}};
+        dvSave('catt',id);
+      }
+      DV.lid=x.id;DV.from='g';DV.undo=null;return go('l',true);
+    }
+    if(a==='radd'){
+      const have=new Set(g.x.map(p=>p.n.toLocaleLowerCase('az'))),N=dvNames($('dv-ta').value);
+      let k=0;
+      N.forEach(n=>{const q=n.toLocaleLowerCase('az');if(have.has(q))return;have.add(q);g.x.push({i:rid(8),n});k++});
+      if(!N.length)return say('dv-msg','Ən azı bir ad yazın.');
+      sg();
+      return say('dv-msg',k+' şagird əlavə olundu.'+(N.length>k?' '+(N.length-k)+' ad siyahıda artıq var idi.':''),true);
+    }
+    if(a==='red'){DV.op=i;dvDraw();return $('dv-pn').focus()}
+    if(a==='rok'){const n=dvNames($('dv-pn').value)[0];if(!n)return say('dv-msg','Ad boş ola bilməz.');g.x.find(p=>p.i===i).n=n;DV.op='';return sg()}
+    if(a==='rdel')return saSure(b,'Əminsiniz?',()=>{g.x=g.x.filter(p=>p.i!==i);sg()});
+    if(a==='gren'){const n=$('dv-gr').value.trim();if(!n)return say('dv-msg','Ad boş ola bilməz.');g.n=n;sg();return say('dv-msg','Ad saxlanıldı.',true)}
+    if(a==='gdel')return saSure(b,'Bütün qeydləri də silinsin?',async()=>{
+      b.disabled=true;
+      try{
+        const s=await getDocs(query(collection(db,'catt'),where('g','==',g.id)));
+        if(s.metadata.fromCache){b.disabled=false;return say('dv-msg','Qrupu silmək üçün internet lazımdır.')}
+        const ids=new Set(s.docs.map(d=>d.id).concat(dvLs(g.id).map(x=>x.id)));
+        ids.forEach(x=>{delete DV.l[x];dvSave('catt',x,true)});
+        delete DV.g[g.id];dvSave('cgrp',g.id,true);go('g',true);
+      }catch(x){b.disabled=false;say('dv-msg',gpWhy(x))}
+    });
+    if(a==='xls')return dvXls(g);
+    if(a==='lop'){DV.lid=b.dataset.l;DV.from='h';DV.undo=null;return go('l',true)}
+    if(!l)return;
+    if(a==='tap'){
+      if(!l.e[i]&&!l.f){l.e[i]=dvRoll(l)?l.at:Date.now();DV.op='';return sl()}
+      DV.op=DV.op===i?'':i;return dvDraw();
+    }
+    if(a==='tset'){const t=dvAt(l,$('dv-v').querySelector('.dv-t').value);if(!t)return say('dv-msg','Saatı yazın.');l.e[i]=t;DV.op='';return sl()}
+    if(a==='ton'){l.e[i]=l.at;DV.op='';return sl()}
+    if(a==='tno'){delete l.e[i];DV.op='';return sl()}
+    if(a==='all'){DV.undo={id:l.id,e:{...l.e}};l.m.forEach(p=>{if(!l.e[p.i])l.e[p.i]=l.at});return sl()}
+    if(a==='rend'){l.r=Date.now();DV.undo=null;return sl()}
+    if(a==='und'){l.e=DV.undo.e;DV.undo=null;return sl()}
+    if(a==='nadd'){
+      const n=dvNames($('dv-nn').value)[0];
+      if(!n)return say('dv-msg','Şagirdin soyadını və adını yazın.');
+      const q=n.toLocaleLowerCase('az');
+      if(l.m.some(p=>p.n.toLocaleLowerCase('az')===q))return say('dv-msg','Bu ad siyahıda var.');
+      let p=g.x.find(p=>p.n.toLocaleLowerCase('az')===q);
+      if(!p){p={i:rid(8),n};g.x.push(p);dvSave('cgrp',g.id)}
+      l.m.push({i:p.i,n:p.n});l.e[p.i]=l.f||dvRoll(l)?l.at:Date.now();return sl();
+    }
+    if(a==='end'){l.f=true;DV.undo=null;sl();const c=dvCnt(l);return say('dv-msg','Dərs bitdi: gəldi '+(c.ok+c.late)+', gecikdi '+c.late+', gəlmədi '+c.no+'.',true)}
+    if(a==='reo'){if(Date.now()-l.at>DV_OPEN)return say('dv-msg','Bu dərsin üstündən 4 saatdan çox keçib. Düzəltmək üçün ada toxunun.');l.f=false;l.r=l.r||Date.now();return sl()}
+    if(a==='ldel')return saSure(b,'Dərs silinsin?',()=>{delete DV.l[l.id];dvSave('catt',l.id,true);go(DV.from==='h'?'h':'g',true)});
+  });
+  $('dv-v').addEventListener('change',async e=>{
+    const t=e.target,l=DV.l[DV.lid];
+    if(t.id==='dv-at'&&l){
+      const n=dvAt(l,t.value);
+      if(!n)return;
+      /* vaxtında sayılanlar başlama saatı ilə birlikdə sürüşür */
+      Object.keys(l.e).forEach(i=>{if(l.e[i]===l.at)l.e[i]=n});
+      l.at=n;dvSave('catt',l.id);dvDraw();
+    }
+    if(t.id==='dv-xl'&&t.files[0]){
+      const f=t.files[0];
+      t.value='';
+      try{
+        const N=dvXlNames(/\.xlsx$/i.test(f.name)?await lqXlsx(f):lqCsv(await f.text()));
+        if(!$('dv-ta'))return;
+        if(!N.length)return say('dv-msg','Faylda ad tapılmadı.');
+        $('dv-ta').value=N.join('\n');
+        say('dv-msg',N.length+' ad oxundu. Yoxlayın, artıq sətir varsa silin, sonra «Siyahıya əlavə et» basın.',true);
+      }catch(x){say('dv-msg','Fayl oxunmadı. Excel-də .xlsx kimi saxlayıb yenidən seçin, ya da adları kopyalayıb yuxarıya yapışdırın.')}
+      return;
+    }
+    if(t.id==='dv-mon'){
+      const m=DV.mon=t.value;
+      dvDraw();
+      if(!DV.got[m]&&await dvLoad(dvMs(m,0),dvMs(m,1))){DV.got[m]=1;if(DV.v==='h'&&DV.mon===m)dvDraw()}
+    }
+  });
+  $('dv-v').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type==='text'){const b=e.target.parentElement.querySelector('button[data-d]');if(b)b.click()}});
+  setInterval(()=>{const l=DV.l[DV.lid];if(DV.v==='l'&&l&&DV.ro&&!dvRoll(l)&&!$('kb-dv').hidden)dvDraw()},2000);
+  addEventListener('online',()=>{dvFlush();dvNet()});
+  addEventListener('offline',dvNet);
+  function dvPanel(o,go){
+    const p=$('kb-dv'),was=!p.hidden;
+    o=o&&DV.adm;
+    p.hidden=!o;
+    $('kb-dav').setAttribute('aria-expanded',o?'true':'false');
+    if(!o)return;
+    if(!was){say('dv-msg','');dvOpen()}
+    if(go)setTimeout(()=>p.scrollIntoView({block:'start'}),60);
+  }
+  const dvHash=()=>{if(DV.adm&&here()==='kabinet'&&/[?&]dav=1/.test(location.hash))dvPanel(true,true)};
+  function dvUser(u,adm){
+    DV.uid=adm&&u?u.uid:'';DV.adm=!!DV.uid;DV.g={};DV.l={};DV.d={};DV.fly={};DV.got={};DV.v='g';DV.undo=null;
+    $('kb-dav').hidden=$('acct-dav').hidden=!DV.adm;
+    dvPanel(false);
+    if(!DV.adm)return;
+    try{const o=JSON.parse(localStorage.getItem(dvKey())||'null');if(o){DV.g=o.g||{};DV.l=o.l||{};DV.d=o.d||{}}}catch(e){}
+    dvFlush();
+    dvHash();
+  }
+  $('kb-dav').onclick=()=>dvPanel($('kb-dv').hidden);
+  addEventListener('hashchange',dvHash);
+  document.addEventListener('click',e=>{if(e.target.closest('a[href="#kabinet?dav=1"]'))setTimeout(dvHash,0)});
   $('gp-rnd').onclick=()=>{$('gp-nc').value=gpRnd()};
   $('gp-mk').onclick=async()=>{
     const name=$('gp-nn').value.trim().slice(0,60),code=gpNorm($('gp-nc').value||gpRnd()),b=$('gp-mk');
