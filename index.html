@@ -737,6 +737,7 @@ table.st{border-collapse:collapse;width:100%;font-size:.84rem}
 .yq-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0}
 .yq-pair input{margin:0}
 .yq-act{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.yr-snd{margin:0 0 12px}.yr-snd[hidden]{display:none}.yr-snd label{display:flex;align-items:center;gap:8px;font-size:.85rem}.yr-snd input{width:110px;accent-color:var(--gold)}
 .yq-act .submit-btn{width:auto;padding:9px 18px}
 /* ===== CANLI DƏRS (#iboart-meeting) ===== */
 .ld-fr{position:relative;width:100%;height:calc(100vh - var(--tbh) - 150px);height:calc(100dvh - var(--tbh) - 150px);min-height:380px;background:#111;border-radius:14px;overflow:hidden;margin:10px 0}
@@ -3441,6 +3442,7 @@ label.st-btn{display:inline-block;cursor:pointer}
       <p id="yr-msg" class="err"></p>
     </div>
     <!-- ===== ONLAYN YARIŞ: yarışın gedişi ===== suallar, nəticələr və podium burada çəkilir -->
+    <div id="ys-p" class="yq-act yr-snd" hidden></div>
     <div id="yr-box"></div>
     <!-- ===== ONLAYN YARIŞ: admin hissəsi ===== yarış kitabxanası və canlı idarəetmə; yalnız admin görür -->
     <div id="yr-admin" hidden>
@@ -3488,6 +3490,7 @@ label.st-btn{display:inline-block;cursor:pointer}
         <p id="yh-msg" class="err"></p>
       </div>
       <div id="yl-res" hidden></div>
+      <div id="ys-h" class="yq-act yr-snd" hidden></div>
       <div id="yh-box" hidden></div>
       <p id="yh-err" class="err"></p>
     </div>
@@ -9195,7 +9198,7 @@ if(!FB.apiKey){
   }
   async function send(a){
     const g=yr.g,u=auth.currentUser;
-    yr.ans[g.qIndex]=1;draw();
+    yr.ans[g.qIndex]=1;draw();ysSent();
     try{await setDoc(doc(db,'games',yr.pin,'answers',g.qIndex+'_'+u.uid),{uid:u.uid,q:g.qIndex,a,at:serverTimestamp()})}catch(e){}
   }
   async function yrMine(pin,qi,k){
@@ -9215,6 +9218,7 @@ if(!FB.apiKey){
     clearInterval(yr.iv);
     yrForget();
     Object.assign(yr,{pin:null,g:null,rec:0,ans:{},key:null,un:null,up:null,had:false});
+    ysOn('p',null);
     $('yr-join').hidden=true;
     $('yr-box').innerHTML='<div class="card"><h3>Yarışdan çıxarıldınız</h3><p class="muted">Siz bu yarışdan çıxarılmısınız.</p><button class="submit-btn gap" id="yr-again" type="button">Yeni yarışa qoşul</button></div>';
   }
@@ -9224,6 +9228,7 @@ if(!FB.apiKey){
     if(yr.up)yr.up();
     clearInterval(yr.iv);
     Object.assign(yr,{pin:null,g:null,rec:0,ans:{},key:null,un:null,up:null,had:false});
+    ysOn('p',null);
     $('yr-box').innerHTML='';
     $('yr-pin').value='';
     say('yr-msg','');
@@ -9313,6 +9318,7 @@ if(!FB.apiKey){
       yrSave();
     }
     yr.g=g;draw();tickP();
+    ysOn('p',g,yr.rec,((g.scores||{})[auth.currentUser&&auth.currentUser.uid]||{}).p);
   }
   function yrGone(){
     leave();
@@ -9320,6 +9326,7 @@ if(!FB.apiKey){
   }
   function yrLost(){
     if(!yr.pin)return;
+    ysOn('p',null);
     clearInterval(yr.iv);
     $('yr-box').innerHTML='<div class="card"><h3>Əlaqə kəsildi</h3><p class="muted">Yarışla əlaqə yoxdur. İnterneti yoxlayıb yenidən qoşulun.</p><button class="submit-btn gap" id="yr-rj" type="button">Yenidən qoşul</button></div>'+yrOut;
   }
@@ -9372,6 +9379,7 @@ if(!FB.apiKey){
   }
   function drawHost(){
     const g=host.g,bx=$('yh-box');
+    ysOn('h',g);
     if(g.status==='end'){if(bx.dataset.e===host.pin&&bx.firstChild)return;bx.dataset.e=host.pin}else bx.dataset.e='';
     const n=Object.keys(host.players).length,was=!!document.querySelector('#yh-box .yh-det[open]');
     let h=`<div class="card"><h3>PIN: <span style="font-size:2rem;letter-spacing:4px">${host.pin}</span></h3><p class="muted">Qoşulan: ${n} nəfər</p>`;
@@ -9392,7 +9400,7 @@ if(!FB.apiKey){
   function hostAns(i){
     host.ans=[];host.ansN=0;
     if(host.ua)host.ua();
-    host.ua=onSnapshot(query(collection(gref(),'answers'),where('q','==',i)),s=>{host.ans=s.docs.map(d=>d.data());host.ansN=s.size;const e=$('yh-n');if(e)e.textContent=s.size;hostAll()});
+    host.ua=onSnapshot(query(collection(gref(),'answers'),where('q','==',i)),s=>{host.ans=s.docs.map(d=>d.data());host.ansN=s.size;const e=$('yh-n');if(e)e.textContent=s.size;ysPop(s.size);hostAll()});
   }
   function hostAll(){
     const g=host.g;
@@ -9471,6 +9479,7 @@ if(!FB.apiKey){
     clearInterval(host.hb);
     if(host.ua)host.ua();
     host.ua=null;
+    ysOn('h',null);
     (host.us||[]).forEach(f=>f());
     host.us=[];
   };
@@ -9569,6 +9578,298 @@ if(!FB.apiKey){
     if(id==='yh-lib'){hrDrop();stopHost();host.g=null;host.pin=null;$('yh-box').innerHTML='';ylLoad();ylView('lib')}
     if(id==='yh-res'){const p=host.pin;hrDrop();stopHost();host.g=null;host.pin=null;$('yh-box').innerHTML='';ylRun(p)}
   };
+
+  /* ===== ONLAYN YARIŞ: musiqi və səslər =====
+     Musiqi fayldan yüklənmir, kod özü düzəldir: hazırlanması ayrıca axında (Worker) gedir, səhifəni gözlətmir.
+     Mövzu 3-dür, sual nömrəsinə görə növbələşir. Son 10 saniyə ayrıca gərgin hissədir, axırı sualın vaxtı ilə bir yerdə bitir. */
+  function yrSynth(sr,th){
+    const BAR=Math.round(sr*5/3),S=BAR/16,hz=n=>440*Math.pow(2,(n-69)/12),TAU=2*Math.PI;
+    let sd=7+(th||0)*13;
+    const rnd=()=>{sd=(sd*1103515245+12345)&0x7fffffff;return sd/0x40000000-1};
+    /* bir not: k=0 mişar, 1 düzbucaqlı, 2 zəng, 3 sinus */
+    function note(b,at,len,n,vol,k,cut,dec){
+      const N=Math.min(Math.round(len),b.length-(at=Math.round(at)));
+      const f=hz(n)/sr,at0=sr*.004,rel=sr*.015;
+      let p=0,lp=0,l2=0;
+      for(let i=0;i<N;i++){
+        const e=Math.min(1,i/at0)*Math.min(1,(N-i)/rel)*(dec?Math.exp(-i/(sr*dec)):1);
+        let x;
+        if(k===2)x=Math.sin(TAU*p+1.6*Math.exp(-i/(sr*.12))*Math.sin(TAU*2*p))+.3*Math.sin(TAU*3*p)*Math.exp(-i/(sr*.08));
+        else if(k===3)x=Math.sin(TAU*p);
+        else{
+          const q=p%1;
+          const bl=t=>t<f?(t=t/f,t+t-t*t-1):t>1-f?(t=(t-1)/f,t*t+t+t+1):0;
+          x=2*q-1-bl(q);
+          if(k===1){const r=(q+.5)%1;x=(x-(2*r-1-bl(r)))*.7}
+          const c=Math.min(.9,cut/sr*6.28*(dec?.35+Math.exp(-i/(sr*dec*.7)):1));
+          lp+=c*(x-lp);l2+=c*(lp-l2);x=l2;
+        }
+        b[at+i]+=x*e*vol;
+        p+=f;
+      }
+    }
+    function noise(b,at,len,vol,dec,hp){
+      at=Math.round(at);
+      const N=Math.min(Math.round(len),b.length-at);
+      let l=0;
+      for(let i=0;i<N;i++){const w=rnd();l+=hp*(w-l);b[at+i]+=(w-l)*vol*Math.exp(-i/(sr*dec))*Math.min(1,(N-i)/200)}
+    }
+    function kick(b,at,vol){
+      at=Math.round(at);
+      const N=Math.min(Math.round(sr*.26),b.length-at);
+      let p=0;
+      for(let i=0;i<N;i++){p+=(46+130*Math.exp(-i/(sr*.025)))/sr;b[at+i]+=Math.sin(TAU*p)*vol*Math.exp(-i/(sr*.1))*Math.min(1,(N-i)/300)}
+    }
+    const fin=(b,g)=>{for(let i=0;i<b.length;i++)b[i]=Math.tanh(b[i]*g)*.9;return b};
+    if(th===undefined){
+      const mk=(s,f,g)=>{const b=new Float32Array(Math.round(sr*s));f(b);return fin(b,g||1)};
+      const seq=(b,a,k,v,d)=>a.forEach(x=>note(b,sr*x[0],sr*x[2],x[1],v,k,5000,d));
+      return {
+        /* "uş": cavab göndəriləndə */
+        send:mk(.42,b=>{
+          let l=0,h=0;
+          for(let i=0;i<b.length;i++){
+            const t=i/b.length,c=.03+.5*t*t,w=rnd();
+            l+=c*(w-l);h+=c*.35*(l-h);
+            b[i]=(l-h)*1.5*Math.pow(Math.sin(Math.PI*Math.pow(t,.6)),2);
+          }
+          note(b,sr*.27,sr*.14,84,.35,3,0,.05);
+        }),
+        ok:mk(1,b=>seq(b,[[0,72,.3],[.09,76,.3],[.18,79,.35],[.27,84,.7]],2,.42,.25)),
+        bad:mk(.75,b=>{seq(b,[[0,58,.24],[.22,53,.5]],1,.55,.3);seq(b,[[0,46,.24],[.22,41,.5]],3,.4,.3)}),
+        go:mk(.5,b=>seq(b,[[0,79,.2],[.1,86,.4]],2,.35,.16)),
+        pop:mk(.1,b=>note(b,0,sr*.09,88,.3,3,0,.025)),
+        gong:mk(1.8,b=>{seq(b,[[0,45,1.7],[0,57,1.5],[0,64,1.2],[0,70.3,.9]],2,.34,.55);noise(b,0,sr*.5,.18,.12,.5)}),
+        show:mk(1.1,b=>{seq(b,[[0,67,.14],[.13,72,.9],[.13,76,.9],[.13,79,.9]],2,.3,.35);noise(b,sr*.13,sr*.7,.12,.2,.6)}),
+        win:mk(3.4,b=>{
+          seq(b,[[0,67,.16],[.18,67,.16],[.36,67,.16],[.54,72,.5],[1.08,70,.3],[1.4,74,.3],[1.72,76,1.6]],0,.3,.8);
+          seq(b,[[.54,64,.5],[.54,67,.5],[1.08,65,.3],[1.4,65,.3],[1.72,67,1.6],[1.72,72,1.6],[1.72,48,1.6]],0,.2,.9);
+          seq(b,[[1.72,84,.5],[1.9,88,.5],[2.08,91,.5],[2.26,96,1]],2,.18,.35);
+          noise(b,sr*1.72,sr*1.5,.22,.45,.6);
+        })
+      };
+    }
+    const TH=[
+      {c:[[57,60,64],[53,57,60],[55,59,62],[52,56,59]],arp:[0,2,1,2,3,2,1,2],m:[12,-1,-1,11,-1,-1,8,-1,7,-1,8,-1,11,-1,-1,-1],bs:[1,0,0,1,0,0,1,0,1,0,0,1,0,0,1,1]},
+      {c:[[50,57,62],[55,58,62],[48,55,64],[57,61,64]],arp:[3,2,1,0,3,1,2,1],m:[7,-1,7,-1,8,-1,7,-1,-1,-1,12,-1,-1,11,-1,-1],bs:[1,0,1,0,1,0,1,0,1,0,1,0,1,1,1,0]},
+      {c:[[52,59,64],[55,59,62],[50,57,66],[57,60,64]],arp:[0,1,2,3,2,3,1,2],m:[3,-1,-1,7,-1,-1,12,-1,-1,-1,10,-1,7,-1,-1,-1],bs:[1,0,0,0,1,0,1,0,0,0,1,0,1,0,1,0]}
+    ][th%3];
+    const fit=(n,ch)=>{let b=n,d=99;for(let o=-24;o<=36;o+=12)ch.forEach(c=>{const x=Math.abs(c+o-n);if(x<d){d=x;b=c+o}});return b};
+    function part(bars,lv){
+      const N=BAR*bars,m=new Float32Array(N),d=new Float32Array(N),root=TH.c[0][0];
+      for(let r=0;r<bars;r++){
+        const ch=lv===2?TH.c[[0,0,1,1,3,3][r]]:TH.c[r%4],at=s=>r*BAR+s*S,up=lv===2?r:0;
+        for(let s=0;s<16;s++){
+          /* bas */
+          if(lv===2||TH.bs[s])note(m,at(s),S*.9,fit(40,[ch[0]])-(lv===2&&s%4===0?12:0),lv===0?.3:.36,0,lv===2?900+up*160:700,.16);
+          /* arpecio */
+          if(lv>0||s%2===0){const j=TH.arp[(lv?s:s/2)%8];note(m,at(s),S*1.1,(j===3?ch[0]+12:ch[j])+12,lv===2?.13+up*.012:.15,1,2200+lv*900+up*300,.11)}
+          /* zillər */
+          if(s%4===2)noise(d,at(s),S*1.6,lv?.15:.1,.03,.55);
+          else if(lv)noise(d,at(s),S*.8,.06,.014,.6);
+          /* son hissədə sıxlaşan təbil */
+          if(lv===2&&(r>3||(r>1&&s%2===0)))noise(d,at(s),S,.05+.16*(r+s/16)/bars,.03,.25);
+        }
+        /* melodiya: sualı oxumağa mane olmasın deyə sakit hissədə seyrək */
+        if(lv<2&&(lv||r%2===0))for(let s=0;s<16;s++){const x=TH.m[s];if(x>=0)note(m,at(s),S*2.6,fit(root+12+x+(lv&&r%4===3?3:0),ch),lv?.2:.17,2,0,.2)}
+        if(lv===2)for(let s=0;s<16;s+=r<4?8:4)note(m,at(s),S*2,ch[0]+24+(r>3?[0,1][s/4%2]:0),.18,2,0,.15);
+        ch.forEach(n=>note(m,at(0),BAR,n,.045,0,1100+lv*500));
+        for(let s=0;s<16;s+=4)if(lv||s%8===0)kick(d,at(s),lv?.85:.65);
+        if(lv)[4,12].forEach(s=>{noise(d,at(s),S*2.5,.3,.055,.3)});
+        if(r%4===0)noise(d,at(0),BAR*.8,.13,.3,.6);
+      }
+      /* əks-səda (dövr edən hissədə sonu əvvəlinə keçir) və zərbədə musiqinin azca çəkilməsi */
+      const D=Math.round(S*3),w=new Float32Array(D);
+      for(let k=lv<2?0:1;k<2;k++)for(let i=0;i<N;i++){const j=i%D,e=w[j];w[j]=(m[i]+e)*.33;if(k)m[i]+=e}
+      const q=BAR/(lv?4:2);
+      for(let i=0;i<N;i++)d[i]+=m[i]*(1-.45*Math.exp(-(i%q)/(sr*.08)));
+      return fin(d,lv===0?.8:.9);
+    }
+    return {a:part(8,0),b:part(8,1),f:part(6,2)};
+  }
+  const YS={x:null,wk:null,fx:null,th:{},q:{},cur:null,src:[],g:null,pop:0};
+  const ysP={};
+  const ysPref=w=>{
+    if(!ysP[w]){
+      let o=null;
+      try{o=JSON.parse(lsGet('yrs_'+w)||'null')}catch(e){}
+      /* musiqi yarışı aparan ekranda açıqdır; şagird telefonunda öz düyməsi ilə açılır */
+      ysP[w]=Object.assign({m:w==='h',f:true,v:60},o);
+    }
+    return ysP[w];
+  };
+  /* hazırda səsi kim idarə edir: yarışı aparan (h) və ya şagird (p) */
+  const ysW=()=>host.pin?'h':'p';
+  const ysLive=w=>here()==='yaris'&&(w==='h'?!!host.pin:!!yr.pin&&!document.hidden);
+  function ysUi(){
+    ['p','h'].forEach(w=>{
+      const e=$('ys-'+w);
+      if(!e)return;
+      e.hidden=w==='h'?!host.pin:!yr.pin||!!host.pin;
+      const o=ysPref(w),b=e.querySelectorAll('button');
+      b[0].textContent='Musiqi: '+(o.m?'açıq':'bağlı');b[0].setAttribute('aria-pressed',o.m);
+      b[1].textContent='Səslər: '+(o.f?'açıq':'bağlı');b[1].setAttribute('aria-pressed',o.f);
+      const r=e.querySelector('input');
+      if(document.activeElement!==r)r.value=o.v;
+    });
+  }
+  function ysGet(k){
+    if(YS.q[k]||!YS.x)return;
+    YS.q[k]=1;
+    try{
+      if(!YS.wk){
+        const u=URL.createObjectURL(new Blob(['const yrSynth='+yrSynth+';onmessage=e=>{const o=yrSynth(e.data.sr,e.data.k==="fx"?undefined:+e.data.k);for(const n in o)postMessage({k:e.data.k,n,d:o[n]},[o[n].buffer]);postMessage({k:e.data.k})}'],{type:'text/javascript'}));
+        YS.wk=new Worker(u);
+        setTimeout(()=>URL.revokeObjectURL(u),3000);
+        const tmp={};
+        YS.wk.onmessage=e=>{
+          const m=e.data,o=tmp[m.k]=tmp[m.k]||{};
+          if(m.n){const b=YS.x.createBuffer(1,m.d.length,YS.sr);b.copyToChannel(m.d,0);o[m.n]=b;return}
+          delete tmp[m.k];
+          if(m.k==='fx')YS.fx=o;else{YS.th[m.k]=o;ysPlay()}
+        };
+      }
+      YS.wk.postMessage({k,sr:YS.sr});
+    }catch(e){}
+  }
+  /* yalnız bu sualın və növbəti sualın musiqisi yaddaşda qalır */
+  function ysNeed(i){
+    if(!ysPref(ysW()).m)return;
+    const a=String((i+3)%3);
+    ysGet(a);
+    return a;
+  }
+  function ysInit(){
+    if(!YS.x){
+      const C=window.AudioContext||window.webkitAudioContext;
+      if(!C)return;
+      try{
+        YS.x=new C();
+        YS.sr=Math.min(48000,Math.max(22050,YS.x.sampleRate));
+        YS.out=YS.x.createGain();YS.out.connect(YS.x.destination);
+        YS.mg=YS.x.createGain();YS.mg.connect(YS.out);
+        YS.x.onstatechange=()=>{if(YS.x.state==='running')ysPlay()};
+      }catch(e){YS.x=null;return}
+      ysGet('fx');
+    }
+    if(YS.x.state!=='running')try{const r=YS.x.resume();if(r&&r.catch)r.catch(()=>{})}catch(e){}
+  }
+  const ysVol=()=>{if(YS.x){const v=ysPref(ysW()).v/100;YS.out.gain.value=v*v*1.6}};
+  function ysOne(b,when,off,to,loop,gain){
+    const s=YS.x.createBufferSource(),t=Math.max(when,YS.x.currentTime);
+    s.buffer=b;s.loop=!!loop;s.connect(gain);
+    s.start(t,off%b.duration);
+    if(to)s.stop(to);
+    return s;
+  }
+  function ysFx(n,w){
+    if(!YS.x||!YS.fx||YS.x.state!=='running'||w!==ysW()||!ysPref(w).f||!ysLive(w))return;
+    ysVol();
+    ysOne(YS.fx[n],0,0,0,false,YS.out);
+  }
+  function ysHush(){
+    if(!YS.src.length)return;
+    const t=YS.x.currentTime,g=YS.mg;
+    g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.15);
+    YS.src.forEach(s=>{try{s.stop(t+.16)}catch(e){}});
+    YS.src=[];
+    YS.mg=YS.x.createGain();YS.mg.connect(YS.out);
+    setTimeout(()=>g.disconnect(),400);
+  }
+  /* musiqini sualın qalan vaxtına düzür: sakit hissə, sürətli hissə, son 10 saniyə */
+  function ysPlay(){
+    const c=YS.cur;
+    if(!YS.x||YS.src.length||!c||YS.x.state!=='running'||!ysLive(c.w))return;
+    const o=ysPref(c.w),left=c.T-(Date.now()-c.rec)/1000;
+    if(left<=.3)return;
+    ysVol();
+    const t0=YS.x.currentTime+.05,E=t0+left;
+    if(o.m){
+      const M=YS.th[String(c.i%3)];
+      if(!M){ysNeed(c.i);return}
+      const B=5/3,F=10,pre=Math.max(0,c.T-F),bl=pre<=10?pre:Math.round(pre/2/B)*B,al=pre-bl;
+      const seg=(b,st,len,loop,ph)=>{
+        const a=E-st,z=a+len;
+        if(len<.01||z<=t0+.02)return;
+        YS.src.push(ysOne(b,a,ph+Math.max(0,t0-a),z,loop,YS.mg));
+      };
+      const ph=l=>{const r=l%B;return r<.01||B-r<.01?0:B-r};
+      seg(M.a,F+bl+al,al,true,ph(al));
+      seg(M.b,F+bl,bl,true,ph(bl));
+      seg(M.f,Math.min(F,c.T),Math.min(F,c.T),false,Math.max(0,F-c.T));
+      YS.mg.gain.value=c.done?.35:1;
+    }
+    if(o.f&&YS.fx&&!c.done)YS.src.push(YS.gong=ysOne(YS.fx.gong,E,0,0,false,YS.out));
+  }
+  /* yarışın vəziyyəti dəyişəndə çağırılır */
+  function ysOn(w,g,rec,me){
+    if(!g){if(!YS.cur||YS.cur.w===w){YS.cur=null;ysHush()}if(YS.g&&YS.g.w===w)YS.g=null;ysUi();setTimeout(()=>{if(YS.x&&!host.pin&&!yr.pin)YS.x.suspend().catch(()=>{})},1500);return}
+    if(w!==ysW())return;
+    const pin=w==='h'?host.pin:yr.pin,k=w+pin+g.status+g.qIndex,old=YS.g;
+    if(old&&old.k===k)return;
+    const first=!old||old.pin!==pin;
+    YS.g={k,w,pin};YS.pop=0;
+    YS.cur=null;ysHush();ysUi();
+    if(g.status==='question'){
+      let r=rec||Date.now();
+      if(!rec&&first&&g.startedAt&&g.startedAt.toMillis)r=Math.min(r,g.startedAt.toMillis());
+      YS.cur={w,T:+g.q.time||20,rec:r,i:g.qIndex};
+      if(!first)ysFx('go',w);
+      ysPlay();
+      return;
+    }
+    if(!first){
+      if(g.status==='reveal')ysFx(w==='h'?'show':me>0?'ok':'bad',w);
+      if(g.status==='end')ysFx('win',w);
+    }
+    if(g.status!=='end'&&g.qIndex+1<g.total){
+      const n=ysNeed(g.qIndex+1);
+      if(n)Object.keys(YS.th).forEach(x=>{if(x!==n&&x!==String((g.qIndex+2)%3)){delete YS.th[x];delete YS.q[x]}});
+    }
+  }
+  /* şagird cavab verəndə: "uş" səsi, musiqi yavaşıyır */
+  function ysSent(){
+    ysFx('send','p');
+    const c=YS.cur;
+    if(!c||c.w!=='p'||c.done)return;
+    c.done=1;
+    if(YS.gong){try{YS.gong.stop()}catch(e){}YS.gong=null}
+    if(YS.x)YS.mg.gain.setTargetAtTime(.35,YS.x.currentTime,.1);
+  }
+  /* yarışı aparan ekranda hər yeni cavabda qısa səs */
+  function ysPop(n){
+    if(n>YS.pop&&Date.now()-(YS.pt||0)>120){YS.pt=Date.now();ysFx('pop','h')}
+    YS.pop=n;
+  }
+  const ysTap=e=>{
+    if(here()!=='yaris'||!auth.currentUser)return;
+    if(!YS.x&&!yr.pin&&!host.pin&&!(e.target.closest&&e.target.closest('#yaris button')))return;
+    if(!YS.x||YS.x.state!=='running')ysInit();
+  };
+  ['pointerup','keydown','click'].forEach(t=>document.addEventListener(t,ysTap,true));
+  const ysBack=()=>{
+    if(!YS.x)return;
+    if(YS.cur&&!ysLive(YS.cur.w))return ysHush();
+    if(YS.cur&&YS.x.state!=='running')try{YS.x.resume().catch(()=>{})}catch(e){}
+    ysPlay();
+  };
+  document.addEventListener('visibilitychange',ysBack);
+  addEventListener('hashchange',ysBack);
+  ['p','h'].forEach(w=>{
+    const e=$('ys-'+w);
+    e.innerHTML='<button class="st-btn" type="button"></button><button class="st-btn" type="button"></button><label>Ucalıq <input type="range" min="5" max="100" step="5"></label>';
+    const save=()=>{lsSet('yrs_'+w,JSON.stringify(ysPref(w)));ysUi()};
+    e.onclick=x=>{
+      const i=[...e.querySelectorAll('button')].indexOf(x.target);
+      if(i<0)return;
+      const o=ysPref(w);
+      if(i===0)o.m=!o.m;else o.f=!o.f;
+      save();ysInit();ysHush();ysPlay();
+      if(i===1&&o.f)ysFx('go',w);
+    };
+    e.querySelector('input').oninput=x=>{ysPref(w).v=+x.target.value;save();ysVol()};
+  });
+  ysUi();
 
   const TY={mcq:'Test',tf:'Doğru / Yanlış',open:'Açıq cavab',match:'Uyğunluq'},DT={mcq:20,tf:10,open:20,match:30};
   const ea=s=>esc(s).replace(/"/g,'&quot;');
@@ -9821,6 +10122,7 @@ if(!FB.apiKey){
     $('yl-res').hidden=v!=='res';
     $('yh-box').hidden=v!=='host';
     $('yh-err').textContent='';
+    ysUi();
   }
   async function ylLoad(){
     try{
