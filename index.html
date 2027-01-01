@@ -3475,7 +3475,7 @@ label.st-btn{display:inline-block;cursor:pointer}
             <p class="muted" id="yq-imn"></p>
           </div>
           <div id="yq-fields"></div>
-          <div class="yq-act"><button class="submit-btn" id="yq-save" type="button">Sualı əlavə et</button><button class="st-btn" id="yq-cancel" type="button" hidden>Ləğv et</button></div>
+          <div class="yq-act"><button class="submit-btn" id="yq-save" type="button">Sualı əlavə et</button><button class="st-btn" id="yq-new" type="button" hidden>+ Yeni sual</button><button class="st-btn" id="yq-cancel" type="button" hidden>Ləğv et</button></div>
           <p id="yq-msg" class="err"></p>
         </div>
         <details class="yq-json">
@@ -9664,7 +9664,7 @@ if(!FB.apiKey){
     $('yq-time').value=DT[$('yq-type').value];
     yqType();
     $('yq-save').textContent='Sualı əlavə et';
-    $('yq-cancel').hidden=true;
+    $('yq-cancel').hidden=$('yq-new').hidden=true;
     $('yq-ft').textContent='Yeni sual';
     say('yq-msg','');
   }
@@ -9677,7 +9677,7 @@ if(!FB.apiKey){
       if(keep.length<2)throw new Error('Ən azı 2 variant yazın.');
       const ci=keep.findIndex(r=>r.c);
       if(ci<0)throw new Error('Düzgün cavabı seçin (dairəni işarələyin və həmin variantı yazın).');
-      if(new Set(keep.map(r=>r.v.toLowerCase())).size<keep.length)throw new Error('Variantlar bir-birini təkrarlamamalıdır.');
+      if(new Set(keep.map(r=>r.v)).size<keep.length)throw new Error('Variantlar bir-birini təkrarlamamalıdır.');
       q.options=keep.map(r=>r.v);
       q.answer=ci;
     }else if(type==='tf')q.answer=document.querySelector('#yq-fields input[name=yq-c]:checked').value==='1';
@@ -9699,22 +9699,45 @@ if(!FB.apiKey){
     return q;
   }
   $('yq-type').onchange=()=>{yqType();if(yq.edit===null)$('yq-time').value=DT[$('yq-type').value]};
-  function yqPut(){
+  /* sualı formada redaktəyə açır */
+  function yqOpen(i){
+    const q=yq.list[i];
+    yq.edit=i;
+    $('yq-type').value=q.type;
+    $('yq-text').value=q.text;
+    $('yq-time').value=q.time;
+    yqType(q);
+    yq.img=q.img||'';
+    yqImgDraw();
+    $('yq-save').textContent='Sualı yenilə';
+    $('yq-cancel').hidden=$('yq-new').hidden=false;
+    $('yq-ft').textContent='Sualı dəyiş (№ '+(i+1)+')';
+    say('yq-msg','');
+    yqDraw();
+  }
+  /* formadakı sualı siyahıya yazır; keep: sual formada açıq qalır */
+  function yqPut(keep){
     let q;
     try{q=yqRead()}catch(err){say('yq-msg',err.message);return false}
     if(yqDl(q.img)&&yqUsed()>YQ_MAX){say('yq-msg','Şəkillərin ümumi həcmi limiti keçir ('+Math.round(yqUsed()/1024)+' KB / '+Math.round(YQ_MAX/1024)+' KB). Bəzi şəkilləri silin və ya daha kiçik şəkil seçin.');return false}
-    if(yq.edit!==null)yq.list[yq.edit]=q;else yq.list.push(q);
-    yqReset();
-    yqDraw();
+    const i=yq.edit!==null?yq.edit:yq.list.length;
+    yq.list[i]=q;
+    if(keep)yqOpen(i);else{yqReset();yqDraw()}
     return true;
   }
   /* açıq qalan düzəlişi siyahıya yazır; sual səhvdirsə false qaytarır və formanı göstərir */
-  function yqFlush(){
-    if(yq.edit===null||yqPut())return true;
+  function yqFlush(keep){
+    if(yq.edit===null||yqPut(keep))return true;
     $('yq-form').scrollIntoView({block:'nearest'});
     return false;
   }
-  $('yq-save').onclick=()=>{yqPut()};
+  /* mətni yazılmış, amma əlavə edilməmiş yeni sualı siyahıya yazır */
+  function yqFlushNew(){return yq.edit!==null||!$('yq-text').value.trim()||yqPut(true)}
+  $('yq-save').onclick=()=>{
+    const ed=yq.edit!==null;
+    if(yqPut(ed)&&ed)say('yq-msg','Sual siyahıda yeniləndi. Yarışı saxlamaq üçün aşağıdakı "Yadda saxla" düyməsini basın.',true);
+  };
+  $('yq-new').onclick=()=>{if(yqFlush()){$('yq-form').scrollIntoView({block:'nearest'});$('yq-text').focus()}};
   $('yq-cancel').onclick=()=>{yqReset();yqDraw()};
   $('yq-list').onclick=e=>{
     const b=e.target.closest('button[data-a]');
@@ -9722,19 +9745,7 @@ if(!FB.apiKey){
     const i=+b.dataset.i,a=b.dataset.a,l=yq.list;
     if(!(a==='rm'&&i===yq.edit)&&!yqFlush())return;
     if(a==='ed'){
-      const q=l[i];
-      yq.edit=i;
-      $('yq-type').value=q.type;
-      $('yq-text').value=q.text;
-      $('yq-time').value=q.time;
-      yqType(q);
-      yq.img=q.img||'';
-      yqImgDraw();
-      $('yq-save').textContent='Sualı yenilə';
-      $('yq-cancel').hidden=false;
-      $('yq-ft').textContent='Sualı dəyiş (№ '+(i+1)+')';
-      say('yq-msg','');
-      yqDraw();
+      yqOpen(i);
       $('yq-form').scrollIntoView({block:'nearest'});
       return;
     }
@@ -9857,7 +9868,8 @@ if(!FB.apiKey){
     ylView('edit');
   }
   async function ylSave(){
-    if(!yqFlush()){say('yh-msg','Saxlanmadı: '+(yq.edit+1)+'-ci sualda düzəliş tamam deyil. '+$('yq-msg').textContent);return null}
+    if(!yqFlush(true)){say('yh-msg','Saxlanmadı: '+(yq.edit+1)+'-ci sualda düzəliş tamam deyil. '+$('yq-msg').textContent);return null}
+    if(!yqFlushNew()){say('yh-msg','Saxlanmadı: yeni sual tamam deyil. '+$('yq-msg').textContent+' Sual lazım deyilsə, mətnini silin.');return null}
     if(!yq.list.length){say('yh-msg','Ən azı bir sual əlavə edin.');return null}
     if(JSON.stringify(yq.list).length>950000){say('yh-msg','Yarışın ümumi həcmi limiti keçir. Bəzi şəkilləri silin və ya daha kiçik şəkil seçin.');return null}
     const title=$('yh-title').value.trim()||'Yarış',pts=Math.max(1,Math.min(1000,Math.round(+$('yh-pts').value)||100)),sp=$('yh-sp').checked,id=yq.id||rid(12);
