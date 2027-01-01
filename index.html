@@ -10353,7 +10353,19 @@ if(!FB.apiKey){
       const cnt=Array.from({length:nq},(_,i)=>rk.filter(x=>hh(x)[i]==='1').length),pc=cnt.map(c=>rk.length?Math.round(c/rk.length*100):0),hard=pc.indexOf(Math.min(...pc));
       an=`<details class="yh-det"><summary>Sual üzrə təhlil (${nq} sual)</summary><p class="muted">✓ düz, ✗ səhv, – cavab verməyib. Nömrələr yarışdakı sual sırasıdır. Ən az düz cavab: ${hard+1}-ci sual (${pc[hard]}%).</p><div class="sq-tw"><table class="sq-tbl yq-an"><thead><tr><th>Yer</th><th>Ad Soyad</th><th>Bal</th>${cnt.map((_,i)=>'<th>'+(i+1)+'</th>').join('')}</tr></thead><tbody>${rk.map(x=>`<tr><td>${x.r}</td><td>${esc(ylNm(x.u,x.n))}</td><td><b>${x.s}</b></td>${Array.from({length:nq},(_,i)=>'<td>'+cell(hh(x)[i])+'</td>').join('')}</tr>`).join('')}</tbody><tfoot><tr><td></td><td><b>Düz cavab</b></td><td></td>${cnt.map((c,i)=>'<td><b>'+pc[i]+'%</b><br><small>'+c+'/'+rk.length+'</small></td>').join('')}</tr></tfoot></table></div></details>`;
     }
-    $('yl-res').innerHTML=`<button class="back" type="button" data-a="runs">← Yarışlara qayıt</button><h3>${esc(g.title||'Yarış')}</h3><p class="muted">${ylDate(g.createdAt)} · PIN ${esc(pin)} · ${ylSt(g).t} · ${rk.length} iştirakçı${g.pts?' · hər sual ən çox '+g.pts+' bal':''}</p>${rk.length?podium(rk.slice(0,3),x=>ylNm(x.u,x.n),true):''}<div class="yq-act"><button class="st-btn" type="button" data-a="rcsv">CSV yüklə</button>${g.status==='question'||g.status==='reveal'?'<button class="st-btn" type="button" data-a="rend">Bitmiş kimi qeyd et</button>':''}<button class="st-btn" type="button" data-a="rdel">Bu yarışın qeydini sil</button></div>${rk.length?`<div class="sq-tw"><table class="sq-tbl"><thead><tr><th>Yer</th><th>Ad Soyad</th><th>İstifadəçi</th><th>Sinif</th><th>Bal</th></tr></thead><tbody>${rk.map(x=>`<tr><td>${x.r}</td><td>${esc(ylNm(x.u,x.n))}</td><td>@${esc(x.n)}</td><td>${esc(un(x))}</td><td><b>${x.s}</b></td></tr>`).join('')}</tbody></table></div>${an}`:'<p class="muted">İştirakçı olmayıb.</p>'}`;
+    $('yl-res').innerHTML=`<button class="back" type="button" data-a="runs">← Yarışlara qayıt</button><h3>${esc(g.title||'Yarış')}</h3><p class="muted">${ylDate(g.createdAt)} · PIN ${esc(pin)} · ${ylSt(g).t} · ${rk.length} iştirakçı${g.pts?' · hər sual ən çox '+g.pts+' bal':''}</p>${rk.length?podium(rk.slice(0,3),x=>ylNm(x.u,x.n),true):''}<div class="yq-act"><button class="st-btn" type="button" data-a="rxls">Excel yüklə (.xlsx)</button>${g.status==='question'||g.status==='reveal'?'<button class="st-btn" type="button" data-a="rend">Bitmiş kimi qeyd et</button>':''}<button class="st-btn" type="button" data-a="rdel">Bu yarışın qeydini sil</button></div>${rk.length?`<div class="sq-tw"><table class="sq-tbl"><thead><tr><th>Yer</th><th>Ad Soyad</th><th>İstifadəçi</th><th>Sinif</th><th>Bal</th></tr></thead><tbody>${rk.map(x=>`<tr><td>${x.r}</td><td>${esc(ylNm(x.u,x.n))}</td><td>@${esc(x.n)}</td><td>${esc(un(x))}</td><td><b>${x.s}</b></td></tr>`).join('')}</tbody></table></div>${an}`:'<p class="muted">İştirakçı olmayıb.</p>'}`;
+  }
+  /* Excel: 1-ci vərəq nəticə cədvəli, 2-ci vərəq sual üzrə təhlil (ylRun-un göstərdiyi kimi) */
+  function ylXlsx(){
+    const {g,rk,sc}=YL.run,N=rk.length,hh=x=>String((sc[x.u]||{}).h||''),nq=rk.reduce((m,x)=>Math.max(m,hh(x).length),0);
+    const nm=x=>ylNm(x.u,x.n),w=(f,mn,mx)=>Math.min(mx,Math.max(mn,...rk.map(x=>String(f(x)).length+3))),sf=x=>(YL.users[x.u]&&YL.users[x.u].sinif)||'';
+    const t=(g.title||'Yarış')+' ('+ylDate(g.createdAt)+')',I=Array.from({length:nq},(_,i)=>i),nw=w(nm,24,42);
+    const more=[];
+    if(nq)more.push({nm:'Sual üzrə təhlil',title:t+': ✓ düz, ✗ səhv, – cavab verməyib',
+      cols:[['Yer',7,'c'],['Ad Soyad',nw,'l'],['Sinif',w(sf,10,18),'c'],['Bal',10,'c']].concat(I.map(i=>[i+1,Math.max(8,Math.min(14,Math.ceil(40/nq))),'m'])),
+      rows:rk.map(x=>[x.r,nm(x),sf(x),x.s].concat(I.map(i=>{const c=hh(x)[i];return c==='1'?'✓':c==='0'?'✗':'–'}))),
+      foot:['','Düz cavab','',''].concat(I.map(i=>{const c=rk.filter(x=>hh(x)[i]==='1').length;return {f:'ROUND(COUNTIF(@,"✓")/COUNTA(@)*100,0)&"%"&CHAR(10)&COUNTIF(@,"✓")&"/"&COUNTA(@)',v:Math.round(c/N*100)+'%\n'+c+'/'+N}}))});
+    miSave(saXlsx(t,[['Yer',7,'c'],['Ad Soyad',nw,'l'],['İstifadəçi',w(x=>'@'+x.n,18,32),'l'],['Sinif',w(sf,10,18),'c'],['Bal',10,'c']],rk.map(x=>[x.r,nm(x),'@'+x.n,sf(x),x.s]),more),'yaris-'+miFn(g.title||'yaris')+'-'+YL.run.pin+'.xlsx');
   }
   $('yl-res').onclick=async e=>{
     const b=e.target.closest('button[data-a]');
@@ -10362,20 +10374,7 @@ if(!FB.apiKey){
     if(a==='lib'){ylLoad();return ylView('lib')}
     if(a==='runs')return ylRuns(YL.qid);
     if(a==='run')return ylRun(b.dataset.p);
-    if(a==='rcsv'&&YL.run){
-      const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
-      const sc=YL.run.sc||{},nq=YL.run.rk.reduce((m,x)=>Math.max(m,String((sc[x.u]||{}).h||'').length),0);
-      const head=['Yer','Ad Soyad','İstifadəçi adı','Sinif','Bal'].concat(Array.from({length:nq},(_,i)=>'Sual '+(i+1)));
-      const body=YL.run.rk.map(x=>[x.r,ylNm(x.u,x.n),x.n,(YL.users[x.u]&&YL.users[x.u].sinif)||'',x.s].concat(Array.from({length:nq},(_,i)=>{const c=String((sc[x.u]||{}).h||'')[i];return c==='1'?1:c==='0'?0:''})).map(q).join(';'));
-      const blob=new Blob(['﻿'+head.map(q).join(';')+'\n'+body.join('\n')],{type:'text/csv;charset=utf-8'});
-      const u=URL.createObjectURL(blob),l=document.createElement('a');
-      l.href=u;
-      l.download='yaris-neticeleri.csv';
-      document.body.appendChild(l);
-      l.click();
-      l.remove();
-      setTimeout(()=>URL.revokeObjectURL(u),2000);
-    }
+    if(a==='rxls'&&YL.run)return ylXlsx();
     if(a==='rend'&&YL.run)saSure(b,'Əminsiniz? Yarış bitmiş kimi qeyd olunacaq, qoşulmuş şagirdlərdə final ekranı açılacaq.',async()=>{
       try{await updateDoc(doc(db,'games',YL.run.pin),{status:'end'});ylRun(YL.run.pin)}
       catch(err){say('yh-err','Qeyd olunmadı. İnterneti və admin girişini yoxlayın.')}
@@ -12307,13 +12306,15 @@ if(!FB.apiKey){
     e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
     return new Blob(parts.concat(cd,[new Uint8Array(e.buffer)]),{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
   }
-  function saXlsx(title,cols,rows){
+  function saXlsx(title,cols,rows,more){
+    /* more: [{nm,title,cols,rows,foot}] əlavə vərəqlər; foot-da {f,v} düsturdur, @ sütunun sətirləri; sütun növü 'm' ✓ ✗ – işarələridir */
     const X=t=>String(t==null?'':t).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
     const L=n=>{let s='';n++;while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s};
-    const nc=cols.length,last=L(nc-1),tot=rows.length+2;
-    const stOf=(k,last)=>k==='l'?3:k==='n'?5:k==='t'?6:4;
-    let sd='<row r="1" ht="32" customHeight="1">';
-    for(let c=0;c<nc;c++)sd+=c===0?'<c r="A1" s="1" t="inlineStr"><is><t>'+X(title)+'</t></is></c>':'<c r="'+L(c)+'1" s="1"/>';
+    const mk=(title,cols,rows,foot)=>{
+    const nc=cols.length,last=L(nc-1),tot=rows.length+2,lg=more&&String(title).length*1.4>cols.reduce((n,c)=>n+c[1],0);
+    const stOf=(k,v)=>k==='m'?(v==='✓'?7:v==='✗'?8:9):k==='l'?3:k==='n'?5:k==='t'?6:4;
+    let sd='<row r="1" ht="'+(lg?58:32)+'" customHeight="1">';
+    for(let c=0;c<nc;c++)sd+=c===0?'<c r="A1" s="'+(lg?10:1)+'" t="inlineStr"><is><t>'+X(title)+'</t></is></c>':'<c r="'+L(c)+'1" s="1"/>';
     sd+='</row><row r="2" ht="48" customHeight="1">';
     cols.forEach((c,i)=>{sd+='<c r="'+L(i)+'2" s="2" t="inlineStr"><is><t>'+X(c[0])+'</t></is></c>'});
     sd+='</row>';
@@ -12321,23 +12322,25 @@ if(!FB.apiKey){
       const n=ri+3;
       sd+='<row r="'+n+'" ht="21" customHeight="1">';
       r.forEach((v,ci)=>{
-        const ref=L(ci)+n,st=stOf(cols[ci][2]);
+        const ref=L(ci)+n,st=stOf(cols[ci][2],v);
         if(v===''||v==null)sd+='<c r="'+ref+'" s="'+st+'"/>';
         else if(typeof v==='number')sd+='<c r="'+ref+'" s="'+st+'"><v>'+v+'</v></c>';
         else sd+='<c r="'+ref+'" s="'+st+'" t="inlineStr"><is><t>'+X(v)+'</t></is></c>';
       });
       sd+='</row>';
     });
-    const sh='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:'+last+tot+'"/><sheetViews><sheetView workbookViewId="0"><pane ySplit="2" topLeftCell="A3" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols>'+cols.map((c,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+c[1]+'" customWidth="1"/>').join('')+'</cols><sheetData>'+sd+'</sheetData><autoFilter ref="A2:'+last+tot+'"/><mergeCells count="1"><mergeCell ref="A1:'+last+'1"/></mergeCells><pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>';
-    const styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="14"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF3F3F3"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FF000000"/></left><right style="thin"><color rgb="FF000000"/></right><top style="thin"><color rgb="FF000000"/></top><bottom style="thin"><color rgb="FF000000"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="7"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="2" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="2" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="2" fontId="1" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+    if(foot)sd+='<row r="'+(tot+1)+'" ht="36" customHeight="1">'+foot.map((v,i)=>'<c r="'+L(i)+(tot+1)+'" s="2" '+(v&&v.f?'t="str"><f>'+X(v.f.replace(/@/g,L(i)+'3:'+L(i)+tot))+'</f><v>'+X(v.v)+'</v></c>':'t="inlineStr"><is><t>'+X(v)+'</t></is></c>')).join('')+'</row>';
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:'+last+(tot+(foot?1:0))+'"/><sheetViews><sheetView workbookViewId="0"><pane ySplit="2" topLeftCell="A3" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols>'+cols.map((c,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+c[1]+'" customWidth="1"/>').join('')+'</cols><sheetData>'+sd+'</sheetData><autoFilter ref="A2:'+last+tot+'"/><mergeCells count="1"><mergeCell ref="A1:'+last+'1"/></mergeCells><pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>';
+    };
+    const S=[{nm:'Nəticələr',title,cols,rows}].concat(more||[]);
+    const styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="6"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="14"/><name val="Calibri"/></font><font><b/><sz val="12"/><color rgb="FF1A7F37"/><name val="Calibri"/></font><font><b/><sz val="12"/><color rgb="FFC0392B"/><name val="Calibri"/></font><font><b/><sz val="12"/><color rgb="FF8A8A8A"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF3F3F3"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FF000000"/></left><right style="thin"><color rgb="FF000000"/></right><top style="thin"><color rgb="FF000000"/></top><bottom style="thin"><color rgb="FF000000"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="11"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="2" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="2" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="2" fontId="1" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="3" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="4" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="5" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
     return saZip([
-      ['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+      ['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+S.map((z,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
       ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
-      ['xl/workbook.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Nəticələr" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">\'Nəticələr\'!$A$2:$'+last+'$'+tot+'</definedName></definedNames></workbook>'],
-      ['xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
-      ['xl/styles.xml',styles],
-      ['xl/worksheets/sheet1.xml',sh]
-    ]);
+      ['xl/workbook.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+S.map((z,i)=>'<sheet name="'+X(z.nm)+'" sheetId="'+(i+1)+'" r:id="rId'+(i?i+2:1)+'"/>').join('')+'</sheets><definedNames>'+S.map((z,i)=>'<definedName name="_xlnm._FilterDatabase" localSheetId="'+i+'" hidden="1">\''+X(z.nm)+'\'!$A$2:$'+L(z.cols.length-1)+'$'+(z.rows.length+2)+'</definedName>').join('')+'</definedNames></workbook>'],
+      ['xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'+S.slice(1).map((z,i)=>'<Relationship Id="rId'+(i+3)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+2)+'.xml"/>').join('')+'</Relationships>'],
+      ['xl/styles.xml',styles]
+    ].concat(S.map((z,i)=>['xl/worksheets/sheet'+(i+1)+'.xml',mk(z.title,z.cols,z.rows,z.foot)])));
   }
 
   async function saGrade(uid){
