@@ -9699,19 +9699,28 @@ if(!FB.apiKey){
     return q;
   }
   $('yq-type').onchange=()=>{yqType();if(yq.edit===null)$('yq-time').value=DT[$('yq-type').value]};
-  $('yq-save').onclick=()=>{
+  function yqPut(){
     let q;
-    try{q=yqRead()}catch(err){return say('yq-msg',err.message)}
-    if(yqDl(q.img)&&yqUsed()>YQ_MAX)return say('yq-msg','Şəkillərin ümumi həcmi limiti keçir ('+Math.round(yqUsed()/1024)+' KB / '+Math.round(YQ_MAX/1024)+' KB). Bəzi şəkilləri silin və ya daha kiçik şəkil seçin.');
+    try{q=yqRead()}catch(err){say('yq-msg',err.message);return false}
+    if(yqDl(q.img)&&yqUsed()>YQ_MAX){say('yq-msg','Şəkillərin ümumi həcmi limiti keçir ('+Math.round(yqUsed()/1024)+' KB / '+Math.round(YQ_MAX/1024)+' KB). Bəzi şəkilləri silin və ya daha kiçik şəkil seçin.');return false}
     if(yq.edit!==null)yq.list[yq.edit]=q;else yq.list.push(q);
     yqReset();
     yqDraw();
-  };
+    return true;
+  }
+  /* açıq qalan düzəlişi siyahıya yazır; sual səhvdirsə false qaytarır və formanı göstərir */
+  function yqFlush(){
+    if(yq.edit===null||yqPut())return true;
+    $('yq-form').scrollIntoView({block:'nearest'});
+    return false;
+  }
+  $('yq-save').onclick=()=>{yqPut()};
   $('yq-cancel').onclick=()=>{yqReset();yqDraw()};
   $('yq-list').onclick=e=>{
     const b=e.target.closest('button[data-a]');
     if(!b)return;
     const i=+b.dataset.i,a=b.dataset.a,l=yq.list;
+    if(!(a==='rm'&&i===yq.edit)&&!yqFlush())return;
     if(a==='ed'){
       const q=l[i];
       yq.edit=i;
@@ -9848,6 +9857,7 @@ if(!FB.apiKey){
     ylView('edit');
   }
   async function ylSave(){
+    if(!yqFlush()){say('yh-msg','Saxlanmadı: '+(yq.edit+1)+'-ci sualda düzəliş tamam deyil. '+$('yq-msg').textContent);return null}
     if(!yq.list.length){say('yh-msg','Ən azı bir sual əlavə edin.');return null}
     if(JSON.stringify(yq.list).length>950000){say('yh-msg','Yarışın ümumi həcmi limiti keçir. Bəzi şəkilləri silin və ya daha kiçik şəkil seçin.');return null}
     const title=$('yh-title').value.trim()||'Yarış',pts=Math.max(1,Math.min(1000,Math.round(+$('yh-pts').value)||100)),sp=$('yh-sp').checked,id=yq.id||rid(12);
