@@ -2202,12 +2202,12 @@ label.st-btn{display:inline-block;cursor:pointer}
         </li>
         <!-- ===== MENYU BƏNDİ: Müəllimlər ===== bölmə #teachers -->
         <li><a href="#teachers">Müəllimlər</a></li>
-        <!-- ===== MENYU BƏNDİ: İmtahan və yarış ===== açılan siyahı: Sınaq əldə et (#sinaq), Onlayn yarış (#yaris), Proqramlaşdırma yarışı (#meseleler), Python macəra (#macera) -->
+        <!-- ===== MENYU BƏNDİ: İmtahan və yarış ===== açılan siyahı: Sınaq əldə et (#sinaq), iboHoot (#yaris), Proqramlaşdırma yarışı (#meseleler), Python macəra (#macera) -->
         <li class="has-sub">
           <button class="sub-btn" type="button" data-grp="onl" aria-expanded="false" aria-haspopup="true">İmtahan və yarış</button>
           <ul class="sub">
             <li><a href="#sinaq">Sınaq əldə et</a></li>
-            <li><a href="#yaris">Onlayn yarış</a></li>
+            <li><a href="#yaris">iboHoot</a></li>
             <li><a href="#meseleler">Python və blok sxem məsələləri</a></li>
             <li><a href="#progyaris">Python və blok sxem yarışı</a></li>
             <li><a href="#battle">Python Battle</a></li>
@@ -2313,7 +2313,7 @@ label.st-btn{display:inline-block;cursor:pointer}
       <a class="ht" href="#news"><span class="hi"><svg class="i"><use href="#i-news"/></svg></span><b>Xəbərlər</b><small>Mərkəzdən xəbərlər və foto-hesabatlar</small></a>
       <a class="ht" href="#teachers"><span class="hi"><svg class="i"><use href="#i-teachers"/></svg></span><b>Müəllimlər</b><small>Komandamızla tanış ol</small></a>
       <a class="ht" href="#sinaq"><span class="hi"><svg class="i"><use href="#i-exam"/></svg></span><b>Sınaq əldə et</b><small>Pulsuz və ödənişli onlayn sınaqlar</small></a>
-      <a class="ht" href="#yaris"><span class="hi"><svg class="i"><use href="#i-yaris"/></svg></span><b>Onlayn yarış</b><small>Canlı quiz yarışı</small></a>
+      <a class="ht" href="#yaris"><span class="hi"><svg class="i"><use href="#i-yaris"/></svg></span><b>iboHoot</b><small>Canlı quiz yarışı</small></a>
       <a class="ht" href="#olimp"><span class="hi"><svg class="i"><use href="#i-olimp"/></svg></span><b>Olimpiadalar</b><small>Beynəlxalq və ölkə daxili olimpiadalar</small></a>
       <a class="ht" href="#kabinet"><span class="hi"><svg class="i"><use href="#i-kabinet"/></svg></span><b>Şagird kabineti</b><small>Hesabına daxil ol</small></a>
       <a class="ht" href="#calc"><span class="hi"><svg class="i"><use href="#i-calc"/></svg></span><b>Alətlər</b><small>Bal hesablama, say sistemləri, Python, blok sxem, animasiyalar</small></a>
@@ -3431,9 +3431,9 @@ label.st-btn{display:inline-block;cursor:pointer}
       <p class="muted">Ziyarət: brauzerin saytı yenidən açması sayılır. Ziyarətçi cihaz (brauzer) üzrə sayılır, eyni IP-dən bir neçə nəfər daxil ola bilər (məktəb, mobil operator şəbəkəsi). IP ünvanını ziyarətçinin brauzeri göndərir, ölkə isə IP-yə görə pulsuz xidmətlə təyin olunur (təxmini, VPN istifadə edənlərdə fərqli ola bilər). Bu rəqəmlər statistikadır, təhlükəsizlik sübutu deyil.</p>
     </div>
   </section>
-  <!-- ===== ONLAYN YARIŞ ===== menyu: İmtahan və yarış → Onlayn yarış · bölmə #yaris -->
+  <!-- ===== ONLAYN YARIŞ ===== menyu: İmtahan və yarış → iboHoot · bölmə #yaris -->
   <section id="yaris" class="page">
-    <h2>Onlayn yarış</h2>
+    <h2>iboHoot</h2>
     <p class="muted" id="yr-login">Yarışa qoşulmaq üçün əvvəlcə <a href="#kabinet">kabinetə daxil olun</a>.</p>
     <!-- ===== ONLAYN YARIŞ: PIN ilə qoşulma ===== -->
     <div id="yr-join" class="form-section active" hidden>
@@ -3541,7 +3541,7 @@ label.st-btn{display:inline-block;cursor:pointer}
         <li><a href="#alumni">Qəbul imtahan nəticələri</a></li>
         <li><a href="#teachers">Müəllimlər</a></li>
         <li><a href="#sinaq">Sınaq əldə et</a></li>
-        <li><a href="#yaris">Onlayn yarış</a></li>
+        <li><a href="#yaris">iboHoot</a></li>
         <li><a href="#meseleler">Python və blok sxem məsələləri</a></li>
         <li><a href="#progyaris">Python və blok sxem yarışı</a></li>
         <li><a href="#battle">Python Battle</a></li>
@@ -8440,7 +8440,7 @@ if(!FB.apiKey){
 
   /* ===== SAYT STATİSTİKASI (#stat): ziyarət qeydi + admin səhifəsi ===== */
   $('st-gate').hidden=false;
-  const NAMES={davamiyyet:'Davamiyyət',lqt:'LQT nəticələri',msi:'MSİ nəticələri',hazirliq:'İnformatika hazırlığı',elan:'Elanlar',news:'Xəbərlər',results:'Sınaq imtahan nəticələri',alumni:'Qəbul imtahan nəticələri',teachers:'Müəllimlər',sinaq:'Sınaq əldə et',movzular:'DİM Qəbul proqramı +',yaris:'Onlayn yarış',meseleler:'Python və blok sxem məsələləri',progyaris:'Python və blok sxem yarışı',battle:'Python Battle',macera:'Python macəra','grand-prix':'iboartclub Grand Prix',kabinet:'Kabinet',calc:'Alətlər','calc-bal':'Bal hesablama','calc-base':'Say sistemləri',python:'Python redaktoru',sxem:'Blok sxem',anim:'Python animasiyalar','iboart-meeting':'iboart Meeting',materials:'Sosial mediada biz',matpay:'Material paylaşımı',movzular:'DİM Qəbul proqramı +',about:'Haqqımızda'};
+  const NAMES={davamiyyet:'Davamiyyət',lqt:'LQT nəticələri',msi:'MSİ nəticələri',hazirliq:'İnformatika hazırlığı',elan:'Elanlar',news:'Xəbərlər',results:'Sınaq imtahan nəticələri',alumni:'Qəbul imtahan nəticələri',teachers:'Müəllimlər',sinaq:'Sınaq əldə et',movzular:'DİM Qəbul proqramı +',yaris:'iboHoot',meseleler:'Python və blok sxem məsələləri',progyaris:'Python və blok sxem yarışı',battle:'Python Battle',macera:'Python macəra','grand-prix':'iboartclub Grand Prix',kabinet:'Kabinet',calc:'Alətlər','calc-bal':'Bal hesablama','calc-base':'Say sistemləri',python:'Python redaktoru',sxem:'Blok sxem',anim:'Python animasiyalar','iboart-meeting':'iboart Meeting',materials:'Sosial mediada biz',matpay:'Material paylaşımı',movzular:'DİM Qəbul proqramı +',about:'Haqqımızda'};
   const rid=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,x=>(x%36).toString(36)).join('')};
   const here=()=>{const r=location.hash.slice(1).split('?')[0];return ROUTES.indexOf(r)<0?'hazirliq':r};
   /* QADAĞA: bans/{uid} sənədində a = ümumi, y = yarış, s = sınaq, m = qrup materialları (köhnə sənədlərdə a yoxdursa ümumi sayılır) */
@@ -8448,7 +8448,7 @@ if(!FB.apiKey){
   const banHit=(b,c)=>!!(b&&(b.a||b[c]));
   const banAny=b=>!!(b&&(b.a||b.y||b.s||b.m));
   const BAN={a:false,y:false,s:false,m:false};
-  const BANW={y:'onlayn yarışlara',s:'sınaqlara',m:'qrup materiallarına'};
+  const BANW={y:'iboHoot yarışlarına',s:'sınaqlara',m:'qrup materiallarına'};
   async function banLoad(u){
     let b=banNorm(null);
     if(u){try{const x=await getDoc(doc(db,'bans',u.uid));if(x.exists())b=banNorm(x.data())}catch(e){}}
